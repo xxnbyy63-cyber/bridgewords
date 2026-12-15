@@ -11,8 +11,8 @@ spoken back in the patient's language.
 
 Built for the AWS Amplify Your Ideas hackathon, **Social Good** category.
 
-**Live app:** _add Amplify URL here after deploy_ (`https://main.<app-id>.amplifyapp.com`)
-**GitHub repo:** _add repo URL here_
+**Live app:** https://bridgewords.amplify.app/
+**GitHub repo:** https://github.com/xxnbyy63-cyber/bridgewords
 
 ## Judge test (60 seconds, no account)
 
