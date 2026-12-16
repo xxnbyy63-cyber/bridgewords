@@ -1,0 +1,99 @@
+1
+00:00:00,000 --> 00:00:04,198
+Imagine you're sick in a city where you don't speak the language.
+
+2
+00:00:04,198 --> 00:00:07,170
+BridgeWords was built for exactly this moment.
+
+3
+00:00:07,170 --> 00:00:16,277
+Its first screen suits older patients and low literacy: three simple steps, big language buttons with greetings, eight common symptoms first.
+
+4
+00:00:16,277 --> 00:00:17,827
+No account, no download.
+
+5
+00:00:17,827 --> 00:00:23,640
+In an emergency, one tap on the red strip shows "I cannot breathe!" fullscreen, instantly.
+
+6
+00:00:24,140 --> 00:00:31,888
+You tap how you feel: chest pain, pain level seven, a few hours ago, and what you need — a doctor, an interpreter.
+
+7
+00:00:31,888 --> 00:00:40,248
+Every tap updates one card: large print in the clinic's language on top, your own below, so you can verify what staff read.
+
+8
+00:00:40,248 --> 00:00:49,220
+Show it fullscreen, let the phone speak it, or hand the phone over — it locks to the card plus big answers; only a long press exits.
+
+9
+00:00:49,720 --> 00:00:50,982
+Staff can ask back.
+
+10
+00:00:50,982 --> 00:01:00,083
+Their view opens with a quick-look summary — main problem, pain, allergies — where "no known allergies" never looks like "not asked yet".
+
+11
+00:01:00,083 --> 00:01:08,386
+Thirty-one grouped questions, like "Do you take blood-thinning medicine?", appear large and spoken in the patient's language.
+
+12
+00:01:08,386 --> 00:01:14,032
+The patient taps a giant answer board, and each answer lands in a log staff can copy.
+
+13
+00:01:14,032 --> 00:01:15,560
+No typing under stress.
+
+14
+00:01:16,060 --> 00:01:19,670
+The details that keep people safe are one tap, not typing.
+
+15
+00:01:19,670 --> 00:01:28,883
+Penicillin, peanuts, insulin, blood thinners — quick-picked allergies and medicines appear in a red warning box on the card and the fullscreen view.
+
+16
+00:01:28,883 --> 00:01:38,780
+Cards can be for your child or your parent, with pain quality and chronic conditions, because the person who is ill is not always the person holding the phone.
+
+17
+00:01:39,280 --> 00:01:41,616
+Care doesn't end at the front desk.
+
+18
+00:01:41,616 --> 00:01:53,294
+BridgeWords covers the pharmacy — "I need a refill of this medicine" — discharge — "How do I take this at home?" — registration, consent, pregnancy, cost, and private matters.
+
+19
+00:01:53,294 --> 00:01:57,098
+Seventy-eight fixed, reviewed phrases in thirteen groups.
+
+20
+00:01:57,098 --> 00:02:06,240
+We deliberately refused machine translation and triage advice; instead, type-and-show and an urgent-assessment request do the job safely.
+
+21
+00:02:06,740 --> 00:02:22,005
+Nothing leaves the device: no server, no account, zero network calls after first load — it works offline in a basement ER, in six languages including right-to-left Arabic, on phone, tablet, or clinic computer.
+
+22
+00:02:22,005 --> 00:02:32,012
+A single-file version travels by USB, a waiting-room poster points patients to it, and a printable paper card speaks when the phone dies.
+
+23
+00:02:32,012 --> 00:02:34,568
+It runs on AWS Amplify's free tier.
+
+24
+00:02:34,568 --> 00:02:39,316
+BridgeWords was built for the AWS Amplify Your Ideas Competition.
+
+25
+00:02:39,316 --> 00:02:44,940
+Because before help in your language arrives, you should still be understood.

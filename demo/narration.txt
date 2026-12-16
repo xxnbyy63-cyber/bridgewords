@@ -1,0 +1,59 @@
+# BridgeWords — Demo Narration (English, 2:45, under 3:00)
+
+Voice: calm, clear, one voice for all six scenes (re-recorded 2026-12-16
+so the audio matches this text exactly, including "seventy-eight fixed,
+reviewed phrases in thirteen groups" and "thirty-one grouped questions").
+Each scene maps to one image (`scene-1.png` … `scene-6.png`): illustrative
+PIL mocks of the CURRENT UI, labeled as mocks on the image itself — not
+browser captures (no usable headless browser in the build sandbox).
+Replace with real captures of https://bridgewords.amplify.app if a
+browser becomes available, keeping the same order. `captions.srt` is
+timed to this recording; the competition is mentioned orally at ~2:35.
+
+## Scene 1 — The problem, and the elderly / low-literacy first screen
+Imagine you're sick in a city where you don't speak the language.
+BridgeWords was built for exactly this moment. Its first screen suits older
+patients and low literacy: three simple steps, big language buttons with
+greetings, eight common symptoms first. No account, no download. In an
+emergency, one tap on the red strip shows "I cannot breathe!" fullscreen,
+instantly.
+
+## Scene 2 — Symptom taps become a card; handover lock
+You tap how you feel: chest pain, pain level seven, a few hours ago, and
+what you need — a doctor, an interpreter. Every tap updates one card: large
+print in the clinic's language on top, your own below, so you can verify
+what staff read. Show it fullscreen, let the phone speak it, or hand the
+phone over — it locks to the card plus big answers; only a long press exits.
+
+## Scene 3 — Staff quick-look and 31 grouped questions
+Staff can ask back. Their view opens with a quick-look summary — main
+problem, pain, allergies — where "no known allergies" never looks like "not
+asked yet". Thirty-one grouped questions, like "Do you take blood-thinning
+medicine?", appear large and spoken in the patient's language. The patient
+taps a giant answer board, and each answer lands in a log staff can copy. No
+typing under stress.
+
+## Scene 4 — Allergy warnings staff cannot miss
+The details that keep people safe are one tap, not typing. Penicillin,
+peanuts, insulin, blood thinners — quick-picked allergies and medicines
+appear in a red warning box on the card and the fullscreen view. Cards can
+be for your child or your parent, with pain quality and chronic conditions,
+because the person who is ill is not always the person holding the phone.
+
+## Scene 5 — The whole visit, not just triage (78 phrases / 13 groups)
+Care doesn't end at the front desk. BridgeWords covers the pharmacy — "I
+need a refill of this medicine" — discharge — "How do I take this at home?"
+— registration, consent, pregnancy, cost, and private matters. Seventy-eight
+fixed, reviewed phrases in thirteen groups. We deliberately refused machine
+translation and triage advice; instead, type-and-show and an urgent-
+assessment request do the job safely.
+
+## Scene 6 — Private, offline, six languages, single file, poster, paper card
+Nothing leaves the device: no server, no account, zero network calls after
+first load — it works offline in a basement ER, in six languages including
+right-to-left Arabic, on phone, tablet, or clinic computer. A single-file
+version travels by USB, a waiting-room poster points patients to it, and a
+printable paper card speaks when the phone dies. It runs on AWS Amplify's
+free tier. BridgeWords was built for the AWS Amplify Your Ideas Competition.
+Because before help in your language arrives, you should still be
+understood.

@@ -1,5 +1,10 @@
 # BridgeWords: The Clinic Card That Speaks When You Can't
 
+**Live app:** https://bridgewords.amplify.app/
+**GitHub:** https://github.com/xxnbyy63-cyber/bridgewords
+**Category:** #social-good
+
+
 ## The problem
 
 Imagine arriving at an emergency department at 2 a.m. with chest pain, in a
@@ -32,15 +37,16 @@ from 0 to 10, says when it started, and taps what they need — a doctor,
 water, the toilet, an interpreter, a wheelchair, help with insurance
 paperwork. For the worst moments there is a row of red emergency phrases —
 "Call an ambulance, please!", "I cannot breathe!" — one tap and the phone
-becomes a fullscreen card. Cards can be saved as favorites on the device
-for the next visit, and the last card is restored on reload, because
+becomes a fullscreen card. Cards can be saved on the device
+for the next visit, and on reload the app asks before continuing the last
+card — never silently applying one patient's card to the next — because
 chronic patients return to the same desk again and again. Instantly, the
 app renders a large-print bilingual card: the clinic's language big on top
 for staff, and the patient's own language below, so the patient can verify
 exactly what is being said about them. A speak button reads the card aloud
 using the device's speech synthesis. Allergy and medication notes can be
-saved for repeat visits, and the card can be printed, including a wallet-sized
-version for a phone case. A fullscreen "show to staff" mode keeps the screen awake
+saved for repeat visits, and the card can be printed, including a small paper
+version for a phone case. A big-words "show to staff" mode keeps the screen awake
 while staff read, a text summary copies in one tap for intake forms, and a
 large-text toggle plus screen-reader announcements keep the app usable
 under stress, with low vision, or with one hand.
@@ -48,7 +54,7 @@ under stress, with low vision, or with one hand.
 Then the conversation goes the other way: staff flip to clinic view and tap
 questions — "Where does it hurt?", "When did it start?", "Are you allergic
 to any medicine?", "Are you taking blood thinners?", "Do you have insurance
-or an ID card?" — twenty-one in all, shown and spoken in the patient's
+or an ID card?" — thirty-one in all, shown and spoken in the patient's
 language, with a follow-up-visit phrase for the way out.
 
 Real visits do not end at triage, so BridgeWords now covers the whole arc.
@@ -65,7 +71,7 @@ penicillin, peanuts, latex, insulin, blood thinners — instead of typed
 under stress, and they appear in a red warning box staff cannot miss. For
 bright sunlight, low vision, and one free hand there is a high-contrast
 sunlight mode, a reduce-motion toggle, and a sticky Show-card button. And
-because batteries die, the app prints an 86 mm wallet card with emergency
+because batteries die, the app prints an 86 mm small paper card with emergency
 phrases in both languages and the patient's allergy notes, to carry in a
 phone case.
 
@@ -77,9 +83,9 @@ consent" — a woman in labor, someone who feels unsafe and might hurt
 themselves, a tourist asking what this will cost. Who the card is for,
 what the pain feels like, chronic conditions, a temperature, and the
 follow-up appointment date all show in large print. The app detects the
-browser language on first visit, explains itself in one banner, puts a red
+browser language on first visit, explains itself in three steps, puts a red
 emergency strip on the first screen, and can erase itself from a shared
-phone in one tap.
+phone with a two-tap confirm.
 
 ## The aha moment
 
@@ -99,7 +105,7 @@ one, every time.
 
 That decision cascaded into everything else. With no API, there is no
 backend. With no backend, there is nothing to breach, and allergy notes can
-live only in the phone's local storage, erasable with a two-tap confirm. With a ~233 KB
+live only in the phone's local storage, erasable with a two-tap confirm. With a ~387 KiB
 static site, hosting is free, the app works offline after first load, and a
 community clinic can deploy its own copy in minutes.
 
@@ -152,7 +158,7 @@ confirm step: the app shows the number, the human decides to call.
 
 ## What it costs to run
 
-Essentially nothing. The whole app is about 233 KB of HTML, CSS, and
+Essentially nothing. The whole app is about 387 KiB of HTML, CSS, and
 JavaScript with zero dependencies, no web fonts, and no API calls. On AWS
 Amplify Hosting's free tier — 5 GB stored and 15 GB served per month — it
 costs $0, and even at a hundred times hackathon traffic it would cost cents.
@@ -171,3 +177,60 @@ Nobody should have to mime "chest pain" at 2 a.m. BridgeWords won't replace
 interpreters, and it doesn't try to. It just makes sure that in the first
 five minutes, before help in your language arrives, you can still be
 understood — clearly, privately, and for free.
+
+## A note on the AWS Agent Toolkit
+
+For the final deployment check I followed the published guidance of the
+AWS Agent Toolkit's Amplify skill (`aws-amplify`, official install command:
+`npx skills add aws/agent-toolkit-for-aws/skills --skill aws-amplify`):
+confirm the app is a plain static site with `index.html` at the root, no
+build step and no output-directory mismatch, relative asset paths so it
+works at the root of its Amplify domain, and no API keys or secrets in the
+browser code. BridgeWords passes each of those checks — six static files,
+zero dependencies, zero network calls after first load — which is why the
+manual Amplify Hosting upload serves it correctly over HTTPS, and why the
+service worker and speech features light up on the live URL above. The
+install attempt and the full deployment check are recorded honestly in
+`AGENT-TOOLKIT-PROOF.md` in the repository.
+
+
+## Built for real people, whole visits
+
+The latest round started from personas, not features: an elderly immigrant alone with a tremor, a parent with a feverish infant at 2 a.m., a person in labor, a refugee afraid that registration data will be shared, a patient who is not safe at home. Each got phrases and flows: child age and weight on the card, contraction timing and birth-partner requests, "will this information be shared?", "please talk to me alone, without my companion", hearing-aid and falls phrases, dementia wandering warnings. The visit itself is covered end to end — prepare the card at the hotel, hand over one screen to the ambulance crew, survive imaging and blood tests, dispute a bill line by line, join a telehealth visit, and leave only after an understanding checklist confirms the medicine, warning signs, follow-up, and cost were understood. A privacy shield hides sensitive screens instantly, and one-hand mode enlarges every target. All of it stays offline, fixed-phrase, and free to run.
+
+
+## Designed for the hardest first ten seconds
+
+The newest iteration simulated a 75-year-old with poor vision, a tremor,
+slow reading, and little smartphone experience. That audit found real
+friction: symptoms hidden inside a fold, language choice behind
+dropdowns, small grey hints, and no safe way to hand the phone over.
+Now the first screen says "Free. No sign-up. Nothing is sent." and shows
+three steps with icons. Languages are big buttons in their own names
+with greetings. Eight common symptoms come first; the rest fold away.
+One tap turns on big words and big buttons. A tremor double-tap on the
+same tile is ignored, Undo and Start again are always within reach, and
+the bottom bar keeps Speak and Show card under one thumb. "Give phone
+to staff" locks the screen to the card, bilingual answer buttons, and
+listen-again speech; leaving needs a long press, so staff cannot wander
+and the patient stays in control.
+
+
+## The staff side of the desk
+
+A triage nurse has thirty seconds and a queue, so the staff view now opens with a quick-look summary in the order staff actually read: main problem, when it started, pain, then allergies, medicines and illnesses — with the time the card was made and flags for blood-thinning medicine and pregnancy. Crucially, "no known allergies" (the patient said none) is never shown the same way as "not asked yet": an empty box used to look like a safe answer, and it is not. Questions are grouped the way a visit flows — first questions, health history, safety checks (cough/rash/recent travel, falls, thoughts of self-harm, living alone), papers and next steps — searchable in either language, with the five most-used questions and the just-asked ones one tap away. When the patient taps an answer or a pain number, it lands in a Q&A log that copies, with the summary, straight into the notes. And because departments share devices, "next patient" clears everything except the staff language, while shared-device mode clears itself after three quiet minutes. The staff view also says plainly what this is: fixed, checked sentences, not machine translation — and that big decisions still need a person to translate.
+
+## Any device, even with no internet at all
+
+The layout adapts from a small phone to a tablet to a clinic desktop,
+with touch targets that stay large at every size. And because some
+clinics have no usable internet, BridgeWords also ships as one single
+HTML file (`bridgewords.html`) that travels by USB or AirDrop and runs
+by double-click, plus a printable A4 waiting-room poster
+(`clinic-kit/poster.html`) that points patients to the address in all
+six languages. A 119-test suite guards the whole thing: phrase parity
+across languages, a doctor–patient correspondence matrix (every one of
+the 31 staff questions has a tappable answer that syncs the summary),
+the elderly and low-literacy paths, the handover lock, plain-language
+rules for patient-facing text, and reproducible builds of the
+single-file, deploy and full-project packages.

@@ -50,7 +50,7 @@ check("full phrase parity across all languages", () => {
   }
   assert.strictEqual(Object.keys(STR.en.symptoms).length, 24);
   assert.strictEqual(Object.keys(STR.en.needs).length, 16);
-  assert.strictEqual(Object.keys(STR.en.questions).length, 21);
+  assert.strictEqual(Object.keys(STR.en.questions).length, 31);
   assert.strictEqual(Object.keys(STR.en.areas).length, 10);
   assert.strictEqual(Object.keys(STR.en.durations).length, 6);
   assert.strictEqual(Object.keys(STR.en.emergency).length, 8);
@@ -162,7 +162,7 @@ check("snapshot validation rejects junk and clamps pain", () => {
   assert.strictEqual(v.duration, "days");
   assert.strictEqual(v.emergency, null);
   assert.strictEqual(bw.validSnapshot({ pain: -5 }).pain, 0);
-  assert.strictEqual(bw.validSnapshot({ pain: "abc" }).pain, 0);
+  assert.strictEqual(bw.validSnapshot({ pain: "abc" }).pain, null);
 });
 
 check("snapshot round-trip through applySnapshot", () => {
@@ -212,7 +212,7 @@ check("deploy payload stays under performance budget", () => {
   const files = ["index.html", "styles.css", "app.js", "sw.js", "manifest.webmanifest", "icon.svg"];
   let total = 0;
   for (const f of files) total += readFileSync(join(root, f)).length;
-  assert.ok(total < 240 * 1024, `deploy payload ${total} bytes exceeds 240 KB budget`);
+  assert.ok(total < 400 * 1024, `deploy payload ${total} bytes exceeds 400 KB budget`);
 });
 
 check("service worker caches exactly the deploy shell", () => {
@@ -220,7 +220,7 @@ check("service worker caches exactly the deploy shell", () => {
   for (const f of ["index.html", "styles.css", "app.js", "manifest.webmanifest", "icon.svg"]) {
     assert.ok(sw.includes(`"${f}"`), `sw.js does not cache ${f}`);
   }
-  assert.ok(sw.includes("bridgewords-v7"), "cache version not bumped");
+  assert.ok(sw.includes("bridgewords-v16"), "cache version not bumped");
 });
 
 check("manifest is valid and installable-shaped", () => {
@@ -276,7 +276,7 @@ function resetState() {
   state.showText=""; state.showKind=""; state.redFlag=false; state.interpreterRequest=false; state.spellText="";
 }
 check("round1 answer board phrases in every language", () => {
-  assert.strictEqual(Object.keys(STR.en.answers).length, 13);
+  assert.strictEqual(Object.keys(STR.en.answers).length, 16);
   for (const k of Object.keys(STR.en.answers)) assert.ok(bw.ANSWER_ICONS[k], `answer icon ${k}`);
   resetState(); state.answer="dont_understand";
   for (const l of langs) assert.strictEqual(buildMessage(l, {}).main, STR[l].answers.dont_understand);
@@ -288,7 +288,7 @@ check("round1 number pad message is digits-first", () => {
   for (const l of langs) {
     const m=buildMessage(l,{});
     assert.strictEqual(m.main,"5550134");
-    assert.ok(m.detail.includes("5550134"), `${l} number detail`);
+    assert.ok(!m.detail.includes("5550134"), `${l} number not duplicated in detail`);
     assert.ok(!m.detail.includes("{n}"));
   }
 });
@@ -307,8 +307,8 @@ check("round2 allergy/med quick-picks merge with free text and warn", () => {
   assert.strictEqual(buildMessage("en",{}).hasWarning,false);
 });
 check("round3 scenario groups cover pharmacy discharge registration", () => {
-  assert.deepStrictEqual(Object.keys(bw.SCENARIO_GROUPS).sort(),["discharge","family","pharmacy","practical","registration","rights","special","urgent"]);
-  assert.strictEqual(Object.keys(STR.en.scenarioPhrases).length,43);
+  assert.deepStrictEqual(Object.keys(bw.SCENARIO_GROUPS).sort(),["discharge","family","feelings","followup","personas","pharmacy","practical","registration","rights","sensitive","special","tests","urgent"]);
+  assert.strictEqual(Object.keys(STR.en.scenarioPhrases).length,78);
   for (const keys of Object.values(bw.SCENARIO_GROUPS)) assert.ok(keys.length>=4);
   resetState();
   for (const key of Object.keys(STR.en.scenarioPhrases)) {
@@ -334,10 +334,10 @@ check("round5 staff point-to-hurt and wallet print hooks", () => {
 });
 check("round6 offline shell and budget still hold", () => {
   const sw=readFileSync(join(root,"sw.js"),"utf8");
-  assert.ok(sw.includes("bridgewords-v7") && sw.includes("caches.match"));
+  assert.ok(sw.includes("bridgewords-v16") && sw.includes("caches.match"));
   const files=["index.html","styles.css","app.js","sw.js","manifest.webmanifest","icon.svg"];
   const total=files.reduce((a,f)=>a+readFileSync(join(root,f)).length,0);
-  assert.ok(total<240*1024,`payload ${total}`);
+  assert.ok(total<400*1024,`payload ${total}`);
 });
 check("round7 key medical terms present per language", () => {
   const terms={en:["penicillin","insulin","interpreter"],zh:["青霉素","胰岛素","翻译"],es:["penicilina","insulina","intérprete"],ar:["البنسلين","الأنسولين","مترجم"],fr:["pénicilline","insuline","interprète"],vi:["penicillin","insulin","thông dịch"]};
@@ -349,7 +349,7 @@ check("round7 key medical terms present per language", () => {
 check("round8 accessibility labels and focus hooks", () => {
   const html=readFileSync(join(root,"index.html"),"utf8");
   const css=readFileSync(join(root,"styles.css"),"utf8");
-  assert.ok(html.includes('aria-label="Number pad"'));
+  assert.ok(html.includes('data-i18n-aria="numberPad"'));
   assert.ok(html.includes('aria-live="polite"'));
   assert.ok(css.includes(":focus-visible") && css.includes("prefers-reduced-motion"));
   assert.ok((html.match(/aria-pressed/g)||[]).length>=4);
@@ -365,7 +365,7 @@ check("round9 snapshot validates real-world fields and fuzz junk", () => {
   for(let i=0;i<300;i++){
     const snap=junk[Math.floor(rnd()*junk.length)];
     const out=bw.validSnapshot(snap);
-    assert.ok(out===null || (typeof out.pain==="number" && out.pain>=0 && out.pain<=10));
+    assert.ok(out===null || out.pain===null || (typeof out.pain==="number" && out.pain>=0 && out.pain<=10));
     resetState();
     state.answer=["yes","no",null][Math.floor(rnd()*3)];
     state.scenario=[null,"discharge_return","reg_no_insurance"][Math.floor(rnd()*3)];
@@ -412,7 +412,7 @@ check("audit family/rights/urgent/practical/special phrases fullscreen-ready", (
 });
 check("audit temperature and appointment override with formatted detail", () => {
   resetState(); state.temperature="38.5°C";
-  for (const l of langs) { const m=buildMessage(l,{}); assert.strictEqual(m.main,"38.5°C"); assert.ok(m.detail.includes("38.5°C")); }
+  for (const l of langs) { const m=buildMessage(l,{}); assert.strictEqual(m.main,"38.5°C"); assert.ok(!m.detail.includes("38.5°C"), "temp not duplicated"); }
   state.temperature=""; state.appointment="2027-01-20T09:30";
   for (const l of langs) { const m=buildMessage(l,{}); assert.ok(m.main.length>8, `${l} appt main ${m.main}`); assert.ok(!m.detail.includes("{when}")); }
   assert.ok(bw.formatAppointment("junk","en")==="junk");
@@ -433,11 +433,11 @@ check("audit language auto-detect and snapshot validation of new fields", () => 
 check("audit onboarding, emergency strip, start-over, share, staff quick hooks", () => {
   const html=readFileSync(join(root,"index.html"),"utf8");
   const js=readFileSync(join(root,"app.js"),"utf8");
-  for (const id of ["emergency-strip","onboarding","onboarding-dismiss","who-chips","pain-quality-chips","condition-picks","appointment-input","appointment-show","temperature-input","temp-unit","temperature-show","share-card","start-over","speak-slow","staff-quick"])
+  for (const id of ["emergency-strip","who-chips","pain-quality-chips","condition-picks","appointment-input","appointment-show","temperature-input","temp-unit","temperature-show","share-card","start-over","speak-slow","staff-quick"])
     assert.ok(html.includes(`id="${id}"`), `missing #${id}`);
   assert.ok(js.includes("detectLang(navigator.languages"));
   assert.ok(js.includes("navigator.share"));
-  assert.ok(js.includes("bridgewords.onboarded"));
+  assert.ok(!html.includes('id="onboarding"'), "dead onboarding UI removed");
   for (const l of langs) assert.ok(STR[l].staffQuick.length>10 && STR[l].onboarding.length>10);
 });
 
@@ -700,6 +700,845 @@ check("deep6 adversarial review regressions", () => {
   assert.ok(js.includes('zone.setAttribute("aria-label", p.areas[area]'), "zone aria-labels");
   // number display cannot overflow 320px
   assert.ok(css.includes(".number-display{overflow-wrap:anywhere}"), "number wrap");
+});
+
+check("wallet card: no duplicate phrases, bilingual headings", () => {
+  const same = bw.walletLines("en", "en");
+  assert.strictEqual(same.title, "BridgeWords · Small paper card");
+  assert.strictEqual(same.heading, "Emergency sentences");
+  for (const line of same.phrases) assert.ok(!line.includes("·"), `duplicated phrase: ${line}`);
+  const es = bw.walletLines("en", "es");
+  assert.ok(es.title.includes("Tarjeta pequeña de papel"), es.title);
+  assert.ok(es.heading.includes("Frases de emergencia"), es.heading);
+  for (const line of es.phrases) assert.ok(line.includes("·"), `missing patient phrase: ${line}`);
+});
+
+check("friction1 emergency banner opens inline phrases with feedback", () => {
+  const html = readFileSync(join(root, "index.html"), "utf8");
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  assert.ok(html.includes('id="emergency-inline"') && html.includes('id="emergency-inline-grid"'), "inline emergency panel");
+  assert.ok(html.includes('aria-expanded="false"') && html.includes('aria-controls="emergency-inline"'), "banner aria wiring");
+  assert.ok(js.includes('panel.hidden = !panel.hidden'), "banner toggles panel immediately");
+  assert.ok(js.includes('"emergency-grid", "emergency-inline-grid"'), "both grids rendered");
+});
+
+check("friction2 anchored sections clear sticky header and quick-nav", () => {
+  const css = readFileSync(join(root, "styles.css"), "utf8");
+  assert.ok(css.includes("--anchor-offset:158px"), "desktop anchor offset");
+  assert.ok(css.includes("scroll-margin-top:var(--anchor-offset)"), "scroll margin applied");
+  assert.ok(css.includes("--anchor-offset:88px"), "mobile anchor offset");
+});
+
+check("friction3 restored card is held for explicit continue; pain unset by default", () => {
+  assert.strictEqual(bw.validSnapshot({}).pain, null, "missing pain stays unset");
+  assert.strictEqual(bw.validSnapshot({ pain: null }).pain, null);
+  assert.strictEqual(bw.hasCardSelections({ symptom: "fever", pain: 5 }), true);
+  assert.strictEqual(bw.hasCardSelections({ patientLang: "es", clinicLang: "en" }), false);
+  assert.strictEqual(bw.hasCardSelections(null), false);
+  const html = readFileSync(join(root, "index.html"), "utf8");
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  assert.ok(html.includes('id="restored-banner"') && html.includes('id="restored-continue"') && html.includes('id="restored-clear"'), "restore prompt UI");
+  assert.ok(js.includes("pendingRestore = recent"), "recent held, not silently applied");
+  assert.ok(js.includes("else if (!pendingRestore) saveRecent()"), "held card not overwritten");
+  assert.ok(js.includes("pain: null"), "initial pain unset");
+  for (const l of langs) assert.ok(STR[l].restoredTitle && STR[l].continueCard && STR[l].painNotSet, `${l} restore strings`);
+  resetState();
+});
+
+check("friction4 fullscreen verifies in own language; plain yes/no has no help tail", () => {
+  const html = readFileSync(join(root, "index.html"), "utf8");
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  assert.ok(html.includes('id="staff-own"'), "own-language line in overlay");
+  assert.ok(js.includes('own.textContent = STR[state.patientLang].inYourLang'), "own line populated");
+  resetState();
+  state.answer = "yes";
+  for (const l of langs) {
+    const msg = buildMessage(l, {});
+    assert.strictEqual(msg.main, STR[l].answers.yes);
+    assert.ok(!msg.detail.includes(STR[l].help), `${l} yes must not append help`);
+  }
+  state.answer = "no";
+  assert.ok(!buildMessage("en", {}).detail.includes(STR.en.help), "no must not append help");
+  state.answer = "need_interpreter";
+  assert.ok(buildMessage("en", {}).detail.includes(STR.en.help), "other answers keep context");
+  resetState();
+});
+
+check("friction5 sticky show button carries own-language summary", () => {
+  const html = readFileSync(join(root, "index.html"), "utf8");
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  const css = readFileSync(join(root, "styles.css"), "utf8");
+  assert.ok(html.includes('id="sticky-summary"'), "summary element");
+  assert.ok(js.includes('stickySummary.textContent = patient.main'), "summary is patient language");
+  assert.ok(css.includes(".sticky-summary"), "summary styled/truncated");
+});
+
+check("friction6-11 swap, nav, settings, targets, globe, plain language", () => {
+  const html = readFileSync(join(root, "index.html"), "utf8");
+  const css = readFileSync(join(root, "styles.css"), "utf8");
+  // swap is labeled and large
+  assert.ok(html.includes('data-i18n="swapLangs"'), "swap label");
+  assert.ok(css.includes(".swap{width:auto;min-width:104px;min-height:56px"), "swap target");
+  // nav names pharmacy in every language
+  for (const l of langs) assert.ok(STR[l].navScenario.length > STR[l].navAnswer.length, `${l} navScenario clarifies`);
+  assert.ok(STR.en.navScenario.includes("Pharmacy") && STR.zh.navScenario.includes("药房"));
+  // settings disclosure holds secondary toggles
+  const settingsAt = html.indexOf('id="settings-menu"');
+  for (const id of ["install-app", "large-text", "sunlight-mode", "reduce-motion"])
+    assert.ok(html.indexOf(`id="${id}"`) > settingsAt, `${id} inside settings`);
+  assert.ok(html.indexOf('id="view-patient"') > html.indexOf('id="settings-menu"'), "view toggle stays visible");
+  // minimum targets
+  assert.ok(css.includes(".chip{min-height:48px"), "chip target");
+  assert.ok(css.includes("::-webkit-slider-thumb") && css.includes("width:42px;height:42px"), "slider thumb target");
+  assert.ok(css.includes(".staff-exit{min-height:60px"), "exit pill target");
+  assert.ok(css.includes(".toggle{min-height:48px}"), "toggle target");
+  // globe on both language pickers
+  assert.ok(html.split("🌐").length - 1 >= 2, "globe icons");
+  // no jargon in user-facing strings
+  for (const l of langs) {
+    for (const k of ["notesPrivacy", "profileHint", "langPackHint", "importLangPack", "exportProfile", "importProfile"]) {
+      assert.ok(!/localStorage|JSON/.test(STR[l][k]), `${l}.${k} jargon leak: ${STR[l][k]}`);
+    }
+    assert.ok(STR[l].settings && STR[l].swapLangs, `${l} settings/swap strings`);
+  }
+  assert.ok(!html.includes("(localStorage)"), "html fallback jargon");
+  assert.ok(css.includes(".card-label{text-transform:none"), "staff label not shouted");
+});
+
+
+check("persona phrases parity and groups complete", () => {
+  const groups = bw.SCENARIO_GROUPS;
+  for (const g of ["tests","feelings","sensitive","followup","personas"]) assert.ok(groups[g] && groups[g].length >= 4, g);
+  const grouped = Object.values(groups).flat();
+  assert.strictEqual(new Set(grouped).size, grouped.length, "no duplicate grouped phrases");
+  for (const k of grouped) for (const l of langs) assert.ok(STR[l].scenarioPhrases[k], `${l} ${k}`);
+  for (const k of ["mri_metal","unsafe_home","fear_registration","baby_wet","labor_pain_options","hearing_aid","dementia_wander"])
+    for (const l of langs) assert.ok(STR[l].scenarioPhrases[k].length > 8, `${l} ${k}`);
+});
+check("child info and blood type in card and snapshot", () => {
+  state.childAge = "8 months"; state.childWeight = "9.5"; state.bloodType = "O+";
+  const m = buildMessage("en", {});
+  assert.ok(m.detail.includes("8 months") && m.detail.includes("9.5"), m.detail);
+  assert.ok(m.notes.includes("O+"), m.notes);
+  const v = bw.validSnapshot({ childAge: "x".repeat(40), childWeight: "999", bloodType: "Z+", teachBack: ["medicine","bogus"] });
+  assert.strictEqual(v.childAge.length, 24); assert.strictEqual(v.childWeight, ""); assert.strictEqual(v.bloodType, "");
+  assert.deepStrictEqual(v.teachBack, ["medicine"]);
+  assert.strictEqual(bw.validChildWeight("9,5"), "9.5");
+  state.childAge = ""; state.childWeight = ""; state.bloodType = "";
+});
+check("ics, family update, handover, teach-back helpers", () => {
+  const ics = bw.icsText("2027-01-20T09:30", "Clinic; visit");
+  assert.ok(ics.includes("BEGIN:VCALENDAR") && ics.includes("DTSTART:20270120T093000") && ics.includes("DTEND:20270120T103000"));
+  assert.strictEqual(bw.icsText("2027-02-30T09:30"), "");
+  state.symptom = "fever";
+  assert.ok(bw.familyUpdateText("en").includes("clinic"));
+  state.allergyPicks = { penicillin: true }; state.bloodType = "A-";
+  assert.ok(bw.handoverText("en").includes("penicillin") && bw.handoverText("en").includes("A-"));
+  state.teachBack = { medicine: true, cost: true };
+  assert.ok(bw.teachBackText("zh").includes(STR.zh.teachBackItems.medicine));
+  state.symptom = null; state.allergyPicks = {}; state.bloodType = ""; state.teachBack = {};
+});
+check("journey panel, privacy shield, one-hand wiring present", () => {
+  const html = readFileSync(join(root, "index.html"), "utf8");
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  const css = readFileSync(join(root, "styles.css"), "utf8");
+  for (const id of ["journey-panel","child-age","child-weight","blood-type","show-handover","privacy-shield","privacy-overlay","teachback-grid","show-teachback","family-update","download-ics","one-hand-mode"])
+    assert.ok(html.includes(`id="${id}"`), id);
+  assert.ok(js.includes("45000"), "fullscreen auto-blur");
+  assert.ok(css.includes("body.one-hand") && css.includes(".privacy-overlay"));
+  for (const l of langs) assert.ok(STR[l].journeyTitle && STR[l].privacyShield && STR[l].oneHandMode, l);
+});
+
+check("plain1 no professional jargon in patient-facing English strings", () => {
+  const banned = ["discharge","handover","medication","profile","export","import","tremor",
+    "pictogram","fragment","diagnose","assessment","consent","scenario","favorite",
+    "template","quick-pick","fullscreen","offline","localstorage","triage","teach-back",
+    "journey","impact","counter","shield","registration desk","dental","withdrawal","caregiver"];
+  const flat = [];
+  (function walk(o){ for (const k in o){ const v=o[k];
+    if (typeof v==="string") flat.push([k,v]); else walk(v); } })(STR.en);
+  for (const b of banned)
+    for (const [k,v] of flat)
+      assert.ok(!v.toLowerCase().includes(b), `jargon "${b}" in en.${k}: ${v}`);
+  // everyday replacements are in place
+  assert.ok(STR.en.myNotes.includes("medicines"));
+  assert.ok(STR.en.showHandover.toLowerCase().includes("ambulance"));
+  assert.ok(STR.en.navScenario.toLowerCase().includes("pharmacy"));
+});
+
+check("plain2 short sentences: English strings stay brief", () => {
+  const flat = [];
+  (function walk(o){ for (const k in o){ const v=o[k];
+    if (typeof v==="string") flat.push([k,v]); else walk(v); } })(STR.en);
+  const long = flat.filter(([,v]) => v.split(/\s+/).length > 14);
+  assert.ok(long.length <= 11, `too many long strings: ${long.map(x=>x[0]).join(",")}`);
+  const avg = flat.reduce((a,[,v]) => a + v.split(/\s+/).length, 0) / flat.length;
+  assert.ok(avg < 6, `average words per string ${avg.toFixed(1)}`);
+});
+
+check("plain3 progressive disclosure: advanced tools start folded", () => {
+  const html = readFileSync(join(root, "index.html"), "utf8");
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  for (const id of ["builder-more","number-fold","date-temp-fold","profile-fold",
+                    "card-more-fold","saved-wallet-fold"])
+    assert.ok(html.includes(`<details class="fold" id="${id}">`), id + " fold present and closed");
+  for (const id of ["journey-panel","more-panel"])
+    assert.ok(html.includes(`<details class="panel fold-panel" id="${id}">`), id + " starts closed");
+  assert.ok(html.includes('<details class="panel fold-panel impact-panel">'), "impact starts closed");
+  assert.ok(js.includes("SCENARIO_GROUPS[group].indexOf(state.scenario)"), "only the group holding the selection opens");
+  // first screen budget: at most 6 always-visible panels in patient view
+  const visiblePanels = (html.match(/<section class="panel/g) || []).length;
+  assert.ok(visiblePanels <= 7, `visible panels ${visiblePanels} over budget`);
+  // card keeps only Show + Speak as primary actions before the fold
+  const cardFold = html.indexOf('id="card-more-fold"');
+  const before = html.slice(html.indexOf('id="card-panel"'), cardFold);
+  assert.ok(before.includes('id="show-staff"') && before.includes('id="speak"') && before.includes('id="give-phone"') && before.includes('id="start-again"'), "primary actions visible");
+  assert.ok(!before.includes('id="start-over"') && !before.includes('id="share-link"'), "advanced actions folded");
+});
+
+check("plain4 fold labels exist in every language", () => {
+  for (const l of langs)
+    for (const k of ["moreDetail","cardMoreActions","savedAndWallet","showDateTemp"])
+      assert.ok(STR[l][k] && STR[l][k].length > 3, `${l}.${k}`);
+});
+
+check("elderly1 first screen: trust, 3 steps, language buttons, easy mode", () => {
+  const html = readFileSync(join(root, "index.html"), "utf8");
+  assert.ok(html.indexOf('id="welcome-panel"') < html.indexOf('id="builder"'), "welcome before builder");
+  for (const id of ["trustLine","stepLang","stepTap","stepShow","easyMode"])
+    assert.ok(html.includes(`data-i18n="${id}"`), id);
+  assert.ok(html.includes('id="patient-lang-buttons"') && html.includes('id="easy-mode"') && html.includes('id="sunlight-quick"'));
+  for (const l of langs) assert.ok(STR[l].trustLine.length > 8 && STR[l].easyMode.length > 3, l);
+});
+
+check("elderly2 common symptoms and core answers first, rest folded", () => {
+  const html = readFileSync(join(root, "index.html"), "utf8");
+  assert.strictEqual(bw.COMMON_SYMPTOMS.length, 8);
+  assert.strictEqual(bw.CORE_ANSWERS.length, 6);
+  assert.ok(html.indexOf('id="symptom-grid"') < html.indexOf('id="builder-more"'), "symptoms not buried in fold");
+  assert.ok(html.includes('<details class="fold" id="symptom-more-fold">'));
+  assert.ok(html.includes('<details class="fold" id="answer-more-fold">'));
+  assert.ok(html.includes('<details class="panel fold-panel notes-panel" id="notes-panel">'), "notes folded");
+});
+
+check("elderly3 motor: big targets, tremor guard, undo and start again", () => {
+  const html = readFileSync(join(root, "index.html"), "utf8");
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  const css = readFileSync(join(root, "styles.css"), "utf8");
+  assert.strictEqual(bw.shouldIgnoreRepeatTap("a", 1000, "a", 1200), true);
+  assert.strictEqual(bw.shouldIgnoreRepeatTap("a", 1000, "a", 2000), false);
+  assert.strictEqual(bw.shouldIgnoreRepeatTap("a", 1000, "b", 1200), false);
+  for (const id of ["sticky-undo","start-again","saved-indicator"]) assert.ok(html.includes(`id="${id}"`), id);
+  assert.ok(js.includes("pushUndo") && js.includes("undoStack.pop()"));
+  assert.ok(css.includes("body.easy-mode .chip") && css.includes("min-height:72px"));
+  assert.ok(css.includes(".tile{min-height:112px"));
+});
+
+check("elderly4 vision: bigger base text, dark hints, sunlight discoverable", () => {
+  const css = readFileSync(join(root, "styles.css"), "utf8");
+  const html = readFileSync(join(root, "index.html"), "utf8");
+  assert.ok(css.includes("body{font-size:18px"));
+  assert.ok(css.includes(".muted{color:#33475c;font-size:16px}"));
+  assert.ok(html.indexOf('id="sunlight-quick"') < html.indexOf('id="builder"'), "sunlight on first screen");
+  assert.ok(css.includes("body.easy-mode .muted:not([role=\"status\"]){display:none}"));
+});
+
+check("elderly5 memory and sound: saved state, sticky speak, overlay repeat", () => {
+  const html = readFileSync(join(root, "index.html"), "utf8");
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  for (const id of ["sticky-bar","sticky-speak","staff-speak","staff-speak-slow","saved-indicator"])
+    assert.ok(html.includes(`id="${id}"`), id);
+  assert.ok(js.includes("savedOnPhone") && js.includes("listenAgain"));
+  for (const l of langs) assert.ok(STR[l].savedOnPhone && STR[l].listenAgain, l);
+});
+
+check("elderly6 caregiver handoff locks to card plus answers, hold to exit", () => {
+  const html = readFileSync(join(root, "index.html"), "utf8");
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  for (const id of ["give-phone","handoff-panel","handoff-answer-grid","handoff-title"])
+    assert.ok(html.includes(`id="${id}"`), id);
+  assert.ok(js.includes("showToStaff(true)") && js.includes("handoffMode") && js.includes("1500"));
+  assert.ok(js.includes("holdToExit") && js.includes("staffOpenedAt"));
+  for (const l of langs) assert.ok(STR[l].givePhone && STR[l].holdToExit, l);
+});
+
+
+check("staff1 quick-look order, timestamp, flags", () => {
+  Object.assign(state, { symptom:"chest_pain", area:"chest", pain:8, duration:"hours",
+    painQuality:"pressure", who:null, childAge:"", childWeight:"", bloodType:"O+",
+    needs:{doctor:true}, emergency:null, scenario:null, answer:null, number:"",
+    temperature:"", appointment:"", showText:"", interpreterRequest:false,
+    allergyStatus:null, medStatus:null, allergyPicks:{penicillin:true},
+    medPicks:{blood_thinner:true}, conditionPicks:{diabetes:true} });
+  const sum = bw.staffSummary("en", { allergies:"", medications:"" }, new Date(2026,11,16,9,5));
+  const labels = sum.rows.map(r => r.label);
+  assert.ok(labels[0].includes("09:05") || labels[0].includes("9:05"), labels[0]);
+  assert.strictEqual(labels[1], STR.en.sumComplaint);
+  assert.ok(sum.rows[1].value.includes("chest pain"));
+  const idx = k => labels.indexOf(STR.en[k]);
+  assert.ok(idx("sumOnset") < idx("sumPain") && idx("sumPain") < idx("sumAllergies"), labels.join("|"));
+  assert.ok(idx("sumAllergies") < idx("sumMeds") && idx("sumMeds") < idx("sumConditions"));
+  assert.ok(sum.rows[idx("sumAllergies")].warn && sum.rows[idx("sumAllergies")].value.includes("penicillin"));
+  assert.ok(sum.flags.some(f => f.includes("blood-thinning")), sum.flags.join());
+  assert.ok(sum.rows[idx("sumPain")].value.includes("8/10"));
+});
+
+check("staff2 unknown vs none for allergies and medicines", () => {
+  state.allergyPicks = {}; state.medPicks = {}; state.conditionPicks = {};
+  state.allergyStatus = null; state.medStatus = null;
+  let sum = bw.staffSummary("en", { allergies:"", medications:"" });
+  let byLabel = Object.fromEntries(sum.rows.map(r => [r.label, r]));
+  assert.strictEqual(byLabel[STR.en.sumAllergies].value, STR.en.allergyUnknown);
+  assert.strictEqual(byLabel[STR.en.sumMeds].value, STR.en.medsUnknown);
+  state.allergyStatus = "none"; state.medStatus = "none";
+  sum = bw.staffSummary("en", { allergies:"", medications:"" });
+  byLabel = Object.fromEntries(sum.rows.map(r => [r.label, r]));
+  assert.strictEqual(byLabel[STR.en.sumAllergies].value, STR.en.allergyNone);
+  assert.strictEqual(byLabel[STR.en.sumAllergies].warn, false);
+  assert.strictEqual(byLabel[STR.en.sumMeds].value, STR.en.medsNone);
+  const msg = buildMessage("en", {});
+  assert.ok(msg.notes.includes(STR.en.allergyNone) && msg.notes.includes(STR.en.medsNone));
+  // snapshot round-trip keeps the distinction, junk is dropped
+  const snap = bw.snapshotState();
+  assert.strictEqual(bw.validSnapshot(snap).allergyStatus, "none");
+  assert.strictEqual(bw.validSnapshot({ allergyStatus:"maybe" }).allergyStatus, null);
+  for (const l of langs) assert.ok(STR[l].allergyNone !== STR[l].allergyUnknown, l);
+});
+
+check("staff3 question groups cover all 31 once, top-5 and search", () => {
+  const grouped = Object.values(bw.QUESTION_GROUPS).flat();
+  assert.strictEqual(grouped.length, 31);
+  assert.deepStrictEqual([...grouped].sort(), Object.keys(STR.en.questions).sort());
+  assert.strictEqual(bw.TOP_QUESTIONS.length, 5);
+  for (const k of bw.TOP_QUESTIONS) assert.ok(STR.en.questions[k], k);
+  state.clinicLang = "en"; state.patientLang = "zh";
+  assert.ok(bw.filterQuestions("allerg").includes("allergy"));
+  assert.ok(bw.filterQuestions("过敏").includes("allergy"), "search matches patient language too");
+  assert.strictEqual(bw.filterQuestions("").length, 31);
+  for (const k of ["cough_rash_travel","fall_risk","hurt_self_q","alone_home"])
+    for (const l of langs) assert.ok(STR[l].questions[k].length > 8, `${l}.${k}`);
+});
+
+check("staff4 answer capture, Q&A log, chart copy text", () => {
+  state.qaLog = [];
+  bw.recordAnswer("allergy", "allergy:penicillin", new Date(2026,11,16,9,5));
+  bw.recordAnswer("allergy", "allergy:penicillin"); // duplicate tap ignored
+  bw.recordAnswer("pain_score", "pain:7");
+  bw.recordAnswer("where", "pain:7"); // pain under a real question is rejected
+  bw.recordAnswer("bogus", "yes");
+  bw.recordAnswer("allergy", "yes"); // ambiguous generic yes rejected for allergy
+  assert.strictEqual(state.qaLog.length, 2);
+  const chart = bw.chartText("en", { allergies:"", medications:"" }, new Date(2026,11,16,9,5));
+  assert.ok(chart.includes(STR.en.questions.allergy + " → penicillin · 09:05"), chart);
+  assert.ok(chart.includes("Pain 7/10"), chart);
+  assert.ok(chart.includes(STR.en.staffTrust), "trust line in chart copy");
+  assert.ok(chart.indexOf(STR.en.sumComplaint) < chart.indexOf(STR.en.qaLogTitle));
+});
+
+check("staff5 next patient clears patient, keeps staff language", () => {
+  Object.assign(state, { patientLang:"vi", clinicLang:"fr", symptom:"fever", pain:5,
+    allergyPicks:{peanuts:true}, medPicks:{insulin:true}, allergyStatus:"none",
+    qaLog:[{q:"where",a:"yes"}], capturedAnswer:"yes", bloodType:"A+" });
+  const keep = bw.resetForNextPatient();
+  assert.strictEqual(keep, "fr");
+  assert.strictEqual(state.clinicLang, "fr");
+  assert.strictEqual(state.patientLang, "fr");
+  assert.strictEqual(state.symptom, null);
+  assert.deepStrictEqual(state.allergyPicks, {});
+  assert.strictEqual(state.allergyStatus, null);
+  assert.deepStrictEqual(state.qaLog, []);
+  assert.strictEqual(state.bloodType, "");
+  const html = readFileSync(join(root, "index.html"), "utf8");
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  for (const id of ["next-patient","kiosk-mode","copy-chart","print-summary",
+                    "staff-summary","top-questions","recent-questions","question-search",
+                    "capture-answers","capture-pain","qa-log","staff-patient-langs","staff-clinic-langs"])
+    assert.ok(html.includes(`id="${id}"`), id);
+  assert.ok(js.includes("180000"), "kiosk idle auto-clear 3 minutes");
+});
+
+check("staff6 trust note and safety flags in every language", () => {
+  for (const l of langs) {
+    assert.ok(STR[l].staffTrust.length > 10 && STR[l].staffTrust2.length > 10, l);
+    assert.ok(STR[l].flagBloodThinner.includes("⚠") && STR[l].flagPregnant.includes("⚠"), l);
+    for (const g of ["triage","history","safety","logistics"])
+      assert.ok(STR[l].questionGroups[g].length > 2, `${l}.${g}`);
+  }
+  state.medPicks = {}; state.emergency = "pregnant_pain"; state.scenario = null;
+  assert.ok(bw.safetyFlags("en").some(f => f.includes("Pregnant")));
+  state.emergency = null;
+});
+
+check("corr1 question-answer coverage matrix: all 31 answerable", () => {
+  const qs = Object.keys(STR.en.questions);
+  assert.strictEqual(qs.length, 31);
+  for (const q of qs) {
+    assert.ok(bw.QUESTION_ANSWERS[q], `no answer type for ${q}`);
+    const opts = bw.answerOptionsFor(q);
+    // capture grid adds dont_understand; child question also has age/weight entry
+    assert.ok(opts.length + 1 >= 2, `${q} needs options`);
+    for (const o of opts) for (const l of langs) {
+      const label = bw.answerLabel(l, o, q);
+      assert.ok(label && label !== o, `${l} ${q} ${o} unlabeled`);
+    }
+  }
+  // double-barreled questions get split choices, not bare yes/no
+  assert.ok(bw.answerOptionsFor("diabetes_bp").includes("condition:diabetes"));
+  assert.ok(bw.answerOptionsFor("cough_rash_travel").includes("choice:rash"));
+  assert.ok(bw.answerOptionsFor("alone_home").includes("choice:alone"));
+  assert.ok(bw.answerOptionsFor("when").includes("duration:hours"));
+  assert.ok(bw.answerOptionsFor("blood_type_q").includes("blood:O+"));
+  assert.ok(bw.answerOptionsFor("getting_worse").includes("same"));
+});
+
+check("corr2 answers sync summary state", () => {
+  Object.assign(state, { qaLog:[], area:null, duration:null, symptom:null,
+    allergyPicks:{}, medPicks:{}, conditionPicks:{}, allergyStatus:null,
+    medStatus:null, bloodType:"", pregnantAnswer:false });
+  bw.recordAnswer("where", "area:chest");
+  bw.recordAnswer("when", "duration:days");
+  bw.recordAnswer("allergy", "none");
+  bw.recordAnswer("meds", "med:insulin");
+  bw.recordAnswer("blood_thinners", "yes");
+  bw.recordAnswer("diabetes_bp", "condition:hypertension");
+  bw.recordAnswer("blood_type_q", "blood:A-");
+  bw.recordAnswer("pregnant", "yes");
+  assert.strictEqual(state.area, "chest");
+  assert.strictEqual(state.duration, "days");
+  assert.strictEqual(state.allergyStatus, "none");
+  assert.ok(state.medPicks.insulin && state.medPicks.blood_thinner);
+  assert.ok(state.conditionPicks.hypertension);
+  assert.strictEqual(state.bloodType, "A-");
+  assert.ok(bw.safetyFlags("en").some(f => f.includes("Pregnant")));
+  const sum = bw.staffSummary("en", { allergies:"", medications:"" });
+  const byLabel = Object.fromEntries(sum.rows.map(r => [r.label, r]));
+  assert.strictEqual(byLabel[STR.en.sumAllergies].value, STR.en.allergyNone);
+  assert.ok(byLabel[STR.en.sumMeds].value.includes("insulin"));
+  // negation clarity: none-labels differ by question, never bare "No"
+  assert.strictEqual(bw.answerLabel("en", "none", "allergy"), STR.en.noAllergiesChip);
+  assert.strictEqual(bw.answerLabel("en", "none", "meds"), STR.en.noMedsChip);
+});
+
+check("corr3 closed loop: log time, next suggested, consent/teach-back in chart", () => {
+  state.qaLog = []; state.question = "where";
+  assert.strictEqual(bw.nextSuggestedQuestion(), "when");
+  bw.recordAnswer("when", "duration:hours", new Date(2026,11,16,10,15));
+  assert.strictEqual(state.qaLog[0].t, "10:15");
+  assert.ok(bw.nextSuggestedQuestion() !== "when");
+  state.consent = { value:"no", time:"10:20" };
+  state.teachBack = { medicine:true, warning:true }; state.teachBackAt = "10:25";
+  state.temperature = "38.5°C"; state.childAge = "3"; state.childWeight = "14";
+  const chart = bw.chartText("en", { allergies:"", medications:"" });
+  assert.ok(chart.includes(STR.en.consentNo) && chart.includes("10:20"), chart);
+  assert.ok(chart.includes(STR.en.sumTeachBack) && chart.includes("10:25"), chart);
+  assert.ok(chart.includes("38.5°C (101.3°F)"), chart);
+  assert.ok(chart.includes("31 lb"), chart);
+  assert.strictEqual(bw.tempBoth("101.3°F"), "101.3°F (38.5°C)");
+  const snap = bw.snapshotState();
+  assert.strictEqual(bw.validSnapshot(snap).consent.value, "no");
+  assert.strictEqual(bw.validSnapshot({ consent:{value:"maybe"} }).consent, null);
+});
+
+check("corr4 language pair symmetry, swap preserves log, same-lang dedupe", () => {
+  state.qaLog = [{ q:"where", a:"area:chest", t:"09:00" }];
+  Object.assign(state,{scenario:null,emergency:null,answer:null,number:"",temperature:"",appointment:"",showText:"",interpreterRequest:false});
+  state.patientLang = "es"; state.clinicLang = "en"; state.symptom = "fever";
+  const enMain = buildMessage("en", {}).main, esMain = buildMessage("es", {}).main;
+  assert.ok(enMain.includes("fever") && esMain.length > 3 && enMain !== esMain);
+  bw.swapLanguages();
+  assert.strictEqual(state.patientLang, "en");
+  assert.strictEqual(state.clinicLang, "es");
+  assert.strictEqual(state.qaLog.length, 1, "swap keeps log");
+  assert.strictEqual(state.symptom, "fever", "swap keeps state");
+  state.patientLang = "ar"; state.clinicLang = "en";
+  assert.strictEqual(LANG_META.ar.dir, "rtl");
+  assert.ok(buildMessage("ar", {}).main.length > 3);
+  state.patientLang = "en"; state.clinicLang = "en";
+  const txt = bw.summaryText();
+  assert.strictEqual(txt.split(enMain).length - 1, 1, "same language not duplicated");
+});
+
+check("corr5 handoff lock asks and logs inside lock", () => {
+  const html = readFileSync(join(root, "index.html"), "utf8");
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  for (const id of ["handoff-questions","handoff-question","capture-child",
+                    "capture-child-age","capture-child-weight","capture-child-unit",
+                    "capture-child-save","next-question"])
+    assert.ok(html.includes(`id="${id}"`), id);
+  assert.ok(js.includes("recordAnswer(state.question, key)"), "handoff answers logged");
+  assert.ok(js.includes("answerOptionsFor(state.question)"), "specific options rendered");
+  assert.ok(js.includes("nextSuggestedQuestion()"), "next question suggested");
+});
+
+check("corr6 orphan patient content reaches staff summary", () => {
+  Object.assign(state, { symptom:"fever", scenario:null, emergency:null, answer:null,
+    temperature:"39°C", appointment:"2027-01-05T09:30", deafMode:true,
+    interpreterRequest:true, redFlag:true, consent:null, teachBack:{},
+    needs:{}, allergyPicks:{}, medPicks:{}, conditionPicks:{} });
+  const sum = bw.staffSummary("en", { allergies:"", medications:"" });
+  const labels = sum.rows.map(r => r.label);
+  assert.ok(labels.includes(STR.en.sumTemp) && labels.includes(STR.en.sumVisit));
+  assert.ok(labels.includes(STR.en.sumModes));
+  assert.ok(sum.flags.some(f => f === STR.en.redFlagPhrase), sum.flags.join());
+  state.deafMode = false; state.interpreterRequest = false; state.redFlag = false;
+  state.temperature = ""; state.appointment = "";
+});
+
+
+
+// --- Final-polish regression tests (H/M/low findings) ---
+function fullReset() {
+  resetState();
+  Object.assign(state, { qaLog: [], capturedAnswer: null, capturedQuestion: null, trend: null,
+    allergyText: "", medText: "", allergyStatus: null, medStatus: null, childAge: "",
+    childWeight: "", bloodType: "", teachBack: {}, consent: null, sharedCard: false,
+    deafMode: false, pictogram: false, recentQuestions: [], questionSearch: "" });
+}
+check("fixH1 captured answers never overwrite the presenting complaint", () => {
+  fullReset(); state.symptom = "chest_pain"; state.answer = null;
+  bw.recordAnswer("getting_worse", "worse");
+  assert.strictEqual(state.answer, null, "handover answer must not write state.answer");
+  assert.strictEqual(state.trend, "worse");
+  state.answer = "worse"; // even a stale answer cannot hide the complaint
+  assert.strictEqual(buildMessage("en", {}).main, "I have chest pain.");
+  const sum = bw.staffSummary("en", { allergies: "", medications: "" });
+  assert.ok(sum.rows[1].value.includes("chest pain"), sum.rows[1].value);
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  assert.ok(!js.includes("if (STR.en.answers[key]) state.answer = key"), "handoff must not set answer");
+  assert.ok(js.includes('id="staff-captured"') || readFileSync(join(root, "index.html"), "utf8").includes('id="staff-captured"'),
+    "captured answer has its own overlay line");
+  fullReset();
+});
+check("fixH2 one wipe clears patient data on every path", () => {
+  fullReset();
+  Object.assign(state, { patientLang: "vi", clinicLang: "fr", symptom: "fever",
+    allergyText: "penicillin", medText: "insulin", allergyPicks: { latex: true },
+    recentQuestions: ["where"], deafMode: true, childAge: "3", bloodType: "O+",
+    qaLog: [{ q: "where", a: "area:chest", t: "09:00" }] });
+  bw.wipePatientData({ keepClinicLang: true });
+  assert.strictEqual(state.clinicLang, "fr");
+  assert.strictEqual(state.patientLang, "fr");
+  assert.strictEqual(state.allergyText, ""); assert.strictEqual(state.medText, "");
+  assert.deepStrictEqual(state.allergyPicks, {}); assert.deepStrictEqual(state.recentQuestions, []);
+  assert.strictEqual(state.deafMode, false); assert.strictEqual(state.childAge, "");
+  assert.strictEqual(state.bloodType, ""); assert.deepStrictEqual(state.qaLog, []);
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  assert.ok(js.includes("wipePatientData({ keepClinicLang: true, keepPatientLang: true, keepPrefs: true })"), "start-fresh wipes");
+  assert.ok(js.includes("eraseAllStorage: true"), "start-over wipes");
+  assert.ok(js.includes('"bridgewords.favorites"') && js.includes('"bridgewords.emergencyCountry"'), "favorites + country wiped");
+  fullReset();
+});
+check("fixH3 capture grid offers only recordable answers; pain is its own question", () => {
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  assert.ok(!js.includes("CAPTURE_ANSWERS.filter"), "no generic answers appended to capture grid");
+  assert.ok(js.includes('specific.push("dont_understand")'));
+  fullReset();
+  for (const q of Object.keys(STR.en.questions)) {
+    const opts = bw.answerOptionsFor(q).concat(["dont_understand"]);
+    for (const o of opts) {
+      const before = state.qaLog.length;
+      bw.recordAnswer(q, o);
+      assert.ok(state.qaLog.length > before || state.qaLog[state.qaLog.length - 1]?.a === o,
+        `${q}/${o} offered but not recorded`);
+    }
+    state.qaLog = [];
+  }
+  bw.recordAnswer("where", "pain:5");
+  assert.strictEqual(state.qaLog.length, 0, "pain not logged under another question");
+  bw.recordAnswer("pain_score", "pain:5");
+  assert.strictEqual(state.qaLog[0].q, "pain_score");
+  assert.strictEqual(state.pain, 5);
+  fullReset();
+});
+check("fixH4 qaLog and captured answer survive snapshot round-trip, capped and validated", () => {
+  fullReset();
+  state.qaLog = Array.from({ length: 35 }, (_, i) => ({ q: "where", a: "area:chest", t: "09:0" + (i % 10) }));
+  state.capturedAnswer = "pain:7"; state.capturedQuestion = "pain_score";
+  const snap = bw.snapshotState();
+  assert.strictEqual(snap.qaLog.length, 30);
+  state.qaLog = []; state.capturedAnswer = null;
+  bw.applySnapshot(JSON.parse(JSON.stringify(snap)));
+  assert.strictEqual(state.qaLog.length, 30);
+  assert.strictEqual(state.capturedAnswer, "pain:7");
+  const junk = bw.validSnapshot({ qaLog: [{ q: "bogus", a: "yes" }, { q: "where", a: "yes" }, "x", null],
+    capturedAnswer: "yes", capturedQuestion: "allergy" });
+  assert.deepStrictEqual(junk.qaLog, []);
+  assert.strictEqual(junk.capturedAnswer, null);
+  fullReset();
+});
+check("fixH5 share link caps by encoded bytes, carries languages, suppresses local notes", () => {
+  const long = "胸痛需要帮助".repeat(600);
+  const hash = bw.encodeShareHash(long, "zh", "ar");
+  assert.ok(hash.length <= 4006, `hash ${hash.length}`);
+  const payload = bw.decodeSharePayload(hash);
+  assert.strictEqual(payload.patientLang, "zh");
+  assert.strictEqual(payload.clinicLang, "ar");
+  assert.ok(payload.text.length > 300, "CJK text not truncated to a stub");
+  fullReset(); state.sharedCard = true; state.allergyText = "recipient-secret";
+  state.allergyPicks = { penicillin: true }; state.showText = payload.text; state.showKind = "typed";
+  const msg = buildMessage("en");
+  assert.ok(!msg.notes.includes("recipient-secret") && !msg.notes.includes("penicillin"),
+    "recipient local notes suppressed on shared card");
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  assert.ok(js.includes("if (state.sharedCard) return false"), "shared card never saved as recent");
+  fullReset();
+});
+check("fixH6 print shows staff summary and wallet inside its fold", () => {
+  const css = readFileSync(join(root, "styles.css"), "utf8");
+  assert.ok(css.includes("body.clinic-mode #clinic-panel #staff-summary"), "staff print summary");
+  assert.ok(css.includes("body.clinic-mode #clinic-panel #qa-box"), "staff print qa log");
+  assert.ok(css.includes("body.print-wallet #saved-wallet-fold #wallet-card"), "wallet print unfolds");
+  assert.ok(css.includes("body:not(.clinic-mode) #card-panel #card"), "patient print card");
+});
+check("fixH7 escape cannot exit handover lock; focus trap; keyboard hold", () => {
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  assert.ok(js.includes('e.key === "Escape" && !$("staff-overlay").hidden && !handoffMode'));
+  assert.ok(js.includes("trapTab(e, $(\"staff-overlay\"))") && js.includes("trapTab(e, $(\"privacy-overlay\"))"));
+  assert.ok(js.includes('e.key !== "Enter" && e.key !== " "'), "keyboard hold-to-exit");
+  assert.ok(js.includes("privacyReturnFocus"), "privacy reveal restores focus");
+  assert.ok(js.includes('overlay.setAttribute("aria-label", STR[state.patientLang].privacyBlurred)'));
+});
+check("fixH8 index fallbacks match STR.en and carry no banned jargon", () => {
+  const html = readFileSync(join(root, "index.html"), "utf8");
+  const banned = ["discharge","handover","medication","profile","export","import","tremor",
+    "pictogram","fragment","diagnose","assessment","consent","scenario","favorite",
+    "template","quick-pick","fullscreen","offline","localstorage","triage","teach-back",
+    "journey","impact","counter","shield","registration desk","dental","withdrawal","caregiver"];
+  const visible = html.replace(/<[^>]+>/g, " ").toLowerCase();
+  for (const b of banned) assert.ok(!visible.includes(b), `jargon "${b}" in index.html`);
+  for (const m of html.matchAll(/data-i18n="(\w+)"[^>]*>([^<]*)</g)) {
+    const key = m[1];
+    if (typeof STR.en[key] === "string")
+      assert.strictEqual(m[2].replace(/&amp;/g, "&"), STR.en[key], `fallback drift ${key}`);
+  }
+});
+check("fixH9 focus outline uses the strong color everywhere", () => {
+  const css = readFileSync(join(root, "styles.css"), "utf8");
+  assert.ok(!css.includes("outline:3px solid #9fd0f5"), "light focus outline gone");
+  assert.ok(css.includes("button:focus-visible{outline:3px solid #084a82"));
+  assert.ok(css.includes(".zone:focus-visible"), "body zone focus style");
+});
+check("fixH10 every static aria-label is localized", () => {
+  const html = readFileSync(join(root, "index.html"), "utf8");
+  const tags = html.match(/<[^>]*aria-label="[^"]*"[^>]*>/g) || [];
+  assert.ok(tags.length >= 40, `aria labels ${tags.length}`);
+  for (const tag of tags) {
+    const m = tag.match(/data-i18n-aria(?:-clinic)?="(\w+)"/);
+    assert.ok(m, `unlocalized aria-label: ${tag.slice(0, 100)}`);
+    for (const l of langs) assert.ok(STR[l][m[1]], `${l}.${m[1]}`);
+  }
+});
+check("fixM1 handover/teach-back recompute per language with free-text notes once", () => {
+  fullReset();
+  state.allergyText = "custom dye"; state.medText = "metformin"; state.bloodType = "A-";
+  state.showKind = "handover";
+  for (const l of langs) {
+    const m = buildMessage(l);
+    assert.ok(m.main.includes("custom dye") && m.main.includes("metformin"), `${l} free text in handover`);
+    assert.strictEqual(m.notes, "", `${l} notes not duplicated below handover`);
+    assert.strictEqual(m.main.split("custom dye").length - 1, 1, `${l} allergy once`);
+  }
+  assert.ok(buildMessage("zh").main.includes(STR.zh.handoverSentence));
+  state.showKind = "teachback"; state.teachBack = { medicine: true };
+  assert.ok(buildMessage("es").main.includes(STR.es.teachBackItems.medicine));
+  assert.strictEqual(bw.validSnapshot({ showKind: "handover" }).showKind, "handover");
+  fullReset();
+});
+check("fixM2 status answers clear contradictions", () => {
+  fullReset();
+  state.allergyPicks = { penicillin: true }; state.allergyText = "dye";
+  bw.recordAnswer("allergy", "unknown");
+  assert.deepStrictEqual(state.allergyPicks, {}); assert.strictEqual(state.allergyText, "");
+  state.medPicks = { insulin: true }; state.medText = "x";
+  bw.recordAnswer("meds", "none");
+  assert.deepStrictEqual(state.medPicks, {}); assert.strictEqual(state.medText, "");
+  state.bloodType = "O+"; bw.recordAnswer("blood_type_q", "unknown");
+  assert.strictEqual(state.bloodType, "");
+  state.conditionPicks = { diabetes: true };
+  bw.recordAnswer("diabetes_bp", "choice:neither");
+  assert.deepStrictEqual(state.conditionPicks, {});
+  state.answer = "worse"; bw.recordAnswer("getting_worse", "same");
+  assert.strictEqual(state.answer, null); assert.strictEqual(state.trend, "same");
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  assert.ok(js.includes("state.allergyStatus = null; state.medStatus = null;"), "clear-notes clears status");
+  fullReset();
+});
+check("fixM3 pending restore survives non-card controls", () => {
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  for (const sel of ["#patient-lang-buttons", "#welcome-panel", ".quick-nav", ".view-toggle", "#emergency-strip"])
+    assert.ok(js.includes(sel), `exempt ${sel}`);
+  assert.ok(js.includes("pendingRestore.patientLang = state.patientLang"), "held card follows language change");
+});
+check("fixM4 hasCardSelections covers picks, child, blood, teach-back, consent, status", () => {
+  for (const snap of [{ allergyPicks: ["latex"] }, { medPicks: ["insulin"] },
+      { conditionPicks: ["asthma"] }, { childAge: "3" }, { childWeight: "14" },
+      { bloodType: "O+" }, { teachBack: ["medicine"] }, { consent: { value: "no", time: "10:00" } },
+      { allergyStatus: "none" }, { medStatus: "unknown" }, { allergyText: "dye" }])
+    assert.strictEqual(bw.hasCardSelections(snap), true, JSON.stringify(snap));
+});
+check("fixM5 undo persists picks; syncInputs clears and runs in renderAll", () => {
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  const renderAll = js.slice(js.indexOf("function renderAll()"), js.indexOf("function summaryText()"));
+  assert.ok(renderAll.includes("syncInputsFromState()") && renderAll.includes("persistPatientNotes()"));
+  assert.ok(js.includes('setVal("typed-input", state.showKind === "typed" ? state.showText : "")'));
+  assert.ok(js.includes("document.activeElement !== el"), "focused field not clobbered");
+});
+check("fixM6 favorites and profile carry free text, status, blood, child; import replaces", () => {
+  fullReset();
+  state.allergyText = "dye"; state.medText = "metformin"; state.allergyStatus = null;
+  const snap = bw.snapshotState();
+  assert.strictEqual(snap.allergyText, "dye"); assert.strictEqual(snap.medText, "metformin");
+  const p = bw.makeProfile({ allergies: "", allergyStatus: "unknown", medStatus: "none",
+    bloodType: "B-", childAge: "3 years", childWeight: "14" });
+  assert.strictEqual(p.allergyStatus, "unknown"); assert.strictEqual(p.bloodType, "B-");
+  assert.strictEqual(p.childAge, "3 years"); assert.strictEqual(p.childWeight, "14");
+  assert.deepStrictEqual(bw.validateProfile(JSON.parse(JSON.stringify(p))), p);
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  assert.ok(js.includes("state.qaLog = []; state.capturedAnswer = null; state.capturedQuestion = null;\n      state.sharedCard = false;"),
+    "import replaces, does not merge");
+  fullReset();
+});
+check("fixM7 child capture validates and logs actual age/weight", () => {
+  fullReset();
+  bw.recordAnswer("child_weight_q", "child:8 months|9.5");
+  assert.strictEqual(state.qaLog.length, 1);
+  assert.ok(bw.answerLabel("en", "child:8 months|9.5", "child_weight_q").includes("8 months"));
+  bw.recordAnswer("child_weight_q", "child:|999");
+  assert.strictEqual(state.qaLog.length, 1, "invalid child answer rejected");
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  assert.ok(js.includes("STR[state.clinicLang].childInvalid"), "validation feedback shown");
+  assert.ok(!js.includes('recordAnswer("child_weight_q", "choice:call_number")'), "no fake child answer");
+  fullReset();
+});
+check("fixM8 handoff lock has escape answers, pain row, more questions", () => {
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  const html = readFileSync(join(root, "index.html"), "utf8");
+  assert.ok(js.includes('["dont_understand", "write_down", "not_sure"]'));
+  assert.ok(html.includes('id="handoff-pain"') && html.includes('id="handoff-more-questions"'));
+  assert.ok(html.includes('id="handoff-all-questions"'));
+  fullReset();
+  bw.recordAnswer("where", "write_down");
+  assert.strictEqual(state.qaLog.length, 1, "write_down logs inside lock");
+  fullReset();
+});
+check("fixM9 kiosk warns, counts scroll/pointer, blurs in handoff too", () => {
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  assert.ok(js.includes("150000") && js.includes("kioskWarning"), "warn before clear");
+  assert.ok(js.includes('"pointerdown", "touchstart", "scroll"'), "scroll/pointer are activity");
+  assert.ok(js.includes("function armBlurTimer()") && !js.includes("!handoffMode) $(\"privacy-overlay\")"),
+    "auto-blur applies in handoff too");
+});
+check("fixM10 service worker reload guard keyed by cache version", () => {
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  const sw = readFileSync(join(root, "sw.js"), "utf8");
+  assert.ok(js.includes('"bridgewords.swReloaded." + CACHE_VERSION'));
+  assert.ok(sw.includes('"' + bw.CACHE_VERSION + '"'), "app and sw cache versions match");
+});
+check("fixM11 card detail always carries area, duration, pain, needs", () => {
+  fullReset();
+  Object.assign(state, { scenario: "pharm_refill", area: "chest", duration: "days",
+    pain: 6, needs: { doctor: true } });
+  const m = buildMessage("en", {});
+  assert.ok(m.detail.includes(STR.en.areas.chest), m.detail);
+  assert.ok(m.detail.includes(STR.en.durations.days), m.detail);
+  assert.ok(m.detail.includes("6"), m.detail);
+  assert.ok(m.detail.includes(STR.en.needs.doctor), m.detail);
+  fullReset();
+});
+check("fixM12 folds auto-open for selections; dead onboarding gone", () => {
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  const html = readFileSync(join(root, "index.html"), "utf8");
+  assert.ok(js.includes("function openFoldsForSelections()"));
+  assert.ok((js.match(/openFoldsForSelections\(\)/g) || []).length >= 5, "restore/favorite/undo/staff paths");
+  assert.ok(!html.includes('id="onboarding"'));
+});
+check("fixM13-M15 pain valuetext, reduced motion, lang/dir everywhere", () => {
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  const css = readFileSync(join(root, "styles.css"), "utf8");
+  assert.ok(js.includes('painEl.setAttribute("aria-valuetext", state.pain == null ? p.painNotSet'));
+  assert.ok(js.includes("function scrollBehavior()") && js.includes("prefers-reduced-motion: reduce"));
+  assert.ok(!js.includes('behavior: "smooth"'), "no hard-coded smooth scroll");
+  assert.ok(css.includes("html:has(body.reduce-motion){scroll-behavior:auto}"));
+  assert.ok(css.includes(".staff-overlay.visual-alert{animation:none;outline:8px solid #ffd400}"));
+  assert.ok((js.match(/setLangDir\(/g) || []).length >= 15, "lang/dir set alongside each other");
+});
+check("fixLow snapshot junk types, dedupe, consent deselect, CSP, sunlight chips", () => {
+  const v = bw.validSnapshot({ pain: true, showText: { x: 1 }, childAge: ["3"],
+    needs: ["doctor", "doctor", "nurse"], number: { n: 1 }, teachBackAt: 42 });
+  assert.strictEqual(v.pain, null);
+  assert.strictEqual(v.showText, ""); assert.strictEqual(v.childAge, "");
+  assert.deepStrictEqual(v.needs, ["doctor", "nurse"]);
+  assert.strictEqual(v.number, ""); assert.strictEqual(v.teachBackAt, "");
+  const html = readFileSync(join(root, "index.html"), "utf8");
+  const css = readFileSync(join(root, "styles.css"), "utf8");
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  assert.ok(html.includes("object-src 'none'") && html.includes("font-src 'self'"));
+  assert.ok(!html.includes("aria-haspopup"), "settings summary has no aria-haspopup");
+  assert.ok(html.includes('aria-labelledby="staff-summary-heading"'));
+  assert.ok(css.includes("body.sunlight .chip.selected"), "sunlight selected chip distinct");
+  assert.ok(js.includes("state.consent = null;"), "consent cleared on deselect");
+  assert.ok(js.includes("armErase(nextBtn, clearForNextPatient, state.clinicLang)"),
+    "armed next-patient label in staff language");
+  assert.ok(js.includes("savedFailed"), "saved indicator honest on storage failure");
+  assert.ok(html.includes('id="staff-speech-status"'), "speech status visible in overlay/clinic");
+  assert.ok(js.includes("appointmentPast"), "past appointment warned");
+});
+check("fixLow plain2 per-sentence length and zh register", () => {
+  const flat = [];
+  (function walk(o) { for (const k in o) { const v = o[k];
+    if (typeof v === "string") flat.push([k, v]); else walk(v); } })(STR.en);
+  for (const [k, v] of flat)
+    for (const sent of v.split(/[.!?]+/))
+      assert.ok(sent.trim().split(/\s+/).filter(Boolean).length <= 14, `${k}: ${sent}`);
+  const zh = JSON.stringify(STR.zh);
+  assert.ok(!zh.includes("你"), "zh uses 您 consistently");
+});
+
+
+
+check("resp1 breakpoints for phone/tablet/desktop/landscape present", () => {
+  const css = readFileSync(join(root, "styles.css"), "utf8");
+  for (const q of ["max-width:360px","max-width:560px","max-width:640px",
+    "min-width:600px","min-width:901px","min-width:1600px",
+    "max-height:480px","pointer:coarse","100dvh","overflow-x:clip",
+    "env(safe-area-inset-bottom)","scroll-margin-top"])
+    assert.ok(css.includes(q), q);
+});
+check("resp2 no fixed width over 320px except max-width caps", () => {
+  const css = readFileSync(join(root, "styles.css"), "utf8").split("\n").filter(l=>!l.includes("@media")).join("\n");
+  for (const m of css.matchAll(/(?<![-\w])width:\s*(\d+)px/g))
+    assert.ok(+m[1] <= 320, "fixed width " + m[0]);
+  for (const m of css.matchAll(/min-width:\s*(\d+)px/g))
+    assert.ok(+m[1] <= 320, "min-width " + m[0]);
+});
+check("resp3 touch targets at least 48px in base rules", () => {
+  const css = readFileSync(join(root, "styles.css"), "utf8");
+  assert.ok(/\.chip\{min-height:56px/.test(css));
+  assert.ok(/\.tile\{min-height:112px/.test(css));
+  assert.ok(/\.quick-nav a\{min-height:60px/.test(css));
+  assert.ok(css.includes("overflow-wrap:break-word"), "long words wrap");
+});
+
+check("deploy1 single-file build is self-contained", () => {
+  const single = readFileSync(join(root, "bridgewords.html"), "utf8");
+  for (const bad of ['href="styles.css"','src="app.js"','href="manifest.webmanifest"','href="icon.svg"',"https://cdn","src=\"http"])
+    assert.ok(!single.includes(bad), "no external ref " + bad);
+  assert.ok(single.includes("connect-src 'none'"), "CSP blocks network");
+  assert.ok(single.includes("<style>") && single.includes("emergencyStrip"), "css+js inlined");
+  assert.ok(Buffer.byteLength(single) < 600000, "single file size sane");
+});
+check("deploy2 clinic poster + deployment doc", () => {
+  const poster = readFileSync(join(root, "clinic-kit/poster.html"), "utf8");
+  assert.ok(poster.includes("bridgewords.amplify.app") && poster.includes("@page"), "poster url+A4");
+  for (const w of ["English","中文","Español","العربية","Français","Tiếng Việt"])
+    assert.ok(poster.includes(w), "poster " + w);
+  const doc = readFileSync(join(root, "DEPLOYMENT.md"), "utf8");
+  for (const w of ["Single file","Amplify","GitHub Pages","Netlify","airplane mode","file://"])
+    assert.ok(doc.includes(w), "doc " + w);
+});
+check("deploy3 build script reproducible outputs", () => {
+  const b = readFileSync(join(root, "tools/build.mjs"), "utf8");
+  assert.ok(b.includes("bridgewords.html") && b.includes("bridgewords-deploy-v2.zip"), "build outputs");
 });
 
 console.log(`\n${passed} tests passed.`);

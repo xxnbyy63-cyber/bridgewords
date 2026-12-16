@@ -16,18 +16,19 @@ Built for the AWS Amplify Your Ideas hackathon, **Social Good** category.
 
 ## Judge test (60 seconds, no account)
 
-1. Open the live URL. The card already says "Please help me. I need medical
-   care." in the clinic language before you touch anything.
-2. Set **I speak** to Tiếng Việt, **Clinic speaks** to English. Tap the
-   emergency chip "Tôi không thở được!" — the fullscreen card appears
-   instantly. Tap to exit.
+1. Open the live URL. The first screen says, in plain words: free, no
+   sign-up, nothing is sent — then three steps: tap your language, tap a
+   picture, show the phone. Tap **Big words + big buttons** for easy mode.
+2. Tap the big **Tiếng Việt** language button (no dropdown needed), keep
+   **Staff speak** as English. Tap the emergency strip, then
+   "Tôi không thở được!" — the fullscreen card appears instantly.
 3. Tap **chest pain**, tap the chest on the body diagram, slide pain to 7,
    pick "a few hours ago", tap **a doctor** + **an interpreter**. Watch the
    bilingual card update live; the lower half is the patient's own language.
 4. Type allergy `penicillin`. Note the privacy line: stored only in this
    browser. Turn on airplane mode and reload — the app still works offline.
-5. Tap **Show to staff (fullscreen)**, then **Speak aloud**. Switch to
-   **Clinic view** and tap "Are you taking blood thinners?" — it is shown
+5. Tap **Show to staff (big words)**, then **Speak aloud for staff**. Switch to
+   **For staff** and tap "Are you taking blood thinners?" — it is shown
    and spoken in Vietnamese, and the answer board stays visible below.
 6. Tap **I don't understand** on the answer board — it fills the screen.
    Enter a phone number on the number pad and show it. Try a pharmacy
@@ -35,29 +36,34 @@ Built for the AWS Amplify Your Ideas hackathon, **Social Good** category.
    allergy warning box appears on the card.
 7. Tap **My child** under "Who is this card for?", a burning pain quality,
    and the diabetes condition quick-pick — all appear on the card. Open the
-   "Hearing, vision & consent" situation group and tap the consent phrase.
-8. Open **More ways to be understood**: type a sentence in your own
-   language and show it huge (never machine-translated), tap the red-flag
-   urgent-assessment request, spell a medicine on the letter board, tap a
+   "Hearing, seeing & saying yes or no" group and tap the consent phrase.
+8. Open **More tools**: type a sentence in your own
+   language and show it huge (never machine-translated), tap **Please check me soon**, spell a medicine on the letter board, tap a
    picture-board need, and pick a country to see its emergency number
    behind a confirm step — the app never dials by itself.
-9. Turn on **Sunlight mode** and **Large text**; use the sticky
-   **Show card** button from anywhere. Save the card as a favorite and
-   reload: your last card and favorites are restored from this device only.
+9. Tap **Bright sun mode** on the first screen. Use the bottom bar from
+   anywhere: **Undo**, **Speak**, **Show card**. Tap **Give phone to
+   staff**: the phone locks to the card plus big answer buttons, with
+   listen-again and slow speech; only a long press exits. Save the card
+   as a saved card and
+   reload: saved cards remain on this device, and the app asks before
+   continuing your last card — it is never silently applied to a new patient.
 
 ## Features
 
 - **Symptom & needs picker** with large touch targets and icons (24 symptoms,
-  16 needs, 21 clinic questions, 6 onset durations) — usable under stress,
+  16 needs, 31 clinic questions, 6 onset durations) — usable under stress,
   with low literacy, or with one hand.
 - **Emergency quick phrases** (call an ambulance, cannot breathe, about to
   faint, pregnant and in pain…) — one tap jumps straight to the fullscreen
   card staff can read across the desk.
 - **Favorite cards + recent-state restore**: save up to five cards on the
-  device for repeat visits; the last card is restored on reload. All local,
+  device for repeat visits; on reload the last card is offered for explicit
+  continuation (or tap **Start new**), never silently applied. All local,
   all erasable, nothing uploaded.
 - **Body-area selector**: tap a zone on the body diagram or use labeled chips.
-- **Pain scale 0–10** with a face indicator.
+- **Pain scale 0–10** with a face indicator; it starts unset and asserts
+  no score until the patient actually moves it.
 - **Six languages** with pre-written fixed medical phrases: English,
   Simplified Chinese, Spanish, Arabic (with correct right-to-left
   rendering), French, and Vietnamese. Any patient language can pair with
@@ -66,14 +72,14 @@ Built for the AWS Amplify Your Ideas hackathon, **Social Good** category.
   own language below so they can verify exactly what is being said.
 - **Speech synthesis** reads the card aloud in the clinic language, and reads
   clinic questions aloud in the patient's language.
-- **Allergy & medication notes** kept **only in `localStorage`** on the
+- **Allergy & medication notes** kept **only on this device** in the
   device — never uploaded, never sent, erasable with a two-tap confirm.
 - **Printable emergency card** (print stylesheet outputs just the card).
 - **Show-to-staff fullscreen mode** with screen wake-lock where available,
   plus a one-tap **copyable text summary** (no QR code or account needed)
   for intake forms and messages.
 - **Accessibility**: visible focus states, `aria-live` card updates,
-  `prefers-reduced-motion` support, WCAG AA+ contrast (muted text 7.6:1,
+  `prefers-reduced-motion` support, WCAG AA+ contrast (muted text 9.56:1,
   body text 16.5:1), and a persistent large-text toggle.
 - **Local impact counter** (cards shown/shared, languages used) stored only
   on the device and clearly labeled as local demo data.
@@ -81,6 +87,36 @@ Built for the AWS Amplify Your Ideas hackathon, **Social Good** category.
   understand / please write it down / speak slowly / I need an interpreter,
   plus a giant digit display for phone numbers, room numbers, and doses
   staff write down — one tap fills the screen.
+- **Whole-visit journey panel**: prepare the card before arrival, child
+  age/weight and blood type on the card, a one-screen ambulance summary
+  summary (conditions, allergies, medicines, blood type), a privacy shield
+  that hides the screen instantly (fullscreen auto-hides after 45 seconds),
+  a teach-back checklist before discharge, a copyable family-update
+  message, and an .ics calendar download for the follow-up appointment.
+- **Persona phrase groups** (78 scenario phrases in 13 groups): tests &
+  scans (MRI metal, fasting), feelings (afraid, overwhelmed, believe my
+  pain), private matters (last period, contraception, unsafe at home),
+  follow-up/bills/telehealth, and babies, birth, registration fear,
+  hearing aids, falls, dementia wandering — in all six languages.
+- **Elderly / low-literacy first screen**: plain trust line, three icon
+  steps, big native-name language buttons with greetings, eight common
+  symptoms first (the other 16 folded), six core answers first, and a
+  one-tap **Big words + big buttons** easy mode (large text + one-hand
+  targets + hint text hidden). Tremor double-taps on the same tile are
+  ignored, every choice can be undone from the bottom bar, "Start again"
+  is always visible, and a saved-on-this-phone indicator shows state.
+- **Give phone to staff**: locks the phone to the card plus bilingual
+  answer buttons and repeat/slow speech, so staff cannot wander into
+  settings; exit needs a deliberate long press.
+- **Staff quick-look & shared-device mode**: clinic view opens with a
+  structured summary (main problem → onset → pain → allergies/medicines/
+  illnesses, card time, blood-thinner/pregnancy flags) where "no known
+  allergies" is never confused with "not asked yet". Questions are grouped
+  (first questions / health history / safety checks / papers), searchable in
+  either language, with most-used and just-asked rows; patient answers and
+  0–10 pain taps are captured into a Q&A log that copies with the summary
+  for the notes. "Next patient" clears everything but the staff language,
+  and shared-device mode auto-clears after 3 quiet minutes.
 - **Scenario phrase groups** for the moments after triage: pharmacy
   (refill, how often, side effect, generic), discharge (when to return,
   how to take medicine at home, follow-up, warning signs), and
@@ -92,7 +128,7 @@ Built for the AWS Amplify Your Ideas hackathon, **Social Good** category.
   shortcuts, and a sticky one-tap **Show card** button for one-handed use.
 - **Offline-ready badge** that flips to "You are offline — BridgeWords
   still works" when signal drops.
-- **Printable wallet card** (86 mm) with emergency phrases in both
+- **Printable small paper card** (86 mm) with emergency phrases in both
   languages plus allergy/medicine notes, for when the phone battery dies.
 - **Patient / clinic view toggle** for two-way communication; clinic view
   adds a bilingual "Please tap your answer" instruction and a
@@ -123,10 +159,10 @@ Built for the AWS Amplify Your Ideas hackathon, **Social Good** category.
   practical phrases, dental / eye / vaccination / private-matter phrases,
   stroke / seizure / self-harm emergency chips, temperature and
   appointment date-time big display, browser-language auto-detection on
-  first visit, a first-visit how-to banner, a red emergency strip on the
+  first visit, the three-step welcome panel, a red emergency strip on the
   first screen, collapsible situation groups so the page stays scannable
   under stress, slow speech, Web Share summary, and a two-tap-confirm
-  "start over & erase this device" for shared phones.
+  "Erase everything on this phone" for shared phones.
 
 ## Run locally
 
@@ -143,8 +179,9 @@ python3 -m http.server 8000
 1. Push this folder to a GitHub repository (or zip it for manual deploy).
 2. In the AWS Console, open **AWS Amplify → Create new app → Host web app**.
 3. Connect the repository (or choose **Deploy without Git provider** and
-   upload `bridgewords-deploy.zip`, which contains index.html, styles.css,
-   app.js, sw.js, manifest.webmanifest and icon.svg at the zip root).
+   upload `bridgewords-deploy-v2.zip`, which contains 8 files at the zip
+   root: index.html, styles.css, app.js, sw.js, manifest.webmanifest,
+   icon.svg, amplify.jsonc and package.json).
    No build settings are needed — the app root is this folder.
 4. Deploy. You get a public `https://<branch>.<app-id>.amplifyapp.com` URL
    with HTTPS, which also enables the service worker and speech features.
@@ -162,6 +199,9 @@ app.js       Phrase dictionaries (en/zh/es/ar/fr/vi), state, rendering,
 sw.js        Service worker: stale-while-revalidate app shell for offline use
 icon.svg     Installable PWA icon
 manifest.webmanifest  Installable PWA metadata
+bridgewords.html  Single self-contained file build (USB / AirDrop / file://)
+clinic-kit/poster.html  A4 waiting-room poster pointing patients to the app
+tools/build.mjs  Rebuilds bridgewords.html + deploy zip + full project zip
 ```
 
 All translations are pre-written, reviewed phrases — not machine translation
@@ -184,12 +224,12 @@ app works in a basement ER with no signal.
 
 | Item | Cost |
 | --- | --- |
-| AWS Amplify Hosting (free tier: 1,000 build minutes, 5 GB stored, 15 GB served/month) | **$0** for this app (~233 KB total) |
+| AWS Amplify Hosting (free tier: 1,000 build minutes, 5 GB stored, 15 GB served/month) | **$0** for this app (~387 KiB total) |
 | Backend / database / APIs | $0 — none |
 | Domain (optional) | ~$12/year if a custom domain is wanted |
 | **Total to run** | **$0/month** at hackathon and community-clinic scale |
 
-Even beyond the free tier, a ~233 KB static app costs cents per month.
+Even beyond the free tier, a ~387 KiB static app costs cents per month.
 
 ## Limitations & roadmap
 
@@ -207,6 +247,18 @@ Even beyond the free tier, a ~233 KB static app costs cents per month.
 - Roadmap: more reviewed languages (e.g. Ukrainian, Haitian Creole,
   Pashto) contributed as language packs.
 
+## Plain language & low cognitive load
+
+Patient-facing labels use everyday words ("medicines", "going home",
+"front desk", "a person to translate", "show to ambulance crew") instead
+of professional terms (medication, discharge, registration, interpreter
+as a label, handover). Staff-facing sentences keep precise terms where
+safety needs them (drug names, "interpreter" in the request sentence).
+Advanced tools (visit journey, extra tools, usage counters, number pad,
+profile file, saved cards) start folded shut, so the first screen asks
+one question: tap how you feel, then show the card. Tests ban a jargon
+list in patient strings, cap sentence length, and budget visible panels.
+
 ## Disclaimer
 
 BridgeWords helps people communicate. It does not diagnose, triage, or
@@ -216,12 +268,25 @@ emergency number.
 ## Tests & demo materials
 
 ```bash
-node tests/run-tests.mjs   # 55 tests: phrase parity, answer board, quick-picks, scenarios,
+node tests/run-tests.mjs   # 119 tests: doctor-patient correspondence matrix (every staff question has a tappable answer that syncs the summary), staff quick-look/Q&A/kiosk, elderly/low-literacy paths,
+                           # plain-language
+                           # jargon ban, fold budget,
+                           # phrase parity, answer board, quick-picks, scenarios,
                            # sunlight/offline/wallet hooks, fuzz, favorites,
                            # voice picking, contrast, performance budget, no external URLs
 ```
 
-`demo/DEMO_SCRIPT.md` is the under-3-minute video shot list and narration.
-The PNGs in `demo/` are faithful mock captures of the UI for layout
-planning — replace them with real browser captures of the deployed site
-before submitting.
+`demo/narration.txt` + `demo/captions.srt` are the current 2:45, 6-scene
+video text, re-recorded 2026-12-16 so audio, captions and images match
+the current app (78 phrases / 13 groups, 31 staff questions, elderly
+first screen, handover lock, staff quick-look, single-file version,
+clinic poster). `demo/DEMO_SCRIPT.md` is the superseded earlier shot
+list. The PNGs in `demo/` are illustrative mocks of the current UI,
+labeled as mocks on the image — not browser captures. Replace them with
+real captures of the deployed site when a browser is available.
+
+## License
+
+MIT — see [LICENSE](LICENSE). BridgeWords is open source under the MIT
+License (an OSI-approved license), so community clinics can adopt, adapt,
+and self-host it freely.

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BridgeWords — waiting-room poster (A4)</title>
+<style>
+  @page { size: A4 portrait; margin: 12mm; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #10222e; margin: 0; }
+  .poster { max-width: 186mm; margin: 0 auto; padding: 6mm 2mm; text-align: center; }
+  .mark { display:inline-flex; width:22mm; height:22mm; border-radius:5mm; background:#0b5fa5; color:#fff;
+          font-size:15mm; font-weight:800; align-items:center; justify-content:center; }
+  h1 { font-size: 15mm; margin: 3mm 0 1mm; }
+  .free { font-size: 7mm; font-weight: 700; color: #0b5fa5; margin: 0 0 5mm; }
+  .url { font-size: 10.5mm; font-weight: 800; letter-spacing: .2mm; border: 1.2mm solid #0b5fa5;
+         border-radius: 4mm; padding: 4mm 2mm; margin: 0 auto 5mm; word-break: break-all; }
+  .qr { width: 62mm; height: 62mm; margin: 0 auto 3mm; border: 1mm dashed #7a8b96; border-radius: 3mm;
+        display:flex; align-items:center; justify-content:center; color:#5a6b76; font-size:4.5mm; padding:4mm; }
+  .steps { text-align:left; font-size:5.2mm; line-height:1.45; margin: 4mm auto; max-width:165mm; }
+  .steps div { margin: 2.2mm 0; }
+  .steps b { display:inline-block; min-width: 34mm; }
+  .foot { font-size:4.2mm; color:#42545f; margin-top:5mm; }
+  @media print { .noprint { display:none; } }
+  .noprint { background:#fff3cd; border:1px solid #d9b23c; padding:10px; font-size:14px; text-align:left; }
+</style>
+</head>
+<body>
+<div class="poster">
+  <p class="noprint"><b>Clinic staff:</b> print this page (A4). Before printing, paste a QR code for the address below into the dashed box (any free QR generator), or leave the box blank — the address alone works. Test the QR with a phone camera first. No QR is printed here on purpose: a wrong code is worse than none.</p>
+  <span class="mark" aria-hidden="true">B</span>
+  <h1>BridgeWords</h1>
+  <p class="free">Free · No sign-up · Works with no internet</p>
+  <p class="url">bridgewords.amplify.app</p>
+  <div class="qr">Paste QR code here<br>(optional)</div>
+  <div class="steps">
+    <div><b>English</b> Open the address. Tap your language. Tap pictures. Show your phone to staff.</div>
+    <div><b>中文</b> 打开上面的网址。点您的语言。点图片。把手机给医护看。</div>
+    <div><b>Español</b> Abra la dirección. Toque su idioma. Toque las imágenes. Muestre el teléfono al personal.</div>
+    <div><b>العربية</b> افتح العنوان. اضغط لغتك. اضغط الصور. أرِ هاتفك للموظفين.</div>
+    <div><b>Français</b> Ouvrez l’adresse. Touchez votre langue. Touchez les images. Montrez votre téléphone au personnel.</div>
+    <div><b>Tiếng Việt</b> Mở địa chỉ. Chạm vào ngôn ngữ của bạn. Chạm vào hình. Đưa điện thoại cho nhân viên xem.</div>
+  </div>
+  <p class="foot">Nothing you tap is sent anywhere. It stays on your phone.<br>
+  No internet? Ask staff for the BridgeWords file — it works by itself, with no server.</p>
+</div>
+</body>
+</html>
