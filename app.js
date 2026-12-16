@@ -13,29 +13,29 @@ var LANG_META = {
 
 var STR = {
   en: {
-    tagline: "Be understood at the clinic — no account, no data leaves this device.",
-    patientView: "Patient view", clinicView: "Clinic view",
-    languages: "Languages", iSpeak: "I speak", clinicSpeaks: "Clinic speaks",
+    tagline: "Show the doctor or nurse what you need. Nothing leaves this phone.",
+    patientView: "For me", clinicView: "For staff",
+    languages: "Languages", iSpeak: "I speak", clinicSpeaks: "Staff speak",
     howFeel: "How do you feel?", wherePain: "Where is the problem?",
     painLevel: "Pain level", iNeed: "I need…",
-    myNotes: "My allergy & medication notes",
+    myNotes: "Allergies & medicines",
     notesPrivacy: "Stored only in this browser (localStorage). Never uploaded, never sent anywhere. Clear them any time.",
     allergies: "Allergies (e.g. penicillin, peanuts)",
-    medications: "Medications I take (e.g. metformin 500mg)",
-    clearNotes: "Erase my notes from this device",
+    medications: "Medicines I take (e.g. metformin 500mg)",
+    clearNotes: "Erase my notes from this phone",
     showCard: "Show this card", speakAloud: "Speak aloud for staff",
     printCard: "Print emergency card",
-    notMedical: "BridgeWords helps you communicate. It does not diagnose or replace an interpreter or medical advice. In an emergency, call your local emergency number.",
-    clinicAsk: "Clinic staff: tap a question to show & speak it in the patient's language",
+    notMedical: "This app helps you talk. It is not a doctor. In an emergency, call your local emergency number.",
+    clinicAsk: "Staff: tap a question. The patient will see and hear it in their language.",
     speakQuestion: "Speak question",
-    footer: "Works offline after first load. No accounts, no tracking, no uploads.",
-    copySummary: "Copy text summary", copied: "Summary copied — paste it anywhere.",
-    showStaff: "Show to staff (fullscreen)", exitStaff: "Tap to exit",
+    footer: "Works with no internet after the first visit. No sign-up. Nothing is sent.",
+    copySummary: "Copy the words", copied: "Copied. You can paste it in a message.",
+    showStaff: "Show to staff (big words)", exitStaff: "Tap to exit",
     largeText: "Large text",
-    impactTitle: "Impact on this device (local demo data)",
-    impactNote: "Counted only in this browser to show how the app is used. Nothing is uploaded or shared.",
-    impactCards: "cards shown or shared", impactLangs: "languages used",
-    impactReset: "Reset counters",
+    impactTitle: "How much you used this",
+    impactNote: "Counted only on this phone. Nothing is sent.",
+    impactCards: "cards shown", impactLangs: "languages used",
+    impactReset: "Clear these numbers",
     forStaff: "For clinic staff", inYourLang: "What this says in your language",
     help: "I need help. I don't speak your language well.",
     symptomSentence: "I have {symptom}.",
@@ -43,16 +43,16 @@ var STR = {
     painSentence: "My pain level is {n} out of 10.",
     needSentence: "I need: {needs}.",
     allergySentence: "⚠ Allergies: {value}",
-    medSentence: "Medications I take: {value}",
+    medSentence: "Medicines I take: {value}",
     noSymptom: "Please help me. I need medical care.",
-    emergencyTitle: "Emergency — tap to show immediately",
+    emergencyTitle: "Emergency — tap one to show it now",
     durationTitle: "When did it start?",
     durationSentence: "It started {duration}.",
-    saveFavorite: "Save this card as favorite", favoritesTitle: "My favorite cards",
-    favoriteSaved: "Favorite saved on this device.", favoriteEmpty: "No favorites yet. Build a card and save it for next time.",
-    deleteFavorite: "Delete", installApp: "Install app",
-    speechUnavailable: "No voice for this language on this device — please show the card instead.",
-    copyFailed: "Copy failed — long-press the card text to copy it manually.",
+    saveFavorite: "Save this card for next time", favoritesTitle: "My saved cards",
+    favoriteSaved: "Saved on this phone.", favoriteEmpty: "No saved cards yet. Make a card, then save it here.",
+    deleteFavorite: "Delete", installApp: "Add to home screen",
+    speechUnavailable: "This phone has no voice for this language. Please show the card.",
+    copyFailed: "Copy did not work. Press and hold the words to copy them.",
     durations: { just_now: "just now", hours: "a few hours ago", today: "today", days: "a few days ago", week: "more than a week ago" },
     emergency: {
       ambulance: "Call an ambulance, please!",
@@ -63,64 +63,64 @@ var STR = {
     },
     symptoms: {
       chest_pain: "chest pain", fever: "a fever", cough: "a cough",
-      headache: "a headache", stomach_pain: "stomach pain", nausea: "nausea / I feel like vomiting",
-      dizziness: "dizziness", bleeding: "bleeding", injury: "an injury",
-      breathing: "difficulty breathing", allergic: "an allergic reaction", toothache: "a toothache", sore_throat: "a sore throat", ear_pain: "ear pain", rash: "a rash", diarrhea: "diarrhea", swelling: "swelling", fainted: "I fainted"
+      headache: "a headache", stomach_pain: "stomach pain", nausea: "feeling sick / vomiting",
+      dizziness: "dizzy", bleeding: "bleeding", injury: "an injury",
+      breathing: "difficulty breathing", allergic: "allergy reaction", toothache: "a toothache", sore_throat: "a sore throat", ear_pain: "ear pain", rash: "a rash", diarrhea: "diarrhea (loose stools)", swelling: "swollen", fainted: "I fainted"
     },
-    areas: { head: "head", chest: "chest", abdomen: "abdomen", back: "back", arm: "arm", leg: "leg" },
+    areas: { head: "head", chest: "chest", abdomen: "belly", back: "back", arm: "arm", leg: "leg" },
     needs: {
-      doctor: "a doctor", nurse: "a nurse", interpreter: "an interpreter",
-      water: "water", toilet: "the toilet", pain_relief: "pain relief",
-      lie_down: "to lie down", family: "to contact my family", wheelchair: "a wheelchair", pharmacy: "a pharmacy", appointment: "to make an appointment", insurance: "help with insurance / ID paperwork"
+      doctor: "a doctor", nurse: "a nurse", interpreter: "a person to translate",
+      water: "water", toilet: "the toilet", pain_relief: "medicine for pain",
+      lie_down: "to lie down", family: "to contact my family", wheelchair: "a wheelchair", pharmacy: "a pharmacy", appointment: "to make an appointment", insurance: "help with insurance papers"
     },
     questions: {
       where: "Where does it hurt?", when: "When did it start?",
       allergy: "Are you allergic to any medicine?", meds: "What medicine do you take?",
       pregnant: "Is there a chance you are pregnant?", wait: "Please wait here. The doctor is coming.",
-      tests: "We need to run some tests.", breath: "Please take a deep breath.", fever_q: "Do you have a fever?", blood_thinners: "Are you taking blood thinners?", insurance_id: "Do you have insurance or an ID card?", follow_up: "Please come back for a follow-up visit.", getting_worse: "Is the pain getting worse?", eaten: "Have you eaten or drunk anything today?"
+      tests: "We need to run some tests.", breath: "Please take a deep breath.", fever_q: "Do you have a fever?", blood_thinners: "Do you take blood-thinning medicine?", insurance_id: "Do you have insurance or an ID card?", follow_up: "Please come back for a follow-up visit.", getting_worse: "Is the pain getting worse?", eaten: "Have you eaten or drunk anything today?"
     }
   },
   zh: {
-    tagline: "在诊所也能被听懂——无需账号，数据不离开这台设备。",
-    patientView: "患者视图", clinicView: "医护视图",
-    languages: "语言", iSpeak: "我的语言", clinicSpeaks: "医护的语言",
-    howFeel: "你哪里不舒服？", wherePain: "问题在哪个部位？",
+    tagline: "把您的需要给医生或护士看。内容只留在这台手机上。",
+    patientView: "我自己用", clinicView: "医护用",
+    languages: "语言", iSpeak: "我的语言", clinicSpeaks: "医护说",
+    howFeel: "您哪里不舒服？", wherePain: "问题在哪个部位？",
     painLevel: "疼痛程度", iNeed: "我需要…",
-    myNotes: "我的过敏与用药备注",
+    myNotes: "过敏和药物",
     notesPrivacy: "只保存在这个浏览器里（localStorage），绝不上传、绝不发送到任何地方，可随时清除。",
     allergies: "过敏（例如：青霉素、花生）",
-    medications: "我正在服用的药物（例如：二甲双胍 500mg）",
-    clearNotes: "从这台设备上清除我的备注",
+    medications: "我吃的药（例如 二甲双胍 500mg）",
+    clearNotes: "删掉这台手机上的记录",
     showCard: "出示这张卡片", speakAloud: "朗读给医护人员听",
     printCard: "打印急诊卡",
-    notMedical: "BridgeWords 只帮助沟通，不能诊断，也不能替代翻译人员或医疗建议。紧急情况请拨打当地急救电话。",
-    clinicAsk: "医护人员：点一个问题，用患者的语言显示并朗读",
+    notMedical: "这个应用帮您沟通。它不是医生。紧急情况请打当地急救电话。",
+    clinicAsk: "医护：点一个问题。患者会用自己的语言看到并听到。",
     speakQuestion: "朗读问题",
-    footer: "首次加载后可离线使用。无账号、无追踪、无上传。",
-    copySummary: "复制文字摘要", copied: "摘要已复制，可粘贴到任何地方。",
-    showStaff: "出示给医护（全屏）", exitStaff: "点按退出",
+    footer: "第一次打开后，没有网络也能用。不用注册。不会发送任何内容。",
+    copySummary: "复制文字", copied: "已复制。可以粘贴到消息里。",
+    showStaff: "给医护看（大字）", exitStaff: "点按退出",
     largeText: "大字体",
-    impactTitle: "本设备使用情况（本地演示数据）",
-    impactNote: "仅在本浏览器内计数，用于展示应用使用情况，不上传、不分享。",
-    impactCards: "张卡片已出示或分享", impactLangs: "种语言已使用",
-    impactReset: "重置计数",
-    forStaff: "给医护人员看", inYourLang: "这句话在你的语言里是",
-    help: "我需要帮助。我不太会说你们的语言。",
+    impactTitle: "您用过多少次",
+    impactNote: "只在这台手机上计数。不会发送。",
+    impactCards: "出示过的卡片", impactLangs: "用过的语言",
+    impactReset: "清零",
+    forStaff: "给医护人员看", inYourLang: "这句话在您的语言里是",
+    help: "我需要帮助。我不太会说您们的语言。",
     symptomSentence: "我有{symptom}。",
     areaSentence: "问题在我的{area}。",
     painSentence: "我的疼痛程度是 10 分中的 {n} 分。",
     needSentence: "我需要：{needs}。",
     allergySentence: "⚠ 过敏：{value}",
-    medSentence: "我正在服用的药物：{value}",
+    medSentence: "我吃的药：{value}",
     noSymptom: "请帮助我。我需要医疗救治。",
-    emergencyTitle: "紧急情况——点按立即出示",
+    emergencyTitle: "紧急 — 点一句，马上出示",
     durationTitle: "什么时候开始的？",
     durationSentence: "是{duration}开始的。",
-    saveFavorite: "把这张卡存为收藏", favoritesTitle: "我的收藏卡片",
-    favoriteSaved: "已收藏到这台设备。", favoriteEmpty: "还没有收藏。做一张卡片存下来，下次直接用。",
-    deleteFavorite: "删除", installApp: "安装应用",
-    speechUnavailable: "这台设备没有这种语言的语音——请直接出示卡片。",
-    copyFailed: "复制失败——请长按卡片文字手动复制。",
+    saveFavorite: "把这张卡存下来，下次用", favoritesTitle: "我存的卡片",
+    favoriteSaved: "已存在这台手机上。", favoriteEmpty: "还没有存的卡片。先做一张，再存到这里。",
+    deleteFavorite: "删除", installApp: "放到手机桌面",
+    speechUnavailable: "这台手机没有这种语言的声音。请出示卡片。",
+    copyFailed: "复制没成功。请长按文字手动复制。",
     durations: { just_now: "刚刚", hours: "几小时前", today: "今天", days: "几天前", week: "一周多以前" },
     emergency: {
       ambulance: "请叫救护车！",
@@ -131,47 +131,47 @@ var STR = {
     },
     symptoms: {
       chest_pain: "胸痛", fever: "发烧", cough: "咳嗽",
-      headache: "头痛", stomach_pain: "肚子痛", nausea: "恶心 / 想吐",
+      headache: "头痛", stomach_pain: "肚子痛", nausea: "想吐",
       dizziness: "头晕", bleeding: "出血", injury: "外伤",
-      breathing: "呼吸困难", allergic: "过敏反应", toothache: "牙痛", sore_throat: "喉咙痛", ear_pain: "耳朵痛", rash: "皮疹", diarrhea: "腹泻", swelling: "肿胀", fainted: "我晕倒过"
+      breathing: "呼吸困难", allergic: "过敏反应", toothache: "牙痛", sore_throat: "喉咙痛", ear_pain: "耳朵痛", rash: "皮疹", diarrhea: "拉肚子", swelling: "肿了", fainted: "我晕倒过"
     },
-    areas: { head: "头部", chest: "胸部", abdomen: "腹部", back: "背部", arm: "手臂", leg: "腿部" },
+    areas: { head: "头部", chest: "胸部", abdomen: "肚子", back: "背部", arm: "手臂", leg: "腿部" },
     needs: {
-      doctor: "医生", nurse: "护士", interpreter: "翻译人员",
-      water: "水", toilet: "卫生间", pain_relief: "止痛",
-      lie_down: "躺下休息", family: "联系我的家人", wheelchair: "轮椅", pharmacy: "药房", appointment: "预约", insurance: "保险/证件手续方面的帮助"
+      doctor: "医生", nurse: "护士", interpreter: "一位翻译的人",
+      water: "水", toilet: "卫生间", pain_relief: "止痛药",
+      lie_down: "躺下休息", family: "联系我的家人", wheelchair: "轮椅", pharmacy: "药房", appointment: "预约", insurance: "帮忙处理保险文件"
     },
     questions: {
       where: "哪里痛？", when: "什么时候开始的？",
-      allergy: "你对什么药物过敏吗？", meds: "你在吃什么药？",
-      pregnant: "你有可能怀孕吗？", wait: "请在这里等一下，医生马上来。",
-      tests: "我们需要做一些检查。", breath: "请深呼吸。", fever_q: "你发烧吗？", blood_thinners: "你在吃抗凝血药吗？", insurance_id: "你有医保卡或身份证件吗？", follow_up: "请回来复诊。", getting_worse: "疼痛在加重吗？", eaten: "你今天吃过或喝过东西吗？"
+      allergy: "您对什么药物过敏吗？", meds: "您在吃什么药？",
+      pregnant: "您有可能怀孕吗？", wait: "请在这里等一下，医生马上来。",
+      tests: "我们需要做一些检查。", breath: "请深呼吸。", fever_q: "您发烧吗？", blood_thinners: "您吃抗凝血药吗？", insurance_id: "您有医保卡或身份证件吗？", follow_up: "请回来复诊。", getting_worse: "疼痛在加重吗？", eaten: "您今天吃过或喝过东西吗？"
     }
   },
   es: {
-    tagline: "Hazte entender en la clínica: sin cuenta y sin que tus datos salgan de este dispositivo.",
-    patientView: "Vista del paciente", clinicView: "Vista de la clínica",
-    languages: "Idiomas", iSpeak: "Yo hablo", clinicSpeaks: "La clínica habla",
+    tagline: "Muestra al médico o a la enfermera lo que necesitas. Nada sale de este teléfono.",
+    patientView: "Para mí", clinicView: "Para el personal",
+    languages: "Idiomas", iSpeak: "Yo hablo", clinicSpeaks: "El personal habla",
     howFeel: "¿Cómo te sientes?", wherePain: "¿Dónde está el problema?",
     painLevel: "Nivel de dolor", iNeed: "Necesito…",
-    myNotes: "Mis notas de alergias y medicamentos",
+    myNotes: "Alergias y medicinas",
     notesPrivacy: "Se guardan solo en este navegador (localStorage). Nunca se suben ni se envían a ningún sitio. Puedes borrarlas cuando quieras.",
     allergies: "Alergias (p. ej., penicilina, cacahuetes)",
-    medications: "Medicamentos que tomo (p. ej., metformina 500 mg)",
-    clearNotes: "Borrar mis notas de este dispositivo",
+    medications: "Medicinas que tomo (p. ej. metformina 500mg)",
+    clearNotes: "Borrar mis notas de este teléfono",
     showCard: "Muestra esta tarjeta", speakAloud: "Leer en voz alta para el personal",
     printCard: "Imprimir tarjeta de emergencia",
-    notMedical: "BridgeWords ayuda a comunicarte. No diagnostica ni sustituye a un intérprete o al consejo médico. En una emergencia, llama al número local de emergencias.",
-    clinicAsk: "Personal de la clínica: toca una pregunta para mostrarla y leerla en el idioma del paciente",
+    notMedical: "Esta app te ayuda a hablar. No es un médico. En una emergencia, llama al número de emergencias de aquí.",
+    clinicAsk: "Personal: toca una pregunta. El paciente la verá y oirá en su idioma.",
     speakQuestion: "Leer la pregunta",
-    footer: "Funciona sin conexión tras la primera carga. Sin cuentas, sin rastreo, sin subidas.",
-    copySummary: "Copiar resumen de texto", copied: "Resumen copiado: pégalo donde quieras.",
-    showStaff: "Mostrar al personal (pantalla completa)", exitStaff: "Toca para salir",
+    footer: "Funciona sin internet tras la primera visita. Sin registro. No se envía nada.",
+    copySummary: "Copiar el texto", copied: "Copiado. Puedes pegarlo en un mensaje.",
+    showStaff: "Mostrar al personal (letra grande)", exitStaff: "Toca para salir",
     largeText: "Texto grande",
-    impactTitle: "Impacto en este dispositivo (datos locales de demostración)",
-    impactNote: "Se cuenta solo en este navegador para mostrar el uso de la app. Nada se sube ni se comparte.",
-    impactCards: "tarjetas mostradas o compartidas", impactLangs: "idiomas usados",
-    impactReset: "Reiniciar contadores",
+    impactTitle: "Cuánto lo has usado",
+    impactNote: "Contado solo en este teléfono. No se envía nada.",
+    impactCards: "tarjetas mostradas", impactLangs: "idiomas usados",
+    impactReset: "Borrar estos números",
     forStaff: "Para el personal de la clínica", inYourLang: "Esto dice en tu idioma",
     help: "Necesito ayuda. No hablo bien su idioma.",
     symptomSentence: "Tengo {symptom}.",
@@ -179,16 +179,16 @@ var STR = {
     painSentence: "Mi nivel de dolor es {n} de 10.",
     needSentence: "Necesito: {needs}.",
     allergySentence: "⚠ Alergias: {value}",
-    medSentence: "Medicamentos que tomo: {value}",
+    medSentence: "Medicinas que tomo: {value}",
     noSymptom: "Por favor, ayúdeme. Necesito atención médica.",
-    emergencyTitle: "Emergencia: toca para mostrar de inmediato",
+    emergencyTitle: "Emergencia: toca una para mostrarla ahora",
     durationTitle: "¿Cuándo empezó?",
     durationSentence: "Empezó {duration}.",
-    saveFavorite: "Guardar esta tarjeta como favorita", favoritesTitle: "Mis tarjetas favoritas",
-    favoriteSaved: "Favorita guardada en este dispositivo.", favoriteEmpty: "Aún no hay favoritas. Crea una tarjeta y guárdala para la próxima vez.",
-    deleteFavorite: "Eliminar", installApp: "Instalar la app",
-    speechUnavailable: "Este dispositivo no tiene voz para este idioma: muestra la tarjeta.",
-    copyFailed: "No se pudo copiar: mantén pulsado el texto de la tarjeta para copiarlo manualmente.",
+    saveFavorite: "Guardar esta tarjeta para la próxima vez", favoritesTitle: "Mis tarjetas guardadas",
+    favoriteSaved: "Guardado en este teléfono.", favoriteEmpty: "Aún no hay tarjetas guardadas. Haz una y guárdala aquí.",
+    deleteFavorite: "Eliminar", installApp: "Añadir a la pantalla de inicio",
+    speechUnavailable: "Este teléfono no tiene voz para este idioma. Muestra la tarjeta.",
+    copyFailed: "No se pudo copiar. Mantén pulsado el texto para copiarlo.",
     durations: { just_now: "ahora mismo", hours: "hace unas horas", today: "hoy", days: "hace unos días", week: "hace más de una semana" },
     emergency: {
       ambulance: "¡Llame a una ambulancia, por favor!",
@@ -199,47 +199,47 @@ var STR = {
     },
     symptoms: {
       chest_pain: "dolor en el pecho", fever: "fiebre", cough: "tos",
-      headache: "dolor de cabeza", stomach_pain: "dolor de estómago", nausea: "náuseas / ganas de vomitar",
-      dizziness: "mareos", bleeding: "sangrado", injury: "una lesión",
-      breathing: "dificultad para respirar", allergic: "una reacción alérgica", toothache: "dolor de muelas", sore_throat: "dolor de garganta", ear_pain: "dolor de oído", rash: "una erupción en la piel", diarrhea: "diarrea", swelling: "hinchazón", fainted: "Me desmayé"
+      headache: "dolor de cabeza", stomach_pain: "dolor de estómago", nausea: "ganas de vomitar",
+      dizziness: "mareo", bleeding: "sangrado", injury: "una lesión",
+      breathing: "dificultad para respirar", allergic: "reacción alérgica", toothache: "dolor de muelas", sore_throat: "dolor de garganta", ear_pain: "dolor de oído", rash: "una erupción en la piel", diarrhea: "diarrea", swelling: "hinchazón", fainted: "Me desmayé"
     },
-    areas: { head: "cabeza", chest: "pecho", abdomen: "abdomen", back: "espalda", arm: "brazo", leg: "pierna" },
+    areas: { head: "cabeza", chest: "pecho", abdomen: "barriga", back: "espalda", arm: "brazo", leg: "pierna" },
     needs: {
-      doctor: "un médico", nurse: "una enfermera", interpreter: "un intérprete",
-      water: "agua", toilet: "el baño", pain_relief: "algo para el dolor",
-      lie_down: "acostarme", family: "contactar a mi familia", wheelchair: "una silla de ruedas", pharmacy: "una farmacia", appointment: "pedir una cita", insurance: "ayuda con el seguro / documentos"
+      doctor: "un médico", nurse: "una enfermera", interpreter: "una persona que traduzca",
+      water: "agua", toilet: "el baño", pain_relief: "medicina para el dolor",
+      lie_down: "acostarme", family: "contactar a mi familia", wheelchair: "una silla de ruedas", pharmacy: "una farmacia", appointment: "pedir una cita", insurance: "ayuda con papeles del seguro"
     },
     questions: {
       where: "¿Dónde le duele?", when: "¿Cuándo empezó?",
       allergy: "¿Tiene alergia a algún medicamento?", meds: "¿Qué medicamentos toma?",
       pregnant: "¿Existe la posibilidad de que esté embarazada?", wait: "Espere aquí, por favor. El médico viene en camino.",
-      tests: "Necesitamos hacer algunas pruebas.", breath: "Respire hondo, por favor.", fever_q: "¿Tiene fiebre?", blood_thinners: "¿Toma anticoagulantes?", insurance_id: "¿Tiene seguro o un documento de identidad?", follow_up: "Vuelva para una visita de seguimiento, por favor.", getting_worse: "¿El dolor está empeorando?", eaten: "¿Ha comido o bebido algo hoy?"
+      tests: "Necesitamos hacer algunas pruebas.", breath: "Respire hondo, por favor.", fever_q: "¿Tiene fiebre?", blood_thinners: "¿Toma medicina para diluir la sangre?", insurance_id: "¿Tiene seguro o un documento de identidad?", follow_up: "Vuelva para una visita de seguimiento, por favor.", getting_worse: "¿El dolor está empeorando?", eaten: "¿Ha comido o bebido algo hoy?"
     }
   },
   ar: {
-    tagline: "اجعلهم يفهمونك في العيادة — بدون حساب، ولا تغادر بياناتك هذا الجهاز.",
-    patientView: "عرض المريض", clinicView: "عرض العيادة",
-    languages: "اللغات", iSpeak: "أنا أتكلم", clinicSpeaks: "العيادة تتكلم",
+    tagline: "أرِ الطبيب أو الممرضة ما تحتاجه. لا يخرج شيء من هذا الهاتف.",
+    patientView: "لي أنا", clinicView: "للطاقم",
+    languages: "اللغات", iSpeak: "أنا أتكلم", clinicSpeaks: "الطاقم يتكلم",
     howFeel: "كيف تشعر؟", wherePain: "أين المشكلة؟",
     painLevel: "مستوى الألم", iNeed: "أحتاج إلى…",
-    myNotes: "ملاحظات الحساسية والأدوية",
+    myNotes: "الحساسية والأدوية",
     notesPrivacy: "تُحفظ فقط في هذا المتصفح (localStorage). لا تُرفع أبدًا ولا تُرسل إلى أي مكان. يمكنك حذفها في أي وقت.",
     allergies: "الحساسية (مثلًا: البنسلين، الفول السوداني)",
-    medications: "الأدوية التي أتناولها (مثلًا: ميتفورمين 500 ملغ)",
-    clearNotes: "حذف ملاحظاتي من هذا الجهاز",
+    medications: "الأدوية التي آخذها (مثلًا ميتفورمين 500mg)",
+    clearNotes: "حذف ملاحظاتي من هذا الهاتف",
     showCard: "أرِ هذه البطاقة", speakAloud: "النطق بصوت عالٍ للطاقم",
     printCard: "طباعة بطاقة الطوارئ",
-    notMedical: "يساعدك BridgeWords على التواصل. لا يشخّص ولا يحل محل المترجم أو المشورة الطبية. في حالات الطوارئ اتصل برقم الطوارئ المحلي.",
-    clinicAsk: "طاقم العيادة: اضغط سؤالًا لعرضه ونطقه بلغة المريض",
+    notMedical: "هذا التطبيق يساعدك على الكلام. إنه ليس طبيبًا. في الطوارئ اتصل برقم الطوارئ المحلي.",
+    clinicAsk: "للطاقم: اضغط سؤالًا. سيراه المريض ويسمعه بلغته.",
     speakQuestion: "نطق السؤال",
-    footer: "يعمل دون اتصال بعد التحميل الأول. بدون حسابات أو تتبع أو رفع بيانات.",
-    copySummary: "نسخ ملخص نصي", copied: "تم نسخ الملخص — الصقه في أي مكان.",
-    showStaff: "الإظهار للطاقم (ملء الشاشة)", exitStaff: "اضغط للخروج",
+    footer: "يعمل دون إنترنت بعد أول زيارة. دون تسجيل. لا يُرسل شيء.",
+    copySummary: "نسخ الكلمات", copied: "تم النسخ. يمكنك لصقه في رسالة.",
+    showStaff: "إظهار للطاقم (كلمات كبيرة)", exitStaff: "اضغط للخروج",
     largeText: "نص كبير",
-    impactTitle: "الأثر على هذا الجهاز (بيانات تجريبية محلية)",
-    impactNote: "يُحسب فقط في هذا المتصفح لإظهار كيفية استخدام التطبيق. لا يُرفع أو يُشارك أي شيء.",
-    impactCards: "بطاقة تم عرضها أو مشاركتها", impactLangs: "لغة تم استخدامها",
-    impactReset: "إعادة تعيين العدّادات",
+    impactTitle: "كم مرة استخدمته",
+    impactNote: "يُحسب على هذا الهاتف فقط. لا يُرسل شيء.",
+    impactCards: "بطاقات أُظهرت", impactLangs: "لغات استُخدمت",
+    impactReset: "مسح هذه الأرقام",
     forStaff: "لطاقم العيادة", inYourLang: "هذا ما تقوله بلغتك",
     help: "أحتاج إلى مساعدة. لا أتكلم لغتكم جيدًا.",
     symptomSentence: "أعاني من {symptom}.",
@@ -247,16 +247,16 @@ var STR = {
     painSentence: "مستوى الألم لدي {n} من 10.",
     needSentence: "أحتاج إلى: {needs}.",
     allergySentence: "⚠ الحساسية: {value}",
-    medSentence: "الأدوية التي أتناولها: {value}",
+    medSentence: "الأدوية التي آخذها: {value}",
     noSymptom: "من فضلك ساعدني. أحتاج إلى رعاية طبية.",
-    emergencyTitle: "طوارئ — اضغط للإظهار فورًا",
+    emergencyTitle: "طوارئ — اضغط واحدة لإظهارها الآن",
     durationTitle: "متى بدأ هذا؟",
     durationSentence: "بدأ {duration}.",
-    saveFavorite: "حفظ هذه البطاقة كمفضلة", favoritesTitle: "بطاقاتي المفضلة",
-    favoriteSaved: "تم حفظ المفضلة على هذا الجهاز.", favoriteEmpty: "لا توجد مفضلات بعد. أنشئ بطاقة واحفظها للمرة القادمة.",
-    deleteFavorite: "حذف", installApp: "تثبيت التطبيق",
-    speechUnavailable: "لا يوجد صوت لهذه اللغة على هذا الجهاز — من فضلك أرِ البطاقة بدلًا من ذلك.",
-    copyFailed: "فشل النسخ — اضغط مطولًا على نص البطاقة لنسخه يدويًا.",
+    saveFavorite: "حفظ هذه البطاقة للمرة القادمة", favoritesTitle: "بطاقاتي المحفوظة",
+    favoriteSaved: "حُفظ على هذا الهاتف.", favoriteEmpty: "لا بطاقات محفوظة بعد. اصنع بطاقة واحفظها هنا.",
+    deleteFavorite: "حذف", installApp: "إضافة إلى الشاشة الرئيسية",
+    speechUnavailable: "لا صوت لهذه اللغة على هذا الهاتف. أرِ البطاقة.",
+    copyFailed: "لم ينجح النسخ. اضغط مطولًا على الكلمات لنسخها.",
     durations: { just_now: "الآن", hours: "قبل بضع ساعات", today: "اليوم", days: "قبل بضعة أيام", week: "قبل أكثر من أسبوع" },
     emergency: {
       ambulance: "اتصل بسيارة إسعاف من فضلك!",
@@ -267,47 +267,47 @@ var STR = {
     },
     symptoms: {
       chest_pain: "ألم في الصدر", fever: "حمى", cough: "سعال",
-      headache: "صداع", stomach_pain: "ألم في المعدة", nausea: "غثيان / رغبة في التقيؤ",
+      headache: "صداع", stomach_pain: "ألم في المعدة", nausea: "أشعر بالغثيان / أريد التقيؤ",
       dizziness: "دوخة", bleeding: "نزيف", injury: "إصابة",
-      breathing: "صعوبة في التنفس", allergic: "رد فعل تحسسي", toothache: "ألم في الأسنان", sore_throat: "التهاب في الحلق", ear_pain: "ألم في الأذن", rash: "طفح جلدي", diarrhea: "إسهال", swelling: "تورم", fainted: "أغمي عليّ"
+      breathing: "صعوبة في التنفس", allergic: "تفاعل حساسية", toothache: "ألم في الأسنان", sore_throat: "التهاب في الحلق", ear_pain: "ألم في الأذن", rash: "طفح جلدي", diarrhea: "إسهال", swelling: "تورم", fainted: "أغمي عليّ"
     },
-    areas: { head: "الرأس", chest: "الصدر", abdomen: "البطن", back: "الظهر", arm: "الذراع", leg: "الساق" },
+    areas: { head: "الرأس", chest: "الصدر", abdomen: "بطن", back: "الظهر", arm: "الذراع", leg: "الساق" },
     needs: {
-      doctor: "طبيب", nurse: "ممرضة", interpreter: "مترجم",
-      water: "ماء", toilet: "المرحاض", pain_relief: "مسكن للألم",
-      lie_down: "الاستلقاء", family: "الاتصال بعائلتي", wheelchair: "كرسي متحرك", pharmacy: "صيدلية", appointment: "حجز موعد", insurance: "مساعدة في التأمين / الأوراق"
+      doctor: "طبيب", nurse: "ممرضة", interpreter: "شخص يترجم",
+      water: "ماء", toilet: "المرحاض", pain_relief: "دواء للألم",
+      lie_down: "الاستلقاء", family: "الاتصال بعائلتي", wheelchair: "كرسي متحرك", pharmacy: "صيدلية", appointment: "حجز موعد", insurance: "مساعدة في أوراق التأمين"
     },
     questions: {
       where: "أين يؤلمك؟", when: "متى بدأ هذا؟",
       allergy: "هل لديك حساسية من أي دواء؟", meds: "ما الأدوية التي تتناولها؟",
       pregnant: "هل هناك احتمال أن تكوني حاملًا؟", wait: "من فضلك انتظر هنا. الطبيب قادم.",
-      tests: "نحتاج إلى إجراء بعض الفحوصات.", breath: "من فضلك خذ نفسًا عميقًا.", fever_q: "هل لديك حمى؟", blood_thinners: "هل تتناول أدوية مميعة للدم؟", insurance_id: "هل لديك تأمين أو بطاقة هوية؟", follow_up: "من فضلك عد لزيارة متابعة.", getting_worse: "هل الألم يزداد سوءًا؟", eaten: "هل أكلت أو شربت شيئًا اليوم؟"
+      tests: "نحتاج إلى إجراء بعض الفحوصات.", breath: "من فضلك خذ نفسًا عميقًا.", fever_q: "هل لديك حمى؟", blood_thinners: "هل تأخذ دواء لتمييع الدم؟", insurance_id: "هل لديك تأمين أو بطاقة هوية؟", follow_up: "من فضلك عد لزيارة متابعة.", getting_worse: "هل الألم يزداد سوءًا؟", eaten: "هل أكلت أو شربت شيئًا اليوم؟"
     }
   },
   fr: {
-    tagline: "Faites-vous comprendre à la clinique — sans compte, aucune donnée ne quitte cet appareil.",
-    patientView: "Vue patient", clinicView: "Vue clinique",
-    languages: "Langues", iSpeak: "Je parle", clinicSpeaks: "La clinique parle",
+    tagline: "Montrez au médecin ou à l'infirmière ce qu'il vous faut. Rien ne sort de ce téléphone.",
+    patientView: "Pour moi", clinicView: "Pour le personnel",
+    languages: "Langues", iSpeak: "Je parle", clinicSpeaks: "Le personnel parle",
     howFeel: "Comment vous sentez-vous ?", wherePain: "Où est le problème ?",
     painLevel: "Niveau de douleur", iNeed: "J'ai besoin de…",
-    myNotes: "Mes notes d'allergies et de médicaments",
+    myNotes: "Allergies et médicaments",
     notesPrivacy: "Enregistrées uniquement dans ce navigateur (localStorage). Jamais envoyées ni téléversées. Effaçables à tout moment.",
     allergies: "Allergies (ex. pénicilline, arachides)",
-    medications: "Médicaments que je prends (ex. metformine 500 mg)",
-    clearNotes: "Effacer mes notes de cet appareil",
+    medications: "Médicaments que je prends (ex. metformine 500mg)",
+    clearNotes: "Effacer mes notes de ce téléphone",
     showCard: "Montrez cette carte", speakAloud: "Lire à voix haute pour le personnel",
     printCard: "Imprimer la carte d'urgence",
-    notMedical: "BridgeWords aide à communiquer. Il ne pose pas de diagnostic et ne remplace ni un interprète ni un avis médical. En cas d'urgence, appelez le numéro d'urgence local.",
-    clinicAsk: "Personnel de la clinique : touchez une question pour l'afficher et la lire dans la langue du patient",
+    notMedical: "Cette appli vous aide à parler. Ce n'est pas un médecin. En urgence, appelez le numéro d'urgence d'ici.",
+    clinicAsk: "Personnel : touchez une question. Le patient la verra et l'entendra dans sa langue.",
     speakQuestion: "Lire la question",
-    footer: "Fonctionne hors ligne après le premier chargement. Sans compte, sans suivi, sans envoi.",
-    copySummary: "Copier le résumé texte", copied: "Résumé copié — collez-le où vous voulez.",
-    showStaff: "Montrer au personnel (plein écran)", exitStaff: "Touchez pour quitter",
+    footer: "Marche sans internet après la première visite. Sans inscription. Rien n'est envoyé.",
+    copySummary: "Copier le texte", copied: "Copié. Vous pouvez le coller dans un message.",
+    showStaff: "Montrer au personnel (gros mots)", exitStaff: "Touchez pour quitter",
     largeText: "Grand texte",
-    impactTitle: "Impact sur cet appareil (données locales de démonstration)",
-    impactNote: "Compté uniquement dans ce navigateur pour montrer l'utilisation de l'app. Rien n'est envoyé ni partagé.",
-    impactCards: "cartes montrées ou partagées", impactLangs: "langues utilisées",
-    impactReset: "Réinitialiser les compteurs",
+    impactTitle: "Combien vous l'avez utilisée",
+    impactNote: "Compté sur ce téléphone seulement. Rien n'est envoyé.",
+    impactCards: "cartes montrées", impactLangs: "langues utilisées",
+    impactReset: "Effacer ces chiffres",
     forStaff: "Pour le personnel de la clinique", inYourLang: "Voici ce que cela dit dans votre langue",
     help: "J'ai besoin d'aide. Je ne parle pas bien votre langue.",
     symptomSentence: "J'ai {symptom}.",
@@ -317,14 +317,14 @@ var STR = {
     allergySentence: "⚠ Allergies : {value}",
     medSentence: "Médicaments que je prends : {value}",
     noSymptom: "Aidez-moi, s'il vous plaît. J'ai besoin de soins médicaux.",
-    emergencyTitle: "Urgence — touchez pour montrer immédiatement",
+    emergencyTitle: "Urgence : touchez-en une pour la montrer tout de suite",
     durationTitle: "Quand cela a-t-il commencé ?",
     durationSentence: "Cela a commencé {duration}.",
-    saveFavorite: "Enregistrer cette carte en favori", favoritesTitle: "Mes cartes favorites",
-    favoriteSaved: "Favori enregistré sur cet appareil.", favoriteEmpty: "Aucun favori pour l’instant. Créez une carte et enregistrez-la pour la prochaine fois.",
-    deleteFavorite: "Supprimer", installApp: "Installer l’application",
-    speechUnavailable: "Aucune voix pour cette langue sur cet appareil — montrez la carte à la place.",
-    copyFailed: "Copie impossible — appuyez longuement sur le texte de la carte pour le copier manuellement.",
+    saveFavorite: "Garder cette carte pour la prochaine fois", favoritesTitle: "Mes cartes gardées",
+    favoriteSaved: "Gardé sur ce téléphone.", favoriteEmpty: "Pas encore de carte gardée. Faites-en une, puis gardez-la ici.",
+    deleteFavorite: "Supprimer", installApp: "Ajouter à l'écran d'accueil",
+    speechUnavailable: "Ce téléphone n'a pas de voix pour cette langue. Montrez la carte.",
+    copyFailed: "La copie n'a pas marché. Appuyez longuement sur le texte pour le copier.",
     durations: { just_now: "à l’instant", hours: "il y a quelques heures", today: "aujourd’hui", days: "il y a quelques jours", week: "il y a plus d’une semaine" },
     emergency: {
       ambulance: "Appelez une ambulance, s’il vous plaît !",
@@ -335,47 +335,47 @@ var STR = {
     },
     symptoms: {
       chest_pain: "une douleur à la poitrine", fever: "de la fièvre", cough: "une toux",
-      headache: "un mal de tête", stomach_pain: "un mal au ventre", nausea: "des nausées / envie de vomir",
-      dizziness: "des vertiges", bleeding: "un saignement", injury: "une blessure",
-      breathing: "des difficultés à respirer", allergic: "une réaction allergique", toothache: "un mal de dents", sore_throat: "un mal de gorge", ear_pain: "un mal d’oreille", rash: "une éruption cutanée", diarrhea: "une diarrhée", swelling: "un gonflement", fainted: "Je me suis évanoui(e)"
+      headache: "un mal de tête", stomach_pain: "un mal au ventre", nausea: "envie de vomir",
+      dizziness: "étourdissement", bleeding: "un saignement", injury: "une blessure",
+      breathing: "des difficultés à respirer", allergic: "réaction allergique", toothache: "un mal de dents", sore_throat: "un mal de gorge", ear_pain: "un mal d’oreille", rash: "une éruption cutanée", diarrhea: "diarrhée", swelling: "gonflé", fainted: "Je me suis évanoui(e)"
     },
-    areas: { head: "la tête", chest: "la poitrine", abdomen: "l'abdomen", back: "le dos", arm: "le bras", leg: "la jambe" },
+    areas: { head: "la tête", chest: "la poitrine", abdomen: "ventre", back: "le dos", arm: "le bras", leg: "la jambe" },
     needs: {
-      doctor: "un médecin", nurse: "une infirmière", interpreter: "un interprète",
-      water: "de l'eau", toilet: "les toilettes", pain_relief: "un antidouleur",
-      lie_down: "m'allonger", family: "contacter ma famille", wheelchair: "un fauteuil roulant", pharmacy: "une pharmacie", appointment: "prendre un rendez-vous", insurance: "de l’aide pour l’assurance / les papiers"
+      doctor: "un médecin", nurse: "une infirmière", interpreter: "une personne qui traduit",
+      water: "de l'eau", toilet: "les toilettes", pain_relief: "médicament contre la douleur",
+      lie_down: "m'allonger", family: "contacter ma famille", wheelchair: "un fauteuil roulant", pharmacy: "une pharmacie", appointment: "prendre un rendez-vous", insurance: "aide pour les papiers d'assurance"
     },
     questions: {
       where: "Où avez-vous mal ?", when: "Quand cela a-t-il commencé ?",
       allergy: "Êtes-vous allergique à un médicament ?", meds: "Quels médicaments prenez-vous ?",
       pregnant: "Est-il possible que vous soyez enceinte ?", wait: "Attendez ici, s'il vous plaît. Le médecin arrive.",
-      tests: "Nous devons faire quelques examens.", breath: "Respirez profondément, s'il vous plaît.", fever_q: "Avez-vous de la fièvre ?", blood_thinners: "Prenez-vous des anticoagulants ?", insurance_id: "Avez-vous une assurance ou une pièce d’identité ?", follow_up: "Revenez pour une visite de suivi, s’il vous plaît.", getting_worse: "La douleur s’aggrave-t-elle ?", eaten: "Avez-vous mangé ou bu quelque chose aujourd’hui ?"
+      tests: "Nous devons faire quelques examens.", breath: "Respirez profondément, s'il vous plaît.", fever_q: "Avez-vous de la fièvre ?", blood_thinners: "Prenez-vous un médicament pour fluidifier le sang ?", insurance_id: "Avez-vous une assurance ou une pièce d’identité ?", follow_up: "Revenez pour une visite de suivi, s’il vous plaît.", getting_worse: "La douleur s’aggrave-t-elle ?", eaten: "Avez-vous mangé ou bu quelque chose aujourd’hui ?"
     }
   },
   vi: {
-    tagline: "Được hiểu tại phòng khám — không cần tài khoản, dữ liệu không rời khỏi thiết bị này.",
-    patientView: "Giao diện bệnh nhân", clinicView: "Giao diện phòng khám",
-    languages: "Ngôn ngữ", iSpeak: "Tôi nói", clinicSpeaks: "Phòng khám nói",
+    tagline: "Cho bác sĩ hoặc y tá xem bạn cần gì. Không có gì rời khỏi điện thoại này.",
+    patientView: "Cho tôi", clinicView: "Cho nhân viên",
+    languages: "Ngôn ngữ", iSpeak: "Tôi nói", clinicSpeaks: "Nhân viên nói",
     howFeel: "Bạn cảm thấy thế nào?", wherePain: "Vấn đề ở đâu?",
     painLevel: "Mức độ đau", iNeed: "Tôi cần…",
-    myNotes: "Ghi chú dị ứng và thuốc của tôi",
+    myNotes: "Dị ứng và thuốc",
     notesPrivacy: "Chỉ lưu trong trình duyệt này (localStorage). Không bao giờ tải lên hay gửi đi đâu. Xóa bất cứ lúc nào.",
     allergies: "Dị ứng (ví dụ: penicillin, đậu phộng)",
-    medications: "Thuốc tôi đang dùng (ví dụ: metformin 500mg)",
-    clearNotes: "Xóa ghi chú của tôi khỏi thiết bị này",
+    medications: "Thuốc tôi uống (ví dụ metformin 500mg)",
+    clearNotes: "Xóa ghi chú của tôi khỏi điện thoại này",
     showCard: "Đưa thẻ này cho nhân viên xem", speakAloud: "Đọc to cho nhân viên nghe",
     printCard: "In thẻ cấp cứu",
-    notMedical: "BridgeWords giúp bạn giao tiếp. Ứng dụng không chẩn đoán và không thay thế thông dịch viên hay tư vấn y tế. Khi khẩn cấp, hãy gọi số cấp cứu địa phương.",
-    clinicAsk: "Nhân viên phòng khám: chạm vào câu hỏi để hiển thị và đọc bằng ngôn ngữ của bệnh nhân",
+    notMedical: "Ứng dụng này giúp bạn nói chuyện. Nó không phải bác sĩ. Khi khẩn cấp, hãy gọi số cấp cứu ở đây.",
+    clinicAsk: "Nhân viên: chạm một câu hỏi. Bệnh nhân sẽ thấy và nghe bằng tiếng của họ.",
     speakQuestion: "Đọc câu hỏi",
-    footer: "Hoạt động ngoại tuyến sau lần tải đầu tiên. Không tài khoản, không theo dõi, không tải lên.",
-    copySummary: "Sao chép bản tóm tắt", copied: "Đã sao chép bản tóm tắt — dán ở bất cứ đâu.",
-    showStaff: "Đưa nhân viên xem (toàn màn hình)", exitStaff: "Chạm để thoát",
+    footer: "Dùng được khi không có mạng sau lần đầu. Không cần đăng ký. Không gửi gì cả.",
+    copySummary: "Sao chép chữ", copied: "Đã sao chép. Bạn dán vào tin nhắn được.",
+    showStaff: "Cho nhân viên xem (chữ lớn)", exitStaff: "Chạm để thoát",
     largeText: "Chữ lớn",
-    impactTitle: "Mức sử dụng trên thiết bị này (dữ liệu demo tại chỗ)",
-    impactNote: "Chỉ đếm trong trình duyệt này để minh họa cách dùng ứng dụng. Không tải lên hay chia sẻ bất cứ điều gì.",
-    impactCards: "thẻ đã hiển thị hoặc chia sẻ", impactLangs: "ngôn ngữ đã dùng",
-    impactReset: "Đặt lại bộ đếm",
+    impactTitle: "Bạn đã dùng bao nhiêu lần",
+    impactNote: "Chỉ đếm trên điện thoại này. Không gửi gì cả.",
+    impactCards: "thẻ đã đưa xem", impactLangs: "ngôn ngữ đã dùng",
+    impactReset: "Xóa các số này",
     forStaff: "Dành cho nhân viên phòng khám", inYourLang: "Nội dung này theo ngôn ngữ của bạn là",
     help: "Tôi cần giúp đỡ. Tôi không nói tốt ngôn ngữ của bạn.",
     symptomSentence: "Tôi bị {symptom}.",
@@ -383,16 +383,16 @@ var STR = {
     painSentence: "Mức độ đau của tôi là {n} trên 10.",
     needSentence: "Tôi cần: {needs}.",
     allergySentence: "⚠ Dị ứng: {value}",
-    medSentence: "Thuốc tôi đang dùng: {value}",
+    medSentence: "Thuốc tôi uống: {value}",
     noSymptom: "Xin hãy giúp tôi. Tôi cần được chăm sóc y tế.",
-    emergencyTitle: "Khẩn cấp — chạm để hiển thị ngay",
+    emergencyTitle: "Khẩn cấp — chạm một câu để đưa xem ngay",
     durationTitle: "Bắt đầu từ khi nào?",
     durationSentence: "Bắt đầu {duration}.",
-    saveFavorite: "Lưu thẻ này vào mục yêu thích", favoritesTitle: "Thẻ yêu thích của tôi",
-    favoriteSaved: "Đã lưu vào thiết bị này.", favoriteEmpty: "Chưa có thẻ yêu thích. Hãy tạo một thẻ và lưu lại cho lần sau.",
-    deleteFavorite: "Xóa", installApp: "Cài đặt ứng dụng",
-    speechUnavailable: "Thiết bị này không có giọng cho ngôn ngữ này — hãy đưa thẻ cho nhân viên xem.",
-    copyFailed: "Sao chép thất bại — nhấn giữ văn bản trên thẻ để sao chép thủ công.",
+    saveFavorite: "Lưu thẻ này cho lần sau", favoritesTitle: "Thẻ tôi đã lưu",
+    favoriteSaved: "Đã lưu trên điện thoại này.", favoriteEmpty: "Chưa có thẻ đã lưu. Làm một thẻ rồi lưu ở đây.",
+    deleteFavorite: "Xóa", installApp: "Thêm vào màn hình chính",
+    speechUnavailable: "Điện thoại này không có giọng cho ngôn ngữ này. Hãy đưa thẻ xem.",
+    copyFailed: "Sao chép không được. Nhấn giữ chữ để sao chép.",
     durations: { just_now: "vừa mới", hours: "vài giờ trước", today: "hôm nay", days: "vài ngày trước", week: "hơn một tuần trước" },
     emergency: {
       ambulance: "Xin gọi xe cấp cứu!",
@@ -403,21 +403,21 @@ var STR = {
     },
     symptoms: {
       chest_pain: "đau ngực", fever: "sốt", cough: "ho",
-      headache: "đau đầu", stomach_pain: "đau bụng", nausea: "buồn nôn / muốn nôn",
+      headache: "đau đầu", stomach_pain: "đau bụng", nausea: "muốn nôn",
       dizziness: "chóng mặt", bleeding: "chảy máu", injury: "chấn thương",
       breathing: "khó thở", allergic: "phản ứng dị ứng", toothache: "đau răng", sore_throat: "đau họng", ear_pain: "đau tai", rash: "phát ban", diarrhea: "tiêu chảy", swelling: "sưng", fainted: "Tôi đã ngất"
     },
     areas: { head: "đầu", chest: "ngực", abdomen: "bụng", back: "lưng", arm: "tay", leg: "chân" },
     needs: {
-      doctor: "bác sĩ", nurse: "y tá", interpreter: "thông dịch viên",
+      doctor: "bác sĩ", nurse: "y tá", interpreter: "người dịch giúp",
       water: "nước", toilet: "nhà vệ sinh", pain_relief: "thuốc giảm đau",
-      lie_down: "nằm xuống", family: "liên lạc với gia đình tôi", wheelchair: "xe lăn", pharmacy: "nhà thuốc", appointment: "đặt lịch hẹn", insurance: "giúp đỡ về bảo hiểm / giấy tờ"
+      lie_down: "nằm xuống", family: "liên lạc với gia đình tôi", wheelchair: "xe lăn", pharmacy: "nhà thuốc", appointment: "đặt lịch hẹn", insurance: "giúp giấy tờ bảo hiểm"
     },
     questions: {
       where: "Bạn đau ở đâu?", when: "Bắt đầu từ khi nào?",
       allergy: "Bạn có dị ứng với thuốc nào không?", meds: "Bạn đang dùng thuốc gì?",
       pregnant: "Bạn có khả năng đang mang thai không?", wait: "Xin chờ ở đây. Bác sĩ sắp đến.",
-      tests: "Chúng ta cần làm một số xét nghiệm.", breath: "Xin hít thở sâu.", fever_q: "Bạn có sốt không?", blood_thinners: "Bạn có đang dùng thuốc chống đông máu không?", insurance_id: "Bạn có bảo hiểm hoặc giấy tờ tùy thân không?", follow_up: "Xin quay lại tái khám.", getting_worse: "Cơn đau có nặng hơn không?", eaten: "Hôm nay bạn đã ăn hoặc uống gì chưa?"
+      tests: "Chúng ta cần làm một số xét nghiệm.", breath: "Xin hít thở sâu.", fever_q: "Bạn có sốt không?", blood_thinners: "Bạn có uống thuốc làm loãng máu không?", insurance_id: "Bạn có bảo hiểm hoặc giấy tờ tùy thân không?", follow_up: "Xin quay lại tái khám.", getting_worse: "Cơn đau có nặng hơn không?", eaten: "Hôm nay bạn đã ăn hoặc uống gì chưa?"
     }
   }
 };
@@ -430,19 +430,19 @@ var EXTRA_STR = {
   en: {
     answerBoard:"Answer staff — tap one", answerHint:"Big answers you can show when speaking is hard.",
     numberPad:"Show a number", clearNumber:"Clear", backspace:"Delete last digit", showNumber:"Show number",
-    numberSentence:"The number is {n}.", scenarioTitle:"Common situations", scenarioHint:"Tap a phrase for the pharmacy, discharge desk, or registration.",
-    quickAllergies:"Quick-pick allergies", quickMeds:"Quick-pick medicines I take",
-    sunlightMode:"Sunlight mode", reduceMotion:"Reduce motion", offlineReady:"Offline ready", offlineNow:"You are offline — BridgeWords still works",
-    showCardNow:"Show card", staffTapAnswer:"Please tap your answer.", walletTitle:"Wallet card", walletHint:"Print this small card for a wallet or phone case. It shows emergency phrases and your allergy / medicine notes.",
-    printWallet:"Print wallet card", emergencyPhrases:"Emergency phrases", myAllergiesMeds:"My allergies & medicines",
+    numberSentence:"The number is {n}.", scenarioTitle:"Help for common needs", scenarioHint:"Tap one sentence to show staff.",
+    quickAllergies:"Tap your allergies", quickMeds:"Tap medicines you take",
+    sunlightMode:"Bright sun mode", reduceMotion:"Less movement", offlineReady:"✓ Works with no internet", offlineNow:"No internet — this still works",
+    showCardNow:"Show card", staffTapAnswer:"Please tap your answer.", walletTitle:"Small paper card", walletHint:"Print this small card. Keep it in your wallet or phone case.",
+    printWallet:"Print small card", emergencyPhrases:"Emergency sentences", myAllergiesMeds:"My allergies & medicines",
     quickNav:"Quick shortcuts", navEmergency:"Emergency", navAnswer:"Answer", navScenario:"Situations", navCard:"My card",
     answers:{yes:"Yes",no:"No",not_sure:"I don't know",dont_understand:"I don't understand",write_down:"Please write it down.",speak_slowly:"Please speak slowly.",need_interpreter:"I need an interpreter.",point_here:"I will point to where it hurts."},
-    allergyOptions:{penicillin:"penicillin",peanuts:"peanuts",shellfish:"shellfish",latex:"latex",nsaids:"ibuprofen / NSAID painkillers",contrast_dye:"contrast dye"},
-    medOptions:{insulin:"insulin",inhaler:"asthma inhaler",blood_thinner:"blood thinners",blood_pressure:"blood-pressure medicine",diabetes_med:"diabetes medicine",heart_med:"heart medicine"},
-    scenarioGroups:{pharmacy:"Pharmacy",discharge:"Leaving hospital",registration:"Registration desk"},
+    allergyOptions:{penicillin:"penicillin",peanuts:"peanuts",shellfish:"shellfish",latex:"latex gloves",nsaids:"ibuprofen / painkillers like it",contrast_dye:"scan dye (contrast)"},
+    medOptions:{insulin:"insulin",inhaler:"asthma inhaler",blood_thinner:"blood-thinning medicine",blood_pressure:"blood-pressure medicine",diabetes_med:"diabetes medicine",heart_med:"heart medicine"},
+    scenarioGroups:{pharmacy:"Pharmacy",discharge:"Going home",registration:"Front desk"},
     scenarioPhrases:{
-      pharm_refill:"I need a refill of this medicine.",pharm_how_often:"How often should I take this medicine?",pharm_side_effect:"I think this medicine is causing a side effect.",pharm_generic:"Is there a lower-cost generic option?",
-      discharge_return:"When should I come back?",discharge_how_take:"Please show me how to take this medicine at home.",discharge_followup:"Please write down my follow-up appointment.",discharge_warning:"What warning signs mean I should return immediately?",
+      pharm_refill:"I need a refill of this medicine.",pharm_how_often:"How often should I take this medicine?",pharm_side_effect:"I think this medicine is causing a side effect.",pharm_generic:"Is there a cheaper one that works the same?",
+      discharge_return:"When should I come back?",discharge_how_take:"Please show me how to take this medicine at home.",discharge_followup:"Please write down my follow-up appointment.",discharge_warning:"What danger signs mean I must come back at once?",
       reg_no_insurance:"I do not have insurance.",reg_interpreter:"I need an interpreter, please.",reg_contact_family:"Please contact my family.",reg_help_form:"Please help me fill in this form."
     },
     questions:{point_hurt:"Please point to where it hurts."}
@@ -450,19 +450,19 @@ var EXTRA_STR = {
   zh: {
     answerBoard:"回答医护——点一个", answerHint:"说话困难时，可以直接出示这些大字回答。",
     numberPad:"出示数字", clearNumber:"清除", backspace:"删除最后一位", showNumber:"出示数字",
-    numberSentence:"数字是 {n}。", scenarioTitle:"常见场景", scenarioHint:"在药房、出院窗口或登记处，点一句直接出示。",
-    quickAllergies:"快速选择过敏", quickMeds:"快速选择我服用的药物",
-    sunlightMode:"强光模式", reduceMotion:"减少动态效果", offlineReady:"可离线使用", offlineNow:"当前离线——BridgeWords 仍可使用",
-    showCardNow:"出示卡片", staffTapAnswer:"请点选你的回答。", walletTitle:"钱包卡", walletHint:"把这张小卡打印出来放进钱包或手机壳，上面有紧急短语和你的过敏/用药备注。",
-    printWallet:"打印钱包卡", emergencyPhrases:"紧急短语", myAllergiesMeds:"我的过敏与药物",
+    numberSentence:"数字是 {n}。", scenarioTitle:"常见需要", scenarioHint:"点一句话，给医护看。",
+    quickAllergies:"点选您过敏的东西", quickMeds:"点选您吃的药",
+    sunlightMode:"强光下看清", reduceMotion:"少动一点", offlineReady:"✓ 没网络也能用", offlineNow:"没网络 — 这个还能用",
+    showCardNow:"出示卡片", staffTapAnswer:"请点选您的回答。", walletTitle:"小纸卡", walletHint:"把这张小卡打印出来。放在钱包或手机壳里。",
+    printWallet:"打印小卡", emergencyPhrases:"紧急句子", myAllergiesMeds:"我的过敏与药物",
     quickNav:"快捷入口", navEmergency:"紧急", navAnswer:"回答", navScenario:"场景", navCard:"我的卡片",
     answers:{yes:"是的",no:"不是",not_sure:"我不知道",dont_understand:"我听不懂",write_down:"请写下来。",speak_slowly:"请说慢一点。",need_interpreter:"我需要翻译人员。",point_here:"我来指哪里痛。"},
-    allergyOptions:{penicillin:"青霉素",peanuts:"花生",shellfish:"贝类海鲜",latex:"乳胶",nsaids:"布洛芬等非甾体止痛药",contrast_dye:"造影剂"},
+    allergyOptions:{penicillin:"青霉素",peanuts:"花生",shellfish:"贝类海鲜",latex:"乳胶手套",nsaids:"布洛芬等止痛药",contrast_dye:"检查用的造影剂"},
     medOptions:{insulin:"胰岛素",inhaler:"哮喘吸入器",blood_thinner:"抗凝血药",blood_pressure:"降压药",diabetes_med:"糖尿病药",heart_med:"心脏药"},
-    scenarioGroups:{pharmacy:"药房",discharge:"出院时",registration:"登记处"},
+    scenarioGroups:{pharmacy:"药房",discharge:"回家",registration:"前台"},
     scenarioPhrases:{
-      pharm_refill:"我需要续配这种药。",pharm_how_often:"这种药应该多久吃一次？",pharm_side_effect:"我觉得这种药引起了副作用。",pharm_generic:"有更便宜的仿制药吗？",
-      discharge_return:"我应该什么时候回来？",discharge_how_take:"请告诉我回家后这种药怎么吃。",discharge_followup:"请把我的复诊预约写下来。",discharge_warning:"出现什么危险信号时我必须马上回来？",
+      pharm_refill:"我需要续配这种药。",pharm_how_often:"这种药应该多久吃一次？",pharm_side_effect:"我觉得这种药引起了副作用。",pharm_generic:"有没有便宜一点、效果一样的？",
+      discharge_return:"我应该什么时候回来？",discharge_how_take:"请告诉我回家后这种药怎么吃。",discharge_followup:"请把我的复诊预约写下来。",discharge_warning:"出现什么危险信号，我必须马上回来？",
       reg_no_insurance:"我没有医疗保险。",reg_interpreter:"我需要翻译人员，谢谢。",reg_contact_family:"请联系我的家人。",reg_help_form:"请帮我填写这张表。"
     },
     questions:{point_hurt:"请指出哪里痛。"}
@@ -470,19 +470,19 @@ var EXTRA_STR = {
   es: {
     answerBoard:"Responde al personal: toca una opción", answerHint:"Respuestas grandes para mostrar cuando hablar es difícil.",
     numberPad:"Mostrar un número", clearNumber:"Borrar", backspace:"Borrar último dígito", showNumber:"Mostrar número",
-    numberSentence:"El número es {n}.", scenarioTitle:"Situaciones comunes", scenarioHint:"Toca una frase para la farmacia, el alta o el registro.",
-    quickAllergies:"Alergias frecuentes", quickMeds:"Medicamentos frecuentes que tomo",
-    sunlightMode:"Modo luz solar", reduceMotion:"Reducir movimiento", offlineReady:"Listo sin conexión", offlineNow:"Sin conexión: BridgeWords sigue funcionando",
-    showCardNow:"Mostrar tarjeta", staffTapAnswer:"Toque su respuesta, por favor.", walletTitle:"Tarjeta de billetera", walletHint:"Imprime esta tarjeta pequeña para la billetera o la funda del teléfono. Muestra frases de emergencia y tus notas de alergias y medicamentos.",
-    printWallet:"Imprimir tarjeta de billetera", emergencyPhrases:"Frases de emergencia", myAllergiesMeds:"Mis alergias y medicamentos",
+    numberSentence:"El número es {n}.", scenarioTitle:"Ayuda para necesidades comunes", scenarioHint:"Toca una frase para mostrarla al personal.",
+    quickAllergies:"Toca tus alergias", quickMeds:"Toca las medicinas que tomas",
+    sunlightMode:"Modo sol fuerte", reduceMotion:"Menos movimiento", offlineReady:"✓ Funciona sin internet", offlineNow:"Sin internet: esto sigue funcionando",
+    showCardNow:"Mostrar tarjeta", staffTapAnswer:"Toque su respuesta, por favor.", walletTitle:"Tarjeta pequeña de papel", walletHint:"Imprime esta tarjeta pequeña. Guárdala en la cartera o la funda del teléfono.",
+    printWallet:"Imprimir tarjeta pequeña", emergencyPhrases:"Frases de emergencia", myAllergiesMeds:"Mis alergias y medicamentos",
     quickNav:"Accesos rápidos", navEmergency:"Emergencia", navAnswer:"Respuesta", navScenario:"Situaciones", navCard:"Mi tarjeta",
     answers:{yes:"Sí",no:"No",not_sure:"No lo sé",dont_understand:"No entiendo",write_down:"Escríbalo, por favor.",speak_slowly:"Hable despacio, por favor.",need_interpreter:"Necesito un intérprete.",point_here:"Voy a señalar dónde me duele."},
-    allergyOptions:{penicillin:"penicilina",peanuts:"cacahuetes",shellfish:"mariscos",latex:"látex",nsaids:"ibuprofeno / antiinflamatorios",contrast_dye:"contraste para imágenes"},
-    medOptions:{insulin:"insulina",inhaler:"inhalador para el asma",blood_thinner:"anticoagulantes",blood_pressure:"medicina para la presión arterial",diabetes_med:"medicina para la diabetes",heart_med:"medicina para el corazón"},
-    scenarioGroups:{pharmacy:"Farmacia",discharge:"Al salir del hospital",registration:"Registro"},
+    allergyOptions:{penicillin:"penicilina",peanuts:"cacahuetes",shellfish:"mariscos",latex:"guantes de látex",nsaids:"ibuprofeno y similares",contrast_dye:"tinte para escáner (contraste)"},
+    medOptions:{insulin:"insulina",inhaler:"inhalador para el asma",blood_thinner:"medicina para diluir la sangre",blood_pressure:"medicina para la presión arterial",diabetes_med:"medicina para la diabetes",heart_med:"medicina para el corazón"},
+    scenarioGroups:{pharmacy:"Farmacia",discharge:"Ir a casa",registration:"Recepción"},
     scenarioPhrases:{
-      pharm_refill:"Necesito renovar esta medicina.",pharm_how_often:"¿Cada cuánto debo tomar esta medicina?",pharm_side_effect:"Creo que esta medicina me causa un efecto secundario.",pharm_generic:"¿Hay una opción genérica más barata?",
-      discharge_return:"¿Cuándo debo volver?",discharge_how_take:"Muéstreme cómo tomar esta medicina en casa, por favor.",discharge_followup:"Escriba mi cita de seguimiento, por favor.",discharge_warning:"¿Qué señales de alarma significan que debo volver de inmediato?",
+      pharm_refill:"Necesito renovar esta medicina.",pharm_how_often:"¿Cada cuánto debo tomar esta medicina?",pharm_side_effect:"Creo que esta medicina me causa un efecto secundario.",pharm_generic:"¿Hay una más barata que funcione igual?",
+      discharge_return:"¿Cuándo debo volver?",discharge_how_take:"Muéstreme cómo tomar esta medicina en casa, por favor.",discharge_followup:"Escriba mi cita de seguimiento, por favor.",discharge_warning:"¿Qué señales de peligro significan que debo volver enseguida?",
       reg_no_insurance:"No tengo seguro médico.",reg_interpreter:"Necesito un intérprete, por favor.",reg_contact_family:"Contacte a mi familia, por favor.",reg_help_form:"Ayúdeme a completar este formulario, por favor."
     },
     questions:{point_hurt:"Señale dónde le duele, por favor."}
@@ -490,18 +490,18 @@ var EXTRA_STR = {
   ar: {
     answerBoard:"أجب الطاقم — اضغط إجابة", answerHint:"إجابات كبيرة يمكنك إظهارها عندما يصعب الكلام.",
     numberPad:"إظهار رقم", clearNumber:"مسح", backspace:"حذف آخر رقم", showNumber:"إظهار الرقم",
-    numberSentence:"الرقم هو {n}.", scenarioTitle:"مواقف شائعة", scenarioHint:"اضغط عبارة للصيدلية أو الخروج من المستشفى أو مكتب التسجيل.",
-    quickAllergies:"اختيار سريع للحساسية", quickMeds:"اختيار سريع لأدويتي",
-    sunlightMode:"وضع ضوء الشمس", reduceMotion:"تقليل الحركة", offlineReady:"جاهز دون اتصال", offlineNow:"أنت دون اتصال — BridgeWords ما زال يعمل",
-    showCardNow:"إظهار البطاقة", staffTapAnswer:"من فضلك اضغط إجابتك.", walletTitle:"بطاقة المحفظة", walletHint:"اطبع هذه البطاقة الصغيرة للمحفظة أو غطاء الهاتف. تعرض عبارات الطوارئ وملاحظات الحساسية والأدوية.",
-    printWallet:"طباعة بطاقة المحفظة", emergencyPhrases:"عبارات الطوارئ", myAllergiesMeds:"حساسيتي وأدويتي",
+    numberSentence:"الرقم هو {n}.", scenarioTitle:"مساعدة لاحتياجات شائعة", scenarioHint:"اضغط جملة لإظهارها للطاقم.",
+    quickAllergies:"اضغط ما تتحسس منه", quickMeds:"اضغط الأدوية التي تأخذها",
+    sunlightMode:"وضع الشمس القوية", reduceMotion:"حركة أقل", offlineReady:"✓ يعمل دون إنترنت", offlineNow:"لا إنترنت — هذا ما زال يعمل",
+    showCardNow:"إظهار البطاقة", staffTapAnswer:"من فضلك اضغط إجابتك.", walletTitle:"بطاقة ورقية صغيرة", walletHint:"اطبع هذه البطاقة الصغيرة. احفظها في محفظتك أو غطاء الهاتف.",
+    printWallet:"طباعة البطاقة الصغيرة", emergencyPhrases:"جمل الطوارئ", myAllergiesMeds:"حساسيتي وأدويتي",
     quickNav:"اختصارات سريعة", navEmergency:"طوارئ", navAnswer:"إجابة", navScenario:"مواقف", navCard:"بطاقتي",
     answers:{yes:"نعم",no:"لا",not_sure:"لا أعرف",dont_understand:"لا أفهم",write_down:"من فضلك اكتب ذلك.",speak_slowly:"من فضلك تكلم ببطء.",need_interpreter:"أحتاج إلى مترجم.",point_here:"سأشير إلى مكان الألم."},
-    allergyOptions:{penicillin:"البنسلين",peanuts:"الفول السوداني",shellfish:"المحار",latex:"اللاتكس",nsaids:"الإيبوبروفين / مضادات الالتهاب",contrast_dye:"صبغة التباين"},
-    medOptions:{insulin:"الأنسولين",inhaler:"بخاخ الربو",blood_thinner:"أدوية مميعة للدم",blood_pressure:"دواء ضغط الدم",diabetes_med:"دواء السكري",heart_med:"دواء القلب"},
-    scenarioGroups:{pharmacy:"الصيدلية",discharge:"مغادرة المستشفى",registration:"مكتب التسجيل"},
+    allergyOptions:{penicillin:"البنسلين",peanuts:"الفول السوداني",shellfish:"المحار",latex:"قفازات اللاتكس",nsaids:"إيبوبروفين وما يشبهه",contrast_dye:"صبغة الفحص (التباين)"},
+    medOptions:{insulin:"الأنسولين",inhaler:"بخاخ الربو",blood_thinner:"دواء لتمييع الدم",blood_pressure:"دواء ضغط الدم",diabetes_med:"دواء السكري",heart_med:"دواء القلب"},
+    scenarioGroups:{pharmacy:"الصيدلية",discharge:"العودة إلى المنزل",registration:"مكتب الاستقبال"},
     scenarioPhrases:{
-      pharm_refill:"أحتاج إلى تجديد هذا الدواء.",pharm_how_often:"كم مرة يجب أن أتناول هذا الدواء؟",pharm_side_effect:"أعتقد أن هذا الدواء يسبب لي أثرًا جانبيًا.",pharm_generic:"هل يوجد بديل عام أرخص؟",
+      pharm_refill:"أحتاج إلى تجديد هذا الدواء.",pharm_how_often:"كم مرة يجب أن أتناول هذا الدواء؟",pharm_side_effect:"أعتقد أن هذا الدواء يسبب لي أثرًا جانبيًا.",pharm_generic:"هل يوجد أرخص يعمل بالطريقة نفسها؟",
       discharge_return:"متى يجب أن أعود؟",discharge_how_take:"من فضلك أرني كيف أتناول هذا الدواء في المنزل.",discharge_followup:"من فضلك اكتب موعد المتابعة.",discharge_warning:"ما علامات الخطر التي تعني أن أعود فورًا؟",
       reg_no_insurance:"ليس لدي تأمين صحي.",reg_interpreter:"أحتاج إلى مترجم من فضلك.",reg_contact_family:"من فضلك اتصل بعائلتي.",reg_help_form:"من فضلك ساعدني في ملء هذا النموذج."
     },
@@ -510,19 +510,19 @@ var EXTRA_STR = {
   fr: {
     answerBoard:"Répondez au personnel — touchez une réponse", answerHint:"De grandes réponses à montrer quand parler est difficile.",
     numberPad:"Montrer un nombre", clearNumber:"Effacer", backspace:"Effacer le dernier chiffre", showNumber:"Montrer le nombre",
-    numberSentence:"Le nombre est {n}.", scenarioTitle:"Situations fréquentes", scenarioHint:"Touchez une phrase pour la pharmacie, la sortie ou l’enregistrement.",
-    quickAllergies:"Allergies fréquentes", quickMeds:"Médicaments fréquents que je prends",
-    sunlightMode:"Mode plein soleil", reduceMotion:"Réduire les animations", offlineReady:"Prêt hors ligne", offlineNow:"Vous êtes hors ligne — BridgeWords fonctionne toujours",
-    showCardNow:"Montrer la carte", staffTapAnswer:"Touchez votre réponse, s’il vous plaît.", walletTitle:"Carte de portefeuille", walletHint:"Imprimez cette petite carte pour un portefeuille ou une coque de téléphone. Elle montre les phrases d’urgence et vos notes d’allergies et de médicaments.",
-    printWallet:"Imprimer la carte de portefeuille", emergencyPhrases:"Phrases d’urgence", myAllergiesMeds:"Mes allergies et médicaments",
+    numberSentence:"Le nombre est {n}.", scenarioTitle:"Aide pour les besoins courants", scenarioHint:"Touchez une phrase à montrer au personnel.",
+    quickAllergies:"Touchez vos allergies", quickMeds:"Touchez les médicaments que vous prenez",
+    sunlightMode:"Mode plein soleil", reduceMotion:"Moins de mouvement", offlineReady:"✓ Marche sans internet", offlineNow:"Pas d'internet : ceci marche quand même",
+    showCardNow:"Montrer la carte", staffTapAnswer:"Touchez votre réponse, s’il vous plaît.", walletTitle:"Petite carte papier", walletHint:"Imprimez cette petite carte. Gardez-la dans votre portefeuille ou coque de téléphone.",
+    printWallet:"Imprimer la petite carte", emergencyPhrases:"Phrases d'urgence", myAllergiesMeds:"Mes allergies et médicaments",
     quickNav:"Raccourcis rapides", navEmergency:"Urgence", navAnswer:"Réponse", navScenario:"Situations", navCard:"Ma carte",
     answers:{yes:"Oui",no:"Non",not_sure:"Je ne sais pas",dont_understand:"Je ne comprends pas",write_down:"Écrivez-le, s’il vous plaît.",speak_slowly:"Parlez lentement, s’il vous plaît.",need_interpreter:"J’ai besoin d’un interprète.",point_here:"Je vais montrer où j’ai mal."},
-    allergyOptions:{penicillin:"pénicilline",peanuts:"arachides",shellfish:"fruits de mer",latex:"latex",nsaids:"ibuprofène / anti-inflammatoires",contrast_dye:"produit de contraste"},
-    medOptions:{insulin:"insuline",inhaler:"inhalateur pour l’asthme",blood_thinner:"anticoagulants",blood_pressure:"médicament pour la tension",diabetes_med:"médicament pour le diabète",heart_med:"médicament pour le cœur"},
-    scenarioGroups:{pharmacy:"Pharmacie",discharge:"Sortie de l’hôpital",registration:"Enregistrement"},
+    allergyOptions:{penicillin:"pénicilline",peanuts:"arachides",shellfish:"fruits de mer",latex:"gants en latex",nsaids:"ibuprofène et similaires",contrast_dye:"produit pour scanner (contraste)"},
+    medOptions:{insulin:"insuline",inhaler:"inhalateur pour l’asthme",blood_thinner:"médicament pour fluidifier le sang",blood_pressure:"médicament pour la tension",diabetes_med:"médicament pour le diabète",heart_med:"médicament pour le cœur"},
+    scenarioGroups:{pharmacy:"Pharmacie",discharge:"Rentrer à la maison",registration:"Accueil"},
     scenarioPhrases:{
-      pharm_refill:"J’ai besoin de renouveler ce médicament.",pharm_how_often:"À quelle fréquence dois-je prendre ce médicament ?",pharm_side_effect:"Je pense que ce médicament me cause un effet secondaire.",pharm_generic:"Existe-t-il un générique moins cher ?",
-      discharge_return:"Quand dois-je revenir ?",discharge_how_take:"Montrez-moi comment prendre ce médicament à la maison, s’il vous plaît.",discharge_followup:"Écrivez mon rendez-vous de suivi, s’il vous plaît.",discharge_warning:"Quels signes d’alerte signifient que je dois revenir immédiatement ?",
+      pharm_refill:"J’ai besoin de renouveler ce médicament.",pharm_how_often:"À quelle fréquence dois-je prendre ce médicament ?",pharm_side_effect:"Je pense que ce médicament me cause un effet secondaire.",pharm_generic:"Y en a-t-il un moins cher qui marche pareil ?",
+      discharge_return:"Quand dois-je revenir ?",discharge_how_take:"Montrez-moi comment prendre ce médicament à la maison, s’il vous plaît.",discharge_followup:"Écrivez mon rendez-vous de suivi, s’il vous plaît.",discharge_warning:"Quels signes de danger veulent dire que je dois revenir tout de suite ?",
       reg_no_insurance:"Je n’ai pas d’assurance maladie.",reg_interpreter:"J’ai besoin d’un interprète, s’il vous plaît.",reg_contact_family:"Contactez ma famille, s’il vous plaît.",reg_help_form:"Aidez-moi à remplir ce formulaire, s’il vous plaît."
     },
     questions:{point_hurt:"Montrez où vous avez mal, s’il vous plaît."}
@@ -530,27 +530,27 @@ var EXTRA_STR = {
   vi: {
     answerBoard:"Trả lời nhân viên — chạm một câu", answerHint:"Câu trả lời chữ lớn để đưa xem khi khó nói.",
     numberPad:"Hiển thị số", clearNumber:"Xóa", backspace:"Xóa số cuối", showNumber:"Hiển thị số",
-    numberSentence:"Số là {n}.", scenarioTitle:"Tình huống thường gặp", scenarioHint:"Chạm một câu cho nhà thuốc, khi xuất viện hoặc quầy đăng ký.",
-    quickAllergies:"Chọn nhanh dị ứng", quickMeds:"Chọn nhanh thuốc tôi đang dùng",
-    sunlightMode:"Chế độ nắng gắt", reduceMotion:"Giảm chuyển động", offlineReady:"Sẵn sàng ngoại tuyến", offlineNow:"Bạn đang ngoại tuyến — BridgeWords vẫn hoạt động",
-    showCardNow:"Đưa thẻ xem", staffTapAnswer:"Xin chạm vào câu trả lời của bạn.", walletTitle:"Thẻ ví", walletHint:"In thẻ nhỏ này để trong ví hoặc ốp điện thoại. Thẻ hiển thị câu khẩn cấp và ghi chú dị ứng / thuốc của bạn.",
-    printWallet:"In thẻ ví", emergencyPhrases:"Câu khẩn cấp", myAllergiesMeds:"Dị ứng và thuốc của tôi",
+    numberSentence:"Số là {n}.", scenarioTitle:"Giúp cho nhu cầu thường gặp", scenarioHint:"Chạm một câu để cho nhân viên xem.",
+    quickAllergies:"Chạm thứ bạn dị ứng", quickMeds:"Chạm thuốc bạn uống",
+    sunlightMode:"Chế độ nắng gắt", reduceMotion:"Ít chuyển động hơn", offlineReady:"✓ Dùng được khi không có mạng", offlineNow:"Không có mạng — cái này vẫn dùng được",
+    showCardNow:"Đưa thẻ xem", staffTapAnswer:"Xin chạm vào câu trả lời của bạn.", walletTitle:"Thẻ giấy nhỏ", walletHint:"In thẻ nhỏ này. Giữ trong ví hoặc ốp điện thoại.",
+    printWallet:"In thẻ nhỏ", emergencyPhrases:"Câu khẩn cấp", myAllergiesMeds:"Dị ứng và thuốc của tôi",
     quickNav:"Lối tắt nhanh", navEmergency:"Khẩn cấp", navAnswer:"Trả lời", navScenario:"Tình huống", navCard:"Thẻ của tôi",
     answers:{yes:"Có",no:"Không",not_sure:"Tôi không biết",dont_understand:"Tôi không hiểu",write_down:"Xin viết ra giấy.",speak_slowly:"Xin nói chậm lại.",need_interpreter:"Tôi cần thông dịch viên.",point_here:"Tôi sẽ chỉ chỗ đau."},
-    allergyOptions:{penicillin:"penicillin",peanuts:"đậu phộng",shellfish:"hải sản có vỏ",latex:"cao su latex",nsaids:"ibuprofen / thuốc chống viêm",contrast_dye:"thuốc cản quang"},
-    medOptions:{insulin:"insulin",inhaler:"ống hít hen suyễn",blood_thinner:"thuốc chống đông máu",blood_pressure:"thuốc huyết áp",diabetes_med:"thuốc tiểu đường",heart_med:"thuốc tim"},
-    scenarioGroups:{pharmacy:"Nhà thuốc",discharge:"Khi xuất viện",registration:"Quầy đăng ký"},
+    allergyOptions:{penicillin:"penicillin",peanuts:"đậu phộng",shellfish:"hải sản có vỏ",latex:"găng tay cao su",nsaids:"ibuprofen và thuốc giống vậy",contrast_dye:"thuốc cản quang chụp chiếu"},
+    medOptions:{insulin:"insulin",inhaler:"ống hít hen suyễn",blood_thinner:"thuốc làm loãng máu",blood_pressure:"thuốc huyết áp",diabetes_med:"thuốc tiểu đường",heart_med:"thuốc tim"},
+    scenarioGroups:{pharmacy:"Nhà thuốc",discharge:"Về nhà",registration:"Bàn tiếp đón"},
     scenarioPhrases:{
-      pharm_refill:"Tôi cần mua lại thuốc này.",pharm_how_often:"Tôi nên uống thuốc này bao lâu một lần?",pharm_side_effect:"Tôi nghĩ thuốc này gây tác dụng phụ cho tôi.",pharm_generic:"Có thuốc generic rẻ hơn không?",
-      discharge_return:"Khi nào tôi nên quay lại?",discharge_how_take:"Xin chỉ cho tôi cách uống thuốc này ở nhà.",discharge_followup:"Xin viết lịch hẹn tái khám của tôi.",discharge_warning:"Dấu hiệu nguy hiểm nào cho thấy tôi phải quay lại ngay?",
+      pharm_refill:"Tôi cần mua lại thuốc này.",pharm_how_often:"Tôi nên uống thuốc này bao lâu một lần?",pharm_side_effect:"Tôi nghĩ thuốc này gây tác dụng phụ cho tôi.",pharm_generic:"Có loại rẻ hơn mà tác dụng như nhau không?",
+      discharge_return:"Khi nào tôi nên quay lại?",discharge_how_take:"Xin chỉ cho tôi cách uống thuốc này ở nhà.",discharge_followup:"Xin viết lịch hẹn tái khám của tôi.",discharge_warning:"Dấu hiệu nguy hiểm nào nghĩa là tôi phải quay lại ngay?",
       reg_no_insurance:"Tôi không có bảo hiểm y tế.",reg_interpreter:"Tôi cần thông dịch viên.",reg_contact_family:"Xin liên lạc với gia đình tôi.",reg_help_form:"Xin giúp tôi điền biểu mẫu này."
     },
     questions:{point_hurt:"Xin chỉ vào chỗ đau."}
   }
 };
-var EXTRA2_STR = {"en":{"whoTitle":"Who is this card for?","painQualityTitle":"What does the pain feel like?","conditionsTitle":"Conditions I have (quick-pick)","onboarding":"How to use: 1) Pick your language. 2) Tap how you feel. 3) Show the card to staff. Nothing leaves this device.","dismiss":"Got it","appointmentTitle":"Show an appointment date & time","appointmentHint":"Pick the date staff gave you, then show it big.","showAppointment":"Show appointment","staffQuick":"Staff quick-start: tap a question below — it shows and speaks in the patient's language. Then let them tap an answer.","conditionSentence":"Conditions I have: {value}","painQualitySentence":"Pain type: {quality}.","appointmentSentence":"My appointment is {when}.","temperatureTitle":"Show a temperature","showTemperature":"Show temperature","shareCard":"Share summary","startOver":"Start over & erase this device","startOverDone":"Cleared. This device no longer holds your notes or cards.","emergencyStrip":"🚑 Emergency? Tap here first","slowSpeech":"Speak slowly","tempSentence":"The temperature is {n}.","whoLabels":{"me":"Me","child":"My child","parent":"My parent","spouse":"My spouse / partner","family":"Another family member"},"whoPhrases":{"me":"This card is for me.","child":"This card is for my child.","parent":"This card is for my parent.","spouse":"This card is for my spouse / partner.","family":"This card is for my family member."},"painQuality":{"sharp":"sharp","dull":"dull / aching","burning":"burning","pressure":"like pressure / squeezing","comes_goes":"it comes and goes"},"conditions":{"diabetes":"diabetes","hypertension":"high blood pressure","asthma":"asthma","heart_disease":"heart disease","kidney_disease":"kidney disease","epilepsy":"epilepsy / seizures"},"scenarioGroups":{"family":"Child & family care","rights":"Hearing, vision & consent","urgent":"Pregnancy & crisis","practical":"Costs & practical help","special":"Dental, eye & private matters"},"scenarioPhrases":{"child_fever":"My child has a fever.","child_not_eating":"My child is not eating or drinking.","child_breathing":"My child is breathing fast or with difficulty.","caregiver_talk":"I am a family member / caregiver. Please talk to me too.","dementia_confused":"He/She has dementia and may be confused.","help_answer":"He/She cannot explain. I will help answer.","deaf_write":"I am deaf. Please write things down.","hard_hearing_face":"I am hard of hearing. Please face me and speak clearly.","low_vision_large":"I have low vision. Please use large print.","explain_risks":"Please explain the risks and benefits.","consent_interpreter":"I need an interpreter before I consent.","no_consent":"I do not consent to this. Please explain other options.","labor_contractions":"I am in labor / having contractions.","waters_broke":"My waters have broken.","pregnant_bleeding":"I am pregnant and bleeding.","unsafe_self":"I feel unsafe and might hurt myself. Please help me stay safe.","quiet_safe":"I need a quiet, safe place and help now.","pain_spreads":"The pain spreads to my arm or jaw.","cost_how_much":"How much will this cost?","cannot_pay":"I cannot pay today. What are my options?","transport_home":"I need help getting home / transport.","phone_charger":"I need to charge my phone to contact family.","dietary":"I need food that fits my religion / diet.","prayer_quiet":"I need a quiet place to pray.","dental_treatment":"I need dental treatment.","eye_exam":"I need an eye examination.","vaccination":"I need a vaccination / vaccine record.","sexual_health_private":"I need private help with a sexual-health matter.","assault_private":"I was assaulted. I need private, safe help.","alcohol_withdrawal":"I drink alcohol every day and I am worried about withdrawal."},"symptoms":{"eye_pain":"eye pain","vision_change":"vision changes","urination_pain":"pain when urinating","back_pain":"back pain","joint_pain":"joint pain","weakness_numbness":"weakness or numbness"},"areas":{"eye":"eye","mouth":"mouth / teeth","neck":"neck","hip":"hip"},"needs":{"blanket":"a blanket","privacy":"privacy / a curtain","female_staff":"a female staff member","charger":"a phone charger"},"answers":{"sometimes":"Sometimes","better":"Getting better","worse":"Getting worse","left_side":"Left side","right_side":"Right side"},"emergency":{"stroke_signs":"Possible stroke: face drooping, arm weakness, or speech difficulty!","seizure_now":"I am having / just had a seizure!","suicidal_help":"I might hurt myself. Please keep me safe and help now!"},"questions":{"diabetes_bp":"Do you have diabetes or high blood pressure?","last_medicine":"When did you last take your medicine?","pain_spread_q":"Does the pain spread to your arm or jaw?","alcohol_daily":"Do you drink alcohol every day?","vaccines_up_to_date":"Are your vaccinations up to date?","emergency_contact_q":"Who should we contact in an emergency?"},"durations":{"months":"months ago"}},"zh":{"whoTitle":"这张卡是给谁的？","painQualityTitle":"疼痛是什么感觉？","conditionsTitle":"我有的疾病（快速选择）","onboarding":"用法：1）选你的语言。2）点选不舒服的地方。3）把卡片出示给医护。数据不离开这台设备。","dismiss":"知道了","appointmentTitle":"出示预约日期和时间","appointmentHint":"选医护给你的日期，再大字出示。","showAppointment":"出示预约","staffQuick":"医护快速开始：点下面的问题，会用患者的语言显示并朗读；然后让患者点选回答。","conditionSentence":"我有的疾病：{value}","painQualitySentence":"疼痛类型：{quality}。","appointmentSentence":"我的预约是 {when}。","temperatureTitle":"出示体温","showTemperature":"出示体温","shareCard":"分享摘要","startOver":"重新开始并清除本设备数据","startOverDone":"已清除。本设备不再保存你的备注或卡片。","emergencyStrip":"🚑 紧急情况？先点这里","slowSpeech":"慢速朗读","tempSentence":"体温是 {n}。","whoLabels":{"me":"我自己","child":"我的孩子","parent":"我的父母","spouse":"我的配偶/伴侣","family":"其他家人"},"whoPhrases":{"me":"这张卡是给我自己的。","child":"这张卡是给我的孩子的。","parent":"这张卡是给我的父母的。","spouse":"这张卡是给我的配偶/伴侣的。","family":"这张卡是给我的家人的。"},"painQuality":{"sharp":"刺痛","dull":"钝痛/酸痛","burning":"烧灼痛","pressure":"压迫感/紧缩感","comes_goes":"一阵一阵的"},"conditions":{"diabetes":"糖尿病","hypertension":"高血压","asthma":"哮喘","heart_disease":"心脏病","kidney_disease":"肾病","epilepsy":"癫痫"},"scenarioGroups":{"family":"儿童与家人照护","rights":"听力、视力与知情同意","urgent":"孕产与危机","practical":"费用与实际帮助","special":"牙科、眼科与私密事项"},"scenarioPhrases":{"child_fever":"我的孩子发烧了。","child_not_eating":"我的孩子不吃不喝。","child_breathing":"我的孩子呼吸很快或呼吸困难。","caregiver_talk":"我是家人/照护者，请也和我沟通。","dementia_confused":"他/她有失智症，可能会糊涂。","help_answer":"他/她无法说明，我来帮忙回答。","deaf_write":"我听不见，请把要说的写下来。","hard_hearing_face":"我听力不好，请面对我、说清楚。","low_vision_large":"我视力不好，请用大字体。","explain_risks":"请说明风险和好处。","consent_interpreter":"我需要在有翻译人员的情况下才能同意。","no_consent":"我不同意这样做，请说明其他选择。","labor_contractions":"我正在分娩/有宫缩。","waters_broke":"我的羊水破了。","pregnant_bleeding":"我怀孕了，而且在出血。","unsafe_self":"我觉得不安全，可能会伤害自己，请帮我保持安全。","quiet_safe":"我需要一个安静安全的地方，现在就需要帮助。","pain_spreads":"疼痛扩散到手臂或下巴。","cost_how_much":"这需要多少钱？","cannot_pay":"我今天付不起，有什么办法？","transport_home":"我需要帮助回家/交通。","phone_charger":"我需要给手机充电联系家人。","dietary":"我需要符合我宗教/饮食要求的食物。","prayer_quiet":"我需要一个安静的地方祈祷。","dental_treatment":"我需要牙科治疗。","eye_exam":"我需要检查眼睛。","vaccination":"我需要接种疫苗/疫苗记录。","sexual_health_private":"我需要私下咨询性健康问题。","assault_private":"我受到了侵害，我需要私密、安全的帮助。","alcohol_withdrawal":"我每天喝酒，担心会出现戒断反应。"},"symptoms":{"eye_pain":"眼睛痛","vision_change":"视力变化","urination_pain":"排尿疼痛","back_pain":"背痛","joint_pain":"关节痛","weakness_numbness":"无力或麻木"},"areas":{"eye":"眼睛","mouth":"口腔/牙齿","neck":"颈部","hip":"髋部"},"needs":{"blanket":"毯子","privacy":"隐私/帘子","female_staff":"女性医护人员","charger":"手机充电器"},"answers":{"sometimes":"有时候","better":"在好转","worse":"在加重","left_side":"左侧","right_side":"右侧"},"emergency":{"stroke_signs":"可能是中风：脸歪、手臂无力或说话困难！","seizure_now":"我正在/刚刚癫痫发作！","suicidal_help":"我可能会伤害自己，请保护我安全，现在就帮我！"},"questions":{"diabetes_bp":"你有糖尿病或高血压吗？","last_medicine":"你上次吃药是什么时候？","pain_spread_q":"疼痛会扩散到手臂或下巴吗？","alcohol_daily":"你每天喝酒吗？","vaccines_up_to_date":"你的疫苗都按时接种了吗？","emergency_contact_q":"紧急情况我们应该联系谁？"},"durations":{"months":"几个月前"}},"es":{"whoTitle":"¿Para quién es esta tarjeta?","painQualityTitle":"¿Cómo se siente el dolor?","conditionsTitle":"Enfermedades que tengo (selección rápida)","onboarding":"Cómo usar: 1) Elige tu idioma. 2) Toca cómo te sientes. 3) Muestra la tarjeta al personal. Nada sale de este dispositivo.","dismiss":"Entendido","appointmentTitle":"Mostrar fecha y hora de la cita","appointmentHint":"Elige la fecha que te dio el personal y muéstrala en grande.","showAppointment":"Mostrar cita","staffQuick":"Inicio rápido para el personal: toque una pregunta; se muestra y se lee en el idioma del paciente. Luego deje que toque una respuesta.","conditionSentence":"Enfermedades que tengo: {value}","painQualitySentence":"Tipo de dolor: {quality}.","appointmentSentence":"Mi cita es el {when}.","temperatureTitle":"Mostrar una temperatura","showTemperature":"Mostrar temperatura","shareCard":"Compartir resumen","startOver":"Empezar de nuevo y borrar este dispositivo","startOverDone":"Borrado. Este dispositivo ya no guarda tus notas ni tarjetas.","emergencyStrip":"🚑 ¿Emergencia? Toca aquí primero","slowSpeech":"Leer despacio","tempSentence":"La temperatura es {n}.","whoLabels":{"me":"Para mí","child":"Mi hijo/a","parent":"Mi padre/madre","spouse":"Mi pareja","family":"Otro familiar"},"whoPhrases":{"me":"Esta tarjeta es para mí.","child":"Esta tarjeta es para mi hijo/a.","parent":"Esta tarjeta es para mi padre/madre.","spouse":"Esta tarjeta es para mi pareja.","family":"Esta tarjeta es para mi familiar."},"painQuality":{"sharp":"agudo","dull":"sordo","burning":"ardor","pressure":"como presión","comes_goes":"va y viene"},"conditions":{"diabetes":"diabetes","hypertension":"presión arterial alta","asthma":"asma","heart_disease":"enfermedad del corazón","kidney_disease":"enfermedad renal","epilepsy":"epilepsia"},"scenarioGroups":{"family":"Niños y familia","rights":"Audición, visión y consentimiento","urgent":"Embarazo y crisis","practical":"Costos y ayuda práctica","special":"Dental, ojos y temas privados"},"scenarioPhrases":{"child_fever":"Mi hijo/a tiene fiebre.","child_not_eating":"Mi hijo/a no come ni bebe.","child_breathing":"Mi hijo/a respira rápido o con dificultad.","caregiver_talk":"Soy familiar / cuidador. Hable conmigo también, por favor.","dementia_confused":"Tiene demencia y puede estar confundido/a.","help_answer":"No puede explicarlo. Yo ayudaré a responder.","deaf_write":"Soy sordo/a. Escriba las cosas, por favor.","hard_hearing_face":"Oigo mal. Míreme y hable claro, por favor.","low_vision_large":"Tengo baja visión. Use letra grande, por favor.","explain_risks":"Explique los riesgos y beneficios, por favor.","consent_interpreter":"Necesito un intérprete antes de dar mi consentimiento.","no_consent":"No doy mi consentimiento para esto. Explique otras opciones, por favor.","labor_contractions":"Estoy de parto / tengo contracciones.","waters_broke":"Rompí aguas.","pregnant_bleeding":"Estoy embarazada y sangrando.","unsafe_self":"Me siento inseguro/a y podría hacerme daño. Ayúdeme a estar seguro/a.","quiet_safe":"Necesito un lugar tranquilo y seguro y ayuda ahora.","pain_spreads":"El dolor se extiende al brazo o la mandíbula.","cost_how_much":"¿Cuánto costará esto?","cannot_pay":"Hoy no puedo pagar. ¿Qué opciones tengo?","transport_home":"Necesito ayuda para volver a casa / transporte.","phone_charger":"Necesito cargar mi teléfono para contactar a mi familia.","dietary":"Necesito comida acorde a mi religión / dieta.","prayer_quiet":"Necesito un lugar tranquilo para rezar.","dental_treatment":"Necesito tratamiento dental.","eye_exam":"Necesito un examen de los ojos.","vaccination":"Necesito una vacuna / registro de vacunas.","sexual_health_private":"Necesito ayuda privada con un tema de salud sexual.","assault_private":"Fui agredido/a. Necesito ayuda privada y segura.","alcohol_withdrawal":"Bebo alcohol cada día y me preocupa la abstinencia."},"symptoms":{"eye_pain":"dolor en el ojo","vision_change":"cambios en la visión","urination_pain":"dolor al orinar","back_pain":"dolor de espalda","joint_pain":"dolor en las articulaciones","weakness_numbness":"debilidad o entumecimiento"},"areas":{"eye":"ojo","mouth":"boca / dientes","neck":"cuello","hip":"cadera"},"needs":{"blanket":"una manta","privacy":"privacidad / una cortina","female_staff":"una profesional mujer","charger":"un cargador de teléfono"},"answers":{"sometimes":"A veces","better":"Mejorando","worse":"Empeorando","left_side":"Lado izquierdo","right_side":"Lado derecho"},"emergency":{"stroke_signs":"¡Posible derrame cerebral: cara caída, debilidad en el brazo o dificultad para hablar!","seizure_now":"¡Estoy teniendo / acabo de tener una convulsión!","suicidal_help":"Podría hacerme daño. Manténgame seguro/a y ayúdeme ahora."},"questions":{"diabetes_bp":"¿Tiene diabetes o presión arterial alta?","last_medicine":"¿Cuándo tomó su medicina por última vez?","pain_spread_q":"¿El dolor se extiende al brazo o la mandíbula?","alcohol_daily":"¿Bebe alcohol cada día?","vaccines_up_to_date":"¿Sus vacunas están al día?","emergency_contact_q":"¿A quién debemos contactar en una emergencia?"},"durations":{"months":"hace meses"}},"ar":{"whoTitle":"لمن هذه البطاقة؟","painQualityTitle":"كيف يبدو الألم؟","conditionsTitle":"الأمراض التي لدي (اختيار سريع)","onboarding":"طريقة الاستخدام: 1) اختر لغتك. 2) اضغط كيف تشعر. 3) أرِ البطاقة للطاقم. لا يغادر شيء هذا الجهاز.","dismiss":"فهمت","appointmentTitle":"إظهار تاريخ ووقت الموعد","appointmentHint":"اختر التاريخ الذي أعطاك إياه الطاقم ثم أظهره بحروف كبيرة.","showAppointment":"إظهار الموعد","staffQuick":"بداية سريعة للطاقم: اضغط سؤالًا فيظهر ويُنطق بلغة المريض، ثم دعه يضغط إجابة.","conditionSentence":"الأمراض التي لدي: {value}","painQualitySentence":"نوع الألم: {quality}.","appointmentSentence":"موعدي في {when}.","temperatureTitle":"إظهار درجة الحرارة","showTemperature":"إظهار الحرارة","shareCard":"مشاركة الملخص","startOver":"البدء من جديد وحذف بيانات هذا الجهاز","startOverDone":"تم الحذف. لم يعد هذا الجهاز يحتفظ بملاحظاتك أو بطاقاتك.","emergencyStrip":"🚑 حالة طارئة؟ اضغط هنا أولًا","slowSpeech":"النطق ببطء","tempSentence":"درجة الحرارة هي {n}.","whoLabels":{"me":"لي","child":"طفلي","parent":"والدي/والدتي","spouse":"زوجي/زوجتي","family":"فرد آخر من العائلة"},"whoPhrases":{"me":"هذه البطاقة لي.","child":"هذه البطاقة لطفلي.","parent":"هذه البطاقة لوالدي/والدتي.","spouse":"هذه البطاقة لزوجي/زوجتي.","family":"هذه البطاقة لفرد من عائلتي."},"painQuality":{"sharp":"حاد","dull":"خفيف مستمر","burning":"حارق","pressure":"مثل الضغط","comes_goes":"يأتي ويذهب"},"conditions":{"diabetes":"السكري","hypertension":"ارتفاع ضغط الدم","asthma":"الربو","heart_disease":"مرض القلب","kidney_disease":"مرض الكلى","epilepsy":"الصرع"},"scenarioGroups":{"family":"الأطفال ورعاية العائلة","rights":"السمع والبصر والموافقة","urgent":"الحمل والأزمات","practical":"التكاليف ومساعدة عملية","special":"الأسنان والعين وأمور خاصة"},"scenarioPhrases":{"child_fever":"طفلي لديه حمى.","child_not_eating":"طفلي لا يأكل ولا يشرب.","child_breathing":"طفلي يتنفس بسرعة أو بصعوبة.","caregiver_talk":"أنا فرد من العائلة / مقدم رعاية. من فضلك تحدث معي أيضًا.","dementia_confused":"لديه/لديها خرف وقد يكون مرتبكًا.","help_answer":"لا يستطيع الشرح. سأساعد في الإجابة.","deaf_write":"أنا أصم. من فضلك اكتب الأشياء.","hard_hearing_face":"سمعي ضعيف. من فضلك انظر إليّ وتكلم بوضوح.","low_vision_large":"بصري ضعيف. من فضلك استخدم حروفًا كبيرة.","explain_risks":"من فضلك اشرح المخاطر والفوائد.","consent_interpreter":"أحتاج إلى مترجم قبل أن أوافق.","no_consent":"لا أوافق على هذا. من فضلك اشرح خيارات أخرى.","labor_contractions":"أنا في حالة ولادة / لدي انقباضات.","waters_broke":"نزل ماء الولادة.","pregnant_bleeding":"أنا حامل وأنزف.","unsafe_self":"أشعر بعدم الأمان وقد أؤذي نفسي. من فضلك ساعدني لأبقى آمنًا.","quiet_safe":"أحتاج إلى مكان هادئ وآمن ومساعدة الآن.","pain_spreads":"الألم يمتد إلى ذراعي أو فكي.","cost_how_much":"كم سيكلف هذا؟","cannot_pay":"لا أستطيع الدفع اليوم. ما خياراتي؟","transport_home":"أحتاج مساعدة للعودة إلى المنزل / وسيلة نقل.","phone_charger":"أحتاج شحن هاتفي للاتصال بعائلتي.","dietary":"أحتاج طعامًا يناسب ديني / نظامي الغذائي.","prayer_quiet":"أحتاج مكانًا هادئًا للصلاة.","dental_treatment":"أحتاج علاج أسنان.","eye_exam":"أحتاج فحص عين.","vaccination":"أحتاج لقاحًا / سجل لقاحات.","sexual_health_private":"أحتاج مساعدة خاصة في موضوع صحة جنسية.","assault_private":"تعرضت لاعتداء. أحتاج مساعدة خاصة وآمنة.","alcohol_withdrawal":"أشرب الكحول كل يوم وأقلق من أعراض الانسحاب."},"symptoms":{"eye_pain":"ألم في العين","vision_change":"تغير في البصر","urination_pain":"ألم عند التبول","back_pain":"ألم في الظهر","joint_pain":"ألم في المفاصل","weakness_numbness":"ضعف أو تنميل"},"areas":{"eye":"العين","mouth":"الفم / الأسنان","neck":"الرقبة","hip":"الورك"},"needs":{"blanket":"بطانية","privacy":"خصوصية / ستارة","female_staff":"موظفة امرأة","charger":"شاحن هاتف"},"answers":{"sometimes":"أحيانًا","better":"يتحسن","worse":"يزداد سوءًا","left_side":"الجانب الأيسر","right_side":"الجانب الأيمن"},"emergency":{"stroke_signs":"احتمال سكتة دماغية: تدلي الوجه أو ضعف الذراع أو صعوبة الكلام!","seizure_now":"لدي نوبة صرع الآن / حدثت للتو!","suicidal_help":"قد أؤذي نفسي. من فضلك حافظ على سلامتي وساعدني الآن!"},"questions":{"diabetes_bp":"هل لديك سكري أو ارتفاع ضغط الدم؟","last_medicine":"متى تناولت دواءك آخر مرة؟","pain_spread_q":"هل يمتد الألم إلى ذراعك أو فكك؟","alcohol_daily":"هل تشرب الكحول كل يوم؟","vaccines_up_to_date":"هل لقاحاتك محدثة؟","emergency_contact_q":"بمن نتصل في حالة الطوارئ؟"},"durations":{"months":"قبل أشهر"}},"fr":{"whoTitle":"Pour qui est cette carte ?","painQualityTitle":"Comment est la douleur ?","conditionsTitle":"Mes maladies (choix rapide)","onboarding":"Utilisation : 1) Choisissez votre langue. 2) Touchez ce que vous ressentez. 3) Montrez la carte au personnel. Rien ne quitte cet appareil.","dismiss":"Compris","appointmentTitle":"Montrer la date et l’heure du rendez-vous","appointmentHint":"Choisissez la date donnée par le personnel, puis montrez-la en grand.","showAppointment":"Montrer le rendez-vous","staffQuick":"Démarrage rapide personnel : touchez une question, elle s’affiche et se lit dans la langue du patient, puis laissez-le toucher une réponse.","conditionSentence":"Mes maladies : {value}","painQualitySentence":"Type de douleur : {quality}.","appointmentSentence":"Mon rendez-vous est le {when}.","temperatureTitle":"Montrer une température","showTemperature":"Montrer la température","shareCard":"Partager le résumé","startOver":"Recommencer et effacer cet appareil","startOverDone":"Effacé. Cet appareil ne garde plus vos notes ni cartes.","emergencyStrip":"🚑 Urgence ? Touchez ici d’abord","slowSpeech":"Lire lentement","tempSentence":"La température est de {n}.","whoLabels":{"me":"Moi","child":"Mon enfant","parent":"Mon parent","spouse":"Mon conjoint","family":"Un autre proche"},"whoPhrases":{"me":"Cette carte est pour moi.","child":"Cette carte est pour mon enfant.","parent":"Cette carte est pour mon parent.","spouse":"Cette carte est pour mon conjoint.","family":"Cette carte est pour un membre de ma famille."},"painQuality":{"sharp":"vive","dull":"sourde","burning":"brûlante","pressure":"comme une pression","comes_goes":"elle va et vient"},"conditions":{"diabetes":"diabète","hypertension":"hypertension","asthma":"asthme","heart_disease":"maladie du cœur","kidney_disease":"maladie des reins","epilepsy":"épilepsie"},"scenarioGroups":{"family":"Enfant et famille","rights":"Audition, vision et consentement","urgent":"Grossesse et crise","practical":"Coûts et aide pratique","special":"Dents, yeux et sujets privés"},"scenarioPhrases":{"child_fever":"Mon enfant a de la fièvre.","child_not_eating":"Mon enfant ne mange ni ne boit.","child_breathing":"Mon enfant respire vite ou avec difficulté.","caregiver_talk":"Je suis un proche / aidant. Parlez-moi aussi, s’il vous plaît.","dementia_confused":"Il/Elle a une démence et peut être confus(e).","help_answer":"Il/Elle ne peut pas expliquer. Je vais aider à répondre.","deaf_write":"Je suis sourd(e). Écrivez les choses, s’il vous plaît.","hard_hearing_face":"J’entends mal. Regardez-moi et parlez clairement, s’il vous plaît.","low_vision_large":"Je vois mal. Utilisez de grands caractères, s’il vous plaît.","explain_risks":"Expliquez les risques et les bénéfices, s’il vous plaît.","consent_interpreter":"J’ai besoin d’un interprète avant de consentir.","no_consent":"Je ne consens pas à cela. Expliquez d’autres options, s’il vous plaît.","labor_contractions":"Je suis en travail / j’ai des contractions.","waters_broke":"J’ai perdu les eaux.","pregnant_bleeding":"Je suis enceinte et je saigne.","unsafe_self":"Je me sens en danger et je pourrais me faire du mal. Aidez-moi à rester en sécurité.","quiet_safe":"J’ai besoin d’un endroit calme et sûr et d’aide maintenant.","pain_spreads":"La douleur se propage au bras ou à la mâchoire.","cost_how_much":"Combien cela coûtera-t-il ?","cannot_pay":"Je ne peux pas payer aujourd’hui. Quelles sont mes options ?","transport_home":"J’ai besoin d’aide pour rentrer / d’un transport.","phone_charger":"Je dois charger mon téléphone pour contacter ma famille.","dietary":"J’ai besoin de nourriture adaptée à ma religion / mon régime.","prayer_quiet":"J’ai besoin d’un endroit calme pour prier.","dental_treatment":"J’ai besoin de soins dentaires.","eye_exam":"J’ai besoin d’un examen des yeux.","vaccination":"J’ai besoin d’un vaccin / de mon carnet de vaccination.","sexual_health_private":"J’ai besoin d’aide privée pour un sujet de santé sexuelle.","assault_private":"J’ai été agressé(e). J’ai besoin d’aide privée et sûre.","alcohol_withdrawal":"Je bois de l’alcool chaque jour et je crains le sevrage."},"symptoms":{"eye_pain":"une douleur à l’œil","vision_change":"des changements de vision","urination_pain":"une douleur en urinant","back_pain":"un mal de dos","joint_pain":"des douleurs articulaires","weakness_numbness":"une faiblesse ou un engourdissement"},"areas":{"eye":"l’œil","mouth":"la bouche / les dents","neck":"le cou","hip":"la hanche"},"needs":{"blanket":"une couverture","privacy":"de l’intimité / un rideau","female_staff":"une professionnelle femme","charger":"un chargeur de téléphone"},"answers":{"sometimes":"Parfois","better":"Ça s’améliore","worse":"Ça s’aggrave","left_side":"Côté gauche","right_side":"Côté droit"},"emergency":{"stroke_signs":"AVC possible : visage tombant, faiblesse du bras ou difficulté à parler !","seizure_now":"Je fais / je viens de faire une crise d’épilepsie !","suicidal_help":"Je pourrais me faire du mal. Gardez-moi en sécurité et aidez-moi maintenant !"},"questions":{"diabetes_bp":"Avez-vous du diabète ou de l’hypertension ?","last_medicine":"Quand avez-vous pris votre médicament pour la dernière fois ?","pain_spread_q":"La douleur se propage-t-elle au bras ou à la mâchoire ?","alcohol_daily":"Buvez-vous de l’alcool chaque jour ?","vaccines_up_to_date":"Vos vaccins sont-ils à jour ?","emergency_contact_q":"Qui devons-nous contacter en cas d’urgence ?"},"durations":{"months":"il y a des mois"}},"vi":{"whoTitle":"Thẻ này dành cho ai?","painQualityTitle":"Cơn đau cảm thấy thế nào?","conditionsTitle":"Bệnh tôi có (chọn nhanh)","onboarding":"Cách dùng: 1) Chọn ngôn ngữ của bạn. 2) Chạm vào cảm giác của bạn. 3) Đưa thẻ cho nhân viên xem. Không có gì rời khỏi thiết bị này.","dismiss":"Đã hiểu","appointmentTitle":"Hiển thị ngày giờ hẹn","appointmentHint":"Chọn ngày nhân viên đã cho bạn, rồi hiển thị chữ lớn.","showAppointment":"Hiển thị lịch hẹn","staffQuick":"Nhân viên bắt đầu nhanh: chạm một câu hỏi, câu sẽ hiển thị và đọc bằng ngôn ngữ bệnh nhân, rồi để bệnh nhân chạm câu trả lời.","conditionSentence":"Bệnh tôi có: {value}","painQualitySentence":"Kiểu đau: {quality}.","appointmentSentence":"Lịch hẹn của tôi là {when}.","temperatureTitle":"Hiển thị nhiệt độ","showTemperature":"Hiển thị nhiệt độ","shareCard":"Chia sẻ tóm tắt","startOver":"Bắt đầu lại và xóa dữ liệu thiết bị này","startOverDone":"Đã xóa. Thiết bị này không còn giữ ghi chú hay thẻ của bạn.","emergencyStrip":"🚑 Khẩn cấp? Chạm vào đây trước","slowSpeech":"Đọc chậm","tempSentence":"Nhiệt độ là {n}.","whoLabels":{"me":"Tôi","child":"Con tôi","parent":"Cha/mẹ tôi","spouse":"Vợ/chồng tôi","family":"Người thân khác"},"whoPhrases":{"me":"Thẻ này dành cho tôi.","child":"Thẻ này dành cho con tôi.","parent":"Thẻ này dành cho cha/mẹ tôi.","spouse":"Thẻ này dành cho vợ/chồng tôi.","family":"Thẻ này dành cho người thân của tôi."},"painQuality":{"sharp":"đau nhói","dull":"đau âm ỉ","burning":"đau rát","pressure":"như bị ép","comes_goes":"đau từng cơn"},"conditions":{"diabetes":"tiểu đường","hypertension":"cao huyết áp","asthma":"hen suyễn","heart_disease":"bệnh tim","kidney_disease":"bệnh thận","epilepsy":"động kinh"},"scenarioGroups":{"family":"Trẻ em và gia đình","rights":"Nghe, nhìn và đồng ý","urgent":"Thai kỳ và khủng hoảng","practical":"Chi phí và hỗ trợ thực tế","special":"Răng, mắt và việc riêng tư"},"scenarioPhrases":{"child_fever":"Con tôi bị sốt.","child_not_eating":"Con tôi không ăn uống.","child_breathing":"Con tôi thở nhanh hoặc khó thở.","caregiver_talk":"Tôi là người thân / người chăm sóc. Xin nói chuyện với tôi nữa.","dementia_confused":"Ông/bà ấy bị sa sút trí tuệ và có thể lú lẫn.","help_answer":"Ông/bà ấy không giải thích được. Tôi sẽ giúp trả lời.","deaf_write":"Tôi bị điếc. Xin viết ra giấy.","hard_hearing_face":"Tôi nghe kém. Xin nhìn tôi và nói rõ.","low_vision_large":"Tôi nhìn kém. Xin dùng chữ lớn.","explain_risks":"Xin giải thích rủi ro và lợi ích.","consent_interpreter":"Tôi cần thông dịch viên trước khi đồng ý.","no_consent":"Tôi không đồng ý việc này. Xin giải thích lựa chọn khác.","labor_contractions":"Tôi đang chuyển dạ / có cơn co.","waters_broke":"Tôi đã vỡ ối.","pregnant_bleeding":"Tôi đang mang thai và bị chảy máu.","unsafe_self":"Tôi cảm thấy không an toàn và có thể tự làm hại mình. Xin giúp tôi được an toàn.","quiet_safe":"Tôi cần một nơi yên tĩnh, an toàn và cần giúp ngay.","pain_spreads":"Cơn đau lan đến tay hoặc hàm.","cost_how_much":"Việc này tốn bao nhiêu tiền?","cannot_pay":"Hôm nay tôi không trả được. Tôi có lựa chọn nào?","transport_home":"Tôi cần giúp về nhà / phương tiện đi lại.","phone_charger":"Tôi cần sạc điện thoại để liên lạc gia đình.","dietary":"Tôi cần thức ăn phù hợp tôn giáo / chế độ ăn của tôi.","prayer_quiet":"Tôi cần một nơi yên tĩnh để cầu nguyện.","dental_treatment":"Tôi cần điều trị răng.","eye_exam":"Tôi cần khám mắt.","vaccination":"Tôi cần tiêm vắc-xin / hồ sơ tiêm chủng.","sexual_health_private":"Tôi cần giúp riêng tư về sức khỏe tình dục.","assault_private":"Tôi bị xâm hại. Tôi cần giúp đỡ riêng tư và an toàn.","alcohol_withdrawal":"Tôi uống rượu mỗi ngày và lo về hội chứng cai."},"symptoms":{"eye_pain":"đau mắt","vision_change":"thay đổi thị lực","urination_pain":"đau khi đi tiểu","back_pain":"đau lưng","joint_pain":"đau khớp","weakness_numbness":"yếu hoặc tê"},"areas":{"eye":"mắt","mouth":"miệng / răng","neck":"cổ","hip":"hông"},"needs":{"blanket":"chăn","privacy":"sự riêng tư / rèm che","female_staff":"nhân viên nữ","charger":"sạc điện thoại"},"answers":{"sometimes":"Đôi khi","better":"Đang đỡ hơn","worse":"Đang nặng hơn","left_side":"Bên trái","right_side":"Bên phải"},"emergency":{"stroke_signs":"Có thể đột quỵ: méo mặt, yếu tay hoặc khó nói!","seizure_now":"Tôi đang / vừa bị co giật!","suicidal_help":"Tôi có thể tự làm hại mình. Xin giữ tôi an toàn và giúp ngay!"},"questions":{"diabetes_bp":"Bạn có tiểu đường hoặc cao huyết áp không?","last_medicine":"Lần cuối bạn uống thuốc là khi nào?","pain_spread_q":"Cơn đau có lan đến tay hoặc hàm không?","alcohol_daily":"Bạn có uống rượu mỗi ngày không?","vaccines_up_to_date":"Vắc-xin của bạn đã đầy đủ chưa?","emergency_contact_q":"Khi khẩn cấp chúng tôi nên liên lạc với ai?"},"durations":{"months":"vài tháng trước"}}};
+var EXTRA2_STR = {"en":{"whoTitle":"Who is this card for?","painQualityTitle":"What does the pain feel like?","conditionsTitle":"Illnesses I have (tap)","onboarding":"1) Choose your language.  2) Tap how you feel.  3) Show the card to staff.","dismiss":"OK","appointmentTitle":"Show my visit date & time","appointmentHint":"Choose the date staff gave you. Show it big.","showAppointment":"Show date & time","staffQuick":"Staff: tap a question. It shows and speaks in the patient language. Then let them tap an answer.","conditionSentence":"Illnesses I have: {value}","painQualitySentence":"Pain type: {quality}.","appointmentSentence":"My next visit is {when}.","temperatureTitle":"Show fever number","showTemperature":"Show fever number","shareCard":"Send the words","startOver":"Erase everything on this phone","startOverDone":"Erased. Nothing is left on this phone.","emergencyStrip":"🚑 Emergency? Tap here first","slowSpeech":"Speak slowly","tempSentence":"My temperature is {n}.","whoLabels":{"me":"Me","child":"My child","parent":"My parent","spouse":"My spouse / partner","family":"Another family member"},"whoPhrases":{"me":"This card is for me.","child":"This card is for my child.","parent":"This card is for my parent.","spouse":"This card is for my spouse / partner.","family":"This card is for my family member."},"painQuality":{"sharp":"sharp","dull":"dull / aching","burning":"burning","pressure":"like pressure / squeezing","comes_goes":"it comes and goes"},"conditions":{"diabetes":"diabetes","hypertension":"high blood pressure","asthma":"asthma","heart_disease":"heart disease","kidney_disease":"kidney disease","epilepsy":"epilepsy / seizures"},"scenarioGroups":{"family":"Child & family care","rights":"Hearing, seeing & saying yes or no","urgent":"Pregnancy & feeling unsafe","practical":"Costs & practical help","special":"Teeth, eyes & private things"},"scenarioPhrases":{"child_fever":"My child has a fever.","child_not_eating":"My child is not eating or drinking.","child_breathing":"My child is breathing fast or with difficulty.","caregiver_talk":"I am family, and I help care for them. Please talk to me too.","dementia_confused":"He/She has a memory illness (dementia) and may be confused.","help_answer":"He/She cannot explain. I will help answer.","deaf_write":"I am deaf. Please write things down.","hard_hearing_face":"I am hard of hearing. Please face me and speak clearly.","low_vision_large":"I have low vision. Please use large print.","explain_risks":"Please tell me the good and bad sides.","consent_interpreter":"I need a person to translate before I say yes.","no_consent":"I say no to this. Please tell me other choices.","labor_contractions":"I am having a baby. I have contractions.","waters_broke":"My waters broke.","pregnant_bleeding":"I am pregnant and bleeding.","unsafe_self":"I feel unsafe and might hurt myself. Please help me stay safe.","quiet_safe":"I need a quiet, safe place and help now.","pain_spreads":"The pain spreads to my arm or jaw.","cost_how_much":"How much will this cost?","cannot_pay":"I cannot pay today. What are my options?","transport_home":"I need help getting home / transport.","phone_charger":"I need to charge my phone to contact family.","dietary":"I need food for my religion or diet.","prayer_quiet":"I need a quiet place to pray.","dental_treatment":"I need a dentist.","eye_exam":"I need my eyes checked.","vaccination":"I need a vaccine shot, or my vaccine record.","sexual_health_private":"I need private help with sexual health.","assault_private":"Someone hurt me. I need private, safe help.","alcohol_withdrawal":"I drink alcohol every day. I am worried about stopping."},"symptoms":{"eye_pain":"eye pain","vision_change":"my eyesight changed","urination_pain":"pain when I pee","back_pain":"back pain","joint_pain":"joint pain","weakness_numbness":"weak or numb"},"areas":{"eye":"eye","mouth":"mouth / teeth","neck":"neck","hip":"hip"},"needs":{"blanket":"a blanket","privacy":"privacy / a curtain","female_staff":"a woman staff member","charger":"a phone charger"},"answers":{"sometimes":"Sometimes","better":"Getting better","worse":"Getting worse","left_side":"Left side","right_side":"Right side"},"emergency":{"stroke_signs":"I may be having a stroke: face drooping, weak arm, hard to speak!","seizure_now":"I am having a seizure (fits)!","suicidal_help":"I might hurt myself. Please keep me safe and help now!"},"questions":{"diabetes_bp":"Do you have diabetes or high blood pressure?","last_medicine":"When did you last take your medicine?","pain_spread_q":"Does the pain spread to your arm or jaw?","alcohol_daily":"Do you drink alcohol every day?","vaccines_up_to_date":"Have you had your vaccines?","emergency_contact_q":"Who should we contact in an emergency?"},"durations":{"months":"months ago"}},"zh":{"whoTitle":"这张卡是给谁的？","painQualityTitle":"疼痛是什么感觉？","conditionsTitle":"我有的病（点选）","onboarding":"1）选您的语言。2）点您哪里不舒服。3）把卡给医护看。","dismiss":"知道了","appointmentTitle":"出示就诊日期和时间","appointmentHint":"选医护给您的日期。大字出示。","showAppointment":"出示日期和时间","staffQuick":"医护快速开始：点下面的问题，会用患者的语言显示并朗读；然后让患者点选回答。","conditionSentence":"我有的病：{value}","painQualitySentence":"疼痛类型：{quality}。","appointmentSentence":"我下次就诊是{when}。","temperatureTitle":"出示体温","showTemperature":"出示体温","shareCard":"发送文字","startOver":"删掉这台手机上的一切","startOverDone":"已删掉。这台手机上什么都没留。","emergencyStrip":"🚑 紧急情况？先点这里","slowSpeech":"慢速朗读","tempSentence":"我的体温是{n}。","whoLabels":{"me":"我自己","child":"我的孩子","parent":"我的父母","spouse":"我的配偶/伴侣","family":"其他家人"},"whoPhrases":{"me":"这张卡是给我自己的。","child":"这张卡是给我的孩子的。","parent":"这张卡是给我的父母的。","spouse":"这张卡是给我的配偶/伴侣的。","family":"这张卡是给我的家人的。"},"painQuality":{"sharp":"刺痛","dull":"钝痛/酸痛","burning":"烧灼痛","pressure":"压迫感/紧缩感","comes_goes":"一阵一阵的"},"conditions":{"diabetes":"糖尿病","hypertension":"高血压","asthma":"哮喘","heart_disease":"心脏病","kidney_disease":"肾病","epilepsy":"癫痫"},"scenarioGroups":{"family":"儿童与家人照护","rights":"听力、视力和说同意或不同意","urgent":"怀孕和感到不安全","practical":"费用与实际帮助","special":"牙齿、眼睛和私密事"},"scenarioPhrases":{"child_fever":"我的孩子发烧了。","child_not_eating":"我的孩子不吃不喝。","child_breathing":"我的孩子呼吸很快或呼吸困难。","caregiver_talk":"我是家人，平时照顾他/她。请也和我谈。","dementia_confused":"他/她有记忆方面的病（失智），可能会糊涂。","help_answer":"他/她无法说明，我来帮忙回答。","deaf_write":"我听不见，请把要说的写下来。","hard_hearing_face":"我听力不好，请面对我、说清楚。","low_vision_large":"我视力不好，请用大字体。","explain_risks":"请告诉我好处和坏处。","consent_interpreter":"在我同意之前，我需要一位翻译的人。","no_consent":"我不同意这个。请告诉我其他选择。","labor_contractions":"我要生了。我有宫缩。","waters_broke":"我的羊水破了。","pregnant_bleeding":"我怀孕了，而且在出血。","unsafe_self":"我觉得不安全，可能会伤害自己，请帮我保持安全。","quiet_safe":"我需要一个安静安全的地方，现在就需要帮助。","pain_spreads":"疼痛扩散到手臂或下巴。","cost_how_much":"这需要多少钱？","cannot_pay":"我今天付不起，有什么办法？","transport_home":"我需要帮助回家/交通。","phone_charger":"我需要给手机充电联系家人。","dietary":"我需要符合我宗教或饮食习惯的食物。","prayer_quiet":"我需要一个安静的地方祈祷。","dental_treatment":"我需要看牙医。","eye_exam":"我需要检查眼睛。","vaccination":"我需要打疫苗，或要我的疫苗记录。","sexual_health_private":"我需要私下咨询性健康问题。","assault_private":"有人伤害了我。我需要私下、安全的帮助。","alcohol_withdrawal":"我每天喝酒。我担心停酒会出问题。"},"symptoms":{"eye_pain":"眼睛痛","vision_change":"眼睛看不清了","urination_pain":"小便时痛","back_pain":"背痛","joint_pain":"关节痛","weakness_numbness":"没力气或发麻"},"areas":{"eye":"眼睛","mouth":"口腔/牙齿","neck":"颈部","hip":"髋部"},"needs":{"blanket":"毯子","privacy":"隐私/帘子","female_staff":"一位女性医护","charger":"手机充电器"},"answers":{"sometimes":"有时候","better":"在好转","worse":"在加重","left_side":"左侧","right_side":"右侧"},"emergency":{"stroke_signs":"我可能中风了：脸歪、手没力、说话困难！","seizure_now":"我正在抽搐（癫痫发作）！","suicidal_help":"我可能会伤害自己，请保护我安全，现在就帮我！"},"questions":{"diabetes_bp":"您有糖尿病或高血压吗？","last_medicine":"您上次吃药是什么时候？","pain_spread_q":"疼痛会扩散到手臂或下巴吗？","alcohol_daily":"您每天喝酒吗？","vaccines_up_to_date":"您打过疫苗吗？","emergency_contact_q":"紧急情况我们应该联系谁？"},"durations":{"months":"几个月前"}},"es":{"whoTitle":"¿Para quién es esta tarjeta?","painQualityTitle":"¿Cómo se siente el dolor?","conditionsTitle":"Enfermedades que tengo (toca)","onboarding":"1) Elige tu idioma.  2) Toca cómo te sientes.  3) Muestra la tarjeta al personal.","dismiss":"Vale","appointmentTitle":"Mostrar mi fecha y hora de visita","appointmentHint":"Elige la fecha que te dio el personal. Muéstrala grande.","showAppointment":"Mostrar fecha y hora","staffQuick":"Inicio rápido para el personal: toque una pregunta; se muestra y se lee en el idioma del paciente. Luego deje que toque una respuesta.","conditionSentence":"Enfermedades que tengo: {value}","painQualitySentence":"Tipo de dolor: {quality}.","appointmentSentence":"Mi próxima visita es {when}.","temperatureTitle":"Mostrar la fiebre","showTemperature":"Mostrar la fiebre","shareCard":"Enviar el texto","startOver":"Borrar todo en este teléfono","startOverDone":"Borrado. No queda nada en este teléfono.","emergencyStrip":"🚑 ¿Emergencia? Toca aquí primero","slowSpeech":"Leer despacio","tempSentence":"Mi temperatura es {n}.","whoLabels":{"me":"Para mí","child":"Mi hijo/a","parent":"Mi padre/madre","spouse":"Mi pareja","family":"Otro familiar"},"whoPhrases":{"me":"Esta tarjeta es para mí.","child":"Esta tarjeta es para mi hijo/a.","parent":"Esta tarjeta es para mi padre/madre.","spouse":"Esta tarjeta es para mi pareja.","family":"Esta tarjeta es para mi familiar."},"painQuality":{"sharp":"agudo","dull":"sordo","burning":"ardor","pressure":"como presión","comes_goes":"va y viene"},"conditions":{"diabetes":"diabetes","hypertension":"presión arterial alta","asthma":"asma","heart_disease":"enfermedad del corazón","kidney_disease":"enfermedad renal","epilepsy":"epilepsia"},"scenarioGroups":{"family":"Niños y familia","rights":"Oír, ver y decir sí o no","urgent":"Embarazo y sentirse inseguro/a","practical":"Costos y ayuda práctica","special":"Dientes, ojos y cosas privadas"},"scenarioPhrases":{"child_fever":"Mi hijo/a tiene fiebre.","child_not_eating":"Mi hijo/a no come ni bebe.","child_breathing":"Mi hijo/a respira rápido o con dificultad.","caregiver_talk":"Soy familia y le cuido. Por favor, hablen también conmigo.","dementia_confused":"Tiene una enfermedad de la memoria (demencia) y puede estar confundido/a.","help_answer":"No puede explicarlo. Yo ayudaré a responder.","deaf_write":"Soy sordo/a. Escriba las cosas, por favor.","hard_hearing_face":"Oigo mal. Míreme y hable claro, por favor.","low_vision_large":"Tengo baja visión. Use letra grande, por favor.","explain_risks":"Por favor, díganme lo bueno y lo malo.","consent_interpreter":"Necesito una persona que traduzca antes de decir que sí.","no_consent":"Digo no a esto. Por favor, díganme otras opciones.","labor_contractions":"Voy a tener un bebé. Tengo contracciones.","waters_broke":"Se me rompió la bolsa.","pregnant_bleeding":"Estoy embarazada y sangrando.","unsafe_self":"Me siento inseguro/a y podría hacerme daño. Ayúdeme a estar seguro/a.","quiet_safe":"Necesito un lugar tranquilo y seguro y ayuda ahora.","pain_spreads":"El dolor se extiende al brazo o la mandíbula.","cost_how_much":"¿Cuánto costará esto?","cannot_pay":"Hoy no puedo pagar. ¿Qué opciones tengo?","transport_home":"Necesito ayuda para volver a casa / transporte.","phone_charger":"Necesito cargar mi teléfono para contactar a mi familia.","dietary":"Necesito comida según mi religión o dieta.","prayer_quiet":"Necesito un lugar tranquilo para rezar.","dental_treatment":"Necesito un dentista.","eye_exam":"Necesito que me revisen los ojos.","vaccination":"Necesito una vacuna, o mi registro de vacunas.","sexual_health_private":"Necesito ayuda privada de salud sexual.","assault_private":"Alguien me hizo daño. Necesito ayuda privada y segura.","alcohol_withdrawal":"Bebo alcohol cada día. Me preocupa dejarlo."},"symptoms":{"eye_pain":"dolor en el ojo","vision_change":"veo peor que antes","urination_pain":"dolor al orinar","back_pain":"dolor de espalda","joint_pain":"dolor en las articulaciones","weakness_numbness":"débil o dormido"},"areas":{"eye":"ojo","mouth":"boca / dientes","neck":"cuello","hip":"cadera"},"needs":{"blanket":"una manta","privacy":"privacidad / una cortina","female_staff":"una mujer del personal","charger":"un cargador de teléfono"},"answers":{"sometimes":"A veces","better":"Mejorando","worse":"Empeorando","left_side":"Lado izquierdo","right_side":"Lado derecho"},"emergency":{"stroke_signs":"¡Puede ser un ictus: cara caída, brazo débil, cuesta hablar!","seizure_now":"¡Estoy teniendo una convulsión!","suicidal_help":"Podría hacerme daño. Manténgame seguro/a y ayúdeme ahora."},"questions":{"diabetes_bp":"¿Tiene diabetes o presión arterial alta?","last_medicine":"¿Cuándo tomó su medicina por última vez?","pain_spread_q":"¿El dolor se extiende al brazo o la mandíbula?","alcohol_daily":"¿Bebe alcohol cada día?","vaccines_up_to_date":"¿Le han puesto sus vacunas?","emergency_contact_q":"¿A quién debemos contactar en una emergencia?"},"durations":{"months":"hace meses"}},"ar":{"whoTitle":"لمن هذه البطاقة؟","painQualityTitle":"كيف يبدو الألم؟","conditionsTitle":"أمراض عندي (اضغط)","onboarding":"1) اختر لغتك.  2) اضغط كيف تشعر.  3) أرِ البطاقة للطاقم.","dismiss":"حسنًا","appointmentTitle":"إظهار تاريخ ووقت زيارتي","appointmentHint":"اختر التاريخ الذي أعطاك إياه الطاقم. أره كبيرًا.","showAppointment":"إظهار التاريخ والوقت","staffQuick":"بداية سريعة للطاقم: اضغط سؤالًا فيظهر ويُنطق بلغة المريض، ثم دعه يضغط إجابة.","conditionSentence":"أمراض عندي: {value}","painQualitySentence":"نوع الألم: {quality}.","appointmentSentence":"زيارتي القادمة {when}.","temperatureTitle":"إظهار الحرارة","showTemperature":"إظهار الحرارة","shareCard":"إرسال الكلمات","startOver":"حذف كل شيء على هذا الهاتف","startOverDone":"حُذف. لم يبقَ شيء على هذا الهاتف.","emergencyStrip":"🚑 حالة طارئة؟ اضغط هنا أولًا","slowSpeech":"النطق ببطء","tempSentence":"حرارتي {n}.","whoLabels":{"me":"لي","child":"طفلي","parent":"والدي/والدتي","spouse":"زوجي/زوجتي","family":"فرد آخر من العائلة"},"whoPhrases":{"me":"هذه البطاقة لي.","child":"هذه البطاقة لطفلي.","parent":"هذه البطاقة لوالدي/والدتي.","spouse":"هذه البطاقة لزوجي/زوجتي.","family":"هذه البطاقة لفرد من عائلتي."},"painQuality":{"sharp":"حاد","dull":"خفيف مستمر","burning":"حارق","pressure":"مثل الضغط","comes_goes":"يأتي ويذهب"},"conditions":{"diabetes":"السكري","hypertension":"ارتفاع ضغط الدم","asthma":"الربو","heart_disease":"مرض القلب","kidney_disease":"مرض الكلى","epilepsy":"الصرع"},"scenarioGroups":{"family":"الأطفال ورعاية العائلة","rights":"السمع والبصر وقول نعم أو لا","urgent":"الحمل والشعور بعدم الأمان","practical":"التكاليف ومساعدة عملية","special":"الأسنان والعيون وأمور خاصة"},"scenarioPhrases":{"child_fever":"طفلي لديه حمى.","child_not_eating":"طفلي لا يأكل ولا يشرب.","child_breathing":"طفلي يتنفس بسرعة أو بصعوبة.","caregiver_talk":"أنا من العائلة وأعتني به/بها. من فضلكم تحدثوا معي أيضًا.","dementia_confused":"عنده/عندها مرض في الذاكرة (خرف) وقد يكون مرتبكًا.","help_answer":"لا يستطيع الشرح. سأساعد في الإجابة.","deaf_write":"أنا أصم. من فضلك اكتب الأشياء.","hard_hearing_face":"سمعي ضعيف. من فضلك انظر إليّ وتكلم بوضوح.","low_vision_large":"بصري ضعيف. من فضلك استخدم حروفًا كبيرة.","explain_risks":"من فضلك أخبرني بالجوانب الجيدة والسيئة.","consent_interpreter":"أحتاج شخصًا يترجم قبل أن أقول نعم.","no_consent":"أقول لا لهذا. من فضلك أخبرني بخيارات أخرى.","labor_contractions":"أنا ألد. عندي انقباضات.","waters_broke":"انكسر ماء الجنين.","pregnant_bleeding":"أنا حامل وأنزف.","unsafe_self":"أشعر بعدم الأمان وقد أؤذي نفسي. من فضلك ساعدني لأبقى آمنًا.","quiet_safe":"أحتاج إلى مكان هادئ وآمن ومساعدة الآن.","pain_spreads":"الألم يمتد إلى ذراعي أو فكي.","cost_how_much":"كم سيكلف هذا؟","cannot_pay":"لا أستطيع الدفع اليوم. ما خياراتي؟","transport_home":"أحتاج مساعدة للعودة إلى المنزل / وسيلة نقل.","phone_charger":"أحتاج شحن هاتفي للاتصال بعائلتي.","dietary":"أحتاج طعامًا يناسب ديني أو حميتي.","prayer_quiet":"أحتاج مكانًا هادئًا للصلاة.","dental_treatment":"أحتاج طبيب أسنان.","eye_exam":"أحتاج فحص عينيّ.","vaccination":"أحتاج لقاحًا، أو سجل لقاحاتي.","sexual_health_private":"أحتاج مساعدة خاصة في الصحة الجنسية.","assault_private":"شخص آذاني. أحتاج مساعدة خاصة وآمنة.","alcohol_withdrawal":"أشرب الكحول كل يوم. أخشى التوقف."},"symptoms":{"eye_pain":"ألم في العين","vision_change":"نظري تغير","urination_pain":"ألم عند التبول","back_pain":"ألم في الظهر","joint_pain":"ألم في المفاصل","weakness_numbness":"ضعف أو تنميل"},"areas":{"eye":"العين","mouth":"الفم / الأسنان","neck":"الرقبة","hip":"الورك"},"needs":{"blanket":"بطانية","privacy":"خصوصية / ستارة","female_staff":"امرأة من الطاقم","charger":"شاحن هاتف"},"answers":{"sometimes":"أحيانًا","better":"يتحسن","worse":"يزداد سوءًا","left_side":"الجانب الأيسر","right_side":"الجانب الأيمن"},"emergency":{"stroke_signs":"قد تكون جلطة: وجه متدلٍّ وذراع ضعيفة وصعوبة كلام!","seizure_now":"أنا في نوبة صرع!","suicidal_help":"قد أؤذي نفسي. من فضلك حافظ على سلامتي وساعدني الآن!"},"questions":{"diabetes_bp":"هل لديك سكري أو ارتفاع ضغط الدم؟","last_medicine":"متى تناولت دواءك آخر مرة؟","pain_spread_q":"هل يمتد الألم إلى ذراعك أو فكك؟","alcohol_daily":"هل تشرب الكحول كل يوم؟","vaccines_up_to_date":"هل أخذت لقاحاتك؟","emergency_contact_q":"بمن نتصل في حالة الطوارئ؟"},"durations":{"months":"قبل أشهر"}},"fr":{"whoTitle":"Pour qui est cette carte ?","painQualityTitle":"Comment est la douleur ?","conditionsTitle":"Maladies que j'ai (touchez)","onboarding":"1) Choisissez votre langue.  2) Touchez comment vous vous sentez.  3) Montrez la carte au personnel.","dismiss":"D'accord","appointmentTitle":"Montrer ma date et heure de visite","appointmentHint":"Choisissez la date donnée par le personnel. Montrez-la en gros.","showAppointment":"Montrer date et heure","staffQuick":"Démarrage rapide personnel : touchez une question, elle s’affiche et se lit dans la langue du patient, puis laissez-le toucher une réponse.","conditionSentence":"Maladies que j'ai : {value}","painQualitySentence":"Type de douleur : {quality}.","appointmentSentence":"Ma prochaine visite est {when}.","temperatureTitle":"Montrer la fièvre","showTemperature":"Montrer la fièvre","shareCard":"Envoyer le texte","startOver":"Tout effacer sur ce téléphone","startOverDone":"Effacé. Il ne reste rien sur ce téléphone.","emergencyStrip":"🚑 Urgence ? Touchez ici d’abord","slowSpeech":"Lire lentement","tempSentence":"Ma température est {n}.","whoLabels":{"me":"Moi","child":"Mon enfant","parent":"Mon parent","spouse":"Mon conjoint","family":"Un autre proche"},"whoPhrases":{"me":"Cette carte est pour moi.","child":"Cette carte est pour mon enfant.","parent":"Cette carte est pour mon parent.","spouse":"Cette carte est pour mon conjoint.","family":"Cette carte est pour un membre de ma famille."},"painQuality":{"sharp":"vive","dull":"sourde","burning":"brûlante","pressure":"comme une pression","comes_goes":"elle va et vient"},"conditions":{"diabetes":"diabète","hypertension":"hypertension","asthma":"asthme","heart_disease":"maladie du cœur","kidney_disease":"maladie des reins","epilepsy":"épilepsie"},"scenarioGroups":{"family":"Enfant et famille","rights":"Entendre, voir et dire oui ou non","urgent":"Grossesse et sentiment d'insécurité","practical":"Coûts et aide pratique","special":"Dents, yeux et choses privées"},"scenarioPhrases":{"child_fever":"Mon enfant a de la fièvre.","child_not_eating":"Mon enfant ne mange ni ne boit.","child_breathing":"Mon enfant respire vite ou avec difficulté.","caregiver_talk":"Je suis de la famille et je m'en occupe. Parlez-moi aussi, s'il vous plaît.","dementia_confused":"Il/Elle a une maladie de la mémoire (démence) et peut être confus(e).","help_answer":"Il/Elle ne peut pas expliquer. Je vais aider à répondre.","deaf_write":"Je suis sourd(e). Écrivez les choses, s’il vous plaît.","hard_hearing_face":"J’entends mal. Regardez-moi et parlez clairement, s’il vous plaît.","low_vision_large":"Je vois mal. Utilisez de grands caractères, s’il vous plaît.","explain_risks":"Dites-moi les bons et les mauvais côtés, s'il vous plaît.","consent_interpreter":"Il me faut une personne qui traduit avant de dire oui.","no_consent":"Je dis non à ceci. Dites-moi d'autres choix, s'il vous plaît.","labor_contractions":"Je vais avoir un bébé. J'ai des contractions.","waters_broke":"J'ai perdu les eaux.","pregnant_bleeding":"Je suis enceinte et je saigne.","unsafe_self":"Je me sens en danger et je pourrais me faire du mal. Aidez-moi à rester en sécurité.","quiet_safe":"J’ai besoin d’un endroit calme et sûr et d’aide maintenant.","pain_spreads":"La douleur se propage au bras ou à la mâchoire.","cost_how_much":"Combien cela coûtera-t-il ?","cannot_pay":"Je ne peux pas payer aujourd’hui. Quelles sont mes options ?","transport_home":"J’ai besoin d’aide pour rentrer / d’un transport.","phone_charger":"Je dois charger mon téléphone pour contacter ma famille.","dietary":"Il me faut une nourriture pour ma religion ou mon régime.","prayer_quiet":"J’ai besoin d’un endroit calme pour prier.","dental_treatment":"Il me faut un dentiste.","eye_exam":"Il faut examiner mes yeux.","vaccination":"Il me faut un vaccin, ou mon carnet de vaccination.","sexual_health_private":"J'ai besoin d'une aide privée en santé sexuelle.","assault_private":"Quelqu'un m'a fait du mal. J'ai besoin d'une aide privée et sûre.","alcohol_withdrawal":"Je bois de l'alcool chaque jour. J'ai peur d'arrêter."},"symptoms":{"eye_pain":"une douleur à l’œil","vision_change":"je vois moins bien","urination_pain":"douleur quand j'urine","back_pain":"un mal de dos","joint_pain":"des douleurs articulaires","weakness_numbness":"faible ou engourdi"},"areas":{"eye":"l’œil","mouth":"la bouche / les dents","neck":"le cou","hip":"la hanche"},"needs":{"blanket":"une couverture","privacy":"de l’intimité / un rideau","female_staff":"une femme du personnel","charger":"un chargeur de téléphone"},"answers":{"sometimes":"Parfois","better":"Ça s’améliore","worse":"Ça s’aggrave","left_side":"Côté gauche","right_side":"Côté droit"},"emergency":{"stroke_signs":"Peut-être un AVC : visage tombant, bras faible, parole difficile !","seizure_now":"Je fais une crise d'épilepsie !","suicidal_help":"Je pourrais me faire du mal. Gardez-moi en sécurité et aidez-moi maintenant !"},"questions":{"diabetes_bp":"Avez-vous du diabète ou de l’hypertension ?","last_medicine":"Quand avez-vous pris votre médicament pour la dernière fois ?","pain_spread_q":"La douleur se propage-t-elle au bras ou à la mâchoire ?","alcohol_daily":"Buvez-vous de l’alcool chaque jour ?","vaccines_up_to_date":"Avez-vous reçu vos vaccins ?","emergency_contact_q":"Qui devons-nous contacter en cas d’urgence ?"},"durations":{"months":"il y a des mois"}},"vi":{"whoTitle":"Thẻ này dành cho ai?","painQualityTitle":"Cơn đau cảm thấy thế nào?","conditionsTitle":"Bệnh tôi có (chạm)","onboarding":"1) Chọn ngôn ngữ của bạn.  2) Chạm bạn cảm thấy thế nào.  3) Cho nhân viên xem thẻ.","dismiss":"Đã hiểu","appointmentTitle":"Đưa xem ngày giờ khám","appointmentHint":"Chọn ngày nhân viên đã cho bạn. Đưa xem thật lớn.","showAppointment":"Đưa xem ngày giờ","staffQuick":"Nhân viên bắt đầu nhanh: chạm một câu hỏi, câu sẽ hiển thị và đọc bằng ngôn ngữ bệnh nhân, rồi để bệnh nhân chạm câu trả lời.","conditionSentence":"Bệnh tôi có: {value}","painQualitySentence":"Kiểu đau: {quality}.","appointmentSentence":"Lần khám tới của tôi là {when}.","temperatureTitle":"Đưa xem sốt","showTemperature":"Đưa xem sốt","shareCard":"Gửi chữ","startOver":"Xóa mọi thứ trên điện thoại này","startOverDone":"Đã xóa. Không còn gì trên điện thoại này.","emergencyStrip":"🚑 Khẩn cấp? Chạm vào đây trước","slowSpeech":"Đọc chậm","tempSentence":"Nhiệt độ của tôi là {n}.","whoLabels":{"me":"Tôi","child":"Con tôi","parent":"Cha/mẹ tôi","spouse":"Vợ/chồng tôi","family":"Người thân khác"},"whoPhrases":{"me":"Thẻ này dành cho tôi.","child":"Thẻ này dành cho con tôi.","parent":"Thẻ này dành cho cha/mẹ tôi.","spouse":"Thẻ này dành cho vợ/chồng tôi.","family":"Thẻ này dành cho người thân của tôi."},"painQuality":{"sharp":"đau nhói","dull":"đau âm ỉ","burning":"đau rát","pressure":"như bị ép","comes_goes":"đau từng cơn"},"conditions":{"diabetes":"tiểu đường","hypertension":"cao huyết áp","asthma":"hen suyễn","heart_disease":"bệnh tim","kidney_disease":"bệnh thận","epilepsy":"động kinh"},"scenarioGroups":{"family":"Trẻ em và gia đình","rights":"Nghe, nhìn và nói đồng ý hay không","urgent":"Mang thai và cảm thấy không an toàn","practical":"Chi phí và hỗ trợ thực tế","special":"Răng, mắt và việc riêng"},"scenarioPhrases":{"child_fever":"Con tôi bị sốt.","child_not_eating":"Con tôi không ăn uống.","child_breathing":"Con tôi thở nhanh hoặc khó thở.","caregiver_talk":"Tôi là người nhà và chăm sóc ông/bà ấy. Xin nói chuyện với tôi nữa.","dementia_confused":"Ông/Bà ấy có bệnh về trí nhớ (sa sút trí tuệ) và có thể bị lẫn.","help_answer":"Ông/bà ấy không giải thích được. Tôi sẽ giúp trả lời.","deaf_write":"Tôi bị điếc. Xin viết ra giấy.","hard_hearing_face":"Tôi nghe kém. Xin nhìn tôi và nói rõ.","low_vision_large":"Tôi nhìn kém. Xin dùng chữ lớn.","explain_risks":"Xin nói mặt tốt và mặt xấu.","consent_interpreter":"Tôi cần người dịch trước khi nói đồng ý.","no_consent":"Tôi nói không với việc này. Xin nói lựa chọn khác.","labor_contractions":"Tôi sắp sinh. Tôi có cơn co.","waters_broke":"Tôi đã vỡ ối.","pregnant_bleeding":"Tôi đang mang thai và bị chảy máu.","unsafe_self":"Tôi cảm thấy không an toàn và có thể tự làm hại mình. Xin giúp tôi được an toàn.","quiet_safe":"Tôi cần một nơi yên tĩnh, an toàn và cần giúp ngay.","pain_spreads":"Cơn đau lan đến tay hoặc hàm.","cost_how_much":"Việc này tốn bao nhiêu tiền?","cannot_pay":"Hôm nay tôi không trả được. Tôi có lựa chọn nào?","transport_home":"Tôi cần giúp về nhà / phương tiện đi lại.","phone_charger":"Tôi cần sạc điện thoại để liên lạc gia đình.","dietary":"Tôi cần thức ăn hợp tôn giáo hoặc chế độ ăn của tôi.","prayer_quiet":"Tôi cần một nơi yên tĩnh để cầu nguyện.","dental_treatment":"Tôi cần nha sĩ.","eye_exam":"Tôi cần kiểm tra mắt.","vaccination":"Tôi cần tiêm vắc-xin, hoặc sổ tiêm của tôi.","sexual_health_private":"Tôi cần tư vấn riêng về sức khỏe tình dục.","assault_private":"Có người làm hại tôi. Tôi cần giúp đỡ riêng và an toàn.","alcohol_withdrawal":"Tôi uống rượu mỗi ngày. Tôi lo khi dừng lại."},"symptoms":{"eye_pain":"đau mắt","vision_change":"mắt nhìn kém hơn","urination_pain":"đau khi đi tiểu","back_pain":"đau lưng","joint_pain":"đau khớp","weakness_numbness":"yếu hoặc tê"},"areas":{"eye":"mắt","mouth":"miệng / răng","neck":"cổ","hip":"hông"},"needs":{"blanket":"chăn","privacy":"sự riêng tư / rèm che","female_staff":"nhân viên nữ","charger":"sạc điện thoại"},"answers":{"sometimes":"Đôi khi","better":"Đang đỡ hơn","worse":"Đang nặng hơn","left_side":"Bên trái","right_side":"Bên phải"},"emergency":{"stroke_signs":"Có thể tôi bị đột quỵ: mặt xệ, tay yếu, khó nói!","seizure_now":"Tôi đang co giật (động kinh)!","suicidal_help":"Tôi có thể tự làm hại mình. Xin giữ tôi an toàn và giúp ngay!"},"questions":{"diabetes_bp":"Bạn có tiểu đường hoặc cao huyết áp không?","last_medicine":"Lần cuối bạn uống thuốc là khi nào?","pain_spread_q":"Cơn đau có lan đến tay hoặc hàm không?","alcohol_daily":"Bạn có uống rượu mỗi ngày không?","vaccines_up_to_date":"Bạn đã tiêm vắc-xin chưa?","emergency_contact_q":"Khi khẩn cấp chúng tôi nên liên lạc với ai?"},"durations":{"months":"vài tháng trước"}}};
 
-var EXTRA3_STR = {"en":{"moreWays":"More ways to be understood","moreWaysHint":"Smart alternatives that keep the safety rules: no machine translation, no diagnosis, nothing uploaded.","typeShowTitle":"Type & show (your own words)","typeShowHint":"Type in your language. It is shown huge, exactly as typed, for staff to read or translate themselves. BridgeWords does not translate it.","typeShowPlaceholder":"Type here in your language…","showTyped":"Show my words","typedDetail":"I typed this in my own language. Please read it or translate it. It has not been machine-translated.","builderTitle":"Phrase builder","builderHint":"Combine reviewed fragments — symptom, body area, duration, pain level and pain quality — and the card builds the sentences for you.","redFlagTitle":"Worried it may be serious?","redFlagHint":"This does not diagnose. It asks staff, in fixed reviewed words, to assess you urgently.","redFlagButton":"Ask for urgent assessment","redFlagPhrase":"Please assess me urgently. I am worried these symptoms may be serious.","interpreterTitle":"Interpreter help","interpreterHint":"Save an interpreter or family phone number on this device only, or show a request card naming your language.","interpreterPhone":"Interpreter / family phone number","callInterpreter":"Call this number","showInterpreterCard":"Show interpreter request","interpreterPhrase":"Please call an interpreter for {language}. I need help communicating.","addressTitle":"Show my address / hotel","addressHint":"Type where you are staying. Shown huge for a taxi or ambulance crew. Stored only on this device.","addressPlaceholder":"Hotel / address…","showAddress":"Show address","addressDetail":"This is where I am staying. Please help me get there / send help here.","profileTitle":"My profile file","profileHint":"Export allergies, medicines, conditions and contact details to a JSON file you control, or import one on a new phone. No account, no upload.","exportProfile":"Export profile JSON","importProfile":"Import profile JSON","profileImported":"Profile imported on this device.","profileInvalid":"That file is not a valid BridgeWords profile.","shareLink":"Copy handoff link","shareLinkCopied":"Handoff link copied. It contains the card text — share it only with people you trust.","shareLinkWarning":"The link contains your card text in the part after #. Anyone with the link can read it.","deafMode":"Text-first (deaf) mode","deafModeHint":"Speech buttons become show-text buttons, with a visual flash instead of sound.","showTextInstead":"Show text instead","letterBoard":"Letter board — spell a name or medicine","spellShow":"Show spelling","clearSpelling":"Clear spelling","spellDetail":"I spelled this letter by letter.","pictogramTitle":"Picture board","pictogramHint":"Tap a picture for a core need. Pictures are drawn in the app; no images are downloaded.","langPackTitle":"Community language pack","langPackHint":"Import a reviewed JSON language pack from a clinic or community group. It must contain every phrase; it is labeled unreviewed until a human checks it.","importLangPack":"Import language pack JSON","downloadLangTemplate":"Download language-pack template","langPackLoaded":"Language pack loaded and labeled unreviewed.","langPackInvalid":"That language pack is incomplete or invalid — nothing was loaded.","unreviewed":"unreviewed","emergencyCallTitle":"Emergency number (with confirmation)","emergencyCallHint":"Choose the country you are in now. BridgeWords shows the number and asks you to confirm before any call. It never dials by itself.","country":"Country I am in now","confirmEmergency":"Show the number to confirm","callNow":"Call","verifyLocally":"Verify locally — numbers can change and some are medical-only.","langNames":{"en":"English","zh":"Chinese (Simplified)","es":"Spanish","ar":"Arabic","fr":"French","vi":"Vietnamese"},"scenarioPhrases":{"write_cost":"Please write down the cost."}},"zh":{"moreWays":"更多被听懂的方法","moreWaysHint":"不违背安全原则的聪明替代：不做机器翻译、不做诊断、不上传任何数据。","typeShowTitle":"打字出示（用你自己的话）","typeShowHint":"用你的语言打字，原样大字出示，让医护自己读或翻译。BridgeWords 不会翻译它。","typeShowPlaceholder":"在这里用你的语言打字…","showTyped":"出示我打的字","typedDetail":"这是我用自己的语言打的，请阅读或翻译。它没有经过机器翻译。","builderTitle":"短语拼搭","builderHint":"组合已审核的片段——症状、部位、时长、疼痛程度和疼痛感觉——卡片自动拼成句子。","redFlagTitle":"担心情况严重？","redFlagHint":"这不是诊断，只是用固定审核句请医护紧急评估。","redFlagButton":"请求紧急评估","redFlagPhrase":"请紧急评估我的情况。我担心这些症状可能很严重。","interpreterTitle":"翻译帮助","interpreterHint":"把翻译人员或家人电话只保存在本设备，或出示写明你语言的请求卡。","interpreterPhone":"翻译人员 / 家人电话","callInterpreter":"拨打这个号码","showInterpreterCard":"出示翻译请求","interpreterPhrase":"请为{language}叫一位翻译人员。我需要沟通帮助。","addressTitle":"出示我的地址 / 酒店","addressHint":"输入你住的地方，大字出示给出租车或救护车人员。只保存在本设备。","addressPlaceholder":"酒店 / 地址…","showAddress":"出示地址","addressDetail":"这是我住的地方。请帮我到那里，或派人到这里来。","profileTitle":"我的档案文件","profileHint":"把过敏、用药、疾病和联系方式导出为你自己保管的 JSON 文件，或在新手机上导入。无账号、不上传。","exportProfile":"导出档案 JSON","importProfile":"导入档案 JSON","profileImported":"档案已导入本设备。","profileInvalid":"这个文件不是有效的 BridgeWords 档案。","shareLink":"复制交接链接","shareLinkCopied":"交接链接已复制。链接里包含卡片文字，只分享给你信任的人。","shareLinkWarning":"链接 # 后面的部分包含你的卡片文字，拿到链接的人都能读。","deafMode":"文本优先（听障）模式","deafModeHint":"朗读按钮变成出示文本按钮，用视觉闪烁代替声音。","showTextInstead":"改为出示文本","letterBoard":"字母板——拼出名字或药名","spellShow":"出示拼写","clearSpelling":"清除拼写","spellDetail":"这是我逐个字母拼出来的。","pictogramTitle":"图片板","pictogramHint":"点图片表达基本需求。图片由应用内绘制，不下载任何图片。","langPackTitle":"社区语言包","langPackHint":"导入诊所或社区团体审核过的 JSON 语言包。必须包含全部短语；在人工核查前会标为未审核。","importLangPack":"导入语言包 JSON","downloadLangTemplate":"下载语言包模板","langPackLoaded":"语言包已加载，并标为未审核。","langPackInvalid":"这个语言包不完整或无效——没有加载任何内容。","unreviewed":"未审核","emergencyCallTitle":"急救号码（需确认）","emergencyCallHint":"选择你现在所在的国家。BridgeWords 会显示号码并请你确认，绝不自动拨打。","country":"我现在所在的国家","confirmEmergency":"显示号码让我确认","callNow":"拨打","verifyLocally":"请在当地核实——号码可能变更，有些仅限医疗急救。","langNames":{"en":"英语","zh":"简体中文","es":"西班牙语","ar":"阿拉伯语","fr":"法语","vi":"越南语"},"scenarioPhrases":{"write_cost":"请把费用写下来。"}},"es":{"moreWays":"Más formas de hacerte entender","moreWaysHint":"Alternativas inteligentes que mantienen las reglas de seguridad: sin traducción automática, sin diagnóstico, sin subir nada.","typeShowTitle":"Escribe y muestra (tus palabras)","typeShowHint":"Escribe en tu idioma. Se muestra en grande, tal cual, para que el personal lo lea o lo traduzca. BridgeWords no lo traduce.","typeShowPlaceholder":"Escribe aquí en tu idioma…","showTyped":"Mostrar mis palabras","typedDetail":"Escribí esto en mi idioma. Léalo o tradúzcalo, por favor. No es traducción automática.","builderTitle":"Constructor de frases","builderHint":"Combina fragmentos revisados — síntoma, zona, duración, dolor y tipo de dolor — y la tarjeta forma las frases.","redFlagTitle":"¿Te preocupa que sea grave?","redFlagHint":"Esto no diagnostica. Pide al personal, con palabras fijas revisadas, una evaluación urgente.","redFlagButton":"Pedir evaluación urgente","redFlagPhrase":"Evalúeme con urgencia, por favor. Me preocupa que estos síntomas puedan ser graves.","interpreterTitle":"Ayuda de intérprete","interpreterHint":"Guarda un teléfono de intérprete o familia solo en este dispositivo, o muestra una tarjeta que nombra tu idioma.","interpreterPhone":"Teléfono del intérprete / familia","callInterpreter":"Llamar a este número","showInterpreterCard":"Mostrar solicitud de intérprete","interpreterPhrase":"Llame a un intérprete de {language}, por favor. Necesito ayuda para comunicarme.","addressTitle":"Mostrar mi dirección / hotel","addressHint":"Escribe dónde te alojas. Se muestra en grande para un taxi o ambulancia. Solo en este dispositivo.","addressPlaceholder":"Hotel / dirección…","showAddress":"Mostrar dirección","addressDetail":"Aquí es donde me alojo. Ayúdeme a llegar / envíe ayuda aquí, por favor.","profileTitle":"Mi archivo de perfil","profileHint":"Exporta alergias, medicamentos, enfermedades y contacto a un JSON que controlas, o impórtalo en un teléfono nuevo. Sin cuenta ni subida.","exportProfile":"Exportar perfil JSON","importProfile":"Importar perfil JSON","profileImported":"Perfil importado en este dispositivo.","profileInvalid":"Ese archivo no es un perfil válido de BridgeWords.","shareLink":"Copiar enlace de entrega","shareLinkCopied":"Enlace copiado. Contiene el texto de la tarjeta: compártelo solo con personas de confianza.","shareLinkWarning":"El enlace contiene el texto de tu tarjeta tras el #. Cualquiera con el enlace puede leerlo.","deafMode":"Modo texto primero (sordera)","deafModeHint":"Los botones de voz se vuelven de texto, con un destello visual en vez de sonido.","showTextInstead":"Mostrar texto","letterBoard":"Tablero de letras — deletrea un nombre o medicina","spellShow":"Mostrar deletreo","clearSpelling":"Borrar deletreo","spellDetail":"Deletreé esto letra por letra.","pictogramTitle":"Tablero de imágenes","pictogramHint":"Toca una imagen para una necesidad básica. Las imágenes se dibujan en la app; no se descarga nada.","langPackTitle":"Paquete de idioma comunitario","langPackHint":"Importa un paquete JSON revisado de una clínica o grupo comunitario. Debe contener todas las frases; se marca sin revisar hasta que una persona lo compruebe.","importLangPack":"Importar paquete JSON","downloadLangTemplate":"Descargar plantilla de idioma","langPackLoaded":"Paquete cargado y marcado sin revisar.","langPackInvalid":"Ese paquete está incompleto o no es válido: no se cargó nada.","unreviewed":"sin revisar","emergencyCallTitle":"Número de emergencia (con confirmación)","emergencyCallHint":"Elige el país donde estás ahora. BridgeWords muestra el número y pide confirmación antes de llamar. Nunca marca solo.","country":"País donde estoy ahora","confirmEmergency":"Mostrar el número para confirmar","callNow":"Llamar","verifyLocally":"Verifica localmente: los números pueden cambiar y algunos son solo médicos.","langNames":{"en":"inglés","zh":"chino simplificado","es":"español","ar":"árabe","fr":"francés","vi":"vietnamita"},"scenarioPhrases":{"write_cost":"Escriba el costo, por favor."}},"ar":{"moreWays":"طرق أخرى لتُفهم","moreWaysHint":"بدائل ذكية تحافظ على قواعد السلامة: لا ترجمة آلية، لا تشخيص، لا رفع بيانات.","typeShowTitle":"اكتب وأرِ (كلماتك أنت)","typeShowHint":"اكتب بلغتك. يُعرض بحروف كبيرة كما كتبته تمامًا ليقرأه الطاقم أو يترجمه. BridgeWords لا يترجمه.","typeShowPlaceholder":"اكتب هنا بلغتك…","showTyped":"إظهار كلماتي","typedDetail":"كتبت هذا بلغتي. من فضلك اقرأه أو ترجمه. لم تتم ترجمته آليًا.","builderTitle":"منشئ العبارات","builderHint":"اجمع مقاطع مراجعة — العرض والمنطقة والمدة ومستوى الألم ونوعه — وستبني البطاقة الجمل.","redFlagTitle":"قلق أن الأمر خطير؟","redFlagHint":"هذا لا يشخّص. يطلب من الطاقم بكلمات ثابتة مراجعة تقييمًا عاجلًا.","redFlagButton":"طلب تقييم عاجل","redFlagPhrase":"من فضلك قيّم حالتي بشكل عاجل. أنا قلق أن هذه الأعراض قد تكون خطيرة.","interpreterTitle":"مساعدة مترجم","interpreterHint":"احفظ رقم مترجم أو عائلة على هذا الجهاز فقط، أو أرِ بطاقة طلب تذكر لغتك.","interpreterPhone":"هاتف المترجم / العائلة","callInterpreter":"الاتصال بهذا الرقم","showInterpreterCard":"إظهار طلب مترجم","interpreterPhrase":"من فضلك اتصل بمترجم للغة {language}. أحتاج مساعدة في التواصل.","addressTitle":"إظهار عنواني / الفندق","addressHint":"اكتب مكان إقامتك. يُعرض بحروف كبيرة لسيارة أجرة أو إسعاف. يُحفظ على هذا الجهاز فقط.","addressPlaceholder":"الفندق / العنوان…","showAddress":"إظهار العنوان","addressDetail":"هذا مكان إقامتي. من فضلك ساعدني للوصول إليه / أرسل مساعدة إلى هنا.","profileTitle":"ملف بياناتي","profileHint":"صدّر الحساسية والأدوية والأمراض وبيانات الاتصال إلى ملف JSON تتحكم فيه، أو استورده على هاتف جديد. بدون حساب أو رفع.","exportProfile":"تصدير الملف JSON","importProfile":"استيراد الملف JSON","profileImported":"تم استيراد الملف على هذا الجهاز.","profileInvalid":"هذا الملف ليس ملف BridgeWords صالحًا.","shareLink":"نسخ رابط التسليم","shareLinkCopied":"تم نسخ الرابط. يحتوي نص البطاقة — شاركه فقط مع من تثق بهم.","shareLinkWarning":"يحتوي الرابط بعد # على نص بطاقتك. أي شخص لديه الرابط يمكنه قراءته.","deafMode":"وضع النص أولًا (للصم)","deafModeHint":"تتحول أزرار الصوت إلى أزرار إظهار نص، مع وميض بصري بدل الصوت.","showTextInstead":"إظهار النص بدلًا من ذلك","letterBoard":"لوحة الحروف — تهجئة اسم أو دواء","spellShow":"إظهار التهجئة","clearSpelling":"مسح التهجئة","spellDetail":"تهجيت هذا حرفًا بحرف.","pictogramTitle":"لوحة الصور","pictogramHint":"اضغط صورة لحاجة أساسية. تُرسم الصور داخل التطبيق؛ لا تُنزّل أي صور.","langPackTitle":"حزمة لغة مجتمعية","langPackHint":"استورد حزمة JSON مراجعة من عيادة أو مجموعة مجتمعية. يجب أن تحتوي كل العبارات؛ وتُوسم غير مراجعة حتى يفحصها إنسان.","importLangPack":"استيراد حزمة اللغة JSON","downloadLangTemplate":"تنزيل قالب حزمة اللغة","langPackLoaded":"تم تحميل حزمة اللغة ووسمها غير مراجعة.","langPackInvalid":"حزمة اللغة ناقصة أو غير صالحة — لم يُحمّل شيء.","unreviewed":"غير مراجعة","emergencyCallTitle":"رقم الطوارئ (مع تأكيد)","emergencyCallHint":"اختر البلد الذي أنت فيه الآن. يعرض BridgeWords الرقم ويطلب تأكيدك قبل أي اتصال. لا يتصل وحده أبدًا.","country":"البلد الذي أنا فيه الآن","confirmEmergency":"إظهار الرقم للتأكيد","callNow":"اتصال","verifyLocally":"تحقق محليًا — قد تتغير الأرقام وبعضها طبي فقط.","langNames":{"en":"الإنجليزية","zh":"الصينية المبسطة","es":"الإسبانية","ar":"العربية","fr":"الفرنسية","vi":"الفيتنامية"},"scenarioPhrases":{"write_cost":"من فضلك اكتب التكلفة."}},"fr":{"moreWays":"D’autres façons d’être compris","moreWaysHint":"Des alternatives intelligentes qui gardent les règles de sécurité : pas de traduction automatique, pas de diagnostic, aucun envoi.","typeShowTitle":"Écrivez et montrez (vos mots)","typeShowHint":"Écrivez dans votre langue. Affiché en très grand, exactement comme tapé, pour que le personnel le lise ou le traduise. BridgeWords ne le traduit pas.","typeShowPlaceholder":"Écrivez ici dans votre langue…","showTyped":"Montrer mes mots","typedDetail":"J’ai écrit ceci dans ma langue. Lisez-le ou traduisez-le, s’il vous plaît. Ce n’est pas une traduction automatique.","builderTitle":"Constructeur de phrases","builderHint":"Combinez des fragments relus — symptôme, zone, durée, douleur et type de douleur — la carte forme les phrases.","redFlagTitle":"Vous craignez que ce soit grave ?","redFlagHint":"Ceci ne diagnostique pas. Cela demande au personnel, en mots fixes relus, une évaluation urgente.","redFlagButton":"Demander une évaluation urgente","redFlagPhrase":"Évaluez-moi en urgence, s’il vous plaît. Je crains que ces symptômes soient graves.","interpreterTitle":"Aide d’un interprète","interpreterHint":"Enregistrez un numéro d’interprète ou de famille sur cet appareil seulement, ou montrez une carte nommant votre langue.","interpreterPhone":"Téléphone de l’interprète / famille","callInterpreter":"Appeler ce numéro","showInterpreterCard":"Montrer la demande d’interprète","interpreterPhrase":"Appelez un interprète en {language}, s’il vous plaît. J’ai besoin d’aide pour communiquer.","addressTitle":"Montrer mon adresse / hôtel","addressHint":"Écrivez où vous logez. Affiché en grand pour un taxi ou une ambulance. Sur cet appareil seulement.","addressPlaceholder":"Hôtel / adresse…","showAddress":"Montrer l’adresse","addressDetail":"Voici où je loge. Aidez-moi à y aller / envoyez de l’aide ici, s’il vous plaît.","profileTitle":"Mon fichier de profil","profileHint":"Exportez allergies, médicaments, maladies et contact dans un JSON que vous contrôlez, ou importez-le sur un nouveau téléphone. Sans compte ni envoi.","exportProfile":"Exporter le profil JSON","importProfile":"Importer le profil JSON","profileImported":"Profil importé sur cet appareil.","profileInvalid":"Ce fichier n’est pas un profil BridgeWords valide.","shareLink":"Copier le lien de remise","shareLinkCopied":"Lien copié. Il contient le texte de la carte : partagez-le seulement avec des personnes de confiance.","shareLinkWarning":"Le lien contient le texte de votre carte après le #. Toute personne ayant le lien peut le lire.","deafMode":"Mode texte d’abord (surdité)","deafModeHint":"Les boutons vocaux deviennent des boutons texte, avec un flash visuel au lieu du son.","showTextInstead":"Montrer le texte","letterBoard":"Tableau de lettres — épeler un nom ou un médicament","spellShow":"Montrer l’épellation","clearSpelling":"Effacer l’épellation","spellDetail":"J’ai épelé ceci lettre par lettre.","pictogramTitle":"Tableau d’images","pictogramHint":"Touchez une image pour un besoin essentiel. Images dessinées dans l’app ; aucun téléchargement.","langPackTitle":"Pack de langue communautaire","langPackHint":"Importez un pack JSON relu d’une clinique ou d’un groupe communautaire. Il doit contenir toutes les phrases ; marqué non relu jusqu’à vérification humaine.","importLangPack":"Importer le pack JSON","downloadLangTemplate":"Télécharger le modèle de pack","langPackLoaded":"Pack chargé et marqué non relu.","langPackInvalid":"Ce pack est incomplet ou invalide — rien n’a été chargé.","unreviewed":"non relu","emergencyCallTitle":"Numéro d’urgence (avec confirmation)","emergencyCallHint":"Choisissez le pays où vous êtes. BridgeWords montre le numéro et demande confirmation avant tout appel. Il n’appelle jamais seul.","country":"Pays où je suis maintenant","confirmEmergency":"Montrer le numéro à confirmer","callNow":"Appeler","verifyLocally":"Vérifiez localement — les numéros peuvent changer et certains sont médicaux seulement.","langNames":{"en":"anglais","zh":"chinois simplifié","es":"espagnol","ar":"arabe","fr":"français","vi":"vietnamien"},"scenarioPhrases":{"write_cost":"Écrivez le coût, s’il vous plaît."}},"vi":{"moreWays":"Thêm cách để được hiểu","moreWaysHint":"Giải pháp thông minh vẫn giữ quy tắc an toàn: không dịch máy, không chẩn đoán, không tải lên.","typeShowTitle":"Gõ và đưa xem (lời của bạn)","typeShowHint":"Gõ bằng ngôn ngữ của bạn. Hiển thị chữ thật lớn, nguyên văn, để nhân viên đọc hoặc tự dịch. BridgeWords không dịch nó.","typeShowPlaceholder":"Gõ tại đây bằng ngôn ngữ của bạn…","showTyped":"Đưa lời của tôi xem","typedDetail":"Tôi tự gõ bằng ngôn ngữ của mình. Xin đọc hoặc dịch giúp. Đây không phải dịch máy.","builderTitle":"Ghép câu","builderHint":"Kết hợp các mảnh đã kiểm duyệt — triệu chứng, vị trí, thời gian, mức đau và kiểu đau — thẻ sẽ tự ghép thành câu.","redFlagTitle":"Lo lắng tình trạng nghiêm trọng?","redFlagHint":"Điều này không chẩn đoán. Nó yêu cầu nhân viên, bằng câu cố định đã kiểm duyệt, đánh giá khẩn cấp.","redFlagButton":"Yêu cầu đánh giá khẩn cấp","redFlagPhrase":"Xin đánh giá khẩn cấp cho tôi. Tôi lo các triệu chứng này có thể nghiêm trọng.","interpreterTitle":"Trợ giúp thông dịch","interpreterHint":"Lưu số điện thoại thông dịch viên hoặc gia đình chỉ trên thiết bị này, hoặc đưa thẻ yêu cầu ghi rõ ngôn ngữ của bạn.","interpreterPhone":"Điện thoại thông dịch viên / gia đình","callInterpreter":"Gọi số này","showInterpreterCard":"Đưa yêu cầu thông dịch xem","interpreterPhrase":"Xin gọi thông dịch viên tiếng {language}. Tôi cần giúp giao tiếp.","addressTitle":"Đưa địa chỉ / khách sạn xem","addressHint":"Gõ nơi bạn ở. Hiển thị chữ lớn cho taxi hoặc xe cấp cứu. Chỉ lưu trên thiết bị này.","addressPlaceholder":"Khách sạn / địa chỉ…","showAddress":"Đưa địa chỉ xem","addressDetail":"Đây là nơi tôi ở. Xin giúp tôi đến đó / gửi trợ giúp đến đây.","profileTitle":"Tệp hồ sơ của tôi","profileHint":"Xuất dị ứng, thuốc, bệnh và liên lạc thành JSON do bạn kiểm soát, hoặc nhập trên điện thoại mới. Không tài khoản, không tải lên.","exportProfile":"Xuất hồ sơ JSON","importProfile":"Nhập hồ sơ JSON","profileImported":"Đã nhập hồ sơ vào thiết bị này.","profileInvalid":"Tệp đó không phải hồ sơ BridgeWords hợp lệ.","shareLink":"Sao chép liên kết bàn giao","shareLinkCopied":"Đã sao chép liên kết. Liên kết chứa nội dung thẻ — chỉ chia sẻ với người bạn tin tưởng.","shareLinkWarning":"Liên kết chứa nội dung thẻ sau dấu #. Ai có liên kết cũng đọc được.","deafMode":"Chế độ chữ trước (khiếm thính)","deafModeHint":"Nút đọc thành nút hiển thị chữ, nhấp nháy hình ảnh thay cho âm thanh.","showTextInstead":"Hiển thị chữ thay thế","letterBoard":"Bảng chữ cái — đánh vần tên hoặc thuốc","spellShow":"Đưa phần đánh vần xem","clearSpelling":"Xóa đánh vần","spellDetail":"Tôi đánh vần từng chữ cái.","pictogramTitle":"Bảng hình ảnh","pictogramHint":"Chạm hình cho nhu cầu cơ bản. Hình vẽ trong ứng dụng; không tải hình nào.","langPackTitle":"Gói ngôn ngữ cộng đồng","langPackHint":"Nhập gói JSON đã kiểm duyệt từ phòng khám hoặc nhóm cộng đồng. Phải đủ mọi câu; được ghi chưa kiểm duyệt đến khi có người kiểm tra.","importLangPack":"Nhập gói ngôn ngữ JSON","downloadLangTemplate":"Tải mẫu gói ngôn ngữ","langPackLoaded":"Đã tải gói ngôn ngữ và ghi chưa kiểm duyệt.","langPackInvalid":"Gói ngôn ngữ thiếu hoặc không hợp lệ — chưa tải gì cả.","unreviewed":"chưa kiểm duyệt","emergencyCallTitle":"Số cấp cứu (có xác nhận)","emergencyCallHint":"Chọn quốc gia bạn đang ở. BridgeWords hiển thị số và yêu cầu xác nhận trước khi gọi. Ứng dụng không bao giờ tự gọi.","country":"Quốc gia tôi đang ở","confirmEmergency":"Hiển thị số để xác nhận","callNow":"Gọi","verifyLocally":"Hãy kiểm tra tại địa phương — số có thể thay đổi và một số chỉ dành cho y tế.","langNames":{"en":"tiếng Anh","zh":"tiếng Trung giản thể","es":"tiếng Tây Ban Nha","ar":"tiếng Ả Rập","fr":"tiếng Pháp","vi":"tiếng Việt"},"scenarioPhrases":{"write_cost":"Xin viết chi phí ra giấy."}}};
+var EXTRA3_STR = {"en":{"moreWays":"More tools","moreWaysHint":"Extra tools. You may not need them.","typeShowTitle":"Type and show","typeShowHint":"Type in your language. Staff will read it as you wrote it. This app does not translate.","typeShowPlaceholder":"Type here in your language…","showTyped":"Show my words","typedDetail":"I wrote this in my language. Please read it, or translate it.","builderTitle":"Your sentence","builderHint":"This is made from your taps above.","redFlagTitle":"Very worried?","redFlagHint":"This does not say what is wrong. It asks staff to check you soon.","redFlagButton":"Please check me soon","redFlagPhrase":"Please check me soon. I am worried this may be serious.","interpreterTitle":"A person to translate","interpreterHint":"Save their phone number here, or show a card that asks for one.","interpreterPhone":"Translator / family phone number","callInterpreter":"Call this number","showInterpreterCard":"Show card: I need a translator","interpreterPhrase":"Please call an interpreter for {language}. I need help to talk with you.","addressTitle":"Show my address / hotel","addressHint":"Type where you are staying. Show it big to a taxi driver or ambulance crew.","addressPlaceholder":"Hotel / address…","showAddress":"Show address","addressDetail":"This is where I am staying. Please help me get there / send help here.","profileTitle":"Save my details to a file","profileHint":"Export allergies, medicines, conditions and contact details to a JSON file you control, or import one on a new phone. No account, no upload.","exportProfile":"Export profile JSON","importProfile":"Import profile JSON","profileImported":"Your details are now on this phone.","profileInvalid":"That file will not work here.","shareLink":"Copy link for family","shareLinkCopied":"Link copied. It has your card words in it. Send it only to people you trust.","shareLinkWarning":"Anyone with this link can read your card words.","deafMode":"Words only (deaf)","deafModeHint":"Buttons show words. No sound.","showTextInstead":"Show text instead","letterBoard":"Spell with letters","spellShow":"Show spelling","clearSpelling":"Clear spelling","spellDetail":"I spelled this letter by letter.","pictogramTitle":"Tap a picture","pictogramHint":"Tap a picture for what you need.","langPackTitle":"Add another language (file)","langPackHint":"Import a reviewed JSON language pack from a clinic or community group. It must contain every phrase; it is labeled unreviewed until a human checks it.","importLangPack":"Import language pack JSON","downloadLangTemplate":"Get blank file","langPackLoaded":"New language added. A person has not checked it yet.","langPackInvalid":"That file is not complete. Nothing was added.","unreviewed":"not checked yet","emergencyCallTitle":"Emergency phone number","emergencyCallHint":"Choose where you are. We show the number first. We never call for you.","country":"Country I am in now","confirmEmergency":"Show the number","callNow":"Call","verifyLocally":"Check this number where you are. Numbers can change.","langNames":{"en":"English","zh":"Chinese (Simplified)","es":"Spanish","ar":"Arabic","fr":"French","vi":"Vietnamese"},"scenarioPhrases":{"write_cost":"Please write down the cost."}},"zh":{"moreWays":"更多工具","moreWaysHint":"多出来的工具。您可能用不上。","typeShowTitle":"打字出示","typeShowHint":"用您的语言打字。医护看到的是您写的原话。这个应用不会翻译。","typeShowPlaceholder":"在这里用您的语言打字…","showTyped":"出示我打的字","typedDetail":"这是我用自己的语言写的。请阅读，或帮我翻译。","builderTitle":"您的句子","builderHint":"这是根据您上面的点选拼成的。","redFlagTitle":"很担心？","redFlagHint":"这不能说明是什么病。只是请医护尽快检查您。","redFlagButton":"请尽快检查我","redFlagPhrase":"请尽快检查我。我担心情况可能很严重。","interpreterTitle":"找人翻译","interpreterHint":"把翻译或家人的电话存在这里，或出示一张请求卡。","interpreterPhone":"翻译 / 家人电话","callInterpreter":"拨打这个号码","showInterpreterCard":"出示卡片：我需要翻译","interpreterPhrase":"请为{language}叫一位翻译人员。我需要帮助才能和您沟通。","addressTitle":"出示我的地址 / 酒店","addressHint":"写下您住的地方。大字给司机或救护人员看。","addressPlaceholder":"酒店 / 地址…","showAddress":"出示地址","addressDetail":"这是我住的地方。请帮我到那里，或派人到这里来。","profileTitle":"把我的信息存成文件","profileHint":"把过敏、用药、疾病和联系方式导出为你自己保管的 JSON 文件，或在新手机上导入。无账号、不上传。","exportProfile":"导出档案 JSON","importProfile":"导入档案 JSON","profileImported":"您的信息已到这台手机上。","profileInvalid":"这个文件在这里用不了。","shareLink":"复制链接给家人","shareLinkCopied":"链接已复制。里面有您卡片的文字。只发给您信任的人。","shareLinkWarning":"拿到这个链接的人都能看到您卡片的文字。","deafMode":"只看文字（听障）","deafModeHint":"按钮只出示文字。没有声音。","showTextInstead":"改为出示文本","letterBoard":"用字母拼写","spellShow":"出示拼写","clearSpelling":"清除拼写","spellDetail":"这是我逐个字母拼出来的。","pictogramTitle":"点图片","pictogramHint":"点一张图，表示您需要什么。","langPackTitle":"添加其他语言（文件）","langPackHint":"导入诊所或社区团体审核过的 JSON 语言包。必须包含全部短语；在人工核查前会标为未审核。","importLangPack":"导入语言包 JSON","downloadLangTemplate":"下载空白文件","langPackLoaded":"新语言已添加。还没有人检查过。","langPackInvalid":"这个文件不完整。什么都没添加。","unreviewed":"还没检查","emergencyCallTitle":"急救电话","emergencyCallHint":"选您现在在哪个国家。我们先把号码给您看。我们不会替您拨打。","country":"我现在所在的国家","confirmEmergency":"出示号码","callNow":"拨打","verifyLocally":"请在当地核对这个号码。号码可能会变。","langNames":{"en":"英语","zh":"简体中文","es":"西班牙语","ar":"阿拉伯语","fr":"法语","vi":"越南语"},"scenarioPhrases":{"write_cost":"请把费用写下来。"}},"es":{"moreWays":"Más herramientas","moreWaysHint":"Herramientas extra. Quizá no las necesites.","typeShowTitle":"Escribir y mostrar","typeShowHint":"Escribe en tu idioma. El personal lo leerá tal como lo escribiste. Esta app no traduce.","typeShowPlaceholder":"Escribe aquí en tu idioma…","showTyped":"Mostrar mis palabras","typedDetail":"Escribí esto en mi idioma. Por favor, léalo o tradúzcalo.","builderTitle":"Tu frase","builderHint":"Esto se hace con tus toques de arriba.","redFlagTitle":"¿Muy preocupado/a?","redFlagHint":"Esto no dice qué te pasa. Pide al personal que te revise pronto.","redFlagButton":"Por favor, revísenme pronto","redFlagPhrase":"Por favor, revísenme pronto. Me preocupa que sea grave.","interpreterTitle":"Una persona que traduzca","interpreterHint":"Guarda aquí su número, o muestra una tarjeta que pide una.","interpreterPhone":"Teléfono del traductor / familia","callInterpreter":"Llamar a este número","showInterpreterCard":"Mostrar tarjeta: necesito traductor","interpreterPhrase":"Por favor, llamen a un intérprete de {language}. Necesito ayuda para hablar con ustedes.","addressTitle":"Mostrar mi dirección / hotel","addressHint":"Escribe dónde te alojas. Muéstralo grande al taxista o a la ambulancia.","addressPlaceholder":"Hotel / dirección…","showAddress":"Mostrar dirección","addressDetail":"Aquí es donde me alojo. Ayúdeme a llegar / envíe ayuda aquí, por favor.","profileTitle":"Guardar mis datos en un archivo","profileHint":"Exporta alergias, medicamentos, enfermedades y contacto a un JSON que controlas, o impórtalo en un teléfono nuevo. Sin cuenta ni subida.","exportProfile":"Exportar perfil JSON","importProfile":"Importar perfil JSON","profileImported":"Tus datos ya están en este teléfono.","profileInvalid":"Ese archivo no funciona aquí.","shareLink":"Copiar enlace para la familia","shareLinkCopied":"Enlace copiado. Lleva las palabras de tu tarjeta. Envíalo solo a quien confíes.","shareLinkWarning":"Quien tenga este enlace puede leer tu tarjeta.","deafMode":"Solo texto (sordo/a)","deafModeHint":"Los botones muestran texto. Sin sonido.","showTextInstead":"Mostrar texto","letterBoard":"Deletrear con letras","spellShow":"Mostrar deletreo","clearSpelling":"Borrar deletreo","spellDetail":"Deletreé esto letra por letra.","pictogramTitle":"Tocar un dibujo","pictogramHint":"Toca un dibujo para lo que necesitas.","langPackTitle":"Añadir otro idioma (archivo)","langPackHint":"Importa un paquete JSON revisado de una clínica o grupo comunitario. Debe contener todas las frases; se marca sin revisar hasta que una persona lo compruebe.","importLangPack":"Importar paquete JSON","downloadLangTemplate":"Descargar archivo en blanco","langPackLoaded":"Idioma nuevo añadido. Aún nadie lo ha revisado.","langPackInvalid":"Ese archivo no está completo. No se añadió nada.","unreviewed":"sin revisar aún","emergencyCallTitle":"Número de emergencias","emergencyCallHint":"Elige dónde estás. Primero mostramos el número. Nunca llamamos por ti.","country":"País donde estoy ahora","confirmEmergency":"Mostrar el número","callNow":"Llamar","verifyLocally":"Comprueba este número donde estás. Los números pueden cambiar.","langNames":{"en":"inglés","zh":"chino simplificado","es":"español","ar":"árabe","fr":"francés","vi":"vietnamita"},"scenarioPhrases":{"write_cost":"Escriba el costo, por favor."}},"ar":{"moreWays":"أدوات أكثر","moreWaysHint":"أدوات إضافية. قد لا تحتاجها.","typeShowTitle":"اكتب وأرِ","typeShowHint":"اكتب بلغتك. سيقرأ الطاقم ما كتبته كما هو. هذا التطبيق لا يترجم.","typeShowPlaceholder":"اكتب هنا بلغتك…","showTyped":"إظهار كلماتي","typedDetail":"كتبت هذا بلغتي. من فضلك اقرأه أو ترجمه.","builderTitle":"جملتك","builderHint":"هذا مصنوع من ضغطاتك أعلاه.","redFlagTitle":"قلق جدًا؟","redFlagHint":"هذا لا يقول ما المشكلة. إنه يطلب من الطاقم فحصك قريبًا.","redFlagButton":"من فضلك افحصني قريبًا","redFlagPhrase":"من فضلك افحصني قريبًا. أخشى أن يكون الأمر خطيرًا.","interpreterTitle":"شخص يترجم","interpreterHint":"احفظ رقم هاتفه هنا، أو أرِ بطاقة تطلب واحدًا.","interpreterPhone":"هاتف المترجم / العائلة","callInterpreter":"الاتصال بهذا الرقم","showInterpreterCard":"إظهار بطاقة: أحتاج مترجمًا","interpreterPhrase":"من فضلك اتصلوا بمترجم للغة {language}. أحتاج مساعدة للكلام معكم.","addressTitle":"إظهار عنواني / الفندق","addressHint":"اكتب أين تقيم. أره كبيرًا لسائق التاكسي أو طاقم الإسعاف.","addressPlaceholder":"الفندق / العنوان…","showAddress":"إظهار العنوان","addressDetail":"هذا مكان إقامتي. من فضلك ساعدني للوصول إليه / أرسل مساعدة إلى هنا.","profileTitle":"حفظ بياناتي في ملف","profileHint":"صدّر الحساسية والأدوية والأمراض وبيانات الاتصال إلى ملف JSON تتحكم فيه، أو استورده على هاتف جديد. بدون حساب أو رفع.","exportProfile":"تصدير الملف JSON","importProfile":"استيراد الملف JSON","profileImported":"بياناتك الآن على هذا الهاتف.","profileInvalid":"هذا الملف لا يعمل هنا.","shareLink":"نسخ رابط للعائلة","shareLinkCopied":"نُسخ الرابط. فيه كلمات بطاقتك. أرسله فقط لمن تثق بهم.","shareLinkWarning":"من معه هذا الرابط يستطيع قراءة بطاقتك.","deafMode":"كلمات فقط (أصم)","deafModeHint":"الأزرار تظهر كلمات. دون صوت.","showTextInstead":"إظهار النص بدلًا من ذلك","letterBoard":"التهجئة بالحروف","spellShow":"إظهار التهجئة","clearSpelling":"مسح التهجئة","spellDetail":"تهجيت هذا حرفًا بحرف.","pictogramTitle":"اضغط صورة","pictogramHint":"اضغط صورة لما تحتاجه.","langPackTitle":"إضافة لغة أخرى (ملف)","langPackHint":"استورد حزمة JSON مراجعة من عيادة أو مجموعة مجتمعية. يجب أن تحتوي كل العبارات؛ وتُوسم غير مراجعة حتى يفحصها إنسان.","importLangPack":"استيراد حزمة اللغة JSON","downloadLangTemplate":"تنزيل ملف فارغ","langPackLoaded":"أُضيفت لغة جديدة. لم يراجعها أحد بعد.","langPackInvalid":"هذا الملف غير كامل. لم يُضف شيء.","unreviewed":"لم يُراجع بعد","emergencyCallTitle":"رقم هاتف الطوارئ","emergencyCallHint":"اختر أين أنت. نظهر الرقم أولًا. لا نتصل عنك أبدًا.","country":"البلد الذي أنا فيه الآن","confirmEmergency":"إظهار الرقم","callNow":"اتصال","verifyLocally":"تحقق من هذا الرقم حيث أنت. الأرقام قد تتغير.","langNames":{"en":"الإنجليزية","zh":"الصينية المبسطة","es":"الإسبانية","ar":"العربية","fr":"الفرنسية","vi":"الفيتنامية"},"scenarioPhrases":{"write_cost":"من فضلك اكتب التكلفة."}},"fr":{"moreWays":"Plus d'outils","moreWaysHint":"Outils en plus. Vous n'en aurez peut-être pas besoin.","typeShowTitle":"Écrire et montrer","typeShowHint":"Écrivez dans votre langue. Le personnel lira ce que vous avez écrit. Cette appli ne traduit pas.","typeShowPlaceholder":"Écrivez ici dans votre langue…","showTyped":"Montrer mes mots","typedDetail":"J'ai écrit ceci dans ma langue. Lisez-le, ou traduisez-le, s'il vous plaît.","builderTitle":"Votre phrase","builderHint":"Ceci est fait de vos touches ci-dessus.","redFlagTitle":"Très inquiet/inquiète ?","redFlagHint":"Ceci ne dit pas ce qui ne va pas. Cela demande au personnel de vous examiner bientôt.","redFlagButton":"Examinez-moi bientôt, s'il vous plaît","redFlagPhrase":"Examinez-moi bientôt, s'il vous plaît. Je crains que ce soit grave.","interpreterTitle":"Une personne qui traduit","interpreterHint":"Gardez son numéro ici, ou montrez une carte qui en demande une.","interpreterPhone":"Téléphone du traducteur / de la famille","callInterpreter":"Appeler ce numéro","showInterpreterCard":"Montrer la carte : il me faut un traducteur","interpreterPhrase":"Appelez un interprète en {language}, s'il vous plaît. J'ai besoin d'aide pour vous parler.","addressTitle":"Montrer mon adresse / hôtel","addressHint":"Écrivez où vous logez. Montrez-le en gros au chauffeur ou à l'ambulance.","addressPlaceholder":"Hôtel / adresse…","showAddress":"Montrer l’adresse","addressDetail":"Voici où je loge. Aidez-moi à y aller / envoyez de l’aide ici, s’il vous plaît.","profileTitle":"Garder mes infos dans un fichier","profileHint":"Exportez allergies, médicaments, maladies et contact dans un JSON que vous contrôlez, ou importez-le sur un nouveau téléphone. Sans compte ni envoi.","exportProfile":"Exporter le profil JSON","importProfile":"Importer le profil JSON","profileImported":"Vos infos sont maintenant sur ce téléphone.","profileInvalid":"Ce fichier ne marche pas ici.","shareLink":"Copier le lien pour la famille","shareLinkCopied":"Lien copié. Il contient les mots de votre carte. Envoyez-le seulement aux gens de confiance.","shareLinkWarning":"Qui a ce lien peut lire votre carte.","deafMode":"Mots seulement (sourd)","deafModeHint":"Les boutons montrent des mots. Sans son.","showTextInstead":"Montrer le texte","letterBoard":"Épeler avec des lettres","spellShow":"Montrer l’épellation","clearSpelling":"Effacer l’épellation","spellDetail":"J’ai épelé ceci lettre par lettre.","pictogramTitle":"Toucher un dessin","pictogramHint":"Touchez un dessin pour ce qu'il vous faut.","langPackTitle":"Ajouter une autre langue (fichier)","langPackHint":"Importez un pack JSON relu d’une clinique ou d’un groupe communautaire. Il doit contenir toutes les phrases ; marqué non relu jusqu’à vérification humaine.","importLangPack":"Importer le pack JSON","downloadLangTemplate":"Télécharger un fichier vide","langPackLoaded":"Nouvelle langue ajoutée. Personne ne l'a encore vérifiée.","langPackInvalid":"Ce fichier n'est pas complet. Rien n'a été ajouté.","unreviewed":"pas encore vérifié","emergencyCallTitle":"Numéro de téléphone d'urgence","emergencyCallHint":"Choisissez où vous êtes. Nous montrons d'abord le numéro. Nous n'appelons jamais pour vous.","country":"Pays où je suis maintenant","confirmEmergency":"Montrer le numéro","callNow":"Appeler","verifyLocally":"Vérifiez ce numéro où vous êtes. Les numéros peuvent changer.","langNames":{"en":"anglais","zh":"chinois simplifié","es":"espagnol","ar":"arabe","fr":"français","vi":"vietnamien"},"scenarioPhrases":{"write_cost":"Écrivez le coût, s’il vous plaît."}},"vi":{"moreWays":"Thêm công cụ","moreWaysHint":"Công cụ thêm. Có thể bạn không cần.","typeShowTitle":"Gõ và đưa xem","typeShowHint":"Gõ bằng tiếng của bạn. Nhân viên đọc đúng như bạn viết. Ứng dụng này không dịch.","typeShowPlaceholder":"Gõ tại đây bằng ngôn ngữ của bạn…","showTyped":"Đưa lời của tôi xem","typedDetail":"Tôi viết bằng tiếng của tôi. Xin đọc, hoặc dịch giúp tôi.","builderTitle":"Câu của bạn","builderHint":"Câu này làm từ các chạm của bạn ở trên.","redFlagTitle":"Rất lo lắng?","redFlagHint":"Cái này không nói bạn bị gì. Nó xin nhân viên kiểm tra bạn sớm.","redFlagButton":"Xin kiểm tra tôi sớm","redFlagPhrase":"Xin kiểm tra tôi sớm. Tôi lo là nghiêm trọng.","interpreterTitle":"Người dịch giúp","interpreterHint":"Lưu số điện thoại của họ ở đây, hoặc đưa xem thẻ xin một người.","interpreterPhone":"Điện thoại người dịch / gia đình","callInterpreter":"Gọi số này","showInterpreterCard":"Đưa xem thẻ: tôi cần người dịch","interpreterPhrase":"Xin gọi thông dịch viên tiếng {language}. Tôi cần giúp để nói chuyện với bạn.","addressTitle":"Đưa địa chỉ / khách sạn xem","addressHint":"Viết nơi bạn ở. Đưa xem thật lớn cho tài xế hoặc đội cấp cứu.","addressPlaceholder":"Khách sạn / địa chỉ…","showAddress":"Đưa địa chỉ xem","addressDetail":"Đây là nơi tôi ở. Xin giúp tôi đến đó / gửi trợ giúp đến đây.","profileTitle":"Lưu thông tin của tôi vào tệp","profileHint":"Xuất dị ứng, thuốc, bệnh và liên lạc thành JSON do bạn kiểm soát, hoặc nhập trên điện thoại mới. Không tài khoản, không tải lên.","exportProfile":"Xuất hồ sơ JSON","importProfile":"Nhập hồ sơ JSON","profileImported":"Thông tin của bạn giờ ở trên điện thoại này.","profileInvalid":"Tệp đó không dùng được ở đây.","shareLink":"Sao chép liên kết cho gia đình","shareLinkCopied":"Đã sao chép liên kết. Trong đó có chữ trên thẻ của bạn. Chỉ gửi cho người bạn tin.","shareLinkWarning":"Ai có liên kết này đều đọc được thẻ của bạn.","deafMode":"Chỉ chữ (điếc)","deafModeHint":"Nút hiện chữ. Không có tiếng.","showTextInstead":"Hiển thị chữ thay thế","letterBoard":"Đánh vần bằng chữ cái","spellShow":"Đưa phần đánh vần xem","clearSpelling":"Xóa đánh vần","spellDetail":"Tôi đánh vần từng chữ cái.","pictogramTitle":"Chạm một hình","pictogramHint":"Chạm hình cho thứ bạn cần.","langPackTitle":"Thêm ngôn ngữ khác (tệp)","langPackHint":"Nhập gói JSON đã kiểm duyệt từ phòng khám hoặc nhóm cộng đồng. Phải đủ mọi câu; được ghi chưa kiểm duyệt đến khi có người kiểm tra.","importLangPack":"Nhập gói ngôn ngữ JSON","downloadLangTemplate":"Tải tệp trống","langPackLoaded":"Đã thêm ngôn ngữ mới. Chưa ai kiểm tra nó.","langPackInvalid":"Tệp đó không đủ. Không thêm gì cả.","unreviewed":"chưa kiểm tra","emergencyCallTitle":"Số điện thoại cấp cứu","emergencyCallHint":"Chọn nơi bạn đang ở. Chúng tôi hiện số trước. Chúng tôi không bao giờ gọi thay bạn.","country":"Quốc gia tôi đang ở","confirmEmergency":"Hiện số","callNow":"Gọi","verifyLocally":"Kiểm tra số này ở nơi bạn ở. Số có thể thay đổi.","langNames":{"en":"tiếng Anh","zh":"tiếng Trung giản thể","es":"tiếng Tây Ban Nha","ar":"tiếng Ả Rập","fr":"tiếng Pháp","vi":"tiếng Việt"},"scenarioPhrases":{"write_cost":"Xin viết chi phí ra giấy."}}};
 
 var EXTRA4_STR = {
   en: { confirmErase: "Tap again to erase" },
@@ -561,14 +561,408 @@ var EXTRA4_STR = {
   vi: { confirmErase: "Chạm lần nữa để xóa" }
 };
 var EXTRA5_STR = {
-  en: { removeLangPack: "Remove language pack", langPackRemoved: "Language pack removed from this device." },
-  zh: { removeLangPack: "移除语言包", langPackRemoved: "语言包已从这台设备移除。" },
-  es: { removeLangPack: "Quitar paquete de idioma", langPackRemoved: "Paquete de idioma eliminado de este dispositivo." },
-  ar: { removeLangPack: "إزالة حزمة اللغة", langPackRemoved: "تمت إزالة حزمة اللغة من هذا الجهاز." },
-  fr: { removeLangPack: "Retirer le pack de langue", langPackRemoved: "Pack de langue retiré de cet appareil." },
-  vi: { removeLangPack: "Gỡ gói ngôn ngữ", langPackRemoved: "Đã gỡ gói ngôn ngữ khỏi thiết bị này." }
+  en: { removeLangPack: "Remove added language", langPackRemoved: "Added language removed." },
+  zh: { removeLangPack: "删掉添加的语言", langPackRemoved: "添加的语言已删掉。" },
+  es: { removeLangPack: "Quitar idioma añadido", langPackRemoved: "Idioma añadido quitado." },
+  ar: { removeLangPack: "حذف اللغة المضافة", langPackRemoved: "حُذفت اللغة المضافة." },
+  fr: { removeLangPack: "Retirer la langue ajoutée", langPackRemoved: "Langue ajoutée retirée." },
+  vi: { removeLangPack: "Xóa ngôn ngữ đã thêm", langPackRemoved: "Đã xóa ngôn ngữ đã thêm." }
 };
-[EXTRA_STR, EXTRA2_STR, EXTRA3_STR, EXTRA4_STR, EXTRA5_STR].forEach(function (dict) {
+var EXTRA6_STR = {
+  en: { settings: "Settings", swapLangs: "Swap", navScenario: "Pharmacy & other help",
+    restoredTitle: "Continue the previous card?", restoredHint: "We found a card from before. Use it only if it is for the same person.",
+    continueCard: "Use that card", startFresh: "Start new", painNotSet: "Not set",
+    notesPrivacy: "Only on this phone. Never sent anywhere. You can erase it any time.",
+    profileHint: "Save allergies, medicines and illnesses to a file you keep. Open it on a new phone.",
+    langPackHint: "For clinics and helpers: open a language file. It must have every sentence.",
+    importLangPack: "Open language file", exportProfile: "Save to a file", importProfile: "Open a saved file" },
+  zh: { settings: "设置", swapLangs: "交换", navScenario: "药房和其他帮助",
+    restoredTitle: "继续上一张卡片吗？", restoredHint: "找到一张之前的卡片。只有同一个人时才用它。",
+    continueCard: "用那张卡", startFresh: "重新开始", painNotSet: "未设置",
+    notesPrivacy: "只存在这台手机上。不会发到任何地方。随时可以删掉。",
+    profileHint: "把过敏、药物和疾病存成一个您保管的文件。换手机时打开它。",
+    langPackHint: "给诊所和帮忙的人用：打开一个语言文件。里面必须有每一句话。",
+    importLangPack: "打开语言文件", exportProfile: "存成文件", importProfile: "打开存好的文件" },
+  es: { settings: "Ajustes", swapLangs: "Intercambiar", navScenario: "Farmacia y otra ayuda",
+    restoredTitle: "¿Continuar con la tarjeta anterior?", restoredHint: "Encontramos una tarjeta de antes. Úsala solo si es para la misma persona.",
+    continueCard: "Usar esa tarjeta", startFresh: "Empezar de nuevo", painNotSet: "Sin marcar",
+    notesPrivacy: "Solo en este teléfono. Nunca se envía. Puedes borrarlo cuando quieras.",
+    profileHint: "Guarda alergias, medicinas y enfermedades en un archivo tuyo. Ábrelo en un teléfono nuevo.",
+    langPackHint: "Para clínicas y ayudantes: abre un archivo de idioma. Debe tener todas las frases.",
+    importLangPack: "Abrir archivo de idioma", exportProfile: "Guardar en un archivo", importProfile: "Abrir un archivo guardado" },
+  ar: { settings: "الإعدادات", swapLangs: "تبديل", navScenario: "الصيدلية ومساعدة أخرى",
+    restoredTitle: "هل تريد متابعة البطاقة السابقة؟", restoredHint: "وجدنا بطاقة من قبل. استخدمها فقط إن كانت للشخص نفسه.",
+    continueCard: "استخدام تلك البطاقة", startFresh: "البدء من جديد", painNotSet: "غير محدد",
+    notesPrivacy: "على هذا الهاتف فقط. لا يُرسل أبدًا. يمكنك حذفه في أي وقت.",
+    profileHint: "احفظ الحساسية والأدوية والأمراض في ملف تحتفظ به. افتحه على هاتف جديد.",
+    langPackHint: "للعيادات والمساعدين: افتح ملف لغة. يجب أن فيه كل جملة.",
+    importLangPack: "فتح ملف اللغة", exportProfile: "حفظ في ملف", importProfile: "فتح ملف محفوظ" },
+  fr: { settings: "Réglages", swapLangs: "Échanger", navScenario: "Pharmacie et autre aide",
+    restoredTitle: "Continuer la carte précédente ?", restoredHint: "Nous avons trouvé une carte d'avant. Utilisez-la seulement si c'est pour la même personne.",
+    continueCard: "Utiliser cette carte", startFresh: "Recommencer", painNotSet: "Non défini",
+    notesPrivacy: "Sur ce téléphone seulement. Jamais envoyé. Vous pouvez l'effacer à tout moment.",
+    profileHint: "Gardez allergies, médicaments et maladies dans un fichier à vous. Ouvrez-le sur un nouveau téléphone.",
+    langPackHint: "Pour les cliniques et les aidants : ouvrez un fichier de langue. Il doit avoir chaque phrase.",
+    importLangPack: "Ouvrir le fichier de langue", exportProfile: "Garder dans un fichier", importProfile: "Ouvrir un fichier gardé" },
+  vi: { settings: "Cài đặt", swapLangs: "Đổi", navScenario: "Nhà thuốc và giúp đỡ khác",
+    restoredTitle: "Tiếp tục thẻ trước không?", restoredHint: "Chúng tôi tìm thấy một thẻ từ trước. Chỉ dùng nếu cùng một người.",
+    continueCard: "Dùng thẻ đó", startFresh: "Bắt đầu mới", painNotSet: "Chưa chọn",
+    notesPrivacy: "Chỉ trên điện thoại này. Không bao giờ gửi đi. Bạn xóa lúc nào cũng được.",
+    profileHint: "Lưu dị ứng, thuốc và bệnh vào tệp bạn giữ. Mở nó trên điện thoại mới.",
+    langPackHint: "Cho phòng khám và người giúp: mở tệp ngôn ngữ. Phải có mọi câu.",
+    importLangPack: "Mở tệp ngôn ngữ", exportProfile: "Lưu vào tệp", importProfile: "Mở tệp đã lưu" }
+};
+var EXTRA7_STR = {"en": {"journeyTitle": "Before, during and after your visit", "journeyHint": "Get ready. Show staff. Leave knowing the plan.", "handoverTitle": "Show ambulance crew", "handoverHint": "One screen: illnesses, allergies, medicines, blood type.", "showHandover": "Show to ambulance crew", "prepareTitle": "Get ready before you go", "prepareHint": "Make your card at home. Save it. It works with no internet.", "teachBackTitle": "Before you leave", "teachBackHint": "Tap each one after staff explain it. Then show staff.", "showTeachBack": "Show: I understand", "familyUpdate": "Copy message for family", "familyUpdateDone": "Copied. Paste it in any message app.", "downloadIcs": "Save visit date to calendar", "icsDone": "Saved. Open the file to add it.", "childInfoTitle": "Child age & weight", "childAge": "Age (e.g. 8 months / 3 years)", "childWeight": "Weight kg (e.g. 9.5)", "childSentence": "My child is {age}, weight {weight} kg.", "bloodTypeTitle": "My blood type (if known)", "bloodSentence": "My blood type is {value}.", "privacyShield": "Hide screen", "privacyBlurred": "Screen hidden. Tap to show again.", "oneHandMode": "Big buttons (one hand)", "brightnessHint": "Tip: make the screen bright. Turn the sound up.", "handoverSentence": "Please read my illnesses, allergies, medicines and blood type below.", "familyUpdateTemplate": "Message for family: I am at the clinic. {summary} I will write again when I know more.", "teachBackConfirm": "I understand: {items}. Thank you.", "scenarioGroups": {"tests": "Tests & scans", "feelings": "Feelings & support", "sensitive": "Private health", "followup": "Later visits, bills & thanks", "personas": "Babies, birth & daily life"}, "scenarioPhrases": {"mri_metal": "I have metal in my body, or a heart pacemaker. Please check before a scan.", "fasting": "I have not eaten or drunk anything since last night.", "blood_test_fear": "I am afraid of blood tests. Please be gentle and warn me first.", "need_results": "Please explain my test results slowly, in simple words.", "sample_help": "Please show me where to go, and what to do for the test.", "afraid": "I am afraid. Please stay with me and explain what will happen.", "overwhelmed": "It is too much. I need a moment. One step at a time.", "believe_pain": "Please believe my pain. It is real, even if I look calm.", "embarrassed": "I feel embarrassed. Please be gentle and keep this private.", "last_period": "My last period started about two weeks ago. I can write the date.", "contraception": "I use birth control. I can write what it is.", "sti_test": "I need a private test for infections. Please keep it secret.", "pregnancy_options": "I need private help about pregnancy options.", "unsafe_home": "I am not safe at home. Please talk to me alone, without my companion.", "telehealth_connect": "The video visit will not connect. Please help me, or call me.", "bill_itemized": "Please give me a bill with each cost listed. Explain each one.", "bill_dispute": "I do not understand this charge. Please check it with me.", "thank_staff": "Thank you for your care and patience.", "medicine_box": "I will show you the medicine box / a photo of my medicine.", "refill_early": "My medicine runs out in a few days. I need a refill before then.", "vaccine_record": "I have lost my vaccine record. Please help me check what I need.", "baby_wet": "My baby has had fewer wet diapers than usual.", "baby_feed": "My baby is not feeding well and is very sleepy.", "contractions_timing": "My contractions are every few minutes and getting stronger.", "labor_pain_options": "Please explain choices for birth pain, with a person to translate.", "birth_partner": "I want my partner / family member with me during birth.", "fear_registration": "I am afraid to give my name or address. Will this information be shared?", "no_documents": "I do not have documents with me. Can I still be seen?", "legal_aid": "Please help me find free legal or social help.", "hearing_aid": "I wear hearing aids. Please check they are in and speak facing me.", "glasses_broken": "My glasses are broken / lost. I cannot read forms.", "fell_home": "I fell at home. I live alone and I am worried about falling again.", "cant_swallow": "I cannot swallow large pills. Is there a liquid or smaller form?", "dementia_wander": "He/She may try to leave or wander. Please keep an eye on them.", "familiar_person": "A familiar person calms them. Please let me stay close."}, "questions": {"blood_type_q": "Do you know your blood type?", "metal_q": "Do you have metal in your body, or a heart pacemaker?", "fasting_q": "When did you last eat or drink?", "child_weight_q": "How old is your child and what do they weigh?", "safe_home_q": "Are you safe at home? You can answer privately.", "last_dose_q": "When did you take your last dose?"}, "teachBackItems": {"medicine": "how to take my medicine", "warning": "danger signs to come back", "followup": "my next visit", "cost": "the cost"}}, "zh": {"journeyTitle": "就诊前、就诊中、就诊后", "journeyHint": "先准备好。给医护看。离开时听懂安排。", "handoverTitle": "给救护人员看", "handoverHint": "一屏看清：疾病、过敏、药物、血型。", "showHandover": "给救护人员看", "prepareTitle": "出发前准备好", "prepareHint": "在家先做好卡片。存下来。没网络也能用。", "teachBackTitle": "离开之前", "teachBackHint": "医护讲完一项，再点一项。然后给医护看。", "showTeachBack": "出示：我听懂了", "familyUpdate": "复制给家人的消息", "familyUpdateDone": "已复制。可以粘贴到任何聊天应用。", "downloadIcs": "把就诊日期存到日历", "icsDone": "已保存。打开文件即可添加。", "childInfoTitle": "孩子年龄与体重", "childAge": "年龄（例如 8个月 / 3岁）", "childWeight": "体重 kg（例如 9.5）", "childSentence": "我的孩子{age}，体重{weight}公斤。", "bloodTypeTitle": "我的血型（如知道）", "bloodSentence": "我的血型是{value}。", "privacyShield": "遮住屏幕", "privacyBlurred": "屏幕已遮住。点按恢复显示。", "oneHandMode": "大按钮（单手）", "brightnessHint": "小提示：把屏幕调亮。把声音调大。", "handoverSentence": "请看下面我的疾病、过敏、药物和血型。", "familyUpdateTemplate": "给家人的消息：我在诊所。{summary}有新消息我再写。", "teachBackConfirm": "我听懂了：{items}。谢谢。", "scenarioGroups": {"tests": "检查与扫描", "feelings": "情绪与支持", "sensitive": "私密健康", "followup": "以后就诊、账单和感谢", "personas": "宝宝、分娩和日常生活"}, "scenarioPhrases": {"mri_metal": "我体内有金属，或有心脏起搏器。扫描前请先确认。", "fasting": "我从昨晚起就没有吃喝任何东西。", "blood_test_fear": "我害怕抽血。请轻一点，并先提醒我。", "need_results": "请用简单的话慢慢解释我的检查结果。", "sample_help": "请告诉我去哪里、检查要怎么做。", "afraid": "我很害怕。请陪着我，并解释接下来会发生什么。", "overwhelmed": "太多了。我需要缓一缓。一次只做一步。", "believe_pain": "请相信我的疼痛。即使我看起来平静，它也是真的。", "embarrassed": "我觉得很不好意思。请温和一点，并为我保密。", "last_period": "我上次月经大约两周前开始。我可以把日期写下来。", "contraception": "我有避孕措施。我可以写下来是什么。", "sti_test": "我需要私下做感染检测。请保密。", "pregnancy_options": "我需要私下咨询怀孕方面的选择。", "unsafe_home": "我在家里不安全。请单独和我谈，不要让陪同的人在场。", "telehealth_connect": "视频就诊连不上。请帮我，或给我打电话。", "bill_itemized": "请给我一张列明每笔费用的账单。逐项解释。", "bill_dispute": "我不理解这笔收费。请和我一起核对。", "thank_staff": "谢谢您的照顾和耐心。", "medicine_box": "我给您看药盒/我的药物照片。", "refill_early": "我的药几天后就吃完了。我需要在此之前续药。", "vaccine_record": "我的疫苗记录丢了。请帮我确认我需要什么。", "baby_wet": "我的宝宝尿布湿的次数比平时少。", "baby_feed": "我的宝宝吃奶不好，而且非常嗜睡。", "contractions_timing": "我的宫缩每隔几分钟一次，而且越来越强。", "labor_pain_options": "请在翻译帮助下，解释生孩子止痛的选择。", "birth_partner": "我希望伴侣/家人陪我分娩。", "fear_registration": "我害怕提供姓名或地址。这些信息会被分享出去吗？", "no_documents": "我没带证件。我还能就诊吗？", "legal_aid": "请帮我找免费的法律或社会帮助。", "hearing_aid": "我戴助听器。请确认已戴好，并面对我说话。", "glasses_broken": "我的眼镜坏了/丢了。我看不清表格。", "fell_home": "我在家里摔倒了。我独居，担心再摔。", "cant_swallow": "我吞不下大药片。有液体或小一点的剂型吗？", "dementia_wander": "他/她可能会想离开或走失。请帮忙留意。", "familiar_person": "熟悉的人能让他/她平静。请让我陪在旁边。"}, "questions": {"blood_type_q": "您知道自己的血型吗？", "metal_q": "您体内有金属，或有心脏起搏器吗？", "fasting_q": "您上次吃喝是什么时候？", "child_weight_q": "您的孩子多大了，体重多少？", "safe_home_q": "您在家里安全吗？您可以私下回答。", "last_dose_q": "您上次服药是什么时候？"}, "teachBackItems": {"medicine": "如何服药", "warning": "需要回来的危险信号", "followup": "我下次就诊", "cost": "费用"}}, "es": {"journeyTitle": "Antes, durante y después de tu visita", "journeyHint": "Prepárate. Muestra al personal. Sal sabiendo el plan.", "handoverTitle": "Mostrar a la ambulancia", "handoverHint": "Una pantalla: enfermedades, alergias, medicinas, grupo sanguíneo.", "showHandover": "Mostrar a la ambulancia", "prepareTitle": "Prepárate antes de ir", "prepareHint": "Haz tu tarjeta en casa. Guárdala. Funciona sin internet.", "teachBackTitle": "Antes de irte", "teachBackHint": "Toca cada punto cuando el personal lo explique. Luego muéstralo.", "showTeachBack": "Mostrar: lo entiendo", "familyUpdate": "Copiar mensaje para la familia", "familyUpdateDone": "Copiado. Pégalo en cualquier app de mensajes.", "downloadIcs": "Guardar la visita en el calendario", "icsDone": "Guardado. Abre el archivo para añadirlo.", "childInfoTitle": "Edad y peso del niño/a", "childAge": "Edad (p. ej., 8 meses / 3 años)", "childWeight": "Peso kg (p. ej., 9,5)", "childSentence": "Mi hijo/a tiene {age}, peso {weight} kg.", "bloodTypeTitle": "Mi grupo sanguíneo (si lo sé)", "bloodSentence": "Mi grupo sanguíneo es {value}.", "privacyShield": "Ocultar pantalla", "privacyBlurred": "Pantalla oculta. Toca para mostrarla.", "oneHandMode": "Botones grandes (una mano)", "brightnessHint": "Consejo: sube el brillo de la pantalla. Sube el sonido.", "handoverSentence": "Por favor, lea abajo mis enfermedades, alergias, medicinas y grupo sanguíneo.", "familyUpdateTemplate": "Mensaje para la familia: estoy en la clínica. {summary} Escribiré cuando sepa más.", "teachBackConfirm": "Entiendo: {items}. Gracias.", "scenarioGroups": {"tests": "Pruebas y escáneres", "feelings": "Sentimientos y apoyo", "sensitive": "Salud privada", "followup": "Visitas futuras, facturas y gracias", "personas": "Bebés, parto y vida diaria"}, "scenarioPhrases": {"mri_metal": "Tengo metal en el cuerpo, o un marcapasos. Compruébenlo antes de un escáner.", "fasting": "No he comido ni bebido nada desde anoche.", "blood_test_fear": "Me dan miedo los análisis de sangre. Sea suave y avíseme antes, por favor.", "need_results": "Explíqueme los resultados de mis pruebas despacio, con palabras sencillas.", "sample_help": "Por favor, muéstrenme dónde ir y qué hacer para la prueba.", "afraid": "Tengo miedo. Quédese conmigo y explíqueme qué va a pasar, por favor.", "overwhelmed": "Es demasiado. Necesito un momento. Un paso cada vez.", "believe_pain": "Créame, por favor: mi dolor es real aunque parezca tranquilo/a.", "embarrassed": "Me siento avergonzado/a. Sea amable y manténgalo en privado, por favor.", "last_period": "Mi última regla empezó hace unas dos semanas. Puedo escribir la fecha.", "contraception": "Uso anticonceptivos. Puedo escribir cuáles.", "sti_test": "Necesito una prueba privada de infecciones. Guárdenlo en secreto.", "pregnancy_options": "Necesito ayuda privada sobre opciones de embarazo.", "unsafe_home": "No estoy seguro/a en casa. Hable conmigo a solas, sin mi acompañante, por favor.", "telehealth_connect": "La visita por video no conecta. Ayúdenme o llámenme.", "bill_itemized": "Por favor, denme una factura con cada coste. Expliquen cada uno.", "bill_dispute": "No entiendo este cargo. Revíselo conmigo, por favor.", "thank_staff": "Gracias por su atención y paciencia.", "medicine_box": "Le mostraré la caja / una foto de mi medicamento.", "refill_early": "Mi medicamento se acaba en unos días. Necesito reponerlo antes.", "vaccine_record": "He perdido mi registro de vacunas. Ayúdeme a comprobar qué necesito, por favor.", "baby_wet": "Mi bebé ha mojado menos pañales de lo habitual.", "baby_feed": "Mi bebé no se alimenta bien y está muy somnoliento.", "contractions_timing": "Mis contracciones son cada pocos minutos y cada vez más fuertes.", "labor_pain_options": "Por favor, expliquen opciones para el dolor del parto, con una persona que traduzca.", "birth_partner": "Quiero que mi pareja / familiar esté conmigo durante el parto.", "fear_registration": "Me da miedo dar mi nombre o dirección. ¿Se compartirá esta información?", "no_documents": "No llevo documentos. ¿Aun así pueden atenderme?", "legal_aid": "Por favor, ayúdenme a encontrar ayuda legal o social gratis.", "hearing_aid": "Uso audífonos. Compruebe que los llevo puestos y hábleme de frente, por favor.", "glasses_broken": "Mis gafas están rotas / perdidas. No puedo leer formularios.", "fell_home": "Me caí en casa. Vivo solo/a y me preocupa volver a caerme.", "cant_swallow": "No puedo tragar pastillas grandes. ¿Hay forma líquida o más pequeña?", "dementia_wander": "Puede intentar irse o deambular. Vigílenlo/a, por favor.", "familiar_person": "Una persona familiar lo/la calma. Déjenme quedarme cerca, por favor."}, "questions": {"blood_type_q": "¿Conoce su grupo sanguíneo?", "metal_q": "¿Tiene metal en el cuerpo, o un marcapasos?", "fasting_q": "¿Cuándo comió o bebió por última vez?", "child_weight_q": "¿Qué edad tiene su hijo/a y cuánto pesa?", "safe_home_q": "¿Está seguro/a en casa? Puede responder en privado.", "last_dose_q": "¿Cuándo tomó su última dosis?"}, "teachBackItems": {"medicine": "cómo tomar mi medicamento", "warning": "señales de peligro para volver", "followup": "mi próxima visita", "cost": "el coste"}}, "ar": {"journeyTitle": "قبل زيارتك وأثناءها وبعدها", "journeyHint": "استعد. أرِ الطاقم. غادر وأنت تعرف الخطة.", "handoverTitle": "إظهار لطاقم الإسعاف", "handoverHint": "شاشة واحدة: الأمراض والحساسية والأدوية وفصيلة الدم.", "showHandover": "إظهار لطاقم الإسعاف", "prepareTitle": "استعد قبل الذهاب", "prepareHint": "اصنع بطاقتك في المنزل. احفظها. تعمل دون إنترنت.", "teachBackTitle": "قبل أن تغادر", "teachBackHint": "اضغط كل بند بعد أن يشرحه الطاقم. ثم أرِ الطاقم.", "showTeachBack": "إظهار: أنا أفهم", "familyUpdate": "نسخ رسالة للعائلة", "familyUpdateDone": "نُسخ. الصقه في أي تطبيق رسائل.", "downloadIcs": "حفظ تاريخ الزيارة في التقويم", "icsDone": "حُفظ. افتح الملف لإضافته.", "childInfoTitle": "عمر الطفل ووزنه", "childAge": "العمر (مثلًا 8 أشهر / 3 سنوات)", "childWeight": "الوزن كغ (مثلًا 9.5)", "childSentence": "طفلي عمره {age}، ووزنه {weight} كغ.", "bloodTypeTitle": "فصيلة دمي (إن عرفتها)", "bloodSentence": "فصيلة دمي {value}.", "privacyShield": "إخفاء الشاشة", "privacyBlurred": "الشاشة مخفية. اضغط للإظهار.", "oneHandMode": "أزرار كبيرة (يد واحدة)", "brightnessHint": "نصيحة: اجعل الشاشة ساطعة. ارفع الصوت.", "handoverSentence": "من فضلك اقرأ أدناه أمري وحساسيتي وأدويتي وفصيلة دمي.", "familyUpdateTemplate": "رسالة للعائلة: أنا في العيادة. {summary} سأكتب مجددًا عندما أعرف أكثر.", "teachBackConfirm": "أفهم: {items}. شكرًا.", "scenarioGroups": {"tests": "الفحوصات والتصوير", "feelings": "المشاعر والدعم", "sensitive": "صحة خاصة", "followup": "زيارات لاحقة وفواتير وشكر", "personas": "الأطفال والولادة والحياة اليومية"}, "scenarioPhrases": {"mri_metal": "يوجد معدن في جسمي، أو منظم ضربات قلب. تحققوا قبل أي فحص تصويري.", "fasting": "لم آكل أو أشرب شيئًا منذ الليلة الماضية.", "blood_test_fear": "أخاف من فحوص الدم. من فضلك كن لطيفًا وحذّرني أولًا.", "need_results": "من فضلك اشرح نتائج فحوصاتي ببطء وبكلمات بسيطة.", "sample_help": "من فضلك أروني أين أذهب وماذا أفعل للفحص.", "afraid": "أنا خائف. من فضلك ابقَ معي واشرح ما سيحدث.", "overwhelmed": "هذا كثير جدًا. أحتاج لحظة. خطوة واحدة في كل مرة.", "believe_pain": "من فضلك صدّق ألمي. إنه حقيقي حتى لو بدوت هادئًا.", "embarrassed": "أشعر بالإحراج. من فضلك كن لطيفًا وحافظ على الخصوصية.", "last_period": "بدأت آخر دورة شهرية لي قبل أسبوعين تقريبًا. يمكنني كتابة التاريخ.", "contraception": "أستخدم وسيلة منع حمل. يمكنني كتابة ما هي.", "sti_test": "أحتاج فحصًا خاصًا للعدوى. احفظوه سرًا.", "pregnancy_options": "أحتاج إلى مساعدة خاصة بشأن خيارات الحمل.", "unsafe_home": "لست آمنًا في المنزل. من فضلك تحدث معي وحدي، دون مرافقي.", "telehealth_connect": "زيارة الفيديو لا تتصل. ساعدوني أو اتصلوا بي.", "bill_itemized": "من فضلك أعطوني فاتورة بكل مبلغ. اشرحوا كل واحد.", "bill_dispute": "لا أفهم هذا المبلغ. من فضلك تحقق منه معي.", "thank_staff": "شكرًا لكم على رعايتكم وصبركم.", "medicine_box": "سأريكم علبة الدواء / صورة لدوائي.", "refill_early": "دوائي سينفد خلال أيام. أحتاج إلى تجديده قبل ذلك.", "vaccine_record": "فقدت سجل لقاحاتي. من فضلك ساعدني في التحقق مما أحتاجه.", "baby_wet": "عدد الحفاضات المبللة لطفلي أقل من المعتاد.", "baby_feed": "طفلي لا يرضع جيدًا ويشعر بالنعاس الشديد.", "contractions_timing": "انقباضاتي كل بضع دقائق وتزداد قوة.", "labor_pain_options": "من فضلك اشرحوا خيارات ألم الولادة، مع شخص يترجم.", "birth_partner": "أريد أن يكون شريكي / أحد أفراد عائلتي معي أثناء الولادة.", "fear_registration": "أخاف من إعطاء اسمي أو عنواني. هل ستتم مشاركة هذه المعلومات؟", "no_documents": "ليس معي أوراق ثبوتية. هل يمكن فحصي رغم ذلك؟", "legal_aid": "من فضلك ساعدوني في العثور على مساعدة قانونية أو اجتماعية مجانية.", "hearing_aid": "أستخدم سماعات أذن. من فضلك تأكد من أنها في مكانها وتحدث مواجهًا لي.", "glasses_broken": "نظارتي مكسورة / ضائعة. لا أستطيع قراءة النماذج.", "fell_home": "سقطت في المنزل. أعيش وحدي وأخشى السقوط مرة أخرى.", "cant_swallow": "لا أستطيع بلع الحبوب الكبيرة. هل يوجد شكل سائل أو أصغر؟", "dementia_wander": "قد يحاول المغادرة أو التجول. من فضلك راقبوه.", "familiar_person": "وجود شخص مألوف يهدئه/يهدئها. من فضلك دعوني أبقى قريبًا."}, "questions": {"blood_type_q": "هل تعرف فصيلة دمك؟", "metal_q": "هل يوجد معدن في جسمك، أو منظم ضربات قلب؟", "fasting_q": "متى أكلت أو شربت آخر مرة؟", "child_weight_q": "كم عمر طفلك وكم وزنه؟", "safe_home_q": "هل أنت آمن في المنزل؟ يمكنك الإجابة بسرية.", "last_dose_q": "متى تناولت آخر جرعة؟"}, "teachBackItems": {"medicine": "كيفية تناول دوائي", "warning": "علامات خطر للعودة", "followup": "زيارتي القادمة", "cost": "التكلفة"}}, "fr": {"journeyTitle": "Avant, pendant et après votre visite", "journeyHint": "Préparez-vous. Montrez au personnel. Partez en sachant le plan.", "handoverTitle": "Montrer à l'ambulance", "handoverHint": "Un écran : maladies, allergies, médicaments, groupe sanguin.", "showHandover": "Montrer à l'ambulance", "prepareTitle": "Préparez-vous avant de partir", "prepareHint": "Faites votre carte à la maison. Gardez-la. Elle marche sans internet.", "teachBackTitle": "Avant de partir", "teachBackHint": "Touchez chaque point quand le personnel l'explique. Puis montrez-le.", "showTeachBack": "Montrer : je comprends", "familyUpdate": "Copier le message pour la famille", "familyUpdateDone": "Copié. Collez-le dans n'importe quelle messagerie.", "downloadIcs": "Garder la visite dans le calendrier", "icsDone": "Gardé. Ouvrez le fichier pour l'ajouter.", "childInfoTitle": "Âge et poids de l'enfant", "childAge": "Âge (ex. 8 mois / 3 ans)", "childWeight": "Poids kg (ex. 9,5)", "childSentence": "Mon enfant a {age}, poids {weight} kg.", "bloodTypeTitle": "Mon groupe sanguin (si je le connais)", "bloodSentence": "Mon groupe sanguin est {value}.", "privacyShield": "Cacher l'écran", "privacyBlurred": "Écran masqué. Touchez pour afficher.", "oneHandMode": "Gros boutons (une main)", "brightnessHint": "Astuce : rendez l'écran lumineux. Montez le son.", "handoverSentence": "Lisez ci-dessous mes maladies, allergies, médicaments et groupe sanguin, s'il vous plaît.", "familyUpdateTemplate": "Message pour la famille : je suis à la clinique. {summary} Je réécrirai quand j'en saurai plus.", "teachBackConfirm": "Je comprends : {items}. Merci.", "scenarioGroups": {"tests": "Examens et imagerie", "feelings": "Émotions et soutien", "sensitive": "Santé privée", "followup": "Visites suivantes, factures et remerciements", "personas": "Bébés, naissance et vie de tous les jours"}, "scenarioPhrases": {"mri_metal": "J'ai du métal dans le corps, ou un pacemaker. Vérifiez avant un scanner.", "fasting": "Je n'ai rien mangé ni bu depuis hier soir.", "blood_test_fear": "J'ai peur des prises de sang. Soyez doux et prévenez-moi d'abord.", "need_results": "Expliquez-moi lentement les résultats de mes examens, avec des mots simples.", "sample_help": "Montrez-moi où aller et quoi faire pour l'examen, s'il vous plaît.", "afraid": "J'ai peur. Restez avec moi et expliquez-moi ce qui va se passer.", "overwhelmed": "C'est trop. J'ai besoin d'un moment. Une étape à la fois.", "believe_pain": "Croyez-moi, s'il vous plaît : ma douleur est réelle, même si je semble calme.", "embarrassed": "Je me sens gêné(e). Soyez bienveillant et gardez cela privé.", "last_period": "Mes dernières règles ont commencé il y a environ deux semaines. Je peux écrire la date.", "contraception": "J'utilise une contraception. Je peux écrire laquelle.", "sti_test": "J'ai besoin d'un test privé pour des infections. Gardez le secret.", "pregnancy_options": "J'ai besoin d'une aide privée concernant les options de grossesse.", "unsafe_home": "Je ne suis pas en sécurité à la maison. Parlez-moi seul(e), sans mon accompagnant.", "telehealth_connect": "La visite vidéo ne se connecte pas. Aidez-moi ou appelez-moi.", "bill_itemized": "Donnez-moi une facture avec chaque coût. Expliquez chacun, s'il vous plaît.", "bill_dispute": "Je ne comprends pas ces frais. Vérifiez-les avec moi, s'il vous plaît.", "thank_staff": "Merci pour vos soins et votre patience.", "medicine_box": "Je vais vous montrer la boîte / une photo de mon médicament.", "refill_early": "Mon médicament se termine dans quelques jours. Il me faut un renouvellement avant.", "vaccine_record": "J'ai perdu mon carnet de vaccination. Aidez-moi à vérifier ce qu'il me faut.", "baby_wet": "Mon bébé a eu moins de couches mouillées que d'habitude.", "baby_feed": "Mon bébé tète mal et est très somnolent.", "contractions_timing": "Mes contractions reviennent toutes les quelques minutes et sont de plus en plus fortes.", "labor_pain_options": "Expliquez les choix pour la douleur de l'accouchement, avec une personne qui traduit.", "birth_partner": "Je veux que mon partenaire / un membre de ma famille soit avec moi pendant l'accouchement.", "fear_registration": "J'ai peur de donner mon nom ou mon adresse. Ces informations seront-elles partagées ?", "no_documents": "Je n'ai pas de documents sur moi. Puis-je quand même être vu(e) ?", "legal_aid": "Aidez-moi à trouver une aide juridique ou sociale gratuite.", "hearing_aid": "Je porte des appareils auditifs. Vérifiez qu'ils sont en place et parlez-moi en face.", "glasses_broken": "Mes lunettes sont cassées / perdues. Je ne peux pas lire les formulaires.", "fell_home": "Je suis tombé(e) à la maison. Je vis seul(e) et je crains de retomber.", "cant_swallow": "Je ne peux pas avaler de gros comprimés. Existe-t-il une forme liquide ou plus petite ?", "dementia_wander": "Il/Elle peut essayer de partir ou d'errer. Gardez un œil sur lui/elle.", "familiar_person": "Une personne familière le/la calme. Laissez-moi rester près de lui/elle."}, "questions": {"blood_type_q": "Connaissez-vous votre groupe sanguin ?", "metal_q": "Avez-vous du métal dans le corps, ou un pacemaker ?", "fasting_q": "Quand avez-vous mangé ou bu pour la dernière fois ?", "child_weight_q": "Quel âge a votre enfant et combien pèse-t-il ?", "safe_home_q": "Êtes-vous en sécurité à la maison ? Vous pouvez répondre en privé.", "last_dose_q": "Quand avez-vous pris votre dernière dose ?"}, "teachBackItems": {"medicine": "comment prendre mon médicament", "warning": "signes de danger pour revenir", "followup": "ma prochaine visite", "cost": "le coût"}}, "vi": {"journeyTitle": "Trước, trong và sau lần khám", "journeyHint": "Chuẩn bị. Cho nhân viên xem. Ra về khi biết kế hoạch.", "handoverTitle": "Cho đội cấp cứu xem", "handoverHint": "Một màn hình: bệnh, dị ứng, thuốc, nhóm máu.", "showHandover": "Cho đội cấp cứu xem", "prepareTitle": "Chuẩn bị trước khi đi", "prepareHint": "Làm thẻ ở nhà. Lưu nó. Dùng được khi không có mạng.", "teachBackTitle": "Trước khi bạn về", "teachBackHint": "Chạm mỗi mục sau khi nhân viên giải thích. Rồi cho nhân viên xem.", "showTeachBack": "Đưa xem: tôi hiểu", "familyUpdate": "Sao chép tin nhắn cho gia đình", "familyUpdateDone": "Đã sao chép. Dán vào ứng dụng nhắn tin nào cũng được.", "downloadIcs": "Lưu ngày khám vào lịch", "icsDone": "Đã lưu. Mở tệp để thêm vào.", "childInfoTitle": "Tuổi và cân nặng của bé", "childAge": "Tuổi (ví dụ 8 tháng / 3 tuổi)", "childWeight": "Cân nặng kg (ví dụ 9,5)", "childSentence": "Con tôi {age}, nặng {weight} kg.", "bloodTypeTitle": "Nhóm máu của tôi (nếu biết)", "bloodSentence": "Nhóm máu của tôi là {value}.", "privacyShield": "Ẩn màn hình", "privacyBlurred": "Màn hình đã ẩn. Chạm để hiện lại.", "oneHandMode": "Nút lớn (một tay)", "brightnessHint": "Mẹo: tăng độ sáng màn hình. Tăng âm lượng.", "handoverSentence": "Xin đọc bệnh, dị ứng, thuốc và nhóm máu của tôi bên dưới.", "familyUpdateTemplate": "Tin cho gia đình: Tôi đang ở phòng khám. {summary} Tôi sẽ viết nữa khi biết thêm.", "teachBackConfirm": "Tôi hiểu: {items}. Cảm ơn.", "scenarioGroups": {"tests": "Xét nghiệm & chụp chiếu", "feelings": "Cảm xúc & hỗ trợ", "sensitive": "Sức khỏe riêng tư", "followup": "Khám sau, hóa đơn và cảm ơn", "personas": "Em bé, sinh nở và đời sống"}, "scenarioPhrases": {"mri_metal": "Trong người tôi có kim loại, hoặc máy tạo nhịp tim. Xin kiểm tra trước khi chụp chiếu.", "fasting": "Tôi chưa ăn uống gì từ tối qua.", "blood_test_fear": "Tôi sợ xét nghiệm máu. Xin nhẹ nhàng và báo trước cho tôi.", "need_results": "Xin giải thích chậm rãi kết quả xét nghiệm của tôi bằng lời đơn giản.", "sample_help": "Xin chỉ cho tôi đi đâu và làm gì cho xét nghiệm.", "afraid": "Tôi đang sợ. Xin ở bên tôi và giải thích điều sắp xảy ra.", "overwhelmed": "Nhiều quá. Tôi cần một lúc. Từng bước một.", "believe_pain": "Xin hãy tin cơn đau của tôi. Nó là thật, dù tôi trông bình tĩnh.", "embarrassed": "Tôi cảm thấy ngại. Xin nhẹ nhàng và giữ riêng tư cho tôi.", "last_period": "Kỳ kinh cuối của tôi bắt đầu khoảng hai tuần trước. Tôi có thể viết ngày ra.", "contraception": "Tôi dùng biện pháp tránh thai. Tôi viết ra được là gì.", "sti_test": "Tôi cần xét nghiệm nhiễm trùng riêng tư. Xin giữ bí mật.", "pregnancy_options": "Tôi cần tư vấn riêng về các lựa chọn khi mang thai.", "unsafe_home": "Tôi không an toàn ở nhà. Xin nói chuyện riêng với tôi, không có người đi cùng.", "telehealth_connect": "Khám qua video không kết nối được. Xin giúp tôi, hoặc gọi cho tôi.", "bill_itemized": "Xin cho tôi hóa đơn liệt kê từng khoản. Giải thích từng khoản.", "bill_dispute": "Tôi không hiểu khoản phí này. Xin kiểm tra cùng tôi.", "thank_staff": "Cảm ơn sự chăm sóc và kiên nhẫn của bạn.", "medicine_box": "Tôi sẽ cho bạn xem hộp thuốc / ảnh thuốc của tôi.", "refill_early": "Thuốc của tôi sắp hết trong vài ngày. Tôi cần cấp lại trước đó.", "vaccine_record": "Tôi đã mất sổ tiêm chủng. Xin giúp tôi kiểm tra tôi cần gì.", "baby_wet": "Bé của tôi đi tiểu ít hơn bình thường.", "baby_feed": "Bé của tôi bú kém và rất buồn ngủ.", "contractions_timing": "Cơn co của tôi vài phút một lần và ngày càng mạnh.", "labor_pain_options": "Xin giải thích lựa chọn giảm đau khi sinh, có người dịch giúp.", "birth_partner": "Tôi muốn bạn đời / người thân ở bên khi sinh.", "fear_registration": "Tôi sợ cung cấp tên hoặc địa chỉ. Thông tin này có bị chia sẻ không?", "no_documents": "Tôi không mang giấy tờ. Tôi vẫn được khám chứ?", "legal_aid": "Xin giúp tôi tìm hỗ trợ pháp lý hoặc xã hội miễn phí.", "hearing_aid": "Tôi đeo máy trợ thính. Xin kiểm tra đã đeo và nói đối diện tôi.", "glasses_broken": "Kính của tôi bị hỏng / mất. Tôi không đọc được biểu mẫu.", "fell_home": "Tôi đã ngã ở nhà. Tôi sống một mình và lo sẽ ngã nữa.", "cant_swallow": "Tôi không nuốt được viên thuốc lớn. Có dạng lỏng hoặc nhỏ hơn không?", "dementia_wander": "Ông/Bà ấy có thể cố bỏ đi hoặc đi lang thang. Xin để mắt trông chừng.", "familiar_person": "Người quen giúp ông/bà ấy bình tĩnh. Xin cho tôi ở gần."}, "questions": {"blood_type_q": "Bạn có biết nhóm máu của mình không?", "metal_q": "Trong người bạn có kim loại, hoặc máy tạo nhịp tim không?", "fasting_q": "Lần cuối bạn ăn hoặc uống là khi nào?", "child_weight_q": "Con bạn mấy tuổi và nặng bao nhiêu?", "safe_home_q": "Bạn có an toàn ở nhà không? Bạn có thể trả lời riêng.", "last_dose_q": "Bạn uống liều cuối khi nào?"}, "teachBackItems": {"medicine": "cách uống thuốc", "warning": "dấu hiệu nguy hiểm cần quay lại", "followup": "lần khám tới của tôi", "cost": "chi phí"}}};
+/* Fold labels for progressive disclosure (plain words). */
+var EXTRA8_STR = {"en": {"moreDetail": "Add more — where, pain, what I need", "cardMoreActions": "More things to do with this card", "savedAndWallet": "Saved cards & small paper card", "showDateTemp": "Show visit date or fever number"}, "zh": {"moreDetail": "再多写一点 — 部位、疼痛、我需要什么", "cardMoreActions": "这张卡还能做的事", "savedAndWallet": "存的卡片和小纸卡", "showDateTemp": "出示就诊日期或体温"}, "es": {"moreDetail": "Añadir más: dónde, dolor, qué necesito", "cardMoreActions": "Más cosas con esta tarjeta", "savedAndWallet": "Tarjetas guardadas y tarjeta pequeña", "showDateTemp": "Mostrar fecha de visita o fiebre"}, "ar": {"moreDetail": "إضافة المزيد — أين، الألم، ما أحتاجه", "cardMoreActions": "أشياء أخرى بهذه البطاقة", "savedAndWallet": "البطاقات المحفوظة والبطاقة الصغيرة", "showDateTemp": "إظهار تاريخ الزيارة أو الحرارة"}, "fr": {"moreDetail": "Ajouter plus : où, douleur, ce qu'il me faut", "cardMoreActions": "Autres choses avec cette carte", "savedAndWallet": "Cartes gardées et petite carte", "showDateTemp": "Montrer la date de visite ou la fièvre"}, "vi": {"moreDetail": "Thêm nữa — ở đâu, đau, tôi cần gì", "cardMoreActions": "Việc khác với thẻ này", "savedAndWallet": "Thẻ đã lưu và thẻ giấy nhỏ", "showDateTemp": "Đưa xem ngày khám hoặc sốt"}};
+
+/* Elderly + low-literacy round: first-screen trust, big paths, handoff. */
+var EXTRA9_STR = {
+  en: { welcomeTitle:"You can do this.", trustLine:"Free. No sign-up. Nothing is sent.",
+    stepLang:"Tap your language", stepTap:"Tap a picture", stepShow:"Show the phone",
+    easyMode:"Big words + big buttons", moreFeelings:"More feelings", moreAnswers:"More answers",
+    undo:"Undo", startAgain:"Start again", savedOnPhone:"Saved on this phone ✓",
+    givePhone:"Give phone to staff", handoffTitle:"For staff: tap an answer",
+    holdToExit:"Hold to exit", listenAgain:"Listen again" },
+  zh: { welcomeTitle:"您能做到。", trustLine:"免费。不用注册。不会发送任何内容。",
+    stepLang:"点您的语言", stepTap:"点一张图片", stepShow:"把手机给医护看",
+    easyMode:"大字 + 大按钮", moreFeelings:"更多不舒服", moreAnswers:"更多回答",
+    undo:"撤销", startAgain:"重新开始", savedOnPhone:"已保存在这台手机 ✓",
+    givePhone:"把手机给医护", handoffTitle:"医护请点一个回答",
+    holdToExit:"长按退出", listenAgain:"再听一次" },
+  es: { welcomeTitle:"Tú puedes.", trustLine:"Gratis. Sin registro. No se envía nada.",
+    stepLang:"Toca tu idioma", stepTap:"Toca una imagen", stepShow:"Muestra el teléfono",
+    easyMode:"Letra y botones grandes", moreFeelings:"Más síntomas", moreAnswers:"Más respuestas",
+    undo:"Deshacer", startAgain:"Empezar otra vez", savedOnPhone:"Guardado en este teléfono ✓",
+    givePhone:"Dar el teléfono al personal", handoffTitle:"Para el personal: toca una respuesta",
+    holdToExit:"Mantén pulsado para salir", listenAgain:"Escuchar otra vez" },
+  ar: { welcomeTitle:"يمكنك فعل هذا.", trustLine:"مجانًا. دون تسجيل. لا يُرسل شيء.",
+    stepLang:"اضغط لغتك", stepTap:"اضغط صورة", stepShow:"أرِ الهاتف",
+    easyMode:"كلمات وأزرار كبيرة", moreFeelings:"أعراض أخرى", moreAnswers:"إجابات أخرى",
+    undo:"تراجع", startAgain:"البدء من جديد", savedOnPhone:"حُفظ على هذا الهاتف ✓",
+    givePhone:"أعطِ الهاتف للطاقم", handoffTitle:"للطاقم: اضغط إجابة",
+    holdToExit:"اضغط مطولًا للخروج", listenAgain:"الاستماع مرة أخرى" },
+  fr: { welcomeTitle:"Vous pouvez le faire.", trustLine:"Gratuit. Sans inscription. Rien n'est envoyé.",
+    stepLang:"Touchez votre langue", stepTap:"Touchez une image", stepShow:"Montrez le téléphone",
+    easyMode:"Gros mots + gros boutons", moreFeelings:"Autres symptômes", moreAnswers:"Autres réponses",
+    undo:"Annuler", startAgain:"Recommencer", savedOnPhone:"Gardé sur ce téléphone ✓",
+    givePhone:"Donner le téléphone au personnel", handoffTitle:"Pour le personnel : touchez une réponse",
+    holdToExit:"Appuyez longuement pour quitter", listenAgain:"Écouter encore" },
+  vi: { welcomeTitle:"Bạn làm được.", trustLine:"Miễn phí. Không cần đăng ký. Không gửi gì cả.",
+    stepLang:"Chạm ngôn ngữ của bạn", stepTap:"Chạm một hình", stepShow:"Đưa điện thoại xem",
+    easyMode:"Chữ lớn + nút lớn", moreFeelings:"Thêm triệu chứng", moreAnswers:"Thêm câu trả lời",
+    undo:"Hoàn tác", startAgain:"Bắt đầu lại", savedOnPhone:"Đã lưu trên điện thoại này ✓",
+    givePhone:"Đưa điện thoại cho nhân viên", handoffTitle:"Nhân viên: chạm một câu trả lời",
+    holdToExit:"Nhấn giữ để thoát", listenAgain:"Nghe lại" }
+};
+
+/* Staff-perspective round: quick-look summary, grouped questions,
+   answer capture, unknown-vs-none safety states, shared-device mode. */
+var EXTRA10_STR = {
+  en: { staffSummaryTitle:"For staff — quick look", cardTime:"Card made {time}",
+    sumComplaint:"Main problem", sumOnset:"Started", sumPain:"Pain", sumArea:"Where",
+    sumAllergies:"Allergies", sumMeds:"Medicines", sumConditions:"Illnesses",
+    sumBlood:"Blood type", sumNeeds:"Needs", sumWho:"Card for", sumChild:"Child",
+    allergyNone:"No known allergies — patient said none",
+    allergyUnknown:"Allergies: not asked yet — please ask",
+    medsNone:"Takes no medicines — patient said none",
+    medsUnknown:"Medicines: not asked yet — please ask",
+    noAllergiesChip:"I have no allergies", noMedsChip:"I take no medicines",
+    dontKnowChip:"I don't know",
+    flagBloodThinner:"⚠ Takes blood-thinning medicine", flagPregnant:"⚠ Pregnant",
+    topQuestions:"Most used — tap one", recentQuestions:"Just asked",
+    searchQuestions:"Search questions…", captureAnswer:"Patient taps the answer",
+    capturedAnswer:"Answer: {answer}", qaLogTitle:"Asked and answered",
+    copyChart:"Copy for the notes", printSummary:"Print this page",
+    nextPatient:"Next patient — clear all", kioskMode:"Shared device mode",
+    kioskHint:"Clears itself after 3 quiet minutes. Staff language stays.",
+    staffTrust:"Fixed, checked sentences — not machine translation.",
+    staffTrust2:"For big decisions, use a person to translate.",
+    fixPatientLang:"Patient language — tap to fix", staffLangTitle:"Staff language",
+    painAsk:"Pain 0–10 — patient taps",
+    questionGroups:{ triage:"First questions", history:"Health history",
+      safety:"Safety checks", logistics:"Papers and next steps" },
+    questions:{
+      cough_rash_travel:"Do you have a cough, a rash, or recent travel?",
+      fall_risk:"Have you fallen, or do you feel unsteady?",
+      hurt_self_q:"Have you had thoughts of hurting yourself? We can help.",
+      alone_home:"Do you live alone? Who helps you at home?" } },
+  zh: { staffSummaryTitle:"医护速览", cardTime:"卡片时间 {time}",
+    sumComplaint:"主要问题", sumOnset:"开始时间", sumPain:"疼痛", sumArea:"部位",
+    sumAllergies:"过敏", sumMeds:"药物", sumConditions:"疾病",
+    sumBlood:"血型", sumNeeds:"需要", sumWho:"为谁", sumChild:"孩子",
+    allergyNone:"无已知过敏 — 患者说没有",
+    allergyUnknown:"过敏：还没问 — 请询问",
+    medsNone:"不吃任何药 — 患者说没有",
+    medsUnknown:"药物：还没问 — 请询问",
+    noAllergiesChip:"我没有过敏", noMedsChip:"我不吃药",
+    dontKnowChip:"我不知道",
+    flagBloodThinner:"⚠ 正在吃抗凝血药", flagPregnant:"⚠ 怀孕",
+    topQuestions:"最常用 — 点一个", recentQuestions:"刚刚问过",
+    searchQuestions:"搜索问题…", captureAnswer:"患者点选回答",
+    capturedAnswer:"回答：{answer}", qaLogTitle:"问答记录",
+    copyChart:"复制到病历", printSummary:"打印本页",
+    nextPatient:"下一位患者 — 全部清除", kioskMode:"共享设备模式",
+    kioskHint:"3 分钟没操作自动清除。医护语言保留。",
+    staffTrust:"固定、审核过的句子 — 不是机器翻译。",
+    staffTrust2:"重要决定，请用真人翻译。",
+    fixPatientLang:"患者语言 — 点选修正", staffLangTitle:"医护语言",
+    painAsk:"疼痛 0–10 — 患者点选",
+    questionGroups:{ triage:"先问这些", history:"健康情况",
+      safety:"安全检查", logistics:"证件与下一步" },
+    questions:{
+      cough_rash_travel:"您有咳嗽、皮疹，或最近旅行过吗？",
+      fall_risk:"您摔倒过吗？或者站不稳？",
+      hurt_self_q:"您有过伤害自己的想法吗？我们可以帮忙。",
+      alone_home:"您一个人住吗？家里谁照顾您？" } },
+  es: { staffSummaryTitle:"Para el personal — vistazo rápido", cardTime:"Tarjeta hecha a las {time}",
+    sumComplaint:"Problema principal", sumOnset:"Empezó", sumPain:"Dolor", sumArea:"Dónde",
+    sumAllergies:"Alergias", sumMeds:"Medicinas", sumConditions:"Enfermedades",
+    sumBlood:"Grupo de sangre", sumNeeds:"Necesita", sumWho:"Tarjeta para", sumChild:"Niño/a",
+    allergyNone:"Sin alergias conocidas — el paciente dice que no",
+    allergyUnknown:"Alergias: aún no preguntado — pregunte, por favor",
+    medsNone:"No toma medicinas — el paciente dice que no",
+    medsUnknown:"Medicinas: aún no preguntado — pregunte, por favor",
+    noAllergiesChip:"No tengo alergias", noMedsChip:"No tomo medicinas",
+    dontKnowChip:"No lo sé",
+    flagBloodThinner:"⚠ Toma medicina para diluir la sangre", flagPregnant:"⚠ Embarazada",
+    topQuestions:"Más usadas — toca una", recentQuestions:"Recién preguntadas",
+    searchQuestions:"Buscar preguntas…", captureAnswer:"El paciente toca la respuesta",
+    capturedAnswer:"Respuesta: {answer}", qaLogTitle:"Preguntado y respondido",
+    copyChart:"Copiar para las notas", printSummary:"Imprimir esta página",
+    nextPatient:"Siguiente paciente — borrar todo", kioskMode:"Modo de aparato compartido",
+    kioskHint:"Se borra solo tras 3 minutos sin uso. El idioma del personal se queda.",
+    staffTrust:"Frases fijas y revisadas — no es traducción automática.",
+    staffTrust2:"Para decisiones importantes, usa una persona que traduzca.",
+    fixPatientLang:"Idioma del paciente — toca para corregir", staffLangTitle:"Idioma del personal",
+    painAsk:"Dolor 0–10 — el paciente toca",
+    questionGroups:{ triage:"Primeras preguntas", history:"Historial de salud",
+      safety:"Controles de seguridad", logistics:"Papeles y próximos pasos" },
+    questions:{
+      cough_rash_travel:"¿Tiene tos, erupción en la piel o ha viajado hace poco?",
+      fall_risk:"¿Se ha caído, o se siente inestable?",
+      hurt_self_q:"¿Ha pensado en hacerse daño? Podemos ayudar.",
+      alone_home:"¿Vive solo/a? ¿Quién le ayuda en casa?" } },
+  ar: { staffSummaryTitle:"للطاقم — نظرة سريعة", cardTime:"صُنعت البطاقة في {time}",
+    sumComplaint:"المشكلة الرئيسية", sumOnset:"بدأت", sumPain:"الألم", sumArea:"أين",
+    sumAllergies:"الحساسية", sumMeds:"الأدوية", sumConditions:"الأمراض",
+    sumBlood:"فصيلة الدم", sumNeeds:"يحتاج إلى", sumWho:"البطاقة لـ", sumChild:"الطفل",
+    allergyNone:"لا حساسية معروفة — قال المريض لا",
+    allergyUnknown:"الحساسية: لم تُسأل بعد — من فضلك اسأل",
+    medsNone:"لا يأخذ أدوية — قال المريض لا",
+    medsUnknown:"الأدوية: لم تُسأل بعد — من فضلك اسأل",
+    noAllergiesChip:"ليس لدي حساسية", noMedsChip:"لا آخذ أدوية",
+    dontKnowChip:"لا أعرف",
+    flagBloodThinner:"⚠ يأخذ دواء لتمييع الدم", flagPregnant:"⚠ حامل",
+    topQuestions:"الأكثر استخدامًا — اضغط واحدة", recentQuestions:"سُئلت للتو",
+    searchQuestions:"ابحث في الأسئلة…", captureAnswer:"المريض يضغط الإجابة",
+    capturedAnswer:"الإجابة: {answer}", qaLogTitle:"سُئل وأُجيب",
+    copyChart:"نسخ للملاحظات", printSummary:"طباعة هذه الصفحة",
+    nextPatient:"المريض التالي — مسح الكل", kioskMode:"وضع الجهاز المشترك",
+    kioskHint:"يمسح نفسه بعد 3 دقائق دون استخدام. لغة الطاقم تبقى.",
+    staffTrust:"جمل ثابتة ومراجعة — ليست ترجمة آلية.",
+    staffTrust2:"للقرارات الكبيرة، استخدم شخصًا يترجم.",
+    fixPatientLang:"لغة المريض — اضغط للتصحيح", staffLangTitle:"لغة الطاقم",
+    painAsk:"الألم 0–10 — المريض يضغط",
+    questionGroups:{ triage:"أسئلة أولى", history:"التاريخ الصحي",
+      safety:"فحوصات السلامة", logistics:"الأوراق والخطوات التالية" },
+    questions:{
+      cough_rash_travel:"هل لديك سعال أو طفح جلدي أو سافرت مؤخرًا؟",
+      fall_risk:"هل سقطت، أو تشعر بعدم التوازن؟",
+      hurt_self_q:"هل فكرت في إيذاء نفسك؟ يمكننا المساعدة.",
+      alone_home:"هل تعيش وحدك؟ من يساعدك في البيت؟" } },
+  fr: { staffSummaryTitle:"Pour le personnel — coup d'œil", cardTime:"Carte faite à {time}",
+    sumComplaint:"Problème principal", sumOnset:"Début", sumPain:"Douleur", sumArea:"Où",
+    sumAllergies:"Allergies", sumMeds:"Médicaments", sumConditions:"Maladies",
+    sumBlood:"Groupe sanguin", sumNeeds:"Besoins", sumWho:"Carte pour", sumChild:"Enfant",
+    allergyNone:"Aucune allergie connue — le patient dit non",
+    allergyUnknown:"Allergies : pas encore demandé — demandez, s'il vous plaît",
+    medsNone:"Ne prend aucun médicament — le patient dit non",
+    medsUnknown:"Médicaments : pas encore demandé — demandez, s'il vous plaît",
+    noAllergiesChip:"Je n'ai pas d'allergie", noMedsChip:"Je ne prends pas de médicament",
+    dontKnowChip:"Je ne sais pas",
+    flagBloodThinner:"⚠ Prend un médicament pour fluidifier le sang", flagPregnant:"⚠ Enceinte",
+    topQuestions:"Les plus utilisées — touchez-en une", recentQuestions:"À peine demandées",
+    searchQuestions:"Chercher une question…", captureAnswer:"Le patient touche la réponse",
+    capturedAnswer:"Réponse : {answer}", qaLogTitle:"Demandé et répondu",
+    copyChart:"Copier pour les notes", printSummary:"Imprimer cette page",
+    nextPatient:"Patient suivant — tout effacer", kioskMode:"Mode appareil partagé",
+    kioskHint:"S'efface seul après 3 minutes sans usage. La langue du personnel reste.",
+    staffTrust:"Phrases fixes et vérifiées — pas de traduction automatique.",
+    staffTrust2:"Pour les grandes décisions, prenez une personne qui traduit.",
+    fixPatientLang:"Langue du patient — touchez pour corriger", staffLangTitle:"Langue du personnel",
+    painAsk:"Douleur 0–10 — le patient touche",
+    questionGroups:{ triage:"Premières questions", history:"Historique de santé",
+      safety:"Contrôles de sécurité", logistics:"Papiers et prochaines étapes" },
+    questions:{
+      cough_rash_travel:"Avez-vous une toux, une éruption ou voyagé récemment ?",
+      fall_risk:"Êtes-vous tombé(e), ou vous sentez-vous instable ?",
+      hurt_self_q:"Avez-vous pensé à vous faire du mal ? Nous pouvons aider.",
+      alone_home:"Vivez-vous seul(e) ? Qui vous aide à la maison ?" } },
+  vi: { staffSummaryTitle:"Cho nhân viên — xem nhanh", cardTime:"Thẻ làm lúc {time}",
+    sumComplaint:"Vấn đề chính", sumOnset:"Bắt đầu", sumPain:"Đau", sumArea:"Ở đâu",
+    sumAllergies:"Dị ứng", sumMeds:"Thuốc", sumConditions:"Bệnh",
+    sumBlood:"Nhóm máu", sumNeeds:"Cần", sumWho:"Thẻ cho", sumChild:"Trẻ em",
+    allergyNone:"Không biết dị ứng nào — bệnh nhân nói không",
+    allergyUnknown:"Dị ứng: chưa hỏi — xin hãy hỏi",
+    medsNone:"Không uống thuốc — bệnh nhân nói không",
+    medsUnknown:"Thuốc: chưa hỏi — xin hãy hỏi",
+    noAllergiesChip:"Tôi không bị dị ứng", noMedsChip:"Tôi không uống thuốc",
+    dontKnowChip:"Tôi không biết",
+    flagBloodThinner:"⚠ Đang uống thuốc làm loãng máu", flagPregnant:"⚠ Đang mang thai",
+    topQuestions:"Hay dùng nhất — chạm một câu", recentQuestions:"Vừa hỏi",
+    searchQuestions:"Tìm câu hỏi…", captureAnswer:"Bệnh nhân chạm câu trả lời",
+    capturedAnswer:"Câu trả lời: {answer}", qaLogTitle:"Đã hỏi và trả lời",
+    copyChart:"Sao chép vào hồ sơ", printSummary:"In trang này",
+    nextPatient:"Bệnh nhân tiếp theo — xóa hết", kioskMode:"Chế độ máy dùng chung",
+    kioskHint:"Tự xóa sau 3 phút không dùng. Ngôn ngữ nhân viên giữ nguyên.",
+    staffTrust:"Câu cố định, đã kiểm tra — không phải dịch máy.",
+    staffTrust2:"Quyết định quan trọng, hãy dùng người dịch.",
+    fixPatientLang:"Ngôn ngữ bệnh nhân — chạm để sửa", staffLangTitle:"Ngôn ngữ nhân viên",
+    painAsk:"Đau 0–10 — bệnh nhân chạm",
+    questionGroups:{ triage:"Câu hỏi đầu tiên", history:"Tình trạng sức khỏe",
+      safety:"Kiểm tra an toàn", logistics:"Giấy tờ và bước tiếp theo" },
+    questions:{
+      cough_rash_travel:"Bạn có ho, phát ban, hoặc mới đi xa về không?",
+      fall_risk:"Bạn có bị ngã, hoặc thấy không vững không?",
+      hurt_self_q:"Bạn có nghĩ đến việc làm đau mình không? Chúng tôi giúp được.",
+      alone_home:"Bạn sống một mình không? Ai giúp bạn ở nhà?" } }
+};
+
+/* Doctor-patient correspondence round: every question gets an
+   answer the patient can actually give; answers sync the summary. */
+var EXTRA11_STR = {
+  en: { specificAnswers:"Tap the best answer", nextSuggested:"Next, ask",
+    sumTeachBack:"Going home — patient confirmed", sumConsent:"Saying yes or no",
+    consentYes:"Patient said YES", consentNo:"Patient said NO",
+    consentAsk:"Ask again with a person to translate",
+    sumTemp:"Fever number", sumVisit:"Next visit", sumModes:"Help needed",
+    modeDeaf:"Deaf — text only, please", modeInterpreter:"A person to translate",
+    handoffAsk:"Staff: tap a question", childSave:"Save age and weight",
+    answers:{ same:"Same — no change", understood:"I understand", private:"Answer in private, please" },
+    choices:{ yesterday:"Yesterday", last_night:"Last night", this_morning:"This morning",
+      family:"My family", friend:"A friend", nobody:"Nobody", alone:"I live alone",
+      with_family:"With family", home_help:"Someone helps me at home",
+      cough:"Cough", rash:"Rash", recent_travel:"Recent travel",
+      fallen:"I have fallen", unsteady:"I feel unsteady",
+      metal_implant:"Metal in my body", pacemaker:"Heart pacemaker",
+      neither:"None of these", call_number:"I will show the number" } },
+  zh: { specificAnswers:"点最合适的回答", nextSuggested:"接下来问",
+    sumTeachBack:"回家 — 患者已确认", sumConsent:"同意或不同意",
+    consentYes:"患者说同意", consentNo:"患者说不同意",
+    consentAsk:"请带翻译人员再问一次",
+    sumTemp:"体温", sumVisit:"下次就诊", sumModes:"需要的帮助",
+    modeDeaf:"听障 — 请用文字", modeInterpreter:"需要翻译人员",
+    handoffAsk:"医护：点一个问题", childSave:"保存年龄和体重",
+    answers:{ same:"一样 — 没变化", understood:"我明白了", private:"请让我私下回答" },
+    choices:{ yesterday:"昨天", last_night:"昨晚", this_morning:"今天早上",
+      family:"我的家人", friend:"朋友", nobody:"没有人", alone:"我一个人住",
+      with_family:"和家人住", home_help:"家里有人帮我",
+      cough:"咳嗽", rash:"皮疹", recent_travel:"最近去过外地",
+      fallen:"我摔倒过", unsteady:"我站不稳",
+      metal_implant:"身体里有金属", pacemaker:"心脏起搏器",
+      neither:"这些都没有", call_number:"我来出示号码" } },
+  es: { specificAnswers:"Toca la mejor respuesta", nextSuggested:"Después, pregunte",
+    sumTeachBack:"Ir a casa — paciente confirmó", sumConsent:"Decir sí o no",
+    consentYes:"El paciente dijo SÍ", consentNo:"El paciente dijo NO",
+    consentAsk:"Pregunte otra vez con una persona que traduzca",
+    sumTemp:"Temperatura", sumVisit:"Próxima visita", sumModes:"Ayuda necesaria",
+    modeDeaf:"Sordera — solo texto, por favor", modeInterpreter:"Una persona que traduzca",
+    handoffAsk:"Personal: toque una pregunta", childSave:"Guardar edad y peso",
+    answers:{ same:"Igual — sin cambio", understood:"Entiendo", private:"Responder en privado, por favor" },
+    choices:{ yesterday:"Ayer", last_night:"Anoche", this_morning:"Esta mañana",
+      family:"Mi familia", friend:"Un amigo", nobody:"Nadie", alone:"Vivo solo/a",
+      with_family:"Con mi familia", home_help:"Alguien me ayuda en casa",
+      cough:"Tos", rash:"Sarpullido", recent_travel:"Viaje reciente",
+      fallen:"Me he caído", unsteady:"Me siento inestable",
+      metal_implant:"Metal en mi cuerpo", pacemaker:"Marcapasos",
+      neither:"Ninguno de estos", call_number:"Mostraré el número" } },
+  ar: { specificAnswers:"اضغط أفضل إجابة", nextSuggested:"بعد ذلك، اسأل",
+    sumTeachBack:"العودة للبيت — أكّد المريض", sumConsent:"قول نعم أو لا",
+    consentYes:"قال المريض نعم", consentNo:"قال المريض لا",
+    consentAsk:"اسأل مرة أخرى مع شخص يترجم",
+    sumTemp:"درجة الحرارة", sumVisit:"الزيارة القادمة", sumModes:"المساعدة المطلوبة",
+    modeDeaf:"أصم — نص فقط من فضلك", modeInterpreter:"شخص يترجم",
+    handoffAsk:"للطاقم: اضغط سؤالًا", childSave:"حفظ العمر والوزن",
+    answers:{ same:"نفس الشيء — دون تغيير", understood:"فهمت", private:"أجيب على انفراد من فضلك" },
+    choices:{ yesterday:"أمس", last_night:"الليلة الماضية", this_morning:"هذا الصباح",
+      family:"عائلتي", friend:"صديق", nobody:"لا أحد", alone:"أعيش وحدي",
+      with_family:"مع عائلتي", home_help:"شخص يساعدني في البيت",
+      cough:"سعال", rash:"طفح جلدي", recent_travel:"سفر حديث",
+      fallen:"سقطت من قبل", unsteady:"أشعر بعدم التوازن",
+      metal_implant:"معدن في جسمي", pacemaker:"منظّم ضربات القلب",
+      neither:"لا شيء من هذه", call_number:"سأعرض الرقم" } },
+  fr: { specificAnswers:"Touchez la meilleure réponse", nextSuggested:"Ensuite, demandez",
+    sumTeachBack:"Retour à la maison — patient a confirmé", sumConsent:"Dire oui ou non",
+    consentYes:"Le patient a dit OUI", consentNo:"Le patient a dit NON",
+    consentAsk:"Redemandez avec une personne qui traduit",
+    sumTemp:"Température", sumVisit:"Prochaine visite", sumModes:"Aide nécessaire",
+    modeDeaf:"Sourd — texte seulement, merci", modeInterpreter:"Une personne qui traduit",
+    handoffAsk:"Personnel : touchez une question", childSave:"Garder âge et poids",
+    answers:{ same:"Pareille — pas de changement", understood:"Je comprends", private:"Répondre en privé, merci" },
+    choices:{ yesterday:"Hier", last_night:"Hier soir", this_morning:"Ce matin",
+      family:"Ma famille", friend:"Un ami", nobody:"Personne", alone:"Je vis seul(e)",
+      with_family:"Avec ma famille", home_help:"Quelqu'un m'aide à la maison",
+      cough:"Toux", rash:"Éruption", recent_travel:"Voyage récent",
+      fallen:"Je suis tombé(e)", unsteady:"Je me sens instable",
+      metal_implant:"Métal dans mon corps", pacemaker:"Stimulateur cardiaque",
+      neither:"Aucun de ceux-ci", call_number:"Je montrerai le numéro" } },
+  vi: { specificAnswers:"Chạm câu trả lời đúng nhất", nextSuggested:"Tiếp theo, hãy hỏi",
+    sumTeachBack:"Về nhà — bệnh nhân đã xác nhận", sumConsent:"Nói có hoặc không",
+    consentYes:"Bệnh nhân nói CÓ", consentNo:"Bệnh nhân nói KHÔNG",
+    consentAsk:"Hỏi lại với người phiên dịch",
+    sumTemp:"Nhiệt độ", sumVisit:"Lần khám tới", sumModes:"Cần hỗ trợ",
+    modeDeaf:"Điếc — chỉ dùng chữ, cảm ơn", modeInterpreter:"Người phiên dịch",
+    handoffAsk:"Nhân viên: chạm một câu hỏi", childSave:"Lưu tuổi và cân nặng",
+    answers:{ same:"Như cũ — không đổi", understood:"Tôi hiểu", private:"Cho tôi trả lời riêng" },
+    choices:{ yesterday:"Hôm qua", last_night:"Đêm qua", this_morning:"Sáng nay",
+      family:"Gia đình tôi", friend:"Bạn", nobody:"Không ai", alone:"Tôi sống một mình",
+      with_family:"Sống với gia đình", home_help:"Có người giúp ở nhà",
+      cough:"Ho", rash:"Phát ban", recent_travel:"Mới đi xa",
+      fallen:"Tôi đã ngã", unsteady:"Tôi thấy không vững",
+      metal_implant:"Kim loại trong người", pacemaker:"Máy tạo nhịp tim",
+      neither:"Không có cái nào", call_number:"Tôi sẽ đưa số" } }
+};
+
+var EXTRA12_STR = {
+  en: { ariaViewMode:"View mode", ariaTempUnit:"Temperature unit", ariaWeightUnit:"Weight unit",
+    ariaAllergyStatus:"No allergies, or do not know", ariaMedStatus:"No medicines, or do not know",
+    ariaCardShown:"Card shown to staff", ariaBodyMap:"Tap where it hurts",
+    kioskWarning:"This screen will clear soon.", childInvalid:"Please check age and weight.",
+    teachBackEmpty:"Tap what staff explained first.", appointmentPast:"That date is in the past.",
+    savedFailed:"Could not save on this phone.", moreQuestions:"More questions" },
+  zh: { ariaViewMode:"查看方式", ariaTempUnit:"温度单位", ariaWeightUnit:"重量单位",
+    ariaAllergyStatus:"没有过敏，或不知道", ariaMedStatus:"没有在吃的药，或不知道",
+    ariaCardShown:"给工作人员看的卡片", ariaBodyMap:"点一下疼的地方",
+    kioskWarning:"这个屏幕很快会清空。", childInvalid:"请检查年龄和体重。",
+    teachBackEmpty:"先点工作人员讲过的内容。", appointmentPast:"这个日期已经过去了。",
+    savedFailed:"没能保存到这部手机。", moreQuestions:"更多问题" },
+  es: { ariaViewMode:"Modo de vista", ariaTempUnit:"Unidad de temperatura", ariaWeightUnit:"Unidad de peso",
+    ariaAllergyStatus:"Sin alergias, o no lo sé", ariaMedStatus:"Sin medicinas, o no lo sé",
+    ariaCardShown:"Tarjeta mostrada al personal", ariaBodyMap:"Toque dónde duele",
+    kioskWarning:"Esta pantalla se borrará pronto.", childInvalid:"Revise la edad y el peso.",
+    teachBackEmpty:"Primero toque lo que explicó el personal.", appointmentPast:"Esa fecha ya pasó.",
+    savedFailed:"No se pudo guardar en este teléfono.", moreQuestions:"Más preguntas" },
+  ar: { ariaViewMode:"وضع العرض", ariaTempUnit:"وحدة الحرارة", ariaWeightUnit:"وحدة الوزن",
+    ariaAllergyStatus:"لا حساسية، أو لا أعرف", ariaMedStatus:"لا أدوية، أو لا أعرف",
+    ariaCardShown:"بطاقة تُعرض على الموظفين", ariaBodyMap:"اضغط على مكان الألم",
+    kioskWarning:"ستُمسح هذه الشاشة قريبًا.", childInvalid:"يرجى التحقق من العمر والوزن.",
+    teachBackEmpty:"اضغط أولًا على ما شرحه الموظفون.", appointmentPast:"هذا التاريخ في الماضي.",
+    savedFailed:"تعذّر الحفظ على هذا الهاتف.", moreQuestions:"المزيد من الأسئلة" },
+  fr: { ariaViewMode:"Mode d'affichage", ariaTempUnit:"Unité de température", ariaWeightUnit:"Unité de poids",
+    ariaAllergyStatus:"Aucune allergie, ou je ne sais pas", ariaMedStatus:"Aucun médicament, ou je ne sais pas",
+    ariaCardShown:"Carte montrée au personnel", ariaBodyMap:"Touchez où ça fait mal",
+    kioskWarning:"Cet écran va bientôt s'effacer.", childInvalid:"Vérifiez l'âge et le poids.",
+    teachBackEmpty:"Touchez d'abord ce que le personnel a expliqué.", appointmentPast:"Cette date est déjà passée.",
+    savedFailed:"Impossible d'enregistrer sur ce téléphone.", moreQuestions:"Plus de questions" },
+  vi: { ariaViewMode:"Chế độ xem", ariaTempUnit:"Đơn vị nhiệt độ", ariaWeightUnit:"Đơn vị cân nặng",
+    ariaAllergyStatus:"Không dị ứng, hoặc không biết", ariaMedStatus:"Không dùng thuốc, hoặc không biết",
+    ariaCardShown:"Thẻ đưa cho nhân viên", ariaBodyMap:"Chạm vào chỗ đau",
+    kioskWarning:"Màn hình này sắp bị xóa.", childInvalid:"Hãy kiểm tra tuổi và cân nặng.",
+    teachBackEmpty:"Hãy chạm vào điều nhân viên đã giải thích trước.", appointmentPast:"Ngày đó đã qua.",
+    savedFailed:"Không lưu được trên điện thoại này.", moreQuestions:"Thêm câu hỏi" }
+};
+[EXTRA_STR, EXTRA2_STR, EXTRA3_STR, EXTRA4_STR, EXTRA5_STR, EXTRA6_STR, EXTRA7_STR, EXTRA8_STR, EXTRA9_STR, EXTRA10_STR, EXTRA11_STR, EXTRA12_STR].forEach(function (dict) {
 Object.keys(dict).forEach(function (lang) {
   var extra = dict[lang];
   Object.keys(extra).forEach(function (key) {
@@ -580,7 +974,7 @@ Object.keys(dict).forEach(function (lang) {
   });
 });
 });
-var ANSWER_ICONS = { yes:"✅", no:"⛔", not_sure:"❓", dont_understand:"🙉", write_down:"✍️", speak_slowly:"🐢", need_interpreter:"🗣️", point_here:"👉", sometimes:"🔁", better:"📈", worse:"📉", left_side:"⬅️", right_side:"➡️" };
+var ANSWER_ICONS = { yes:"✅", no:"⛔", not_sure:"❓", dont_understand:"🙉", write_down:"✍️", speak_slowly:"🐢", need_interpreter:"🗣️", point_here:"👉", sometimes:"🔁", better:"📈", worse:"📉", left_side:"⬅️", right_side:"➡️", same:"➖", understood:"👍", private:"🔒" };
 var SCENARIO_ICONS = {
   pharm_refill:"💊", pharm_how_often:"🕒", pharm_side_effect:"⚠️", pharm_generic:"💲",
   discharge_return:"↩️", discharge_how_take:"🏠", discharge_followup:"📅", discharge_warning:"🚨",
@@ -589,7 +983,8 @@ var SCENARIO_ICONS = {
   deaf_write:"🦻", hard_hearing_face:"👂", low_vision_large:"👓", explain_risks:"⚖️", consent_interpreter:"🗣️", no_consent:"✋",
   labor_contractions:"🤰", waters_broke:"💧", pregnant_bleeding:"🩸", unsafe_self:"🛟", quiet_safe:"🕊️", pain_spreads:"↗️",
   cost_how_much:"💲", cannot_pay:"🧾", write_cost:"✍️", transport_home:"🚕", phone_charger:"🔌", dietary:"🍲", prayer_quiet:"🙏",
-  dental_treatment:"🦷", eye_exam:"👁️", vaccination:"💉", sexual_health_private:"🔒", assault_private:"🛡️", alcohol_withdrawal:"🍺"
+  dental_treatment:"🦷", eye_exam:"👁️", vaccination:"💉", sexual_health_private:"🔒", assault_private:"🛡️", alcohol_withdrawal:"🍺",
+  mri_metal:"💬", fasting:"💬", blood_test_fear:"💬", need_results:"💬", sample_help:"💬", afraid:"💬", overwhelmed:"💬", believe_pain:"💬", embarrassed:"💬", last_period:"💬", contraception:"💬", sti_test:"💬", pregnancy_options:"💬", unsafe_home:"💬", telehealth_connect:"💬", bill_itemized:"💬", bill_dispute:"💬", thank_staff:"💬", medicine_box:"💬", refill_early:"💬", vaccine_record:"💬", baby_wet:"💬", baby_feed:"💬", contractions_timing:"💬", labor_pain_options:"💬", birth_partner:"💬", fear_registration:"💬", no_documents:"💬", legal_aid:"💬", hearing_aid:"💬", glasses_broken:"💬", fell_home:"💬", cant_swallow:"💬", dementia_wander:"💬", familiar_person:"💬"
 };
 var SCENARIO_GROUPS = {
   pharmacy:["pharm_refill","pharm_how_often","pharm_side_effect","pharm_generic"],
@@ -599,7 +994,12 @@ var SCENARIO_GROUPS = {
   rights:["deaf_write","hard_hearing_face","low_vision_large","explain_risks","consent_interpreter","no_consent"],
   urgent:["labor_contractions","waters_broke","pregnant_bleeding","unsafe_self","quiet_safe","pain_spreads"],
   practical:["cost_how_much","write_cost","cannot_pay","transport_home","phone_charger","dietary","prayer_quiet"],
-  special:["dental_treatment","eye_exam","vaccination","sexual_health_private","assault_private","alcohol_withdrawal"]
+  special:["dental_treatment","eye_exam","vaccination","sexual_health_private","assault_private","alcohol_withdrawal"],
+  tests:["mri_metal", "fasting", "blood_test_fear", "need_results", "sample_help"],
+  feelings:["afraid", "overwhelmed", "believe_pain", "embarrassed"],
+  sensitive:["last_period", "contraception", "sti_test", "pregnancy_options", "unsafe_home"],
+  followup:["telehealth_connect", "bill_itemized", "bill_dispute", "thank_staff", "medicine_box", "refill_early", "vaccine_record"],
+  personas:["baby_wet", "baby_feed", "contractions_timing", "labor_pain_options", "birth_partner", "fear_registration", "no_documents", "legal_aid", "hearing_aid", "glasses_broken", "fell_home", "cant_swallow", "dementia_wander", "familiar_person"]
 };
 var WHO_ICONS = { me:"🙋", child:"🧒", parent:"🧓", spouse:"💑", family:"👨‍👩‍👧" };
 var QUALITY_ICONS = { sharp:"⚡", dull:"🌫️", burning:"🔥", pressure:"🪨", comes_goes:"🌊" };
@@ -625,12 +1025,58 @@ var NEED_ICONS = {
 
 var state = {
   patientLang: "zh", clinicLang: "en",
-  symptom: null, area: null, pain: 0, needs: {}, question: "where",
+  symptom: null, area: null, pain: null, needs: {}, question: "where",
   duration: null, emergency: null, answer: null, scenario: null, number: "", allergyPicks: {}, medPicks: {},
   who: null, painQuality: null, conditionPicks: {}, appointment: "", temperature: "",
-  showText: "", showKind: "", redFlag: false, interpreterRequest: false, deafMode: false, pictogram: false, spellText: ""
+  showText: "", showKind: "", redFlag: false, interpreterRequest: false, deafMode: false, pictogram: false, spellText: "",
+  childAge: "", childWeight: "", bloodType: "", teachBack: {}, oneHand: false,
+  allergyStatus: null, medStatus: null, qaLog: [], recentQuestions: [],
+  capturedAnswer: null, questionSearch: "", kiosk: false,
+  consent: null, teachBackAt: "", pregnantAnswer: false,
+  allergyText: "", medText: "", capturedQuestion: null, trend: null, sharedCard: false
+};
+var CACHE_VERSION = "bridgewords-v16";
+var QUESTION_GROUPS = {
+  triage: ["where","point_hurt","when","getting_worse","pain_spread_q","fever_q","breath"],
+  history: ["allergy","meds","last_medicine","last_dose_q","diabetes_bp","blood_thinners","pregnant","alcohol_daily","vaccines_up_to_date","blood_type_q"],
+  safety: ["cough_rash_travel","fall_risk","hurt_self_q","alone_home","safe_home_q","metal_q","fasting_q","eaten","child_weight_q"],
+  logistics: ["wait","tests","insurance_id","follow_up","emergency_contact_q"]
+};
+var TOP_QUESTIONS = ["where","when","allergy","pregnant","getting_worse"];
+var CAPTURE_ANSWERS = ["yes","no","not_sure","dont_understand","sometimes","better","worse","left_side","right_side"];
+/* Correspondence matrix: each staff question maps to an answer type
+   the patient can actually give. Types resolve via answerOptionsFor. */
+var QUESTION_ANSWERS = {
+  where:"area", point_hurt:"area", when:"duration",
+  getting_worse:"trend", pain_spread_q:"yesno_side", fever_q:"yesno",
+  breath:"statement", allergy:"allergy", meds:"meds",
+  last_medicine:"time", last_dose_q:"time", diabetes_bp:"condition2",
+  blood_thinners:"yesno", pregnant:"yesno", alcohol_daily:"freq",
+  vaccines_up_to_date:"yesno", blood_type_q:"blood",
+  cough_rash_travel:"infection", fall_risk:"fall", hurt_self_q:"yesno_private",
+  alone_home:"home", safe_home_q:"yesno_private", metal_q:"metal",
+  fasting_q:"time", eaten:"yesno", child_weight_q:"child",
+  wait:"statement", tests:"statement", insurance_id:"yesno",
+  follow_up:"statement", emergency_contact_q:"contact"
 };
 
+var COMMON_SYMPTOMS = ["chest_pain", "fever", "headache", "stomach_pain", "breathing", "bleeding", "injury", "dizziness"];
+var CORE_ANSWERS = ["yes", "no", "dont_understand", "write_down", "speak_slowly", "need_interpreter"];
+var LANG_GREETINGS = { en:"Hello", zh:"你好", es:"Hola", ar:"مرحبًا", fr:"Bonjour", vi:"Xin chào" };
+var undoStack = [];
+var handoffMode = false;
+var staffOpenedAt = 0;
+function shouldIgnoreRepeatTap(lastKey, lastAt, key, now) {
+  return !!key && key === lastKey && now - lastAt < 650;
+}
+function pushUndo() {
+  var snap = snapshotState();
+  var last = undoStack[undoStack.length - 1];
+  if (!last || JSON.stringify(last) !== JSON.stringify(snap)) undoStack.push(snap);
+  if (undoStack.length > 20) undoStack.shift();
+  var btn = typeof document !== "undefined" ? $("sticky-undo") : null;
+  if (btn) btn.disabled = !undoStack.length;
+}
 function $(id) { return document.getElementById(id); }
 function fill(template, vars) {
   return template.replace(/\{(\w+)\}/g, function (_, k) { return vars[k] != null ? vars[k] : ""; });
@@ -661,57 +1107,13 @@ function formatAppointment(value, lang) {
     return d.toLocaleString(LANG_META[lang].speech, { weekday: "short", year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
   } catch (e) { return m[1] + "-" + m[2] + "-" + m[3] + " " + m[4] + ":" + m[5]; }
 }
-function buildMessage(lang, notesOverride) {
+function notesText(lang, notesOverride) {
   var s = STR[lang];
-  var override = !!(state.emergency || state.interpreterRequest || state.showText || state.number || state.temperature || state.appointment || state.scenario || state.answer);
-  var main = state.emergency
-    ? s.emergency[state.emergency]
-    : state.interpreterRequest
-      ? fill(s.interpreterPhrase, { language: s.langNames[state.patientLang] || state.patientLang })
-      : state.showText
-        ? state.showText
-        : state.redFlag && !state.symptom && !state.scenario && !state.answer
-          ? s.redFlagPhrase
-          : state.number
-      ? state.number
-      : state.temperature
-        ? state.temperature
-        : state.appointment
-          ? formatAppointment(state.appointment, lang)
-          : state.scenario
-        ? s.scenarioPhrases[state.scenario]
-        : state.answer
-          ? s.answers[state.answer]
-          : state.symptom === "fainted"
-            ? s.symptoms.fainted + (lang === "zh" ? "。" : ".")
-          : state.symptom
-            ? fill(s.symptomSentence, { symptom: s.symptoms[state.symptom] })
-            : s.noSymptom;
-  var details = [s.help];
-  if (state.showKind === "typed") details.push(s.typedDetail);
-  if (state.showKind === "address") details.push(s.addressDetail);
-  if (state.showKind === "spell") details.push(s.spellDetail);
-  if (state.redFlag && main !== s.redFlagPhrase) details.push(s.redFlagPhrase);
-  if (state.who && state.who !== "me" && s.whoPhrases[state.who]) details.push(s.whoPhrases[state.who]);
-  if (state.temperature) details.push(fill(s.tempSentence, { n: state.temperature }));
-  if (state.appointment) details.push(fill(s.appointmentSentence, { when: formatAppointment(state.appointment, lang) }));
-  if (state.number) details.push(fill(s.numberSentence, { n: state.number }));
-  if (!override) {
-    if (state.area) details.push(fill(s.areaSentence, { area: s.areas[state.area] }));
-    if (state.duration) details.push(fill(s.durationSentence, { duration: s.durations[state.duration] }));
-    if (state.pain > 0) details.push(fill(s.painSentence, { n: state.pain }));
-    if (state.painQuality && s.painQuality[state.painQuality]) details.push(fill(s.painQualitySentence, { quality: s.painQuality[state.painQuality] }));
-  }
-  var needKeys = Object.keys(state.needs).filter(function (k) { return state.needs[k]; });
-  if (needKeys.length && !state.answer && !state.number && !state.temperature && !state.appointment && !state.showText && !state.interpreterRequest) {
-    details.push(fill(s.needSentence, {
-      needs: listJoin(needKeys.map(function (k) { return s.needs[k]; }), lang)
-    }));
-  }
+  if (state.sharedCard) return { notes: "", hasWarning: false };
   var allergyPicks = notesOverride && notesOverride.allergyPicks ? notesOverride.allergyPicks : state.allergyPicks;
   var medPicks = notesOverride && notesOverride.medPicks ? notesOverride.medPicks : state.medPicks;
-  var allergyFree = notesOverride ? (notesOverride.allergies || "") : $("allergies").value.trim();
-  var medFree = notesOverride ? (notesOverride.medications || "") : $("medications").value.trim();
+  var allergyFree = notesOverride ? (notesOverride.allergies || "") : (state.allergyText || "");
+  var medFree = notesOverride ? (notesOverride.medications || "") : (state.medText || "");
   var allergyParts = selectedLabels(s.allergyOptions, allergyPicks, lang);
   if (allergyFree) allergyParts.push(allergyFree);
   var medParts = selectedLabels(s.medOptions, medPicks, lang);
@@ -719,11 +1121,69 @@ function buildMessage(lang, notesOverride) {
   var conditionPicks = notesOverride && notesOverride.conditionPicks ? notesOverride.conditionPicks : state.conditionPicks;
   var conditionParts = selectedLabels(s.conditions, conditionPicks, lang);
   var notes = [];
-  if (conditionParts.length) notes.push(fill(s.conditionSentence, { value: listJoin(conditionParts, lang) }));
   if (allergyParts.length) notes.push(fill(s.allergySentence, { value: listJoin(allergyParts, lang) }));
+  else if (state.allergyStatus === "none") notes.push(s.allergyNone);
+  else if (state.allergyStatus === "unknown") notes.push(s.allergyUnknown);
   if (medParts.length) notes.push(fill(s.medSentence, { value: listJoin(medParts, lang) }));
-  return { main: main, detail: details.join(" "), notes: notes.join("\n"),
-    hasWarning: allergyParts.length > 0 };
+  else if (state.medStatus === "none") notes.push(s.medsNone);
+  else if (state.medStatus === "unknown") notes.push(s.medsUnknown);
+  if (conditionParts.length) notes.push(fill(s.conditionSentence, { value: listJoin(conditionParts, lang) }));
+  if (state.bloodType) notes.push(fill(s.bloodSentence, { value: state.bloodType }));
+  return { notes: notes.join("\\n"), hasWarning: allergyParts.length > 0 };
+}
+function complaintText(lang) {
+  var s = STR[lang];
+  if (state.emergency) return s.emergency[state.emergency];
+  if (state.scenario) return s.scenarioPhrases[state.scenario];
+  if (state.symptom === "fainted") return s.symptoms.fainted + (lang === "zh" ? "。" : ".");
+  if (state.symptom) return fill(s.symptomSentence, { symptom: s.symptoms[state.symptom] });
+  return null;
+}
+function buildMessage(lang, notesOverride) {
+  var s = STR[lang];
+  var main;
+  if (state.showKind === "handover") main = handoverText(lang, notesOverride);
+  else if (state.showKind === "teachback") main = teachBackText(lang) || s.noSymptom;
+  else if (state.emergency) main = s.emergency[state.emergency];
+  else if (state.interpreterRequest)
+    main = fill(s.interpreterPhrase, { language: s.langNames[state.patientLang] || state.patientLang });
+  else if (state.showText) main = state.showText;
+  else if (state.redFlag && !state.symptom && !state.scenario && !state.answer) main = s.redFlagPhrase;
+  else if (state.number) main = state.number;
+  else if (state.temperature) main = state.temperature;
+  else if (state.appointment) main = formatAppointment(state.appointment, lang);
+  else if (complaintText(lang)) main = complaintText(lang);
+  else if (state.answer) main = s.answers[state.answer];
+  else main = s.noSymptom;
+  if (state.showKind === "handover")
+    return { main: main, detail: "", notes: "", hasWarning: notesText(lang, notesOverride).hasWarning };
+  var details = [];
+  if (state.showKind === "typed") details.push(s.typedDetail);
+  if (state.showKind === "address") details.push(s.addressDetail);
+  if (state.showKind === "spell") details.push(s.spellDetail);
+  if (state.redFlag && main !== s.redFlagPhrase) details.push(s.redFlagPhrase);
+  if (state.who && state.who !== "me" && s.whoPhrases[state.who]) details.push(s.whoPhrases[state.who]);
+  if (state.temperature && main !== state.temperature)
+    details.push(fill(s.tempSentence, { n: state.temperature }));
+  if (state.appointment && main !== formatAppointment(state.appointment, lang))
+    details.push(fill(s.appointmentSentence, { when: formatAppointment(state.appointment, lang) }));
+  if (state.number && main !== state.number)
+    details.push(fill(s.numberSentence, { n: state.number }));
+  if (state.area && s.areas[state.area]) details.push(fill(s.areaSentence, { area: s.areas[state.area] }));
+  if (state.duration && s.durations[state.duration])
+    details.push(fill(s.durationSentence, { duration: s.durations[state.duration] }));
+  if (state.pain != null) details.push(fill(s.painSentence, { n: state.pain }));
+  if (state.painQuality && s.painQuality[state.painQuality])
+    details.push(fill(s.painQualitySentence, { quality: s.painQuality[state.painQuality] }));
+  if (state.childAge || state.childWeight)
+    details.push(fill(s.childSentence, { age: state.childAge || "—", weight: state.childWeight || "—" }));
+  var needKeys = Object.keys(state.needs).filter(function (k) { return state.needs[k] && s.needs[k]; });
+  if (needKeys.length)
+    details.push(fill(s.needSentence, { needs: listJoin(needKeys.map(function (k) { return s.needs[k]; }), lang) }));
+  if (!(state.answer === "yes" || state.answer === "no") && state.showKind !== "teachback")
+    details.push(s.help);
+  var nt = notesText(lang, notesOverride);
+  return { main: main, detail: details.join(" "), notes: nt.notes, hasWarning: nt.hasWarning };
 }
 
 
@@ -762,7 +1222,17 @@ function snapshotState() {
     appointment: state.appointment, temperature: state.temperature,
     showText: state.showText, showKind: state.showKind, redFlag: state.redFlag,
     interpreterRequest: state.interpreterRequest,
-    question: state.question, spellText: state.spellText
+    question: state.question, spellText: state.spellText,
+    childAge: state.childAge, childWeight: state.childWeight, bloodType: state.bloodType,
+    teachBack: Object.keys(state.teachBack).filter(function (k) { return state.teachBack[k]; }),
+    allergyStatus: state.allergyStatus, medStatus: state.medStatus,
+    consent: state.consent, teachBackAt: state.teachBackAt,
+    pregnantAnswer: state.pregnantAnswer,
+    allergyText: state.sharedCard ? "" : (state.allergyText || ""),
+    medText: state.sharedCard ? "" : (state.medText || ""),
+    qaLog: (state.qaLog || []).slice(-30).map(function (e) { return { q: e.q, a: e.a, t: e.t || "" }; }),
+    capturedAnswer: state.capturedAnswer, capturedQuestion: state.capturedQuestion,
+    trend: state.trend
   };
 }
 function validAppointment(value) {
@@ -780,25 +1250,397 @@ function validTemperature(value) {
   var ok = m[2] === "C" ? (n >= 30 && n <= 45) : (n >= 86 && n <= 113);
   return ok ? m[1] + "°" + m[2] : "";
 }
-function validSnapshot(snap) {
-  if (!snap || typeof snap !== "object") return null;
-  var en = STR.en;
-  function pick(value, dict) { return value && dict[value] ? value : null; }
-  function pickList(value, dict) {
-    return Array.isArray(value) ? value.filter(function (k) { return dict[k]; }) : [];
+
+function validChildWeight(value) {
+  var n = parseFloat(String(value || "").replace(",", "."));
+  return isFinite(n) && n > 0 && n <= 150 ? String(Math.round(n * 10) / 10) : "";
+}
+function icsText(appointment, summary) {
+  var v = validAppointment(appointment);
+  if (!v) return "";
+  var start = v.replace(/[-:]/g, "") + "00";
+  var d = new Date(v); d.setHours(d.getHours() + 1);
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  var end = d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "T" + pad(d.getHours()) + pad(d.getMinutes()) + "00";
+  var esc = String(summary || "BridgeWords appointment").replace(/[\\;,\n]/g, " ").slice(0, 120);
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//BridgeWords//EN", "BEGIN:VEVENT",
+    "UID:bridgewords-" + start + "@offline", "DTSTART:" + start, "DTEND:" + end,
+    "SUMMARY:" + esc, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+}
+function familyUpdateText(lang) {
+  var s = STR[lang];
+  var msg = buildMessage(lang, {});
+  return fill(s.familyUpdateTemplate, { summary: (msg.main + " " + msg.detail).trim() });
+}
+function handoverText(lang, notesOverride) {
+  var s = STR[lang];
+  var nt = notesText(lang, notesOverride);
+  return s.handoverSentence + (nt.notes ? "\n" + nt.notes : "");
+}
+function teachBackText(lang) {
+  var s = STR[lang];
+  var items = Object.keys(state.teachBack).filter(function (k) { return state.teachBack[k] && s.teachBackItems[k]; })
+    .map(function (k) { return s.teachBackItems[k]; });
+  return items.length ? fill(s.teachBackConfirm, { items: listJoin(items, lang) }) : "";
+}
+
+/* --- Staff round: structured summary, Q&A log, shared-device reset --- */
+function safetyFlags(lang) {
+  var s = STR[lang];
+  var flags = [];
+  if (state.medPicks && state.medPicks.blood_thinner) flags.push(s.flagBloodThinner);
+  if (state.redFlag) flags.push(s.redFlagPhrase);
+  if (state.pregnantAnswer || state.emergency === "pregnant_pain" ||
+      ["labor_contractions","waters_broke","pregnant_bleeding"].indexOf(state.scenario) >= 0)
+    flags.push(s.flagPregnant);
+  return flags;
+}
+function staffSummary(lang, notesOverride, now) {
+  var s = STR[lang];
+  var msg = buildMessage(lang, notesOverride);
+  var when = now instanceof Date ? now : new Date();
+  var time = "";
+  try { time = when.toLocaleTimeString(LANG_META[lang].speech, { hour: "2-digit", minute: "2-digit" }); }
+  catch (e) { time = when.toISOString().slice(11, 16); }
+  var rows = [{ label: s.cardTime.replace("{time}", time), value: "", warn: false }];
+  rows.push({ label: s.sumComplaint, value: complaintText(lang) || msg.main, warn: false });
+  if (state.duration && s.durations[state.duration])
+    rows.push({ label: s.sumOnset, value: s.durations[state.duration], warn: false });
+  if (state.area && s.areas[state.area])
+    rows.push({ label: s.sumArea, value: s.areas[state.area], warn: false });
+  if (state.pain != null)
+    rows.push({ label: s.sumPain, value: state.pain + "/10" +
+      (state.painQuality && s.painQuality[state.painQuality] ? " · " + s.painQuality[state.painQuality] : ""),
+      warn: state.pain >= 7 });
+  if (state.who && state.who !== "me" && s.whoLabels[state.who])
+    rows.push({ label: s.sumWho, value: s.whoLabels[state.who], warn: false });
+  if (state.childAge || state.childWeight)
+    rows.push({ label: s.sumChild, warn: false, value: fill(s.childSentence,
+      { age: state.childAge || "—", weight: state.childWeight || "—" }) +
+      (state.childWeight ? " (" + Math.round(Number(state.childWeight) * 2.20462) + " lb)" : "") });
+  var allergyPicks = notesOverride && notesOverride.allergyPicks ? notesOverride.allergyPicks : state.allergyPicks;
+  var medPicks = notesOverride && notesOverride.medPicks ? notesOverride.medPicks : state.medPicks;
+  var condPicks = notesOverride && notesOverride.conditionPicks ? notesOverride.conditionPicks : state.conditionPicks;
+  var allergyFree = notesOverride ? (notesOverride.allergies || "") : "";
+  var medFree = notesOverride ? (notesOverride.medications || "") : "";
+  var allergyParts = state.sharedCard ? [] : selectedLabels(s.allergyOptions, allergyPicks, lang);
+  if (allergyFree && !state.sharedCard) allergyParts.push(allergyFree);
+  var medParts = state.sharedCard ? [] : selectedLabels(s.medOptions, medPicks, lang);
+  if (medFree && !state.sharedCard) medParts.push(medFree);
+  var condParts = state.sharedCard ? [] : selectedLabels(s.conditions, condPicks, lang);
+  rows.push({ label: s.sumAllergies, warn: allergyParts.length > 0 || state.allergyStatus !== "none",
+    value: allergyParts.length ? listJoin(allergyParts, lang)
+      : state.allergyStatus === "none" ? s.allergyNone : s.allergyUnknown });
+  rows.push({ label: s.sumMeds, warn: state.medStatus !== "none" && !medParts.length,
+    value: medParts.length ? listJoin(medParts, lang)
+      : state.medStatus === "none" ? s.medsNone : s.medsUnknown });
+  if (condParts.length) rows.push({ label: s.sumConditions, value: listJoin(condParts, lang), warn: false });
+  if (state.bloodType) rows.push({ label: s.sumBlood, value: state.bloodType, warn: false });
+  var needKeys = Object.keys(state.needs).filter(function (k) { return state.needs[k] && s.needs[k]; });
+  if (needKeys.length) rows.push({ label: s.sumNeeds,
+    value: listJoin(needKeys.map(function (k) { return s.needs[k]; }), lang), warn: false });
+  if (state.temperature) rows.push({ label: s.sumTemp, value: tempBoth(state.temperature), warn: false });
+  if (state.appointment) {
+    var apptPast = new Date(state.appointment) < when;
+    rows.push({ label: s.sumVisit, warn: apptPast,
+      value: formatAppointment(state.appointment, lang) + (apptPast ? " · " + s.appointmentPast : "") });
   }
+  var modes = [];
+  if (state.deafMode) modes.push(s.modeDeaf);
+  if (state.interpreterRequest || state.needs.interpreter) modes.push(s.modeInterpreter);
+  if (modes.length) rows.push({ label: s.sumModes, value: listJoin(modes, lang), warn: false });
+  if (state.consent) rows.push({ label: s.sumConsent, warn: state.consent.value !== "yes",
+    value: (state.consent.value === "yes" ? s.consentYes
+      : state.consent.value === "no" ? s.consentNo : s.consentAsk) +
+      (state.consent.time ? " · " + state.consent.time : "") });
+  var tb = teachBackText(lang);
+  if (tb) rows.push({ label: s.sumTeachBack, warn: false,
+    value: tb + (state.teachBackAt ? " · " + state.teachBackAt : "") });
+  return { rows: rows, flags: safetyFlags(lang), time: time };
+}
+function tempBoth(value) {
+  var m = /^(\d+(?:\.\d)?)°([CF])$/.exec(String(value || ""));
+  if (!m) return String(value || "");
+  var n = parseFloat(m[1]);
+  var other = m[2] === "C" ? (Math.round((n * 9 / 5 + 32) * 10) / 10) + "°F"
+    : (Math.round(((n - 32) * 5 / 9) * 10) / 10) + "°C";
+  return m[1] + "°" + m[2] + " (" + other + ")";
+}
+function answerOptionsFor(questionKey) {
+  var type = QUESTION_ANSWERS[questionKey];
+  if (!type) return [];
+  var en = STR.en;
+  function pref(prefix, dict) {
+    return Object.keys(dict).map(function (k) { return prefix + ":" + k; });
+  }
+  switch (type) {
+    case "area": return pref("area", en.areas).concat(["point_here"]);
+    case "duration": return pref("duration", en.durations).concat(["not_sure"]);
+    case "time": return ["choice:this_morning", "duration:today", "choice:last_night",
+      "choice:yesterday", "duration:days", "not_sure"];
+    case "trend": return ["better", "same", "worse", "not_sure"];
+    case "yesno": return ["yes", "no", "not_sure"];
+    case "yesno_side": return ["yes", "no", "left_side", "right_side", "not_sure"];
+    case "yesno_private": return ["yes", "no", "private", "not_sure"];
+    case "freq": return ["yes", "sometimes", "no"];
+    case "statement": return ["understood", "dont_understand", "write_down"];
+    case "allergy": return pref("allergy", en.allergyOptions).concat(["none", "unknown"]);
+    case "meds": return pref("med", en.medOptions).concat(["none", "unknown"]);
+    case "condition2": return ["condition:diabetes", "condition:hypertension",
+      "choice:neither", "not_sure"];
+    case "blood": return ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"]
+      .map(function (t) { return "blood:" + t; }).concat(["unknown"]);
+    case "infection": return ["choice:cough", "choice:rash", "choice:recent_travel", "choice:neither"];
+    case "fall": return ["choice:fallen", "choice:unsteady", "choice:neither"];
+    case "home": return ["choice:alone", "choice:with_family", "choice:home_help"];
+    case "metal": return ["choice:metal_implant", "choice:pacemaker", "choice:neither", "not_sure"];
+    case "contact": return ["choice:family", "choice:friend", "choice:nobody", "choice:call_number"];
+    case "child": return ["not_sure"];
+    default: return [];
+  }
+}
+function answerLabel(lang, value, questionKey) {
+  var s = STR[lang];
+  var v = String(value || "");
+  if (/^pain:\d+$/.test(v)) return s.sumPain + " " + v.slice(5) + "/10";
+  var cm = /^child:([^|]{1,24})\|(\d+(?:\.\d)?)$/.exec(v);
+  if (cm) return fill(s.childSentence, { age: cm[1], weight: cm[2] });
+  var m = /^(\w+):(.+)$/.exec(v);
+  if (m) {
+    var dicts = { area: s.areas, duration: s.durations, allergy: s.allergyOptions,
+      med: s.medOptions, condition: s.conditions, choice: s.choices };
+    if (m[1] === "blood") return m[2];
+    if (dicts[m[1]] && dicts[m[1]][m[2]]) return dicts[m[1]][m[2]];
+  }
+  if (v === "none") return questionKey === "meds" ? s.noMedsChip : s.noAllergiesChip;
+  if (v === "unknown") return s.dontKnowChip;
+  return s.answers[v] || v;
+}
+function applyAnswerSideEffects(questionKey, value) {
+  var m = /^(\w+):(.+)$/.exec(String(value || ""));
+  if (m) {
+    if (m[1] === "area") state.area = m[2];
+    else if (m[1] === "duration" && questionKey === "when") state.duration = m[2];
+    else if (m[1] === "allergy") { state.allergyPicks[m[2]] = true; state.allergyStatus = null; }
+    else if (m[1] === "med") { state.medPicks[m[2]] = true; state.medStatus = null; }
+    else if (m[1] === "choice" && m[2] === "neither" && questionKey === "diabetes_bp") state.conditionPicks = {};
+    else if (m[1] === "condition") state.conditionPicks[m[2]] = true;
+    else if (m[1] === "blood") state.bloodType = m[2];
+    else if (m[1] === "choice" && m[2] === "cough" && !state.symptom) state.symptom = "cough";
+    else if (m[1] === "choice" && m[2] === "rash" && !state.symptom) state.symptom = "rash";
+    return;
+  }
+  if (value === "none" && questionKey === "allergy") {
+    state.allergyStatus = "none"; state.allergyPicks = {}; state.allergyText = "";
+  } else if (value === "none" && questionKey === "meds") {
+    state.medStatus = "none"; state.medPicks = {}; state.medText = "";
+  } else if (value === "unknown" && questionKey === "allergy") {
+    state.allergyStatus = "unknown"; state.allergyPicks = {}; state.allergyText = "";
+  } else if (value === "unknown" && questionKey === "meds") {
+    state.medStatus = "unknown"; state.medPicks = {}; state.medText = "";
+  } else if (value === "unknown" && questionKey === "blood_type_q") state.bloodType = "";
+  else if (questionKey === "blood_thinners" && value === "yes") {
+    state.medPicks.blood_thinner = true; state.medStatus = null;
+  } else if (questionKey === "blood_thinners" && value === "no") {
+    delete state.medPicks.blood_thinner;
+  } else if (questionKey === "pregnant") state.pregnantAnswer = value === "yes";
+  else if (questionKey === "getting_worse") {
+    state.trend = value;
+    if (value === "same" && (state.answer === "worse" || state.answer === "better")) state.answer = null;
+  }
+}
+function recordAnswer(questionKey, answerKey, now) {
+  var isPain = questionKey === "pain_score";
+  if (!isPain && !STR.en.questions[questionKey]) return state.qaLog;
+  var valid = isPain ? /^pain:([0-9]|10)$/.test(String(answerKey))
+    : answerOptionsFor(questionKey).indexOf(answerKey) >= 0 ||
+      ["dont_understand", "write_down", "not_sure"].indexOf(answerKey) >= 0 ||
+      (questionKey === "child_weight_q" && /^child:[^|]{1,24}\|\d+(?:\.\d)?$/.test(String(answerKey)) &&
+        !!validChildWeight(String(answerKey).split("|")[1]));
+  if (!valid) return state.qaLog;
+  if (isPain) state.pain = Number(String(answerKey).slice(5));
+  applyAnswerSideEffects(questionKey, answerKey);
+  var last = state.qaLog[state.qaLog.length - 1];
+  if (last && last.q === questionKey && last.a === answerKey) return state.qaLog;
+  var when = now instanceof Date ? now : new Date();
+  var t = "";
+  try { t = when.toLocaleTimeString(STR.en ? "en-GB" : "en", { hour: "2-digit", minute: "2-digit" }); }
+  catch (e) { t = when.toISOString().slice(11, 16); }
+  state.qaLog.push({ q: questionKey, a: answerKey, t: t });
+  if (state.qaLog.length > 30) state.qaLog.shift();
+  return state.qaLog;
+}
+function nextSuggestedQuestion() {
+  var asked = {};
+  state.qaLog.forEach(function (e) { asked[e.q] = true; });
+  var order = TOP_QUESTIONS.concat(
+    QUESTION_GROUPS.triage, QUESTION_GROUPS.history,
+    QUESTION_GROUPS.safety, QUESTION_GROUPS.logistics);
+  for (var i = 0; i < order.length; i++)
+    if (!asked[order[i]] && order[i] !== state.question) return order[i];
+  return null;
+}
+function swapLanguages() {
+  var tmp = state.patientLang;
+  state.patientLang = state.clinicLang;
+  state.clinicLang = tmp;
+  return { patientLang: state.patientLang, clinicLang: state.clinicLang };
+}
+function chartText(lang, notesOverride, now) {
+  var s = STR[lang];
+  var sum = staffSummary(lang, notesOverride, now);
+  var lines = ["BridgeWords — " + s.staffSummaryTitle];
+  sum.flags.forEach(function (f) { lines.push(f); });
+  sum.rows.forEach(function (r) { lines.push(r.value ? r.label + ": " + r.value : r.label); });
+  if (state.qaLog.length) {
+    lines.push(s.qaLogTitle + ":");
+    state.qaLog.forEach(function (e) {
+      lines.push("- " + (e.q === "pain_score" ? s.painAsk : s.questions[e.q]) + " → " + answerLabel(lang, e.a, e.q) +
+        (e.t ? " · " + e.t : ""));
+    });
+  }
+  lines.push(s.staffTrust);
+  return lines.join("\n");
+}
+function filterQuestions(query) {
+  var q = String(query || "").trim().toLowerCase();
+  var all = Object.keys(STR.en.questions);
+  if (!q) return all;
+  return all.filter(function (k) {
+    return STR[state.clinicLang].questions[k].toLowerCase().indexOf(q) >= 0 ||
+           STR[state.patientLang].questions[k].toLowerCase().indexOf(q) >= 0 ||
+           k.indexOf(q) >= 0;
+  });
+}
+function resetCardSelections() {
+  state.symptom = null; state.area = null; state.pain = null; state.needs = {};
+  state.duration = null; state.emergency = null; state.answer = null;
+  state.scenario = null; state.number = ""; state.who = null;
+  state.painQuality = null; state.appointment = ""; state.temperature = "";
+  state.allergyPicks = {}; state.medPicks = {}; state.conditionPicks = {};
+  state.allergyStatus = null; state.medStatus = null;
+  state.allergyText = ""; state.medText = "";
+  state.showText = ""; state.showKind = ""; state.redFlag = false;
+  state.interpreterRequest = false; state.spellText = ""; state.question = "where";
+  state.childAge = ""; state.childWeight = ""; state.bloodType = "";
+  state.teachBack = {}; state.teachBackAt = ""; state.consent = null;
+  state.pregnantAnswer = false; state.qaLog = []; state.capturedAnswer = null;
+  state.capturedQuestion = null; state.trend = null;
+  state.questionSearch = ""; state.recentQuestions = []; state.sharedCard = false;
+}
+function wipePatientData(opts) {
+  opts = opts || {};
+  var keepClinic = state.clinicLang;
+  var keepPatient = state.patientLang;
+  resetCardSelections();
+  state.clinicLang = keepClinic;
+  state.patientLang = opts.keepPatientLang ? keepPatient : keepClinic;
+  if (!opts.keepPrefs) { state.deafMode = false; state.pictogram = false; state.oneHand = false; }
+  undoStack = [];
+  if (typeof pendingRestore !== "undefined") pendingRestore = null;
+  var patientKeys = ["bridgewords.allergies", "bridgewords.medications",
+    "bridgewords.allergyPicks", "bridgewords.medPicks", "bridgewords.conditionPicks",
+    "bridgewords.recent", "bridgewords.favorites", "bridgewords.recentQuestions",
+    "bridgewords.interpreterPhone", "bridgewords.address", "bridgewords.emergencyCountry"];
+  if (!opts.keepPrefs) patientKeys = patientKeys.concat(["bridgewords.deafMode",
+    "bridgewords.pictogram", "bridgewords.easyMode",
+    "bridgewords.largeText", "bridgewords.sunlight", "bridgewords.reduceMotion",
+    "bridgewords.oneHand"]);
+  if (opts.eraseAllStorage) {
+    try {
+      var doomed = [];
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf("bridgewords.") === 0) doomed.push(k);
+      }
+      doomed.forEach(function (key) { localStorage.removeItem(key); });
+    } catch (e) { /* private mode */ }
+  } else {
+    patientKeys.forEach(function (key) { storage.remove(key); });
+    storage.set("bridgewords.patientLang", state.patientLang);
+    storage.set("bridgewords.clinicLang", state.clinicLang);
+    if (state.kiosk) storage.set("bridgewords.kiosk", "1");
+  }
+  if (typeof document !== "undefined") {
+    suppressRecentOnce = true;
+    if (!opts.keepPrefs) document.body.classList.remove("easy-mode", "large-text",
+      "sunlight", "reduce-motion", "one-hand");
+    if (!opts.keepPrefs) document.body.classList.remove("deaf-mode", "pictogram-mode");
+    ["allergies", "medications", "interpreter-phone", "address-input", "typed-input",
+     "appointment-input", "temperature-input", "child-age", "child-weight",
+     "capture-child-age", "capture-child-weight", "question-search"].forEach(function (id) {
+      var el = $(id); if (el) el.value = "";
+    });
+    var bt = $("blood-type"); if (bt) bt.value = "";
+    var unit = $("capture-child-unit"); if (unit) unit.value = "kg";
+    var country = $("emergency-country"); if (country) country.value = "-1";
+    var emResult = $("emergency-result"); if (emResult) emResult.hidden = true;
+    var emCall = $("emergency-call"); if (emCall) emCall.removeAttribute("href");
+    var callLink = $("interpreter-call");
+    if (callLink) { callLink.hidden = true; callLink.removeAttribute("href"); }
+    ["copy-status", "staff-status", "journey-status", "profile-status",
+     "langpack-status", "saved-indicator", "captured-answer"].forEach(function (id) {
+      var el = $(id); if (el) el.textContent = "";
+    });
+    var banner = $("restored-banner"); if (banner) banner.hidden = true;
+    var inline = $("emergency-inline"); if (inline) inline.hidden = true;
+    var strip = $("emergency-strip"); if (strip) strip.setAttribute("aria-expanded", "false");
+    var pl = $("patient-lang"); if (pl) pl.value = state.patientLang;
+    var cl = $("clinic-lang"); if (cl) cl.value = state.clinicLang;
+    var pain = $("pain"); if (pain) pain.value = 0;
+    ["large-text", "sunlight-mode", "reduce-motion", "easy-mode", "sunlight-quick",
+     "one-hand-mode", "deaf-mode", "pictogram-mode"].forEach(function (id) {
+      var b = $(id); if (b && !opts.keepPrefs) b.setAttribute("aria-pressed", "false");
+    });
+    if (typeof syncInputsFromState === "function") syncInputsFromState();
+  }
+  return keepClinic;
+}
+function resetForNextPatient() {
+  return wipePatientData({ keepClinicLang: true });
+}
+
+function validQaEntry(e) {
+  if (!e || typeof e !== "object" || Array.isArray(e)) return null;
+  var q = e.q, a = e.a;
+  if (typeof a !== "string" || a.length > 60) return null;
+  var ok = q === "pain_score" ? /^pain:([0-9]|10)$/.test(a)
+    : !!STR.en.questions[q] && (answerOptionsFor(q).indexOf(a) >= 0 ||
+      ["dont_understand", "write_down", "not_sure"].indexOf(a) >= 0 ||
+      (q === "child_weight_q" && /^child:[^|]{1,24}\|\d+(?:\.\d)?$/.test(a)));
+  if (!ok) return null;
+  return { q: q, a: a, t: typeof e.t === "string" ? e.t.slice(0, 8) : "" };
+}
+function validSnapshot(snap) {
+  if (!snap || typeof snap !== "object" || Array.isArray(snap)) return null;
+  var en = STR.en;
+  function pick(value, dict) { return typeof value === "string" && dict[value] ? value : null; }
+  function pickList(value, dict) {
+    if (!Array.isArray(value)) return [];
+    var seen = {}, out = [];
+    value.forEach(function (k) {
+      if (typeof k === "string" && dict[k] && !seen[k]) { seen[k] = true; out.push(k); }
+    });
+    return out;
+  }
+  function str(value, max) { return typeof value === "string" ? value.slice(0, max) : ""; }
+  var qaLog = (Array.isArray(snap.qaLog) ? snap.qaLog : [])
+    .map(validQaEntry).filter(Boolean).slice(-30);
+  var captured = validQaEntry({ q: snap.capturedQuestion, a: snap.capturedAnswer, t: "" });
   return {
     patientLang: STR[snap.patientLang] ? snap.patientLang : "zh",
     clinicLang: STR[snap.clinicLang] ? snap.clinicLang : "en",
     symptom: pick(snap.symptom, en.symptoms),
     area: pick(snap.area, en.areas),
-    pain: Math.min(10, Math.max(0, Math.round(Number(snap.pain) || 0))),
+    pain: (typeof snap.pain === "number" && isFinite(snap.pain))
+      ? Math.min(10, Math.max(0, Math.round(snap.pain))) : null,
     needs: pickList(snap.needs, en.needs),
     duration: pick(snap.duration, en.durations),
     emergency: pick(snap.emergency, en.emergency),
     answer: pick(snap.answer, en.answers),
     scenario: pick(snap.scenario, en.scenarioPhrases),
-    number: String(snap.number || "").replace(/[^0-9]/g, "").slice(0, 12),
+    number: (typeof snap.number === "string" || typeof snap.number === "number")
+      ? String(snap.number).replace(/[^0-9]/g, "").slice(0, 12) : "",
     allergyPicks: pickList(snap.allergyPicks, en.allergyOptions),
     medPicks: pickList(snap.medPicks, en.medOptions),
     who: pick(snap.who, en.whoLabels),
@@ -806,13 +1648,42 @@ function validSnapshot(snap) {
     conditionPicks: pickList(snap.conditionPicks, en.conditions),
     appointment: validAppointment(snap.appointment),
     temperature: validTemperature(snap.temperature),
-    showText: String(snap.showText || "").slice(0, 300),
-    showKind: ["typed", "address", "spell"].indexOf(snap.showKind) >= 0 ? snap.showKind : "",
+    showText: str(snap.showText, 300),
+    showKind: ["typed", "address", "spell", "handover", "teachback"].indexOf(snap.showKind) >= 0 ? snap.showKind : "",
     redFlag: snap.redFlag === true,
     interpreterRequest: snap.interpreterRequest === true,
     question: pick(snap.question, en.questions) || "where",
-    spellText: String(snap.spellText || "").slice(0, 60)
+    spellText: str(snap.spellText, 60),
+    childAge: str(snap.childAge, 24),
+    childWeight: validChildWeight(snap.childWeight),
+    bloodType: ["A+","A-","B+","B-","AB+","AB-","O+","O-"].indexOf(snap.bloodType) >= 0 ? snap.bloodType : "",
+    teachBack: pickList(snap.teachBack, en.teachBackItems),
+    allergyStatus: ["none","unknown"].indexOf(snap.allergyStatus) >= 0 ? snap.allergyStatus : null,
+    medStatus: ["none","unknown"].indexOf(snap.medStatus) >= 0 ? snap.medStatus : null,
+    consent: (snap.consent && typeof snap.consent === "object" &&
+        ["yes","no","ask"].indexOf(snap.consent.value) >= 0)
+      ? { value: snap.consent.value, time: str(snap.consent.time, 8) } : null,
+    teachBackAt: str(snap.teachBackAt, 8),
+    pregnantAnswer: snap.pregnantAnswer === true,
+    allergyText: str(snap.allergyText, 120),
+    medText: str(snap.medText, 120),
+    qaLog: qaLog,
+    capturedAnswer: captured ? captured.a : null,
+    capturedQuestion: captured ? captured.q : null,
+    trend: ["better", "same", "worse", "not_sure"].indexOf(snap.trend) >= 0 ? snap.trend : null
   };
+}
+function hasCardSelections(snap) {
+  var v = validSnapshot(snap);
+  if (!v) return false;
+  return !!(v.symptom || v.area || (v.pain != null && v.pain > 0) || v.needs.length ||
+    v.duration || v.emergency || v.answer || v.scenario || v.number || v.who ||
+    v.painQuality || v.appointment || v.temperature || v.showText || v.redFlag ||
+    v.interpreterRequest || v.spellText || v.allergyPicks.length || v.medPicks.length ||
+    v.conditionPicks.length || v.childAge || v.childWeight || v.bloodType ||
+    v.teachBack.length || v.consent || v.allergyStatus || v.medStatus ||
+    v.allergyText || v.medText || v.qaLog.length || v.capturedAnswer || v.trend ||
+    v.showKind === "handover" || v.showKind === "teachback");
 }
 function applySnapshot(snap) {
   var v = validSnapshot(snap);
@@ -840,6 +1711,15 @@ function applySnapshot(snap) {
   state.showText = v.showText; state.showKind = v.showKind; state.redFlag = v.redFlag;
   state.interpreterRequest = v.interpreterRequest;
   state.question = v.question; state.spellText = v.spellText;
+  state.childAge = v.childAge; state.childWeight = v.childWeight; state.bloodType = v.bloodType;
+  state.teachBack = {}; v.teachBack.forEach(function (k) { state.teachBack[k] = true; });
+  state.allergyStatus = v.allergyStatus; state.medStatus = v.medStatus;
+  state.consent = v.consent; state.teachBackAt = v.teachBackAt;
+  state.pregnantAnswer = v.pregnantAnswer;
+  state.allergyText = v.allergyText; state.medText = v.medText;
+  state.qaLog = v.qaLog; state.capturedAnswer = v.capturedAnswer;
+  state.capturedQuestion = v.capturedQuestion; state.trend = v.trend;
+  state.sharedCard = false;
   return true;
 }
 function addFavorite(list, snap, max) {
@@ -855,7 +1735,24 @@ function loadFavorites() {
   return Array.isArray(list) ? list.map(validSnapshot).filter(Boolean) : [];
 }
 function saveRecent() {
-  storage.set("bridgewords.recent", JSON.stringify(snapshotState()));
+  if (state.sharedCard) return false;
+  var ok = storage.set("bridgewords.recent", JSON.stringify(snapshotState()));
+  var el = typeof document !== "undefined" ? $("saved-indicator") : null;
+  if (el) {
+    el.textContent = ok ? STR[state.patientLang].savedOnPhone : STR[state.patientLang].savedFailed;
+    el.setAttribute("data-save-ok", ok ? "1" : "0");
+  }
+  return ok;
+}
+function persistPatientNotes() {
+  if (state.sharedCard || suppressRecentOnce) return;
+  storage.set("bridgewords.allergyPicks", JSON.stringify(Object.keys(state.allergyPicks).filter(function (k) { return state.allergyPicks[k]; })));
+  storage.set("bridgewords.medPicks", JSON.stringify(Object.keys(state.medPicks).filter(function (k) { return state.medPicks[k]; })));
+  storage.set("bridgewords.conditionPicks", JSON.stringify(Object.keys(state.conditionPicks).filter(function (k) { return state.conditionPicks[k]; })));
+  storage.set("bridgewords.allergies", state.allergyText || "");
+  storage.set("bridgewords.medications", state.medText || "");
+  storage.set("bridgewords.patientLang", state.patientLang);
+  storage.set("bridgewords.clinicLang", state.clinicLang);
 }
 
 /* --- Speech voice picking (pure helper, unit-tested) --- */
@@ -914,7 +1811,7 @@ function composeFragments(lang) {
   else if (state.symptom) out.push(fill(s.symptomSentence, { symptom: s.symptoms[state.symptom] }));
   if (state.area) out.push(fill(s.areaSentence, { area: s.areas[state.area] }));
   if (state.duration) out.push(fill(s.durationSentence, { duration: s.durations[state.duration] }));
-  if (state.pain > 0) out.push(fill(s.painSentence, { n: state.pain }));
+  if (state.pain != null && state.pain > 0) out.push(fill(s.painSentence, { n: state.pain }));
   if (state.painQuality && s.painQuality[state.painQuality])
     out.push(fill(s.painQualitySentence, { quality: s.painQuality[state.painQuality] }));
   return out;
@@ -935,7 +1832,14 @@ function makeProfile(input) {
     medPicks: list(input.medPicks, STR.en.medOptions),
     conditionPicks: list(input.conditionPicks, STR.en.conditions),
     interpreterPhone: sanitizePhone(typeof input.interpreterPhone === "string" ? input.interpreterPhone : ""),
-    address: str(input.address, 200)
+    address: str(input.address, 200),
+    allergyStatus: (!str(input.allergies, 120) && !list(input.allergyPicks, STR.en.allergyOptions).length &&
+      ["none", "unknown"].indexOf(input.allergyStatus) >= 0) ? input.allergyStatus : null,
+    medStatus: (!str(input.medications, 120) && !list(input.medPicks, STR.en.medOptions).length &&
+      ["none", "unknown"].indexOf(input.medStatus) >= 0) ? input.medStatus : null,
+    bloodType: ["A+","A-","B+","B-","AB+","AB-","O+","O-"].indexOf(input.bloodType) >= 0 ? input.bloodType : "",
+    childAge: str(input.childAge, 24),
+    childWeight: validChildWeight(input.childWeight)
   };
 }
 function validateProfile(obj) {
@@ -943,22 +1847,49 @@ function validateProfile(obj) {
   if (obj.version !== 1) return null;
   return makeProfile(obj);
 }
-function encodeShareHash(text) {
-  var bytes = new TextEncoder().encode(String(text || "").slice(0, 1200));
+function encodeShareHash(text, patientLang, clinicLang) {
+  var header = "BW1\t" + (STR[patientLang] ? patientLang : "") + "\t" +
+    (STR[clinicLang] ? clinicLang : "") + "\n";
+  var body = String(text || "");
+  // Cap by encoded size: base64url of UTF-8 bytes must stay within the
+  // 4000-char hash limit even for CJK/Arabic text (3 bytes per char).
+  var enc = new TextEncoder();
+  var budget = 2900 - enc.encode(header).length;
+  var bytes = enc.encode(body);
+  if (bytes.length > budget) {
+    var cut = "";
+    var used = 0;
+    for (var ch of body) {
+      var n = enc.encode(ch).length;
+      if (used + n > budget) break;
+      used += n; cut += ch;
+    }
+    body = cut;
+    bytes = enc.encode(body);
+  }
+  var all = enc.encode(header + body);
   var bin = "";
-  bytes.forEach(function (b) { bin += String.fromCharCode(b); });
+  all.forEach(function (b) { bin += String.fromCharCode(b); });
   return "#card=" + btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
-function decodeShareHash(hash) {
+function decodeSharePayload(hash) {
   var m = /#card=([A-Za-z0-9_-]{1,4000})(?![A-Za-z0-9_-])/.exec(String(hash || ""));
-  if (!m) return "";
+  if (!m) return null;
   try {
     var b64 = m[1].replace(/-/g, "+").replace(/_/g, "/");
     while (b64.length % 4) b64 += "=";
     var bin = atob(b64), bytes = new Uint8Array(bin.length);
     for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    return new TextDecoder().decode(bytes).slice(0, 1200);
-  } catch (e) { return ""; }
+    var text = new TextDecoder().decode(bytes).slice(0, 4000);
+    var hm = /^BW1\t([a-z]{2,3})?\t([a-z]{2,3})?\n/.exec(text);
+    if (hm) return { text: text.slice(hm[0].length),
+      patientLang: STR[hm[1]] ? hm[1] : null, clinicLang: STR[hm[2]] ? hm[2] : null };
+    return { text: text, patientLang: null, clinicLang: null };
+  } catch (e) { return null; }
+}
+function decodeShareHash(hash) {
+  var payload = decodeSharePayload(hash);
+  return payload ? payload.text : "";
 }
 function placeholderSet(str) {
   return (String(str).match(/\{(\w+)\}/g) || []).sort().join(",");
@@ -1007,10 +1938,44 @@ var PICTOGRAMS = [
   { key: "pharmacy", need: "pharmacy", svg: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="16" width="28" height="42" rx="6" fill="#fff" stroke="#14202b" stroke-width="4"/><path d="M28 26h8v8h8v8h-8v8h-8v-8h-8v-8h8z" fill="#1d7a4f"/></svg>' }
 ];
 
+function setLangDir(el, lang) {
+  if (!el || !LANG_META[lang]) return;
+  el.setAttribute("lang", lang === "zh" ? "zh-CN" : lang);
+  el.setAttribute("dir", LANG_META[lang].dir);
+}
+function scrollBehavior() {
+  var reduced = document.body.classList.contains("reduce-motion") ||
+    (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  return reduced ? "auto" : "smooth";
+}
+function openFoldsForSelections() {
+  function open(id, yes) { var el = $(id); if (el && yes) el.open = true; }
+  open("symptom-more-fold", state.symptom && COMMON_SYMPTOMS.indexOf(state.symptom) < 0);
+  open("answer-more-fold", state.answer && CORE_ANSWERS.indexOf(state.answer) < 0);
+  open("builder-more", !!(state.area || state.duration || state.pain != null || state.who ||
+    state.painQuality || state.emergency || Object.keys(state.needs).some(function (k) { return state.needs[k]; })));
+  open("notes-panel", !!(Object.keys(state.allergyPicks).length || Object.keys(state.medPicks).length ||
+    Object.keys(state.conditionPicks).length || state.allergyStatus || state.medStatus ||
+    state.allergyText || state.medText));
+  open("journey-panel", !!(state.childAge || state.childWeight || state.bloodType ||
+    Object.keys(state.teachBack).length));
+  open("more-panel", !!(state.showText || state.redFlag || state.interpreterRequest ||
+    state.deafMode || state.pictogram || state.spellText));
+  open("date-temp-fold", !!(state.appointment || state.temperature));
+  open("number-fold", !!state.number);
+  if (state.scenario) {
+    document.querySelectorAll(".scenario-group").forEach(function (d) {
+      var group = d.getAttribute("data-group");
+      if (SCENARIO_GROUPS[group] && SCENARIO_GROUPS[group].indexOf(state.scenario) >= 0) d.open = true;
+    });
+  }
+}
 function renderTiles() {
   var p = STR[state.patientLang];
   var grid = $("symptom-grid");
+  var moreGrid = $("symptom-more-grid");
   grid.innerHTML = "";
+  if (moreGrid) moreGrid.innerHTML = "";
   Object.keys(SYMPTOM_ICONS).forEach(function (key) {
     var b = document.createElement("button");
     b.type = "button";
@@ -1024,8 +1989,11 @@ function renderTiles() {
       state.emergency = null; state.answer = null; state.scenario = null; state.number = ""; state.temperature = ""; state.appointment = ""; state.showText = ""; state.showKind = ""; state.interpreterRequest = false;
       renderAll();
     });
-    grid.appendChild(b);
+    if (COMMON_SYMPTOMS.indexOf(key) >= 0 || !moreGrid) grid.appendChild(b);
+    else moreGrid.appendChild(b);
   });
+  var symptomFold = $("symptom-more-fold");
+  if (symptomFold && state.symptom && COMMON_SYMPTOMS.indexOf(state.symptom) < 0) symptomFold.open = true;
 
   var areaChips = $("area-chips");
   areaChips.innerHTML = "";
@@ -1046,6 +2014,7 @@ function renderTiles() {
     var area = zone.getAttribute("data-area");
     zone.classList.toggle("selected", area === state.area);
     zone.setAttribute("aria-label", p.areas[area] || area);
+    setLangDir(zone, state.patientLang);
     zone.setAttribute("aria-pressed", area === state.area ? "true" : "false");
   });
 
@@ -1066,30 +2035,64 @@ function renderTiles() {
   });
 
   var qGrid = $("clinic-questions");
-  qGrid.innerHTML = "";
-  Object.keys(STR[state.clinicLang].questions).forEach(function (key) {
-    var b = document.createElement("button");
-    b.type = "button";
-    b.className = "tile" + (state.question === key ? " selected" : "");
-    b.setAttribute("data-focus-key", "question-" + key);
-    b.setAttribute("aria-pressed", state.question === key ? "true" : "false");
-    b.textContent = STR[state.clinicLang].questions[key];
-    b.addEventListener("click", function () {
-      state.question = key;
-      renderAll();
-      if (typeof askClinicQuestion === "function") askClinicQuestion();
+  if (qGrid) {
+    qGrid.innerHTML = "";
+    var visibleQ = filterQuestions(state.questionSearch);
+    function questionTile(key) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "tile question-tile" + (state.question === key ? " selected" : "");
+      b.setAttribute("data-focus-key", "question-" + key);
+      b.setAttribute("aria-pressed", state.question === key ? "true" : "false");
+      b.textContent = STR[state.clinicLang].questions[key];
+      setLangDir(b, state.clinicLang);
+      b.addEventListener("click", function () {
+        state.question = key;
+        state.capturedAnswer = null;
+        state.capturedQuestion = null;
+        state.recentQuestions = [key].concat(state.recentQuestions.filter(function (k) { return k !== key; })).slice(0, 3);
+        storage.set("bridgewords.recentQuestions", JSON.stringify(state.recentQuestions));
+        renderAll();
+        if (typeof askClinicQuestion === "function") askClinicQuestion();
+      });
+      return b;
+    }
+    var topWrap = $("top-questions");
+    if (topWrap) {
+      topWrap.innerHTML = "";
+      TOP_QUESTIONS.forEach(function (key) { topWrap.appendChild(questionTile(key)); });
+    }
+    var recentWrap = $("recent-questions");
+    if (recentWrap) {
+      recentWrap.innerHTML = "";
+      state.recentQuestions.filter(function (k) { return STR.en.questions[k]; })
+        .forEach(function (key) { recentWrap.appendChild(questionTile(key)); });
+      var recentBox = $("recent-box");
+      if (recentBox) recentBox.hidden = !recentWrap.children.length;
+    }
+    Object.keys(QUESTION_GROUPS).forEach(function (group) {
+      var keys = QUESTION_GROUPS[group].filter(function (k) { return visibleQ.indexOf(k) >= 0; });
+      if (!keys.length) return;
+      var h = document.createElement("h3");
+      h.className = "question-group-title";
+      h.textContent = STR[state.clinicLang].questionGroups[group];
+      qGrid.appendChild(h);
+      var row = document.createElement("div");
+      row.className = "grid question-row";
+      keys.forEach(function (key) { row.appendChild(questionTile(key)); });
+      qGrid.appendChild(row);
     });
-    qGrid.appendChild(b);
-  });
+  }
 
-  var emGrid = $("emergency-grid");
+  ["emergency-grid", "emergency-inline-grid"].forEach(function (gridId) {
+  var emGrid = $(gridId);
   if (emGrid) {
     emGrid.innerHTML = "";
     Object.keys(EMERGENCY_ICONS).forEach(function (key) {
       var b = document.createElement("button");
       b.type = "button";
       b.className = "chip emergency-chip" + (state.emergency === key ? " selected" : "");
-      b.setAttribute("data-focus-key", "emergency-" + key);
+      b.setAttribute("data-focus-key", gridId + "-" + key);
       b.setAttribute("aria-pressed", state.emergency === key ? "true" : "false");
       b.textContent = EMERGENCY_ICONS[key] + " " + p.emergency[key];
       b.addEventListener("click", function () {
@@ -1101,6 +2104,7 @@ function renderTiles() {
       emGrid.appendChild(b);
     });
   }
+  });
 
   var durChips = $("duration-chips");
   if (durChips) {
@@ -1136,17 +2140,23 @@ function makeChip(label, selected, onClick, extraClass, focusKey) {
 function renderRealWorld() {
   var p = STR[state.patientLang];
   var answerGrid = $("answer-grid");
+  var answerMoreGrid = $("answer-more-grid");
   if (answerGrid) {
     answerGrid.innerHTML = "";
+    if (answerMoreGrid) answerMoreGrid.innerHTML = "";
     Object.keys(ANSWER_ICONS).forEach(function (key) {
-      answerGrid.appendChild(makeChip(ANSWER_ICONS[key] + " " + p.answers[key],
+      var answerChip = makeChip(ANSWER_ICONS[key] + " " + p.answers[key],
         state.answer === key, function () {
           state.answer = state.answer === key ? null : key;
           if (state.answer) { state.emergency = null; state.scenario = null; state.number = ""; state.temperature = ""; state.appointment = ""; state.showText = ""; state.showKind = ""; state.interpreterRequest = false; }
           renderAll();
           if (state.answer) showToStaff();
-        }, "answer-chip", "answer-" + key));
+        }, "answer-chip", "answer-" + key);
+      if (CORE_ANSWERS.indexOf(key) >= 0 || !answerMoreGrid) answerGrid.appendChild(answerChip);
+      else answerMoreGrid.appendChild(answerChip);
     });
+    var answerFold = $("answer-more-fold");
+    if (answerFold && state.answer && CORE_ANSWERS.indexOf(state.answer) < 0) answerFold.open = true;
   }
   var display = $("number-display");
   if (display) display.textContent = state.number || "—";
@@ -1157,7 +2167,8 @@ function renderRealWorld() {
       var detailsEl = document.createElement("details");
       detailsEl.className = "scenario-group";
       detailsEl.setAttribute("data-group", group);
-      if (group === "pharmacy" || group === "family") detailsEl.open = true;
+      if (state.scenario && SCENARIO_GROUPS[group].indexOf(state.scenario) >= 0) detailsEl.open = true;
+      /* groups without a selection start closed: first screen stays calm */
       var h = document.createElement("summary");
       h.textContent = p.scenarioGroups[group];
       detailsEl.appendChild(h);
@@ -1167,8 +2178,15 @@ function renderRealWorld() {
       SCENARIO_GROUPS[group].forEach(function (key) {
         row.appendChild(makeChip(SCENARIO_ICONS[key] + " " + p.scenarioPhrases[key],
           state.scenario === key, function () {
-            state.scenario = state.scenario === key ? null : key;
+            var deselecting = state.scenario === key;
+            state.scenario = deselecting ? null : key;
+            if (deselecting && (key === "no_consent" || key === "consent_interpreter")) state.consent = null;
             if (state.scenario) { state.emergency = null; state.answer = null; state.number = ""; state.temperature = ""; state.appointment = ""; state.showText = ""; state.showKind = ""; state.interpreterRequest = false; }
+            if (state.scenario === "no_consent" || state.scenario === "consent_interpreter") {
+              var nowC = new Date();
+              state.consent = { value: state.scenario === "no_consent" ? "no" : "ask",
+                time: nowC.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) };
+            }
             renderAll();
             if (state.scenario) showToStaff();
           }, "scenario-chip", "scenario-" + key));
@@ -1185,6 +2203,10 @@ function renderRealWorld() {
       wrap.appendChild(makeChip(cfg[2][key] + " " + cfg[1][key], !!state[cfg[3]][key],
         function () {
           state[cfg[3]][key] = !state[cfg[3]][key];
+          if (state[cfg[3]][key]) {
+            if (cfg[3] === "allergyPicks") state.allergyStatus = null;
+            if (cfg[3] === "medPicks") state.medStatus = null;
+          }
           storage.set(cfg[4], JSON.stringify(Object.keys(state[cfg[3]]).filter(function (k) { return state[cfg[3]][k]; })));
           renderAll();
         }, "pick-chip", cfg[0] + "-" + key));
@@ -1269,19 +2291,43 @@ function renderRealWorld() {
   var deafBtn = $("deaf-mode"); if (deafBtn) deafBtn.setAttribute("aria-pressed", state.deafMode ? "true" : "false");
   var picBtn = $("pictogram-mode"); if (picBtn) picBtn.setAttribute("aria-pressed", state.pictogram ? "true" : "false");
   var rfBtn = $("red-flag"); if (rfBtn) rfBtn.setAttribute("aria-pressed", state.redFlag ? "true" : "false");
+  var tbGrid = $("teachback-grid");
+  if (tbGrid) {
+    tbGrid.innerHTML = "";
+    Object.keys(p.teachBackItems).forEach(function (key) {
+      tbGrid.appendChild(makeChip((state.teachBack[key] ? "✅ " : "⬜ ") + p.teachBackItems[key],
+        !!state.teachBack[key], function () { state.teachBack[key] = !state.teachBack[key]; renderAll(); },
+        "teachback-chip", "teachback-" + key));
+    });
+  }
+  document.body.classList.toggle("one-hand", !!state.oneHand);
+  var ohBtn = $("one-hand-mode"); if (ohBtn) ohBtn.setAttribute("aria-pressed", state.oneHand ? "true" : "false");
   renderWallet();
   updateOfflineBadge();
+}
+function walletLines(clinicLang, patientLang) {
+  var clinic = STR[clinicLang];
+  var patient = STR[patientLang];
+  var same = clinicLang === patientLang;
+  function pair(a, b) { return (same || a === b) ? a : a + "  ·  " + b; }
+  return {
+    title: "BridgeWords · " + pair(clinic.walletTitle, patient.walletTitle),
+    heading: pair(clinic.emergencyPhrases, patient.emergencyPhrases),
+    phrases: Object.keys(EMERGENCY_ICONS).map(function (key) {
+      return EMERGENCY_ICONS[key] + " " + pair(clinic.emergency[key], patient.emergency[key]);
+    })
+  };
 }
 function renderWallet() {
   var wrap = $("wallet-card");
   if (!wrap) return;
   var clinic = STR[state.clinicLang];
-  var patient = STR[state.patientLang];
   var msg = buildMessage(state.clinicLang);
+  var lines = walletLines(state.clinicLang, state.patientLang);
   wrap.innerHTML = "";
   var title = document.createElement("p");
   title.className = "wallet-title";
-  title.textContent = "BridgeWords · " + clinic.walletTitle;
+  title.textContent = lines.title;
   wrap.appendChild(title);
   var help = document.createElement("p");
   help.className = "wallet-help";
@@ -1289,12 +2335,12 @@ function renderWallet() {
   wrap.appendChild(help);
   var h = document.createElement("p");
   h.className = "wallet-heading";
-  h.textContent = clinic.emergencyPhrases;
+  h.textContent = lines.heading;
   wrap.appendChild(h);
   var ul = document.createElement("ul");
-  Object.keys(EMERGENCY_ICONS).forEach(function (key) {
+  lines.phrases.forEach(function (text) {
     var li = document.createElement("li");
-    li.textContent = EMERGENCY_ICONS[key] + " " + clinic.emergency[key] + "  ·  " + patient.emergency[key];
+    li.textContent = text;
     ul.appendChild(li);
   });
   wrap.appendChild(ul);
@@ -1304,7 +2350,7 @@ function renderWallet() {
     notes.textContent = clinic.myAllergiesMeds + "\n" + msg.notes;
     wrap.appendChild(notes);
   }
-  wrap.setAttribute("dir", LANG_META[state.clinicLang].dir);
+  setLangDir(wrap, state.clinicLang);
 }
 function updateOfflineBadge() {
   var badge = $("offline-badge");
@@ -1325,14 +2371,30 @@ function favoriteLabel(snap) {
   return p.noSymptom;
 }
 function syncInputsFromState() {
-  var typed = $("typed-input");
-  if (typed) typed.value = state.showKind === "typed" ? state.showText : typed.value;
-  var appt = $("appointment-input"); if (appt) appt.value = state.appointment || "";
-  var temp = $("temperature-input");
-  if (temp && state.temperature) {
-    var m = /^(\d+(?:\.\d)?)°([CF])$/.exec(state.temperature);
-    if (m) { temp.value = m[1]; $("temp-unit").value = m[2]; }
+  function setVal(id, value) {
+    var el = $(id);
+    if (el && document.activeElement !== el) el.value = value == null ? "" : value;
   }
+  setVal("typed-input", state.showKind === "typed" ? state.showText : "");
+  setVal("appointment-input", state.appointment || "");
+  setVal("child-age", state.childAge || "");
+  setVal("child-weight", state.childWeight || "");
+  setVal("capture-child-age", state.childAge || "");
+  setVal("capture-child-weight", state.childWeight || "");
+  setVal("allergies", state.allergyText || "");
+  setVal("medications", state.medText || "");
+  setVal("question-search", state.questionSearch || "");
+  var bt = $("blood-type"); if (bt) bt.value = state.bloodType || "";
+  var temp = $("temperature-input");
+  if (temp && document.activeElement !== temp) {
+    var m = /^(\d+(?:\.\d)?)°([CF])$/.exec(state.temperature || "");
+    temp.value = m ? m[1] : "";
+    if (m) $("temp-unit").value = m[2];
+  }
+  var pl = $("patient-lang"); if (pl) pl.value = state.patientLang;
+  var cl = $("clinic-lang"); if (cl) cl.value = state.clinicLang;
+  var pain = $("pain");
+  if (pain && document.activeElement !== pain) pain.value = state.pain == null ? 0 : state.pain;
 }
 function renderFavorites() {
   var wrap = $("favorites-list");
@@ -1360,9 +2422,10 @@ function renderFavorites() {
       applySnapshot(snap);
       $("patient-lang").value = state.patientLang;
       $("clinic-lang").value = state.clinicLang;
-      $("pain").value = state.pain;
+      $("pain").value = state.pain == null ? 0 : state.pain;
       syncInputsFromState();
       renderAll();
+      openFoldsForSelections();
     });
     var del = document.createElement("button");
     del.type = "button";
@@ -1386,6 +2449,293 @@ function renderFavorites() {
   });
 }
 
+function renderLanguageButtons() {
+  var wrap = $("patient-lang-buttons");
+  if (!wrap) return;
+  var codes = Object.keys(LANG_META);
+  if (wrap.children.length !== codes.length) {
+    wrap.innerHTML = "";
+    codes.forEach(function (code) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "lang-button";
+      b.setAttribute("data-lang", code);
+      setLangDir(b, code);
+      b.setAttribute("data-focus-key", "lang-" + code);
+      b.innerHTML = "<strong></strong><span></span>";
+      b.firstChild.textContent = LANG_META[code].name;
+      b.lastChild.textContent = LANG_GREETINGS[code] || "";
+      b.addEventListener("click", function () {
+        state.patientLang = code;
+        storage.set("bridgewords.patientLang", code);
+        var sel = $("patient-lang"); if (sel) sel.value = code;
+        renderAll();
+      });
+      wrap.appendChild(b);
+    });
+  }
+  Array.prototype.slice.call(wrap.children).forEach(function (b) {
+    var on = b.getAttribute("data-lang") === state.patientLang;
+    b.classList.toggle("selected", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+}
+function renderHandoffAnswers() {
+  var wrap = $("handoff-answer-grid");
+  if (!wrap) return;
+  wrap.innerHTML = "";
+  var handoffOptions = answerOptionsFor(state.question).slice();
+  ["dont_understand", "write_down", "not_sure"].forEach(function (key) {
+    if (handoffOptions.indexOf(key) < 0) handoffOptions.push(key);
+  });
+  handoffOptions.forEach(function (key) {
+    var b = document.createElement("button");
+    b.type = "button";
+    var selected = state.capturedAnswer === key && state.capturedQuestion === state.question;
+    b.className = "handoff-answer" + (selected ? " selected" : "");
+    b.setAttribute("aria-pressed", selected ? "true" : "false");
+    b.setAttribute("data-focus-key", "handoff-" + key);
+    b.innerHTML = "<strong></strong><span></span>";
+    b.firstChild.textContent = (ANSWER_ICONS[key] ? ANSWER_ICONS[key] + " " : "") +
+      answerLabel(state.patientLang, key, state.question);
+    setLangDir(b.firstChild, state.patientLang);
+    b.lastChild.textContent = state.clinicLang === state.patientLang ? ""
+      : answerLabel(state.clinicLang, key, state.question);
+    setLangDir(b.lastChild, state.clinicLang);
+    b.addEventListener("click", function () {
+      state.capturedAnswer = key;
+      state.capturedQuestion = state.question;
+      recordAnswer(state.question, key);
+      renderAll();
+      fillStaffOverlay();
+      openFoldsForSelections();
+    });
+    wrap.appendChild(b);
+  });
+  var painWrap = $("handoff-pain");
+  if (painWrap) {
+    painWrap.innerHTML = "";
+    var painTitle = document.createElement("h2");
+    painTitle.textContent = STR[state.clinicLang].painAsk;
+    setLangDir(painTitle, state.clinicLang);
+    painWrap.appendChild(painTitle);
+    var row = document.createElement("div");
+    row.className = "capture-pain";
+    for (var n = 0; n <= 10; n++) (function (n) {
+      var pb = document.createElement("button");
+      pb.type = "button";
+      pb.className = "pain-btn" + (state.pain === n ? " selected" : "");
+      pb.setAttribute("aria-pressed", state.pain === n ? "true" : "false");
+      pb.setAttribute("data-focus-key", "handoff-pain-" + n);
+      pb.textContent = String(n);
+      pb.addEventListener("click", function () {
+        state.capturedAnswer = "pain:" + n;
+        state.capturedQuestion = "pain_score";
+        recordAnswer("pain_score", "pain:" + n);
+        renderAll();
+        fillStaffOverlay();
+      });
+      row.appendChild(pb);
+    })(n);
+    painWrap.appendChild(row);
+  }
+  var title = $("handoff-title");
+  if (title) { title.textContent = STR[state.clinicLang].handoffTitle; setLangDir(title, state.clinicLang); }
+  var hq = $("handoff-question");
+  if (hq) {
+    hq.textContent = STR[state.patientLang].questions[state.question] +
+      (state.clinicLang === state.patientLang ? ""
+        : " · " + STR[state.clinicLang].questions[state.question]);
+    setLangDir(hq, state.patientLang);
+  }
+  function questionButton(key, cls) {
+    var qb = document.createElement("button");
+    qb.type = "button";
+    qb.className = cls + (state.question === key ? " selected" : "");
+    qb.setAttribute("aria-pressed", state.question === key ? "true" : "false");
+    qb.textContent = STR[state.clinicLang].questions[key];
+    setLangDir(qb, state.clinicLang);
+    qb.addEventListener("click", function () {
+      state.question = key;
+      state.capturedAnswer = null;
+      state.capturedQuestion = null;
+      renderAll();
+      fillStaffOverlay();
+      if (typeof askClinicQuestion === "function" && !state.deafMode) askClinicQuestion();
+    });
+    return qb;
+  }
+  var hqWrap = $("handoff-questions");
+  if (hqWrap) {
+    hqWrap.innerHTML = "";
+    TOP_QUESTIONS.forEach(function (key) { hqWrap.appendChild(questionButton(key, "handoff-question-btn")); });
+    var askTitle = $("handoff-ask-title");
+    if (askTitle) { askTitle.textContent = STR[state.clinicLang].handoffAsk; setLangDir(askTitle, state.clinicLang); }
+  }
+  var moreBtn = $("handoff-more-questions");
+  if (moreBtn) {
+    moreBtn.textContent = STR[state.clinicLang].moreQuestions;
+    setLangDir(moreBtn, state.clinicLang);
+  }
+  var allWrap = $("handoff-all-questions");
+  if (allWrap && !allWrap.hidden) {
+    allWrap.innerHTML = "";
+    Object.keys(STR.en.questions).forEach(function (key) {
+      allWrap.appendChild(questionButton(key, "handoff-question-btn"));
+    });
+  }
+}
+
+function renderClinic() {
+  var c = STR[state.clinicLang];
+  var sumWrap = $("staff-summary");
+  if (sumWrap) {
+    var sum = staffSummary(state.clinicLang, {
+      allergyPicks: state.allergyPicks, medPicks: state.medPicks,
+      conditionPicks: state.conditionPicks,
+      allergies: $("allergies") ? $("allergies").value.trim() : "",
+      medications: $("medications") ? $("medications").value.trim() : ""
+    });
+    sumWrap.innerHTML = "";
+    sum.flags.forEach(function (f) {
+      var fp = document.createElement("p");
+      fp.className = "staff-flag";
+      fp.textContent = f;
+      sumWrap.appendChild(fp);
+    });
+    var dl = document.createElement("dl");
+    dl.className = "staff-summary-list";
+    sum.rows.forEach(function (r) {
+      var dt = document.createElement("dt");
+      dt.textContent = r.label;
+      var dd = document.createElement("dd");
+      dd.textContent = r.value;
+      if (r.warn) dd.className = "warn";
+      dl.appendChild(dt); dl.appendChild(dd);
+    });
+    sumWrap.appendChild(dl);
+    setLangDir(sumWrap, state.clinicLang);
+  }
+  [["staff-patient-langs", "patientLang"], ["staff-clinic-langs", "clinicLang"]].forEach(function (cfg) {
+    var wrap = $(cfg[0]);
+    if (!wrap) return;
+    wrap.innerHTML = "";
+    Object.keys(LANG_META).forEach(function (code) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "lang-button staff-lang-btn" + (state[cfg[1]] === code ? " selected" : "");
+      b.setAttribute("aria-pressed", state[cfg[1]] === code ? "true" : "false");
+      b.setAttribute("data-focus-key", cfg[0] + "-" + code);
+      setLangDir(b, code);
+      b.textContent = LANG_META[code].name;
+      b.addEventListener("click", function () {
+        state[cfg[1]] = code;
+        if (pendingRestore) pendingRestore[cfg[1]] = code;
+        storage.set(cfg[1] === "patientLang" ? "bridgewords.patientLang" : "bridgewords.clinicLang", code);
+        var sel = $(cfg[1] === "patientLang" ? "patient-lang" : "clinic-lang");
+        if (sel) sel.value = code;
+        renderAll();
+      });
+      wrap.appendChild(b);
+    });
+  });
+  var capWrap = $("capture-answers");
+  if (capWrap) {
+    capWrap.innerHTML = "";
+    var specific = answerOptionsFor(state.question).slice();
+    if (specific.indexOf("dont_understand") < 0) specific.push("dont_understand");
+    specific.forEach(function (key) {
+      var b = document.createElement("button");
+      b.type = "button";
+      var capSelected = state.capturedAnswer === key && state.capturedQuestion === state.question;
+      b.className = "chip answer-chip" + (capSelected ? " selected" : "");
+      b.setAttribute("aria-pressed", capSelected ? "true" : "false");
+      b.setAttribute("data-focus-key", "capture-" + key);
+      b.innerHTML = "<strong></strong><span></span>";
+      b.firstChild.textContent = (ANSWER_ICONS[key] ? ANSWER_ICONS[key] + " " : "") +
+        answerLabel(state.patientLang, key, state.question);
+      b.lastChild.textContent = state.clinicLang === state.patientLang ? ""
+        : " · " + answerLabel(state.clinicLang, key, state.question);
+      b.addEventListener("click", function () {
+        state.capturedAnswer = key;
+        state.capturedQuestion = state.question;
+        recordAnswer(state.question, key);
+        renderAll();
+        openFoldsForSelections();
+      });
+      capWrap.appendChild(b);
+    });
+    var childBox = $("capture-child");
+    if (childBox) childBox.hidden = state.question !== "child_weight_q";
+    var nextBtn = $("next-question");
+    if (nextBtn) {
+      var nxt = nextSuggestedQuestion();
+      nextBtn.hidden = !nxt;
+      if (nxt) nextBtn.textContent = "➡️ " + c.nextSuggested + ": " + c.questions[nxt];
+      nextBtn.setAttribute("data-next", nxt || "");
+    }
+  }
+  var painWrap = $("capture-pain");
+  if (painWrap) {
+    painWrap.innerHTML = "";
+    for (var n = 0; n <= 10; n++) (function (n) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "pain-btn" + (state.pain === n ? " selected" : "");
+      b.setAttribute("aria-pressed", state.pain === n ? "true" : "false");
+      b.setAttribute("data-focus-key", "capture-pain-" + n);
+      b.textContent = String(n);
+      b.addEventListener("click", function () {
+        state.capturedAnswer = "pain:" + n;
+        state.capturedQuestion = "pain_score";
+        recordAnswer("pain_score", "pain:" + n);
+        var slider = $("pain"); if (slider) slider.value = n;
+        renderAll();
+      });
+      painWrap.appendChild(b);
+    })(n);
+  }
+  var captured = $("captured-answer");
+  if (captured) {
+    captured.textContent = state.capturedAnswer
+      ? fill(c.capturedAnswer, { answer: answerLabel(state.clinicLang, state.capturedAnswer, state.capturedQuestion || state.question) })
+      : "";
+    setLangDir(captured, state.clinicLang);
+  }
+  var qaWrap = $("qa-log");
+  if (qaWrap) {
+    qaWrap.innerHTML = "";
+    state.qaLog.forEach(function (e) {
+      var li = document.createElement("li");
+      li.textContent = (e.q === "pain_score" ? c.painAsk : c.questions[e.q]) + " → " + answerLabel(state.clinicLang, e.a, e.q) +
+        (e.t ? " · " + e.t : "");
+      qaWrap.appendChild(li);
+    });
+    setLangDir(qaWrap, state.clinicLang);
+    var qaBox = $("qa-box");
+    if (qaBox) qaBox.hidden = !state.qaLog.length;
+  }
+  var kioskBtn = $("kiosk-mode");
+  if (kioskBtn) kioskBtn.setAttribute("aria-pressed", state.kiosk ? "true" : "false");
+  [["allergy-status", "allergyStatus", "noAllergiesChip"],
+   ["med-status", "medStatus", "noMedsChip"]].forEach(function (cfg) {
+    var wrap = $(cfg[0]);
+    if (!wrap) return;
+    var p = STR[state.patientLang];
+    wrap.innerHTML = "";
+    [["none", p[cfg[2]]], ["unknown", p.dontKnowChip]].forEach(function (opt) {
+      wrap.appendChild(makeChip(opt[1], state[cfg[1]] === opt[0], function () {
+        state[cfg[1]] = state[cfg[1]] === opt[0] ? null : opt[0];
+        if (state[cfg[1]]) {
+          if (cfg[1] === "allergyStatus") { state.allergyPicks = {}; state.allergyText = ""; }
+          if (cfg[1] === "medStatus") { state.medPicks = {}; state.medText = ""; }
+        }
+        renderAll();
+      }, "pick-chip", cfg[0] + "-" + opt[0]));
+    });
+  });
+}
+
 function renderCard() {
   var clinic = buildMessage(state.clinicLang);
   var patient = buildMessage(state.patientLang);
@@ -1397,12 +2747,16 @@ function renderCard() {
   $("patient-main").textContent = patient.main;
   $("patient-detail").textContent = patient.detail;
   $("patient-notes").textContent = patient.notes;
-  document.querySelector(".clinic-side").setAttribute("dir", LANG_META[state.clinicLang].dir);
-  document.querySelector(".patient-side").setAttribute("dir", LANG_META[state.patientLang].dir);
+  var stickySummary = $("sticky-summary");
+  if (stickySummary) stickySummary.textContent = patient.main;
+  setLangDir(document.querySelector(".clinic-side"), state.clinicLang);
+  setLangDir(document.querySelector(".patient-side"), state.patientLang);
+  if (stickySummary) setLangDir(stickySummary, state.patientLang);
 
   $("question-patient").textContent = STR[state.patientLang].questions[state.question];
-  $("question-patient").setAttribute("dir", LANG_META[state.patientLang].dir);
+  setLangDir($("question-patient"), state.patientLang);
   $("question-clinic").textContent = STR[state.clinicLang].questions[state.question];
+  setLangDir($("question-clinic"), state.clinicLang);
   $("clinic-notes").classList.toggle("warning-box", clinic.hasWarning);
   $("patient-notes").classList.toggle("warning-box", patient.hasWarning);
   var staffQuick = $("staff-quick");
@@ -1410,7 +2764,7 @@ function renderCard() {
   var staffHint = $("staff-tap-answer");
   if (staffHint) {
     staffHint.textContent = STR[state.patientLang].staffTapAnswer + " · " + STR[state.clinicLang].staffTapAnswer;
-    staffHint.setAttribute("dir", LANG_META[state.patientLang].dir);
+    setLangDir(staffHint, state.patientLang);
   }
 }
 
@@ -1420,20 +2774,38 @@ function renderChrome() {
     var key = el.getAttribute("data-i18n");
     if (p[key]) el.textContent = p[key];
   });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
+    var key = el.getAttribute("data-i18n-placeholder");
+    if (p[key]) { el.placeholder = p[key]; el.setAttribute("aria-label", p[key]); }
+  });
   document.querySelectorAll('[data-armed="1"]').forEach(function (btn) {
     var label = btn.querySelector("span") || btn;
-    label.textContent = p.confirmErase;
+    var armedLang = btn.getAttribute("data-armed-lang");
+    label.textContent = (armedLang && STR[armedLang] ? STR[armedLang] : p).confirmErase;
+  });
+  document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+    var key = el.getAttribute("data-i18n-aria");
+    if (p[key]) el.setAttribute("aria-label", p[key]);
+  });
+  document.querySelectorAll("[data-i18n-aria-clinic]").forEach(function (el) {
+    var key = el.getAttribute("data-i18n-aria-clinic");
+    if (STR[state.clinicLang][key]) el.setAttribute("aria-label", STR[state.clinicLang][key]);
   });
   document.documentElement.lang = state.patientLang === "zh" ? "zh-CN" : state.patientLang;
-  $("pain-out").textContent = state.pain;
+  $("pain-out").textContent = state.pain == null ? p.painNotSet : state.pain;
+  var painSuffix = $("pain-suffix"); if (painSuffix) painSuffix.hidden = state.pain == null;
   var back = $("number-backspace"); if (back) back.setAttribute("aria-label", p.backspace);
   document.querySelectorAll(".letter-btn").forEach(function (b) {
     if (b.getAttribute("data-char") === "⌫") b.setAttribute("aria-label", p.backspace);
   });
   var nav = document.querySelector(".quick-nav"); if (nav) nav.setAttribute("aria-label", p.quickNav);
-  var swap = $("swap-langs"); if (swap) swap.setAttribute("aria-label", p.languages);
+  var swap = $("swap-langs"); if (swap) swap.setAttribute("aria-label", p.swapLangs + ": " + p.iSpeak + " ⇄ " + p.clinicSpeaks);
   var typed = $("typed-input"); if (typed) { typed.placeholder = p.typeShowPlaceholder; typed.setAttribute("aria-label", p.typeShowTitle); }
-  var painEl = $("pain"); if (painEl) painEl.setAttribute("aria-label", p.painLevel + " 0-10");
+  var painEl = $("pain");
+  if (painEl) {
+    painEl.setAttribute("aria-label", p.painLevel + " 0-10");
+    painEl.setAttribute("aria-valuetext", state.pain == null ? p.painNotSet : state.pain + "/10");
+  }
   var apptEl = $("appointment-input"); if (apptEl) apptEl.setAttribute("aria-label", p.appointmentTitle);
   var tempEl = $("temperature-input"); if (tempEl) tempEl.setAttribute("aria-label", p.temperatureTitle);
   var emResultEl = $("emergency-result"), emCallEl = $("emergency-call"), emCountryEl = $("emergency-country");
@@ -1452,10 +2824,24 @@ function renderChrome() {
   if (state.deafMode) {
     document.querySelectorAll("#speak span, #speak-slow span, #speak-question span").forEach(function (el) { el.textContent = p.showTextInstead; });
   }
-  $("pain-face").textContent = state.pain === 0 ? "🙂" : state.pain <= 3 ? "😐" : state.pain <= 6 ? "😣" : state.pain <= 8 ? "😖" : "😱";
+  renderLanguageButtons();
+  renderHandoffAnswers();
+  var easyBtn = $("easy-mode");
+  if (easyBtn) easyBtn.setAttribute("aria-pressed", document.body.classList.contains("easy-mode") ? "true" : "false");
+  var sunQuick = $("sunlight-quick");
+  if (sunQuick) sunQuick.setAttribute("aria-pressed", document.body.classList.contains("sunlight") ? "true" : "false");
+  var sunMain = $("sunlight-mode");
+  if (sunMain) sunMain.setAttribute("aria-pressed", document.body.classList.contains("sunlight") ? "true" : "false");
+  var undoBtn = $("sticky-undo");
+  if (undoBtn) undoBtn.disabled = !undoStack.length;
+  var savedEl = $("saved-indicator");
+  if (savedEl && savedEl.textContent)
+    savedEl.textContent = savedEl.getAttribute("data-save-ok") === "0" ? p.savedFailed : p.savedOnPhone;
+  $("pain-face").textContent = state.pain == null ? "—" : state.pain === 0 ? "🙂" : state.pain <= 3 ? "😐" : state.pain <= 6 ? "😣" : state.pain <= 8 ? "😖" : "😱";
 }
 
 var suppressRecentOnce = false;
+var pendingRestore = null;
 function renderAll() {
   var active = document.activeElement;
   var focusKey = active && active.getAttribute ? active.getAttribute("data-focus-key") : null;
@@ -1466,13 +2852,16 @@ function renderAll() {
   renderChrome();
   renderTiles();
   renderRealWorld();
+  renderClinic();
   renderCard();
+  syncInputsFromState();
+  persistPatientNotes();
   document.querySelectorAll(".scenario-group").forEach(function (d) {
     if (openGroups[d.getAttribute("data-group")]) d.open = true;
   });
   document.documentElement.dir = LANG_META[state.patientLang].dir;
   if (suppressRecentOnce) { suppressRecentOnce = false; storage.remove("bridgewords.recent"); }
-  else saveRecent();
+  else if (!pendingRestore) saveRecent();
   if (focusKey) {
     var next = document.querySelector('[data-focus-key="' + focusKey + '"]');
     if (next && next !== document.activeElement) next.focus({ preventScroll: true });
@@ -1481,12 +2870,18 @@ function renderAll() {
 
 
 function summaryText() {
-  var clinic = buildMessage(state.clinicLang);
-  var patient = buildMessage(state.patientLang);
+  var notes = { allergyPicks: state.allergyPicks, medPicks: state.medPicks,
+    conditionPicks: state.conditionPicks,
+    allergies: typeof document !== "undefined" && $("allergies") ? $("allergies").value.trim() : "",
+    medications: typeof document !== "undefined" && $("medications") ? $("medications").value.trim() : "" };
+  var clinic = buildMessage(state.clinicLang, notes);
   var lines = [clinic.main, clinic.detail];
   if (clinic.notes) lines.push(clinic.notes);
-  lines.push("—");
-  lines.push(patient.main + " " + patient.detail);
+  if (state.clinicLang !== state.patientLang) {
+    var patient = buildMessage(state.patientLang, notes);
+    lines.push("—");
+    lines.push(patient.main + " " + patient.detail);
+  }
   return lines.join("\n");
 }
 
@@ -1518,14 +2913,87 @@ function renderImpact() {
 var wakeLock = null;
 var askClinicQuestion = null;
 var lastFocus = null;
-function showToStaff() {
-  lastFocus = document.activeElement;
+function fillStaffOverlay() {
   var clinic = buildMessage(state.clinicLang);
   var overlay = $("staff-overlay");
   $("staff-main").textContent = clinic.main;
   $("staff-detail").textContent = clinic.detail;
   $("staff-notes").textContent = clinic.notes;
-  overlay.setAttribute("dir", LANG_META[state.clinicLang].dir);
+  ["staff-main", "staff-detail", "staff-notes", "staff-time"].forEach(function (id) {
+    setLangDir($(id), state.clinicLang);
+  });
+  var capturedEl = $("staff-captured");
+  if (capturedEl) {
+    capturedEl.textContent = state.capturedAnswer
+      ? fill(STR[state.clinicLang].capturedAnswer,
+          { answer: answerLabel(state.clinicLang, state.capturedAnswer, state.capturedQuestion || state.question) }) +
+        (state.clinicLang === state.patientLang ? ""
+          : " · " + answerLabel(state.patientLang, state.capturedAnswer, state.capturedQuestion || state.question))
+      : "";
+    setLangDir(capturedEl, state.clinicLang);
+  }
+  var patientMsg = buildMessage(state.patientLang);
+  var own = $("staff-own");
+  if (own) {
+    own.textContent = STR[state.patientLang].inYourLang + ": " + patientMsg.main +
+      (patientMsg.detail ? " " + patientMsg.detail : "");
+    setLangDir(own, state.patientLang);
+  }
+  setLangDir(overlay, state.clinicLang);
+  var timeEl = $("staff-time");
+  if (timeEl) {
+    var nowT = new Date();
+    var tStr = "";
+    try { tStr = nowT.toLocaleTimeString(LANG_META[state.clinicLang].speech, { hour: "2-digit", minute: "2-digit" }); }
+    catch (e) { tStr = nowT.toISOString().slice(11, 16); }
+    timeEl.textContent = STR[state.clinicLang].cardTime.replace("{time}", tStr) +
+      safetyFlags(state.clinicLang).map(function (f) { return " · " + f; }).join("");
+  }
+  var panel = $("handoff-panel");
+  if (panel) panel.hidden = !handoffMode;
+  var exit = $("staff-exit");
+  if (exit) exit.textContent = handoffMode ? STR[state.patientLang].holdToExit : STR[state.patientLang].exitStaff;
+  renderHandoffAnswers();
+}
+var privacyReturnFocus = null;
+function showPrivacy() {
+  var overlay = $("privacy-overlay");
+  if (!overlay || !overlay.hidden) return;
+  privacyReturnFocus = document.activeElement;
+  overlay.hidden = false;
+  setLangDir(overlay, state.patientLang);
+  overlay.setAttribute("aria-label", STR[state.patientLang].privacyBlurred);
+  var reveal = $("privacy-reveal");
+  if (reveal) reveal.focus();
+}
+function hidePrivacy() {
+  var overlay = $("privacy-overlay");
+  if (overlay) overlay.hidden = true;
+  if (privacyReturnFocus && privacyReturnFocus.focus) privacyReturnFocus.focus({ preventScroll: true });
+  privacyReturnFocus = null;
+}
+function armBlurTimer() {
+  if (window.__bwBlurTimer) clearTimeout(window.__bwBlurTimer);
+  window.__bwBlurTimer = setTimeout(function () {
+    if (!$("staff-overlay").hidden) showPrivacy();
+  }, 45000);
+}
+function trapTab(e, container) {
+  var focusable = Array.prototype.slice.call(container.querySelectorAll(
+    "button:not([hidden]), [href], input, select, textarea, [tabindex]:not([tabindex='-1'])"))
+    .filter(function (el) { return !el.hidden && el.offsetParent !== null; });
+  if (!focusable.length) return;
+  var first = focusable[0], last = focusable[focusable.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  else if (focusable.indexOf(document.activeElement) < 0) { e.preventDefault(); first.focus(); }
+}
+function showToStaff(handoff) {
+  handoffMode = handoff === true;
+  staffOpenedAt = Date.now();
+  lastFocus = document.activeElement;
+  var overlay = $("staff-overlay");
+  fillStaffOverlay();
   overlay.hidden = false;
   overlay.classList.toggle("visual-alert", !!state.deafMode);
   recordCardShown();
@@ -1534,8 +3002,11 @@ function showToStaff() {
     navigator.wakeLock.request("screen").then(function (lock) { wakeLock = lock; }).catch(function () {});
   }
   $("staff-exit").focus();
+  armBlurTimer();
 }
 function hideStaff() {
+  handoffMode = false;
+  if (window.__bwBlurTimer) clearTimeout(window.__bwBlurTimer);
   $("staff-overlay").hidden = true;
   if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
   if (wakeLock) { wakeLock.release().catch(function () {}); wakeLock = null; }
@@ -1545,7 +3016,9 @@ function hideStaff() {
 var pendingSpeech = null;
 function speak(text, lang, rate) {
   if (state.deafMode) { showToStaff(); return false; }
-  var status = $("copy-status");
+  var statusEls = [$("copy-status"), $("staff-status"), $("staff-speech-status")].filter(Boolean);
+  var status = { set textContent(v) { statusEls.forEach(function (el) { el.textContent = v; }); },
+    get textContent() { return statusEls.length ? statusEls[0].textContent : ""; } };
   if (!("speechSynthesis" in window)) {
     if (status) status.textContent = STR[state.patientLang].speechUnavailable;
     return false;
@@ -1594,8 +3067,10 @@ function init() {
   var earlyPack = safeParse(storage.get("bridgewords.langPack"), null);
   if (earlyPack) registerLanguagePack(earlyPack);
   try {
-    $("allergies").value = localStorage.getItem("bridgewords.allergies") || "";
-    $("medications").value = localStorage.getItem("bridgewords.medications") || "";
+    state.allergyText = localStorage.getItem("bridgewords.allergies") || "";
+    state.medText = localStorage.getItem("bridgewords.medications") || "";
+    $("allergies").value = state.allergyText;
+    $("medications").value = state.medText;
     ["allergyPicks", "medPicks"].forEach(function (key) {
       var saved = safeParse(localStorage.getItem("bridgewords." + key), []);
       if (Array.isArray(saved)) saved.forEach(function (k) {
@@ -1613,31 +3088,50 @@ function init() {
   } catch (e) { /* private mode: run without persistence */ }
 
   var recent = safeParse(storage.get("bridgewords.recent"), null);
-  if (recent) applySnapshot(recent);
-  else if (!storage.get("bridgewords.patientLang")) {
+  if (recent && hasCardSelections(recent)) {
+    // Do not silently apply a previous patient's card. Keep only the
+    // languages, hold the rest until the user explicitly continues it.
+    var recentValid = validSnapshot(recent);
+    if (recentValid) {
+      state.patientLang = recentValid.patientLang;
+      state.clinicLang = recentValid.clinicLang;
+      pendingRestore = recent;
+    }
+  } else if (recent) {
+    var recentLangs = validSnapshot(recent);
+    if (recentLangs) {
+      state.patientLang = recentLangs.patientLang;
+      state.clinicLang = recentLangs.clinicLang;
+    }
+  }
+  if (!recent && !storage.get("bridgewords.patientLang")) {
     var detected = detectLang(navigator.languages || [navigator.language]);
     if (detected) state.patientLang = detected;
   }
-  var onboarding = $("onboarding");
-  if (onboarding) onboarding.hidden = storage.get("bridgewords.onboarded") === "1";
   $("patient-lang").value = state.patientLang;
   $("clinic-lang").value = state.clinicLang;
-  $("pain").value = state.pain;
+  $("pain").value = state.pain == null ? 0 : state.pain;
+  var restoredBanner = $("restored-banner");
+  if (restoredBanner) restoredBanner.hidden = !pendingRestore;
 
   $("patient-lang").addEventListener("change", function (e) {
     state.patientLang = e.target.value;
+    if (pendingRestore) pendingRestore.patientLang = state.patientLang;
     try { localStorage.setItem("bridgewords.patientLang", state.patientLang); } catch (err) {}
     renderAll();
   });
   $("clinic-lang").addEventListener("change", function (e) {
     state.clinicLang = e.target.value;
+    if (pendingRestore) pendingRestore.clinicLang = state.clinicLang;
     try { localStorage.setItem("bridgewords.clinicLang", state.clinicLang); } catch (err) {}
     renderAll();
   });
   $("swap-langs").addEventListener("click", function () {
-    var tmp = state.patientLang;
-    state.patientLang = state.clinicLang;
-    state.clinicLang = tmp;
+    swapLanguages();
+    if (pendingRestore) {
+      pendingRestore.patientLang = state.patientLang;
+      pendingRestore.clinicLang = state.clinicLang;
+    }
     $("patient-lang").value = state.patientLang;
     $("clinic-lang").value = state.clinicLang;
     storage.set("bridgewords.patientLang", state.patientLang);
@@ -1667,27 +3161,35 @@ function init() {
     saveRecent();
   });
 
-  ["allergies", "medications"].forEach(function (id) {
-    $(id).addEventListener("input", function (e) {
-      storage.set("bridgewords." + id, e.target.value);
+  [["allergies", "allergyText", "allergyStatus"], ["medications", "medText", "medStatus"]]
+  .forEach(function (cfg) {
+    $(cfg[0]).addEventListener("input", function (e) {
+      state[cfg[1]] = e.target.value;
+      if (e.target.value.trim()) state[cfg[2]] = null;
+      storage.set("bridgewords." + cfg[0], e.target.value);
       renderCard();
       renderWallet();
+      renderClinic();
     });
   });
-  function armErase(btn, action) {
+  function armErase(btn, action, lang) {
+    var useLang = lang && STR[lang] ? lang : state.patientLang;
     if (btn.getAttribute("data-armed") === "1") {
       btn.removeAttribute("data-armed");
+      btn.removeAttribute("data-armed-lang");
       action();
       return;
     }
     btn.setAttribute("data-armed", "1");
+    btn.setAttribute("data-armed-lang", useLang);
     var label = btn.querySelector("span") || btn;
-    label.textContent = STR[state.patientLang].confirmErase;
+    label.textContent = STR[useLang].confirmErase;
     setTimeout(function () {
       if (btn.getAttribute("data-armed") === "1") {
         btn.removeAttribute("data-armed");
+        btn.removeAttribute("data-armed-lang");
         var key = label.getAttribute("data-i18n") || btn.getAttribute("data-i18n");
-        if (key && STR[state.patientLang][key]) label.textContent = STR[state.patientLang][key];
+        if (key && STR[useLang][key]) label.textContent = STR[useLang][key];
       }
     }, 4000);
   }
@@ -1695,6 +3197,8 @@ function init() {
     armErase($("clear-notes"), function () {
     $("allergies").value = "";
     $("medications").value = "";
+    state.allergyText = ""; state.medText = "";
+    state.allergyStatus = null; state.medStatus = null;
     state.allergyPicks = {}; state.medPicks = {}; state.conditionPicks = {};
     storage.remove("bridgewords.allergyPicks"); storage.remove("bridgewords.medPicks"); storage.remove("bridgewords.conditionPicks");
     storage.remove("bridgewords.allergies");
@@ -1714,6 +3218,12 @@ function init() {
       $("staff-main").textContent = STR[state.patientLang].questions[state.question];
       $("staff-detail").textContent = STR[state.clinicLang].questions[state.question];
       $("staff-notes").textContent = STR[state.patientLang].staffTapAnswer;
+      if ($("staff-captured")) $("staff-captured").textContent = "";
+      if ($("handoff-panel")) $("handoff-panel").hidden = true;
+      setLangDir($("staff-main"), state.patientLang);
+      setLangDir($("staff-detail"), state.clinicLang);
+      var ownQ = $("staff-own");
+      if (ownQ) ownQ.textContent = STR[state.clinicLang].inYourLang + ": " + STR[state.clinicLang].questions[state.question];
       overlay.setAttribute("dir", LANG_META[state.patientLang].dir);
       overlay.hidden = false;
       overlay.classList.add("visual-alert");
@@ -1737,8 +3247,8 @@ function init() {
     navigator.serviceWorker.addEventListener("controllerchange", function () {
       if (!hadController || swReloaded) return; // first install: no reload needed
       try {
-        if (sessionStorage.getItem("bridgewords.swReloaded")) return;
-        sessionStorage.setItem("bridgewords.swReloaded", "1");
+        if (sessionStorage.getItem("bridgewords.swReloaded." + CACHE_VERSION)) return;
+        sessionStorage.setItem("bridgewords.swReloaded." + CACHE_VERSION, "1");
       } catch (e) {}
       swReloaded = true;
       location.reload();
@@ -1748,6 +3258,36 @@ function init() {
   loadImpact();
   renderImpact();
 
+  var nextQBtn = $("next-question");
+  if (nextQBtn) nextQBtn.addEventListener("click", function () {
+    var nxt = nextQBtn.getAttribute("data-next");
+    if (!nxt) return;
+    state.question = nxt;
+    state.capturedAnswer = null;
+    state.capturedQuestion = null;
+    renderAll();
+    if (typeof askClinicQuestion === "function") askClinicQuestion();
+  });
+  var childSaveBtn = $("capture-child-save");
+  if (childSaveBtn) childSaveBtn.addEventListener("click", function () {
+    var age = $("capture-child-age").value.trim().slice(0, 24);
+    var wRaw = parseFloat(String($("capture-child-weight").value).replace(",", "."));
+    var unit = $("capture-child-unit").value;
+    var kg = unit === "lb" && isFinite(wRaw) ? Math.round(wRaw / 2.20462 * 10) / 10 : wRaw;
+    var weight = validChildWeight(kg);
+    if (!age || !weight) {
+      var cap = $("captured-answer");
+      if (cap) cap.textContent = STR[state.clinicLang].childInvalid;
+      (!age ? $("capture-child-age") : $("capture-child-weight")).focus();
+      return;
+    }
+    state.childAge = age;
+    state.childWeight = weight;
+    state.capturedAnswer = "child:" + age + "|" + weight;
+    state.capturedQuestion = "child_weight_q";
+    recordAnswer("child_weight_q", state.capturedAnswer);
+    renderAll();
+  });
   $("copy-summary").addEventListener("click", function () {
     var text = summaryText();
     function done(ok) {
@@ -1763,15 +3303,59 @@ function init() {
     } else { done(fallbackCopy(text)); }
   });
   $("show-staff").addEventListener("click", showToStaff);
-  $("staff-exit").addEventListener("click", hideStaff);
+  var holdTimer = null;
+  function clearHold() {
+    if (holdTimer) clearTimeout(holdTimer);
+    holdTimer = null;
+    $("staff-exit").classList.remove("holding");
+  }
+  $("staff-exit").addEventListener("pointerdown", function () {
+    if (!handoffMode) return;
+    $("staff-exit").classList.add("holding");
+    holdTimer = setTimeout(function () { clearHold(); hideStaff(); }, 1500);
+  });
+  ["pointerup", "pointerleave", "pointercancel"].forEach(function (type) {
+    $("staff-exit").addEventListener(type, clearHold);
+  });
+  $("staff-exit").addEventListener("keydown", function (e) {
+    if (!handoffMode || (e.key !== "Enter" && e.key !== " ") || e.repeat) return;
+    e.preventDefault();
+    $("staff-exit").classList.add("holding");
+    holdTimer = setTimeout(function () { clearHold(); hideStaff(); }, 1500);
+  });
+  $("staff-exit").addEventListener("keyup", function (e) {
+    if (e.key === "Enter" || e.key === " ") clearHold();
+  });
+  ["pointerdown", "keydown", "scroll"].forEach(function (type) {
+    $("staff-overlay").addEventListener(type, function () {
+      if (!$("staff-overlay").hidden) armBlurTimer();
+    }, { passive: true });
+  });
+  var moreQBtn = $("handoff-more-questions");
+  if (moreQBtn) moreQBtn.addEventListener("click", function () {
+    var all = $("handoff-all-questions");
+    if (!all) return;
+    all.hidden = !all.hidden;
+    moreQBtn.setAttribute("aria-expanded", all.hidden ? "false" : "true");
+    renderHandoffAnswers();
+  });
+  $("staff-exit").addEventListener("click", function () {
+    if (Date.now() - staffOpenedAt < 900) return; // tremor double-tap guard
+    if (!handoffMode) hideStaff();
+  });
   $("staff-overlay").addEventListener("click", function (e) {
-    if (e.target === e.currentTarget) hideStaff();
+    if (!handoffMode && e.target === e.currentTarget && Date.now() - staffOpenedAt >= 900) hideStaff();
   });
   document.addEventListener("fullscreenchange", function () {
-    if (!document.fullscreenElement && !$("staff-overlay").hidden) hideStaff();
+    if (!handoffMode && !document.fullscreenElement && !$("staff-overlay").hidden) hideStaff();
   });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && !$("staff-overlay").hidden) hideStaff();
+    if (e.key === "Escape" && !$("privacy-overlay").hidden) { hidePrivacy(); return; }
+    if (e.key === "Escape" && !$("staff-overlay").hidden && !handoffMode) hideStaff();
+    if (e.key === "Tab") {
+      if (!$("privacy-overlay").hidden) trapTab(e, $("privacy-overlay"));
+      else if (!$("staff-overlay").hidden) trapTab(e, $("staff-overlay"));
+    }
   });
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "visible" && !$("staff-overlay").hidden &&
@@ -1779,6 +3363,94 @@ function init() {
       navigator.wakeLock.request("screen").then(function (lock) { wakeLock = lock; }).catch(function () {});
     }
   });
+  function applyEasyMode(on) {
+    document.body.classList.toggle("easy-mode", on);
+    document.body.classList.toggle("large-text", on);
+    document.body.classList.toggle("one-hand", on);
+    state.oneHand = on;
+    storage.set("bridgewords.easyMode", on ? "1" : "0");
+    storage.set("bridgewords.largeText", on ? "1" : "0");
+    storage.set("bridgewords.oneHand", on ? "1" : "0");
+    var lt = $("large-text"); if (lt) lt.setAttribute("aria-pressed", on ? "true" : "false");
+    var oh = $("one-hand-mode"); if (oh) oh.setAttribute("aria-pressed", on ? "true" : "false");
+    renderChrome();
+  }
+  var easyBtn = $("easy-mode");
+  if (easyBtn) easyBtn.addEventListener("click", function () {
+    applyEasyMode(!document.body.classList.contains("easy-mode"));
+  });
+  if (storage.get("bridgewords.easyMode") === "1") {
+    document.body.classList.add("easy-mode", "large-text", "one-hand");
+    state.oneHand = true;
+  }
+  var sunQuickBtn = $("sunlight-quick");
+  if (sunQuickBtn) sunQuickBtn.addEventListener("click", function () {
+    var on = document.body.classList.toggle("sunlight");
+    storage.set("bridgewords.sunlight", on ? "1" : "0");
+    renderChrome();
+  });
+  var undoBtn = $("sticky-undo");
+  if (undoBtn) undoBtn.addEventListener("click", function () {
+    var snap = undoStack.pop();
+    if (!snap) return;
+    applySnapshot(snap);
+    $("patient-lang").value = state.patientLang;
+    $("clinic-lang").value = state.clinicLang;
+    $("pain").value = state.pain == null ? 0 : state.pain;
+    syncInputsFromState();
+    renderAll();
+    openFoldsForSelections();
+  });
+  var startAgainBtn = $("start-again");
+  if (startAgainBtn) startAgainBtn.addEventListener("click", function () {
+    pushUndo();
+    state.symptom = null; state.area = null; state.pain = null; state.needs = {};
+    state.duration = null; state.emergency = null; state.answer = null;
+    state.scenario = null; state.number = ""; state.who = null;
+    state.painQuality = null; state.appointment = ""; state.temperature = "";
+    state.showText = ""; state.showKind = ""; state.redFlag = false;
+    state.interpreterRequest = false; state.spellText = "";
+    state.childAge = ""; state.childWeight = ""; state.bloodType = "";
+    state.teachBack = {}; state.teachBackAt = ""; state.consent = null;
+    state.qaLog = []; state.capturedAnswer = null; state.capturedQuestion = null;
+    state.trend = null; state.sharedCard = false; state.pregnantAnswer = false;
+    $("pain").value = 0;
+    syncInputsFromState();
+    renderAll();
+    window.scrollTo({ top: 0, behavior: scrollBehavior() });
+  });
+  var giveBtn = $("give-phone");
+  if (giveBtn) giveBtn.addEventListener("click", function () { showToStaff(true); });
+  var stickySpeak = $("sticky-speak");
+  if (stickySpeak) stickySpeak.addEventListener("click", function () {
+    var msg = buildMessage(state.clinicLang);
+    speak(msg.main + " " + msg.detail + " " + msg.notes.replace(/⚠/g, ""), state.clinicLang);
+  });
+  var staffSpeak = $("staff-speak");
+  if (staffSpeak) staffSpeak.addEventListener("click", function () {
+    var msg = buildMessage(state.clinicLang);
+    speak(msg.main + " " + msg.detail + " " + msg.notes.replace(/⚠/g, ""), state.clinicLang);
+  });
+  var staffSlow = $("staff-speak-slow");
+  if (staffSlow) staffSlow.addEventListener("click", function () {
+    var msg = buildMessage(state.clinicLang);
+    speak(msg.main + " " + msg.detail, state.clinicLang, 0.65);
+  });
+  // Tremor guard + undo history: capture before the real handler runs.
+  var lastTapKey = "", lastTapAt = 0;
+  document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target.closest(".tile,.chip,.pictogram,.teachback-chip") : null;
+    if (!t) return;
+    var key = t.getAttribute("data-focus-key") || t.textContent;
+    var now = Date.now();
+    if (shouldIgnoreRepeatTap(lastTapKey, lastTapAt, key, now)) {
+      e.preventDefault(); e.stopPropagation(); return;
+    }
+    lastTapKey = key; lastTapAt = now;
+    if (state.sharedCard && !t.closest("#capture-answers, #handoff-panel, #capture-pain"))
+      state.sharedCard = false;
+    pushUndo();
+  }, true);
   $("large-text").addEventListener("click", function () {
     var on = document.body.classList.toggle("large-text");
     $("large-text").setAttribute("aria-pressed", on ? "true" : "false");
@@ -1863,26 +3535,58 @@ function init() {
       storage.set(cfg[2], on ? "1" : "0");
     });
   });
-  var dismissBtn = $("onboarding-dismiss");
-  if (dismissBtn) dismissBtn.addEventListener("click", function () {
-    storage.set("bridgewords.onboarded", "1");
-    $("onboarding").hidden = true;
-  });
   var strip = $("emergency-strip");
   if (strip) strip.addEventListener("click", function () {
-    var grid = $("emergency-grid");
-    if (grid && grid.scrollIntoView) {
-      grid.scrollIntoView({ behavior: state.deafMode ? "auto" : "smooth", block: "center" });
-      var first = grid.querySelector("button");
+    var panel = $("emergency-inline");
+    if (!panel) return;
+    panel.hidden = !panel.hidden;
+    strip.setAttribute("aria-expanded", panel.hidden ? "false" : "true");
+    if (!panel.hidden) {
+      panel.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+      var first = panel.querySelector("button");
       if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 350);
     }
+  });
+  var restoredContinue = $("restored-continue");
+  if (restoredContinue) restoredContinue.addEventListener("click", function () {
+    if (!pendingRestore) return;
+    var snap = pendingRestore;
+    pendingRestore = null;
+    applySnapshot(snap);
+    $("patient-lang").value = state.patientLang;
+    $("clinic-lang").value = state.clinicLang;
+    $("pain").value = state.pain == null ? 0 : state.pain;
+    if ($("restored-banner")) $("restored-banner").hidden = true;
+    syncInputsFromState();
+    renderAll();
+    openFoldsForSelections();
+  });
+  var restoredClear = $("restored-clear");
+  if (restoredClear) restoredClear.addEventListener("click", function () {
+    wipePatientData({ keepClinicLang: true, keepPatientLang: true, keepPrefs: true });
+    renderAll();
+  });
+  // Any other interaction means the user is building a new card:
+  // discard the held previous card instead of overwriting their work.
+  ["click", "input", "change"].forEach(function (type) {
+    document.addEventListener(type, function (e) {
+      if (!pendingRestore) return;
+      var t = e.target;
+      if (t && t.closest && t.closest("#restored-banner, #settings-menu, .lang-row, " +
+        "#patient-lang-buttons, #welcome-panel, .quick-nav, .view-toggle, #emergency-strip, footer")) return;
+      pendingRestore = null;
+      storage.remove("bridgewords.recent");
+      if ($("restored-banner")) $("restored-banner").hidden = true;
+    }, true);
   });
   var apptShow = $("appointment-show");
   if (apptShow) apptShow.addEventListener("click", function () {
     var v = validAppointment($("appointment-input").value);
     if (!v) return;
     clearOverrides(); state.appointment = v;
-    renderAll(); showToStaff();
+    renderAll();
+    if (new Date(v) < new Date()) $("copy-status").textContent = STR[state.patientLang].appointmentPast;
+    showToStaff();
   });
   var tempShow = $("temperature-show");
   if (tempShow) tempShow.addEventListener("click", function () {
@@ -1925,18 +3629,6 @@ function init() {
   var startOverBtn = $("start-over");
   if (startOverBtn) startOverBtn.addEventListener("click", function () {
     armErase(startOverBtn, function () {
-      // Erase every BridgeWords key on this device, including prefs,
-      // modes, onboarding, impact, favorites and the language pack.
-      try {
-        // Standard Storage enumeration (Object.keys is unreliable for
-        // named properties in some browsers).
-        var doomed = [];
-        for (var i = 0; i < localStorage.length; i++) {
-          var k = localStorage.key(i);
-          if (k && k.indexOf("bridgewords.") === 0) doomed.push(k);
-        }
-        doomed.forEach(function (k) { localStorage.removeItem(k); });
-      } catch (err) {}
       if (LANG_META[state.patientLang] && LANG_META[state.patientLang].unreviewed) state.patientLang = "zh";
       if (LANG_META[state.clinicLang] && LANG_META[state.clinicLang].unreviewed) state.clinicLang = "en";
       Object.keys(LANG_META).forEach(function (code) {
@@ -1948,37 +3640,10 @@ function init() {
           if (["en", "zh", "es", "ar", "fr", "vi"].indexOf(o.value) < 0) o.remove();
         });
       });
-      $("allergies").value = ""; $("medications").value = "";
-      state.symptom = null; state.area = null; state.pain = 0; state.needs = {};
-      state.duration = null; state.emergency = null; state.answer = null;
-      state.scenario = null; state.number = ""; state.who = null;
-      state.painQuality = null; state.appointment = ""; state.temperature = "";
-      state.allergyPicks = {}; state.medPicks = {}; state.conditionPicks = {};
-      state.showText = ""; state.showKind = ""; state.redFlag = false;
-      state.interpreterRequest = false; state.spellText = ""; state.question = "where";
-      state.deafMode = false; state.pictogram = false;
-      document.body.classList.remove("large-text", "sunlight", "reduce-motion", "deaf-mode", "pictogram-mode");
-      ["large-text", "sunlight-mode", "reduce-motion"].forEach(function (id) {
-        var b = $(id); if (b) b.setAttribute("aria-pressed", "false");
-      });
-      if ($("interpreter-phone")) $("interpreter-phone").value = "";
-      var callLink = $("interpreter-call");
-      if (callLink) { callLink.hidden = true; callLink.removeAttribute("href"); }
-      var emResult = $("emergency-result");
-      if (emResult) emResult.hidden = true;
-      var emCall = $("emergency-call");
-      if (emCall) emCall.removeAttribute("href");
-      if ($("onboarding")) $("onboarding").hidden = false;
+      state.kiosk = false;
+      wipePatientData({ keepClinicLang: true, keepPatientLang: true, eraseAllStorage: true });
       if ($("langpack-remove")) $("langpack-remove").hidden = true;
-      if ($("address-input")) $("address-input").value = "";
-      if ($("typed-input")) $("typed-input").value = "";
-      if ($("appointment-input")) $("appointment-input").value = "";
-      if ($("temperature-input")) $("temperature-input").value = "";
-      $("patient-lang").value = state.patientLang;
-      $("clinic-lang").value = state.clinicLang;
-      $("pain").value = 0;
       impact = { cards: 0, langs: {} }; renderImpact();
-      suppressRecentOnce = true;
       renderAll();
       $("copy-status").textContent = STR[state.patientLang].startOverDone;
     });
@@ -1986,6 +3651,7 @@ function init() {
 
   /* --- Smart alternatives wiring --- */
   function clearOverrides() {
+    state.sharedCard = false;
     state.emergency = null; state.answer = null; state.scenario = null;
     state.number = ""; state.temperature = ""; state.appointment = "";
     state.showText = ""; state.showKind = ""; state.interpreterRequest = false;
@@ -2000,12 +3666,14 @@ function init() {
   function currentProfile() {
     return makeProfile({
       patientLang: state.patientLang, clinicLang: state.clinicLang,
-      allergies: $("allergies").value, medications: $("medications").value,
+      allergies: state.allergyText, medications: state.medText,
       allergyPicks: Object.keys(state.allergyPicks).filter(function (k) { return state.allergyPicks[k]; }),
       medPicks: Object.keys(state.medPicks).filter(function (k) { return state.medPicks[k]; }),
       conditionPicks: Object.keys(state.conditionPicks).filter(function (k) { return state.conditionPicks[k]; }),
       interpreterPhone: $("interpreter-phone").value,
-      address: $("address-input").value
+      address: $("address-input").value,
+      allergyStatus: state.allergyStatus, medStatus: state.medStatus,
+      bloodType: state.bloodType, childAge: state.childAge, childWeight: state.childWeight
     });
   }
   function addLangOption(code) {
@@ -2033,9 +3701,16 @@ function init() {
   $("clinic-lang").value = state.clinicLang;
   if ($("interpreter-phone")) $("interpreter-phone").value = storage.get("bridgewords.interpreterPhone") || "";
   if ($("address-input")) $("address-input").value = storage.get("bridgewords.address") || "";
-  var sharedCard = decodeShareHash(location.hash);
-  if (sharedCard) {
-    state.showText = sharedCard; state.showKind = "typed";
+  var sharedPayload = decodeSharePayload(location.hash);
+  if (sharedPayload && sharedPayload.text) {
+    pendingRestore = null;
+    if ($("restored-banner")) $("restored-banner").hidden = true;
+    if (sharedPayload.patientLang) state.patientLang = sharedPayload.patientLang;
+    if (sharedPayload.clinicLang) state.clinicLang = sharedPayload.clinicLang;
+    $("patient-lang").value = state.patientLang;
+    $("clinic-lang").value = state.clinicLang;
+    state.showText = sharedPayload.text; state.showKind = "typed";
+    state.sharedCard = true;
     try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
   }
 
@@ -2095,7 +3770,7 @@ function init() {
     storage.set("bridgewords.pictogram", state.pictogram ? "1" : "0");
     renderAll();
     var grid = $("pictogram-grid");
-    if (state.pictogram && grid) grid.scrollIntoView({ behavior: "smooth" });
+    if (state.pictogram && grid) grid.scrollIntoView({ behavior: scrollBehavior() });
   });
   var spellShow = $("spell-show");
   if (spellShow) spellShow.addEventListener("click", function () {
@@ -2127,6 +3802,13 @@ function init() {
       if (!profile) { if (status) status.textContent = STR[state.patientLang].profileInvalid; return; }
       state.patientLang = profile.patientLang; state.clinicLang = profile.clinicLang;
       $("patient-lang").value = state.patientLang; $("clinic-lang").value = state.clinicLang;
+      state.allergyText = profile.allergies; state.medText = profile.medications;
+      state.allergyStatus = profile.allergyStatus; state.medStatus = profile.medStatus;
+      state.bloodType = profile.bloodType;
+      state.childAge = profile.childAge; state.childWeight = profile.childWeight;
+      state.teachBack = {}; state.teachBackAt = ""; state.consent = null;
+      state.qaLog = []; state.capturedAnswer = null; state.capturedQuestion = null;
+      state.sharedCard = false;
       $("allergies").value = profile.allergies; $("medications").value = profile.medications;
       storage.set("bridgewords.allergies", profile.allergies);
       storage.set("bridgewords.medications", profile.medications);
@@ -2143,7 +3825,9 @@ function init() {
       refreshInterpreterCall();
       storage.set("bridgewords.patientLang", state.patientLang);
       storage.set("bridgewords.clinicLang", state.clinicLang);
+      syncInputsFromState();
       renderAll();
+      openFoldsForSelections();
       if (status) status.textContent = STR[state.patientLang].profileImported;
     }).catch(function () {
       var status = $("profile-status");
@@ -2153,7 +3837,7 @@ function init() {
   });
   var shareLinkBtn = $("share-link");
   if (shareLinkBtn) shareLinkBtn.addEventListener("click", function () {
-    var url = location.origin + location.pathname + encodeShareHash(summaryText());
+    var url = location.origin + location.pathname + encodeShareHash(summaryText(), state.patientLang, state.clinicLang);
     function done(ok) {
       $("copy-status").textContent = ok
         ? STR[state.patientLang].shareLinkCopied + " " + STR[state.patientLang].shareLinkWarning
@@ -2232,6 +3916,7 @@ function init() {
   var countrySel = $("emergency-country");
   if (countrySel) countrySel.addEventListener("change", function () {
     $("emergency-result").hidden = true;
+    storage.set("bridgewords.emergencyCountry", countrySel.value);
   });
   var confirmBtn = $("emergency-confirm");
   if (confirmBtn) confirmBtn.addEventListener("click", function () {
@@ -2244,7 +3929,136 @@ function init() {
     link.focus();
   });
 
+
+  var ohBtn2 = $("one-hand-mode");
+  if (ohBtn2) {
+    state.oneHand = storage.get("bridgewords.oneHand") === "1";
+    ohBtn2.addEventListener("click", function () {
+      state.oneHand = !state.oneHand;
+      storage.set("bridgewords.oneHand", state.oneHand ? "1" : "0");
+      renderAll();
+    });
+  }
+  [["child-age", "childAge"], ["child-weight", "childWeight"]].forEach(function (cfg) {
+    var el = $(cfg[0]);
+    if (el) el.addEventListener("input", function () {
+      state[cfg[1]] = cfg[1] === "childWeight" ? validChildWeight(el.value) : el.value.slice(0, 24);
+      renderCard(); saveRecent();
+    });
+  });
+  var btSel = $("blood-type");
+  if (btSel) btSel.addEventListener("change", function () { state.bloodType = btSel.value; renderAll(); });
+  function showKindCard(kind) {
+    clearOverrides();
+    state.showText = ""; state.showKind = kind;
+    renderAll(); showToStaff();
+  }
+  var hoBtn = $("show-handover");
+  if (hoBtn) hoBtn.addEventListener("click", function () { showKindCard("handover"); });
+  var tbBtn = $("show-teachback");
+  if (tbBtn) tbBtn.addEventListener("click", function () {
+    if (!teachBackText(state.clinicLang)) {
+      var st = $("journey-status");
+      if (st) st.textContent = STR[state.patientLang].teachBackEmpty;
+      return;
+    }
+    state.teachBackAt = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+    showKindCard("teachback");
+  });
+  var fuBtn = $("family-update");
+  if (fuBtn) fuBtn.addEventListener("click", function () {
+    var text = familyUpdateText(state.patientLang);
+    var done = function (ok) { var st = $("journey-status"); if (st) st.textContent = ok ? STR[state.patientLang].familyUpdateDone : STR[state.patientLang].copyFailed; };
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(text).then(function () { done(true); }).catch(function () { done(fallbackCopy(text)); });
+    else done(fallbackCopy(text));
+  });
+  var icsBtn = $("download-ics");
+  if (icsBtn) icsBtn.addEventListener("click", function () {
+    var appt = state.appointment || ($("appointment-input") ? $("appointment-input").value : "");
+    var text = icsText(appt, "BridgeWords appointment");
+    var st = $("journey-status");
+    if (!text) { if (st) st.textContent = STR[state.patientLang].appointmentHint; return; }
+    var blob = new Blob([text], { type: "text/calendar" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "bridgewords-appointment.ics";
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+    if (st) st.textContent = STR[state.patientLang].icsDone;
+  });
+  var psBtn = $("privacy-shield");
+  if (psBtn) psBtn.addEventListener("click", showPrivacy);
+  var prBtn = $("privacy-reveal");
+  if (prBtn) prBtn.addEventListener("click", hidePrivacy);
   if (new URLSearchParams(location.search).get("view") === "clinic") setView(true);
+
+
+  /* --- Staff round wiring --- */
+  state.recentQuestions = safeParse(storage.get("bridgewords.recentQuestions"), []);
+  if (!Array.isArray(state.recentQuestions)) state.recentQuestions = [];
+  state.kiosk = storage.get("bridgewords.kiosk") === "1";
+  var qSearch = $("question-search");
+  if (qSearch) qSearch.addEventListener("input", function () {
+    state.questionSearch = qSearch.value;
+    renderTiles();
+  });
+  function chartNotes() {
+    return { allergyPicks: state.allergyPicks, medPicks: state.medPicks,
+      conditionPicks: state.conditionPicks,
+      allergies: $("allergies").value.trim(), medications: $("medications").value.trim() };
+  }
+  var copyChartBtn = $("copy-chart");
+  if (copyChartBtn) copyChartBtn.addEventListener("click", function () {
+    var text = chartText(state.clinicLang, chartNotes());
+    function done(ok) {
+      var st = $("staff-status");
+      if (st) st.textContent = ok ? STR[state.clinicLang].copied : STR[state.clinicLang].copyFailed;
+      if (ok) recordCardShown();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); })
+        .catch(function () { done(fallbackCopy(text)); });
+    } else done(fallbackCopy(text));
+  });
+  var printSumBtn = $("print-summary");
+  if (printSumBtn) printSumBtn.addEventListener("click", function () { recordCardShown(); window.print(); });
+  function clearForNextPatient() {
+    if (!$("staff-overlay").hidden) hideStaff();
+    hidePrivacy();
+    wipePatientData({ keepClinicLang: true });
+    renderAll();
+    window.scrollTo({ top: 0, behavior: scrollBehavior() });
+  }
+  var nextBtn = $("next-patient");
+  if (nextBtn) nextBtn.addEventListener("click", function () {
+    armErase(nextBtn, clearForNextPatient, state.clinicLang);
+  });
+  var kioskTimer = null, kioskWarnTimer = null;
+  function armKioskTimer() {
+    if (kioskTimer) clearTimeout(kioskTimer);
+    if (kioskWarnTimer) clearTimeout(kioskWarnTimer);
+    if (!state.kiosk) return;
+    kioskWarnTimer = setTimeout(function () {
+      var st = $("staff-status");
+      if (st) st.textContent = STR[state.clinicLang].kioskWarning;
+    }, 150000);
+    kioskTimer = setTimeout(clearForNextPatient, 180000);
+  }
+  ["click", "keydown", "input", "pointerdown", "touchstart", "scroll"].forEach(function (type) {
+    document.addEventListener(type, armKioskTimer, { capture: true, passive: true });
+  });
+  var kioskBtn = $("kiosk-mode");
+  if (kioskBtn) kioskBtn.addEventListener("click", function () {
+    state.kiosk = !state.kiosk;
+    storage.set("bridgewords.kiosk", state.kiosk ? "1" : "0");
+    armKioskTimer();
+    renderClinic();
+  });
+  armKioskTimer();
+  var savedCountry = storage.get("bridgewords.emergencyCountry");
+  var countryEl = $("emergency-country");
+  if (countryEl && savedCountry != null && countryEl.querySelector('option[value="' + savedCountry + '"]'))
+    countryEl.value = savedCountry;
 
   syncInputsFromState();
   renderAll();
@@ -2288,9 +4102,19 @@ if (typeof module !== "undefined" && module.exports) {
     detectLang: detectLang, formatAppointment: formatAppointment,
     EMERGENCY_NUMBERS: EMERGENCY_NUMBERS, sanitizePhone: sanitizePhone, telHref: telHref,
     composeFragments: composeFragments, makeProfile: makeProfile, validateProfile: validateProfile,
-    encodeShareHash: encodeShareHash, decodeShareHash: decodeShareHash,
+    encodeShareHash: encodeShareHash, decodeShareHash: decodeShareHash, decodeSharePayload: decodeSharePayload,
+    icsText: icsText, familyUpdateText: familyUpdateText, handoverText: handoverText, teachBackText: teachBackText, validChildWeight: validChildWeight,
     validateLanguagePack: validateLanguagePack, registerLanguagePack: registerLanguagePack,
     validAppointment: validAppointment, validTemperature: validTemperature,
-    PICTOGRAMS: PICTOGRAMS
+    PICTOGRAMS: PICTOGRAMS, walletLines: walletLines, hasCardSelections: hasCardSelections,
+    COMMON_SYMPTOMS: COMMON_SYMPTOMS, CORE_ANSWERS: CORE_ANSWERS, shouldIgnoreRepeatTap: shouldIgnoreRepeatTap,
+    QUESTION_GROUPS: QUESTION_GROUPS, TOP_QUESTIONS: TOP_QUESTIONS, CAPTURE_ANSWERS: CAPTURE_ANSWERS,
+    staffSummary: staffSummary, chartText: chartText, recordAnswer: recordAnswer,
+    filterQuestions: filterQuestions, resetForNextPatient: resetForNextPatient, safetyFlags: safetyFlags,
+    QUESTION_ANSWERS: QUESTION_ANSWERS, answerOptionsFor: answerOptionsFor,
+    answerLabel: answerLabel, nextSuggestedQuestion: nextSuggestedQuestion,
+    swapLanguages: swapLanguages, tempBoth: tempBoth, summaryText: summaryText,
+    complaintText: complaintText, notesText: notesText, wipePatientData: wipePatientData,
+    resetCardSelections: resetCardSelections, CACHE_VERSION: CACHE_VERSION
   };
 }

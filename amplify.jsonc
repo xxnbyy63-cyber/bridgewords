@@ -1,0 +1,8 @@
+{
+  "name": "bridgewords",
+  "deploy": {
+    "install": "true",
+    "build": "npm run build",
+    "output_directory": "dist"
+  }
+}
