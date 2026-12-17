@@ -169,7 +169,7 @@ Built for the AWS Amplify Your Ideas hackathon, **Social Good** category.
 No build step. Either open `index.html` directly, or serve the folder:
 
 ```bash
-cd amplify-bridgewords
+cd bridgewords
 python3 -m http.server 8000
 # open http://localhost:8000
 ```
@@ -195,7 +195,7 @@ beyond static hosting.
 index.html   Page structure and accessible landmarks
 styles.css   Responsive layout, large-print card, print stylesheet
 app.js       Phrase dictionaries (en/zh/es/ar/fr/vi), state, rendering,
-             speech synthesis, localStorage notes — zero dependencies
+             built-in pre-generated voice sprites (Piper, CC0/CC BY voices, see audio/CREDITS.md) with device speech synthesis fallback, localStorage notes; sprites load from the repo via jsDelivr CDN and cache offline — zero runtime dependencies
 sw.js        Service worker: stale-while-revalidate app shell for offline use
 icon.svg     Installable PWA icon
 manifest.webmanifest  Installable PWA metadata

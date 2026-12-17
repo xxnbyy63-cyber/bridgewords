@@ -66,7 +66,7 @@ check("sentence generation samples in every language", () => {
     en: "I have chest pain.",
     zh: "我有胸痛。",
     es: "Tengo dolor en el pecho.",
-    fr: "J'ai une douleur à la poitrine.",
+    fr: "J’ai une douleur à la poitrine.",
     vi: "Tôi bị đau ngực."
   };
   for (const l of langs) {
@@ -95,8 +95,12 @@ check("no external URLs referenced in shipped files", () => {
   for (const f of files) {
     const text = readFileSync(join(root, f), "utf8");
     // The SVG XML namespace identifier in the inline favicon is not a network fetch.
+    // Sole external origin allowed: jsDelivr, only for built-in voice
+    // sprites from the public GitHub repo (deploy zip stays small;
+    // only the language file is requested, never patient data).
     const urls = (text.match(/https?:\/\/[^\s"'`)<]+/g) || [])
-      .filter((u) => u !== "http://www.w3.org/2000/svg");
+      .filter((u) => u !== "http://www.w3.org/2000/svg")
+      .filter((u) => !u.startsWith("https://cdn.jsdelivr.net")); // CSP entries end with ;
     assert.deepStrictEqual(urls, [], `${f} references external URLs: ${urls.join(", ")}`);
   }
 });
@@ -212,15 +216,20 @@ check("deploy payload stays under performance budget", () => {
   const files = ["index.html", "styles.css", "app.js", "sw.js", "manifest.webmanifest", "icon.svg"];
   let total = 0;
   for (const f of files) total += readFileSync(join(root, f)).length;
-  assert.ok(total < 400 * 1024, `deploy payload ${total} bytes exceeds 400 KB budget`);
+  // Raw budget 480 KB (v26 built-in voice playback code); Amplify
+  // serves gzip/br, wire size ~130 KB. Voice sprites (~1.8 MB/lang)
+  // are lazy-loaded per language and excluded from first load.
+  assert.ok(total < 480 * 1024, `deploy payload ${total} bytes exceeds 480 KB budget`);
 });
 
 check("service worker caches exactly the deploy shell", () => {
   const sw = readFileSync(join(root, "sw.js"), "utf8");
-  for (const f of ["index.html", "styles.css", "app.js", "manifest.webmanifest", "icon.svg"]) {
+  const ver = (sw.match(/bridgewords-v(\d+)/) || [])[1];
+  assert.ok(ver, "cache version present");
+  for (const f of ["index.html", `styles.css?v=${ver}`, `app.js?v=${ver}`, "manifest.webmanifest", "icon.svg"]) {
     assert.ok(sw.includes(`"${f}"`), `sw.js does not cache ${f}`);
   }
-  assert.ok(sw.includes("bridgewords-v16"), "cache version not bumped");
+  assert.ok(Number(ver) >= 20, "cache version not bumped");
 });
 
 check("manifest is valid and installable-shaped", () => {
@@ -334,10 +343,10 @@ check("round5 staff point-to-hurt and wallet print hooks", () => {
 });
 check("round6 offline shell and budget still hold", () => {
   const sw=readFileSync(join(root,"sw.js"),"utf8");
-  assert.ok(sw.includes("bridgewords-v16") && sw.includes("caches.match"));
+  assert.ok(sw.includes("bridgewords-v27") && sw.includes("caches.match"));
   const files=["index.html","styles.css","app.js","sw.js","manifest.webmanifest","icon.svg"];
   const total=files.reduce((a,f)=>a+readFileSync(join(root,f)).length,0);
-  assert.ok(total<400*1024,`payload ${total}`);
+  assert.ok(total<480*1024,`payload ${total}`);
 });
 check("round7 key medical terms present per language", () => {
   const terms={en:["penicillin","insulin","interpreter"],zh:["青霉素","胰岛素","翻译"],es:["penicilina","insulina","intérprete"],ar:["البنسلين","الأنسولين","مترجم"],fr:["pénicilline","insuline","interprète"],vi:["penicillin","insulin","thông dịch"]};
@@ -387,7 +396,7 @@ check("round9b override priority emergency > number > scenario > answer", () => 
 check("audit renderAll actually renders real-world panels (regression)", () => {
   const js=readFileSync(join(root,"app.js"),"utf8");
   const renderAll=js.slice(js.indexOf("function renderAll()"), js.indexOf("function summaryText()"));
-  assert.ok(renderAll.includes("renderRealWorld()"), "renderAll must call renderRealWorld or answer/scenario/pick panels stay empty");
+  assert.ok(renderAll.includes("renderRealWorld"), "renderAll must render real-world panels or answer/scenario/pick panels stay empty");
 });
 check("audit who-for, pain quality, conditions on card in every language", () => {
   resetState(); state.who="child"; state.symptom="fever"; state.pain=6; state.painQuality="burning";
@@ -516,7 +525,7 @@ check("alt6 deaf text-first mode, letter board, pictograms are SVG", () => {
   for (const id of ["deaf-mode", "pictogram-mode", "letter-board", "spell-display", "pictogram-grid", "typed-input", "red-flag", "emergency-country", "langpack-input", "export-profile", "import-profile"])
     assert.ok(html.includes(`id="${id}"`), `missing #${id}`);
   assert.ok(css.includes("visual-alert") && css.includes("body.pictogram-mode"));
-  assert.ok(js.includes("if (state.deafMode) { showToStaff();"));
+  assert.ok(js.includes("if (state.deafMode) { if (!handoffMode) showToStaff();"));
   assert.strictEqual(bw.PICTOGRAMS.length, 8);
   for (const pic of bw.PICTOGRAMS) {
     assert.ok(pic.svg.startsWith("<svg"), pic.key);
@@ -573,7 +582,7 @@ check("deep1 render coverage: every dynamic container is populated by a render f
   const html = readFileSync(join(root, "index.html"), "utf8");
   const js = readFileSync(join(root, "app.js"), "utf8");
   const renderAll = js.slice(js.indexOf("function renderAll()"), js.indexOf("function summaryText()"));
-  for (const fn of ["renderChrome()", "renderTiles()", "renderRealWorld()", "renderCard()"])
+  for (const fn of ["renderChrome", "renderTiles", "renderRealWorld", "renderCard"])
     assert.ok(renderAll.includes(fn), `renderAll must call ${fn}`);
   const containers = ["symptom-grid","area-chips","need-chips","clinic-questions","emergency-grid",
     "duration-chips","favorites-list","answer-grid","number-display","scenario-groups",
@@ -769,7 +778,7 @@ check("friction5 sticky show button carries own-language summary", () => {
   const js = readFileSync(join(root, "app.js"), "utf8");
   const css = readFileSync(join(root, "styles.css"), "utf8");
   assert.ok(html.includes('id="sticky-summary"'), "summary element");
-  assert.ok(js.includes('stickySummary.textContent = patient.main'), "summary is patient language");
+  assert.ok(js.includes("hasCardSelections(snapshotState())") && js.includes("emptyHint"), "summary is patient language, empty state is a hint");
   assert.ok(css.includes(".sticky-summary"), "summary styled/truncated");
 });
 
@@ -937,8 +946,8 @@ check("elderly3 motor: big targets, tremor guard, undo and start again", () => {
 check("elderly4 vision: bigger base text, dark hints, sunlight discoverable", () => {
   const css = readFileSync(join(root, "styles.css"), "utf8");
   const html = readFileSync(join(root, "index.html"), "utf8");
-  assert.ok(css.includes("body{font-size:18px"));
-  assert.ok(css.includes(".muted{color:#33475c;font-size:16px}"));
+  assert.ok(css.includes("body{font-size:1.125rem"));
+  assert.ok(css.includes(".muted{color:#33475c;font-size:1rem}"));
   assert.ok(html.indexOf('id="sunlight-quick"') < html.indexOf('id="builder"'), "sunlight on first screen");
   assert.ok(css.includes("body.easy-mode .muted:not([role=\"status\"]){display:none}"));
 });
@@ -1379,8 +1388,9 @@ check("fixM4 hasCardSelections covers picks, child, blood, teach-back, consent, 
 check("fixM5 undo persists picks; syncInputs clears and runs in renderAll", () => {
   const js = readFileSync(join(root, "app.js"), "utf8");
   const renderAll = js.slice(js.indexOf("function renderAll()"), js.indexOf("function summaryText()"));
-  assert.ok(renderAll.includes("syncInputsFromState()") && renderAll.includes("persistPatientNotes()"));
-  assert.ok(js.includes('setVal("typed-input", state.showKind === "typed" ? state.showText : "")'));
+  assert.ok(renderAll.includes("syncInputsFromState") && renderAll.includes("persistPatientNotes"));
+  // typed draft survives unrelated re-renders; only a shown typed card syncs in
+  assert.ok(js.includes('if (state.showKind === "typed") setVal("typed-input", state.showText);'));
   assert.ok(js.includes("document.activeElement !== el"), "focused field not clobbered");
 });
 check("fixM6 favorites and profile carry free text, status, blood, child; import replaces", () => {
@@ -1521,11 +1531,15 @@ check("resp3 touch targets at least 48px in base rules", () => {
 
 check("deploy1 single-file build is self-contained", () => {
   const single = readFileSync(join(root, "bridgewords.html"), "utf8");
-  for (const bad of ['href="styles.css"','src="app.js"','href="manifest.webmanifest"','href="icon.svg"',"https://cdn","src=\"http"])
+  // CDN base string is in inlined JS but unreachable single-file:
+  // embedded core audio wins, file:// skips manifest, CSP blocks net.
+  for (const bad of ['href="styles.css"','src="app.js"','href="manifest.webmanifest"','href="icon.svg"',"src=\"http"])
     assert.ok(!single.includes(bad), "no external ref " + bad);
   assert.ok(single.includes("connect-src 'none'"), "CSP blocks network");
   assert.ok(single.includes("<style>") && single.includes("emergencyStrip"), "css+js inlined");
-  assert.ok(Buffer.byteLength(single) < 600000, "single file size sane");
+  // 1.33 MB: app + embedded core voice clips (26/language, base64).
+  assert.ok(Buffer.byteLength(single) < 1500000, "single file size sane");
+  assert.ok(single.includes("__BW_CORE_AUDIO__"), "core voice embedded");
 });
 check("deploy2 clinic poster + deployment doc", () => {
   const poster = readFileSync(join(root, "clinic-kit/poster.html"), "utf8");
@@ -1539,6 +1553,382 @@ check("deploy2 clinic poster + deployment doc", () => {
 check("deploy3 build script reproducible outputs", () => {
   const b = readFileSync(join(root, "tools/build.mjs"), "utf8");
   assert.ok(b.includes("bridgewords.html") && b.includes("bridgewords-deploy-v2.zip"), "build outputs");
+});
+
+check("regression mixed-version shell cannot blank panels", () => {
+  const sw = readFileSync(join(root, "sw.js"), "utf8");
+  const html = readFileSync(join(root, "index.html"), "utf8");
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  // Network-first SW: no stale-while-revalidate mixed shell.
+  assert.ok(!sw.includes("return hit || network"), "SWR mixed-version risk removed");
+  // Shell stays network-first; only immutable audio sprites are
+  // cache-first (they are versioned with the cache name).
+  const shell = sw.slice(sw.indexOf("Network-first"));
+  assert.ok(shell.indexOf("fetch(e.request") > 0 &&
+    shell.indexOf("caches.match(e.request") > shell.indexOf("fetch(e.request"),
+    "network tried before cache for shell");
+  // Versioned asset URLs match the cache version, so old/new never mix.
+  const v = bw.CACHE_VERSION.replace("bridgewords-v", "");
+  assert.ok(html.includes(`app.js?v=${v}`) && html.includes(`styles.css?v=${v}`), "versioned assets");
+  assert.ok(sw.includes(`"app.js?v=${v}"`) && sw.includes(`"styles.css?v=${v}"`), "sw caches versioned assets");
+  // One failing panel / init step must not blank the page.
+  assert.ok(js.includes("[renderChrome, renderTiles, renderRealWorld, renderClinic, renderCard,"), "renderAll guards each panel");
+  assert.ok(js.includes('console.error("BridgeWords init:"'), "init failure still renders");
+  // Saved values never build CSS selectors (Invalid selector crash).
+  assert.ok(!js.includes("querySelector('option[value=\"' +"), "no selector built from saved value");
+  assert.ok(js.includes("/^\\d+$/.test(savedCountry)"), "saved country validated");
+});
+
+check("audit1 badge single check, paired toggles sync, easy preset exits", () => {
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  assert.ok(!js.includes('"✓ " + p.offlineReady'), "badge must not double the check");
+  // settings sunlight toggle re-renders chrome so the quick button follows
+  const gAt = js.indexOf('[["sunlight-mode", "sunlight"');
+  const generic = js.slice(gAt, gAt + 700);
+  assert.ok(generic.includes("renderChrome()"), "paired sunlight buttons sync both ways");
+  assert.ok(js.includes("function exitEasyPreset()"), "part-off exits easy preset");
+  assert.ok(js.includes("if (level === 0) exitEasyPreset();"), "text back to normal exits easy");
+  assert.ok(js.includes("if (!state.oneHand) exitEasyPreset();"), "one-hand off exits easy");
+});
+
+check("audit2 clinic chrome in clinic language, handoff fewer label", () => {
+  const html = readFileSync(join(root, "index.html"), "utf8");
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  const clinic = html.slice(html.indexOf('id="clinic-panel"'), html.indexOf("</main>"));
+  assert.ok((clinic.match(/data-i18n-clinic=/g) || []).length >= 15, "clinic headings/buttons clinic-lang");
+  assert.ok(!/data-i18n="(staffSummaryTitle|nextPatient|kioskMode)"/.test(clinic),
+    "no patient-lang chrome left in clinic panel");
+  assert.ok(clinic.includes('data-i18n-placeholder-clinic="searchQuestions"'), "search placeholder clinic-lang");
+  assert.ok(js.includes('expanded ? "fewerQuestions" : "moreQuestions"'), "more/fewer toggles");
+  for (const l of langs) assert.ok(STR[l].fewerQuestions && STR[l].chooseCountry &&
+    STR[l].writeFirst && STR[l].noQuestionsFound && STR[l].clearPain, l + " audit keys");
+});
+
+check("audit3 empty/invalid inputs give feedback, show buttons disable-sync", () => {
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  const html = readFileSync(join(root, "index.html"), "utf8");
+  assert.ok(js.includes("function syncShowButtons()"), "disabled state sync exists");
+  for (const id of ["typed-show", "address-show", "spell-show", "number-show", "pain-clear"])
+    assert.ok(html.includes(`id="${id}"`) && js.includes(`set("${id}"`), id + " disable-sync");
+  assert.ok(js.includes('STR[state.patientLang].writeFirst'), "empty write feedback");
+  assert.ok(js.includes('STR[state.patientLang].checkNumber'), "invalid temperature feedback");
+  assert.ok(js.includes('STR[state.patientLang].pickDateFirst'), "empty date feedback");
+  assert.ok(js.includes('STR[state.patientLang].chooseCountry'), "no-country feedback");
+  assert.ok(js.includes("/^\\d+$/.test(countrySel.value)"), "country index validated, no default guess");
+  assert.ok((js.match(/aria-invalid/g) || []).length >= 8, "invalid fields marked");
+  assert.ok(html.includes('id="pain-clear"'), "pain can return to unset");
+});
+
+check("audit4 answer visible with complaint, fold dots, search empty state", () => {
+  fullReset();
+  state.symptom = "chest_pain"; state.answer = "yes";
+  const m = buildMessage("en", {});
+  assert.ok(m.main.includes("chest pain"), "complaint stays main");
+  assert.ok(m.detail.includes("Answer: Yes"), "answer still visible in detail: " + m.detail);
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  const css = readFileSync(join(root, "styles.css"), "utf8");
+  assert.ok(js.includes('"has-selection"') && css.includes(".has-selection>summary::before"),
+    "fold selection dot");
+  assert.ok(js.includes("noQuestionsFound"), "search empty state");
+  assert.ok(js.includes('classList.add("armed")') && css.includes("button.armed"),
+    "armed erase is visibly armed");
+});
+
+check("audit5 input system: sizes, fonts, file keyboard, states", () => {
+  const css = readFileSync(join(root, "styles.css"), "utf8");
+  const html = readFileSync(join(root, "index.html"), "utf8");
+  assert.ok(css.includes('input[type="tel"],input[type="number"],input[type="search"]'),
+    "tel/number/search share the input system");
+  assert.ok(css.includes("min-height:56px;padding:12px 14px;font-size:1.0625rem"),
+    "fields 56px / 17px (no iOS focus zoom)");
+  assert.ok(css.includes("::placeholder{color:#5a6b7a"), "placeholder styled");
+  assert.ok(css.includes('[aria-invalid="true"]'), "error state styled");
+  assert.ok(css.includes("button:disabled{opacity:.45"), "disabled state styled");
+  assert.ok(css.includes(".file-label:focus-within"), "file label focus visible");
+  assert.ok(!html.includes('type="file" accept="application/json,.json" hidden'),
+    "file inputs keyboard reachable");
+  assert.ok(html.includes('class="file-input"'), "visually-hidden file input");
+  assert.ok(css.includes(".scenario-group>summary{list-style:none;min-height:64px"),
+    "scenario summary matches fold summaries");
+  assert.ok(css.includes("width:min(952px,calc(100% - 2*var(--page-pad)))"),
+    "top strips align with content column");
+});
+
+check("fullscreen allergy notes use real newlines, no literal \\n", () => {
+  fullReset();
+  state.allergyPicks = { penicillin: true }; state.medPicks = { insulin: true };
+  state.conditionPicks = { diabetes: true }; state.bloodType = "A+";
+  const m = buildMessage("en", {});
+  assert.ok(m.notes.includes("\n"), "notes separated by real newline: " + JSON.stringify(m.notes));
+  assert.ok(!m.notes.includes("\\n"), "no literal backslash-n shown: " + JSON.stringify(m.notes));
+  assert.strictEqual(m.notes.split("\n").length, 4, "allergy/meds/condition/blood each own line");
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  assert.ok(!js.includes('join("\\\\n")'), "no double-escaped join in source");
+});
+
+check("review1 language consistency: safety strings, register, apostrophes", () => {
+  assert.ok(STR.vi.allergyNone.startsWith("Không có dị ứng"), "vi allergyNone means none known");
+  assert.ok(STR.ar.handoverSentence.includes("أمراضي"), "ar illnesses not my affairs");
+  assert.ok(!STR.zh.help.includes("您们"), "zh no 您们");
+  assert.ok(!STR.vi.help.includes("của bạn"), "vi staff not bạn");
+  assert.ok(STR.ar.scenarioPhrases.deaf_write.includes("أصم/صماء"), "ar gender-dual self");
+  assert.ok(STR.es.ariaBodyMap.startsWith("Toca"), "es patient UI tú");
+  assert.ok(STR.es.clinicAsk.includes("toque"), "es staff UI usted");
+  assert.ok(STR.es.emergency.suicidal_help.includes("Por favor") &&
+    STR.es.emergency.suicidal_help.endsWith("!"), "es suicidal please+!");
+  for (const l of ["en","fr"]) {
+    const flat = JSON.stringify(STR[l]);
+    assert.ok(!flat.includes("J'ai") && !flat.includes("don't"), l + " curly apostrophes");
+  }
+  for (const l of langs) for (const k of ["appTitle","allergyPlaceholder","medPlaceholder",
+    "emptyHint","holdHint","staffAskEntry","kioskKeep","closePanel","speakLabel"])
+    assert.ok(STR[l][k], `${l}.${k} present`);
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  assert.ok(js.includes("COUNTRY_NAMES") && js.includes("countryName(e, i, state.patientLang)"),
+    "emergency countries localized");
+  assert.ok(js.includes("document.title = p.appTitle"), "title follows language");
+  const html = readFileSync(join(root, "index.html"), "utf8");
+  assert.ok(html.includes('data-i18n-placeholder="allergyPlaceholder"'), "allergy placeholder localized");
+});
+
+check("review2 flow: answer correction, entries, kiosk scope, restore notes", () => {
+  fullReset();
+  bw.recordAnswer("allergy", "allergy:penicillin");
+  assert.ok(state.allergyPicks.penicillin, "allergy pick applied");
+  bw.recordAnswer("allergy", "none");
+  assert.strictEqual(state.qaLog.filter(e => e.q === "allergy").length, 1,
+    "one record per question after correction");
+  assert.ok(!state.allergyPicks.penicillin, "old side effect rolled back");
+  assert.strictEqual(state.allergyStatus, "none");
+  bw.recordAnswer("pain_score", "pain:7");
+  bw.recordAnswer("pain_score", "pain:3");
+  assert.strictEqual(state.pain, 3);
+  assert.strictEqual(state.qaLog.filter(e => e.q === "pain_score").length, 1);
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  const html = readFileSync(join(root, "index.html"), "utf8");
+  for (const id of ["staff-ask-entry","clinic-give-phone","emergency-close","kiosk-warning"])
+    assert.ok(html.includes(`id="${id}"`), `entry #${id}`);
+  assert.ok(js.includes('exitBtn.focus({ preventScroll: true })'), "overlay focus no scroll jump");
+  assert.ok(js.includes("pendingRestore.patientLang = code"), "big lang buttons sync restore");
+  assert.ok(js.includes("heldNotes"), "previous notes held until continue");
+  assert.ok(js.includes('state.patientLang = detected || "en"'), "detect fallback English");
+  assert.ok(js.includes("inStaffContext"), "kiosk only in staff context");
+  assert.ok(js.includes("popstate"), "back gesture closes overlay first");
+  assert.ok(js.includes("pulseShowButton()"), "symptom pick points to Show");
+  fullReset();
+});
+
+check("review3 alignment: grid chips, fold inset, edges, RTL", () => {
+  const css = readFileSync(join(root, "styles.css"), "utf8");
+  assert.ok(css.includes("grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))"),
+    "scenario grid tracks, no orphan stretch");
+  assert.ok(css.includes(".fold{padding-inline:0}"), "fold content aligns with panel");
+  assert.ok(css.includes("--page-pad"), "page pad token aligns edges");
+  assert.ok(!css.includes("flex-direction:row-reverse"), "no RTL double reverse");
+  assert.ok(css.includes('[dir="rtl"] .fold>summary::after'), "RTL arrow mirrored");
+  assert.ok(css.includes(".staff-overlay{justify-content:flex-start}"), "overlay top aligned");
+  assert.ok(css.includes(".staff-exit{position:sticky"), "exit sticky in overlay");
+  assert.ok(css.includes("grid-template-columns:1fr auto 1fr"), "lang row equal selects");
+});
+
+check("shot1 screenshot matrix: settings panel in-bounds, opaque guard, chip radius", () => {
+  const css = readFileSync(join(root, "styles.css"), "utf8");
+  // Settings panel anchors to full-width topbar on phones: anchoring to the
+  // summary pill pushed it off-screen in zh/ar/es (panel left -160px @390).
+  assert.ok(css.includes(".settings-menu{position:static}"), "settings menu static on phones");
+  assert.ok(css.includes(".settings-panel{position:absolute;inset-inline:12px;top:calc(100% + 8px)"),
+    "settings panel spans topbar width");
+  assert.ok(!css.includes("min-width:min(280px,88vw)"), "old off-screen anchor gone");
+  // Sticky handover exit must stay opaque while guarding.
+  assert.ok(css.includes(".staff-exit.guarding{background:#d7e3ee"), "guarding exit opaque");
+  assert.ok(!css.includes(".staff-exit.guarding{opacity"), "no translucent guard");
+  // Multiline grid chips / wrapped nav pills are rounded rects, not ovals.
+  assert.ok(css.includes(".emergency-chip,.answer-chip,.scenario-chip{border-radius:18px}"),
+    "multiline chips not ovals");
+  assert.ok(css.includes(".quick-nav a{border-radius:20px}"), "nav pills not eggs");
+  // Staff summary stacks at phone widths instead of squeezing two columns.
+  assert.ok(/@media \(max-width:560px\)\{\s*\.staff-summary-list\{grid-template-columns:1fr/.test(css),
+    "staff summary stacks <=560px");
+});
+
+check("shot2 adjacent chip groups keep row gap (allergy/med status rows)", () => {
+  const css = readFileSync(join(root, "styles.css"), "utf8");
+  // #allergy-status / #med-status are separate .chips grids directly after
+  // the picks grids; grid gap does not apply between groups (was 0px,
+  // rows touched). Adjacent groups must carry the same 12px row gap.
+  assert.ok(css.includes(".chips+.chips{margin-top:12px}"), "adjacent chip groups spaced");
+  assert.ok(css.includes("body.easy-mode .chips+.chips{margin-top:16px}"), "easy mode gap matches");
+  assert.ok(css.includes(".chips+.field{margin-top:16px}"), "field after chips spaced");
+  const html = readFileSync(join(root, "index.html"), "utf8");
+  assert.ok(/id="allergy-picks"[\s\S]*?id="allergy-status"/.test(html), "allergy groups adjacent in DOM");
+  assert.ok(/id="med-picks"[\s\S]*?id="med-status"/.test(html), "med groups adjacent in DOM");
+});
+
+check("mobile1 phone chrome compact, anchors clear sticky nav, speech never silent", () => {
+  const css = readFileSync(join(root, "styles.css"), "utf8");
+  const html = readFileSync(join(root, "index.html"), "utf8");
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  // Quick-nav is one scrollable row on phones (was 2 rows/157px sticky,
+  // anchor offset 88px -> targets landed under it).
+  assert.ok(css.includes(".quick-nav{display:flex;flex-wrap:nowrap;overflow-x:auto"),
+    "quick-nav single scrollable row on phones");
+  assert.ok(css.includes("--anchor-offset:76px"), "mobile anchor offset clears compact nav");
+  assert.ok(css.includes("scroll-padding-bottom:124px"), "focused fields clear sticky bar");
+  // safe-area insets only work with viewport-fit=cover.
+  assert.ok(html.includes("viewport-fit=cover"), "viewport-fit cover for safe-area");
+  // Speech: synchronous in tap handler, no voiceschanged wait loop
+  // (lost iOS gesture + infinite silent loop when voice list empty).
+  assert.ok(!js.includes("pendingSpeech"), "no pending-speech wait loop");
+  assert.ok(js.includes("showSpeechStatus"), "speech status helper");
+  assert.ok(html.includes('id="speech-toast"'), "visible speech toast");
+  assert.ok(js.includes('ev.error === "interrupted"'), "own cancel not reported as failure");
+});
+
+check("longpress1 no system callout/selection, hold-to-exit progress", () => {
+  const css = readFileSync(join(root, "styles.css"), "utf8");
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  // App chrome: no iOS callout, no selection, no double-tap zoom delay.
+  assert.ok(css.includes("-webkit-touch-callout:none"), "touch callout off");
+  assert.ok(css.includes("-webkit-user-select:none; user-select:none"), "selection off on chrome");
+  assert.ok(css.includes("touch-action:manipulation"), "buttons manipulation");
+  assert.ok(css.includes("-webkit-tap-highlight-color:transparent"), "no tap flash");
+  // Typed/copyable text keeps selection + callout.
+  assert.ok(/input,textarea,select,\[contenteditable="true"\],\.selectable/.test(css),
+    "inputs stay selectable");
+  assert.ok(css.includes("-webkit-touch-callout:default"), "inputs keep callout");
+  // Handover lock: nothing copyable except its inputs.
+  assert.ok(css.includes(".staff-overlay input,.staff-overlay textarea"), "overlay inputs selectable");
+  // Slider keeps horizontal drag; hold button cannot scroll/gesture away.
+  assert.ok(css.includes('input[type="range"]{touch-action:pan-y}'), "slider pan-y");
+  assert.ok(css.includes(".staff-exit{touch-action:none"), "hold button touch-action none");
+  assert.ok(css.includes("calc(var(--hold)*100%)"), "hold progress fill");
+  // Android long-press context menu blocked outside editable text.
+  assert.ok(js.includes('"contextmenu", "selectstart", "dragstart"'), "menu/selection/drag guarded");
+  assert.ok(js.includes("isEditableTarget"), "editable targets exempt");
+  // Hold uses pointer capture + rAF progress, cancels on slide-off.
+  assert.ok(js.includes("setPointerCapture"), "pointer capture");
+  assert.ok(js.includes("requestAnimationFrame(tick)"), "progress ticks");
+  assert.ok(js.includes("lostpointercapture"), "capture loss cancels");
+  assert.ok(js.includes("holdDoneAt"), "trailing click ignored");
+});
+
+check("speech1 multi-level voice fallback never silent-fails", () => {
+  // Exact -> base -> related code (cmn/yue) -> device default -> none.
+  let plan = bw.resolveSpeechPlan([{ lang: "zh-CN" }, { lang: "en-US" }], "zh");
+  assert.strictEqual(plan.tier, "exact");
+  plan = bw.resolveSpeechPlan([{ lang: "en_GB" }], "en");
+  assert.strictEqual(plan.tier, "base"); assert.strictEqual(plan.utterLang, "en_GB");
+  plan = bw.resolveSpeechPlan([{ lang: "cmn-CN" }], "zh");
+  assert.strictEqual(plan.tier, "related");
+  plan = bw.resolveSpeechPlan([{ lang: "yue-HK" }], "zh");
+  assert.strictEqual(plan.tier, "related");
+  // No matching language: default voice reads original, lang matches voice
+  // (utter.lang=en-US with no en voice = Android language-unavailable).
+  plan = bw.resolveSpeechPlan([{ lang: "zh-CN", default: true }, { lang: "zh-TW" }], "en");
+  assert.strictEqual(plan.tier, "default");
+  assert.strictEqual(plan.utterLang, "zh-CN");
+  plan = bw.resolveSpeechPlan([{ lang: "zh-CN" }], "ar");
+  assert.strictEqual(plan.tier, "default"); assert.strictEqual(plan.utterLang, "zh-CN");
+  // Empty voice list: broad base tag, system picks.
+  plan = bw.resolveSpeechPlan([], "zh");
+  assert.strictEqual(plan.tier, "none"); assert.strictEqual(plan.utterLang, "zh");
+  plan = bw.resolveSpeechPlan(null, "vi");
+  assert.strictEqual(plan.tier, "none"); assert.strictEqual(plan.utterLang, "vi");
+  // Diagnostic summary for settings.
+  const d = bw.voiceDiagnostic([{ lang: "zh-CN" }, { lang: "en-US" }]);
+  assert.strictEqual(d.count, 2);
+  assert.ok(d.list.includes("✓") && d.list.includes("✗"), d.list);
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  const html = readFileSync(join(root, "index.html"), "utf8");
+  assert.ok(js.includes("utter.volume = 1"), "explicit volume");
+  assert.ok(js.includes("Watchdog"), "silent-drop watchdog retry");
+  assert.ok(html.includes('id="voice-diagnostic"') && html.includes('id="voice-test"'),
+    "settings voice diagnostic + test");
+  for (const l of langs) {
+    assert.ok(STR[l].voiceTest && STR[l].voiceDiag.includes("{n}"), l);
+    assert.ok(STR[l].speechUnavailable.length > 40, l + " guidance");
+  }
+});
+
+check("textsize1 three levels scale all rem text", () => {
+  const css = readFileSync(join(root, "styles.css"), "utf8");
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  // No fixed-px font-size left: html scaling must reach every element.
+  assert.ok(!/font-size\s*:[^;}]*\dpx/.test(css.replace(/html\{font-size:100%[^}]*\}/g,"")), "px font-size remains");
+  assert.ok(css.includes("html{font-size:100%}"), "html base size");
+  assert.ok(js.includes("TEXT_SCALES = [100, 125, 150]"), "3 levels");
+  assert.ok(js.includes('document.documentElement.style.fontSize'), "html scale applied");
+  assert.ok(js.includes("(textLevel() + 1) % 3"), "button cycles levels");
+  assert.ok(js.includes("bridgewords.textLevel"), "level persisted");
+  for (const l of langs)
+    assert.ok(STR[l].textNormal && STR[l].textLarge && STR[l].textXLarge, l);
+});
+
+
+check("device1 broad device adaptation, no old-browser killers", () => {
+  const css = readFileSync(join(root, "styles.css"), "utf8");
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  const html = readFileSync(join(root, "index.html"), "utf8");
+  const sw = readFileSync(join(root, "sw.js"), "utf8");
+  // Lookbehind regex cannot even parse on Safari < 16.4 (old iPhones).
+  assert.ok(!js.includes("(?<="), "no lookbehind regex");
+  assert.deepStrictEqual(bw.splitSentences("One. Two! 三。Four?"),
+    ["One.", "Two!", "三。", "Four?"]);
+  assert.deepStrictEqual(bw.splitSentences("no punctuation"), ["no punctuation"]);
+  // Voice name inference for OEM engines with empty lang tags.
+  let plan = bw.resolveSpeechPlan([{ lang: "", name: "Chinese (China)" }], "zh");
+  assert.strictEqual(plan.tier, "related"); assert.strictEqual(plan.utterLang, "zh-cn");
+  plan = bw.resolveSpeechPlan([{ lang: "", name: "English US" }], "en");
+  assert.strictEqual(plan.tier, "related");
+  // Dark mode, low-power, forced-colors, dvh fallback.
+  assert.ok(css.includes("prefers-color-scheme: dark"), "dark mode");
+  assert.ok(css.includes("body.low-power"), "low-power mode");
+  assert.ok(css.includes("forced-colors: active"), "forced colors");
+  assert.ok(css.includes("height:100vh;height:100dvh"), "dvh fallback");
+  assert.ok(html.includes('name="color-scheme"'), "color-scheme meta");
+  // Low-end / save-data / battery / WeChat detection + hint strings.
+  assert.ok(js.includes("deviceMemory") && js.includes("saveData"), "low-end detect");
+  assert.ok(js.includes("MicroMessenger"), "wechat detect");
+  for (const l of langs) assert.ok(STR[l].wechatHint.length > 8, l);
+  // Weak network: SW fetch times out to cache instead of hanging.
+  assert.ok(sw.includes("AbortController") && sw.includes("3500"), "sw weak-net timeout");
+});
+
+check("builtin1 built-in voice sprites cover fixed phrases", () => {
+  const { existsSync, statSync } = require("node:fs");
+  const manifest = JSON.parse(readFileSync(join(root, "audio/manifest.json"), "utf8"));
+  for (const l of langs) {
+    assert.ok(manifest[l], "manifest " + l);
+    assert.ok(existsSync(join(root, "audio", manifest[l].file)), "sprite " + l);
+    assert.ok(Object.keys(manifest[l].clips).length >= 260, l + " clip count");
+    assert.ok(Object.keys(manifest[l].core).length >= 24, l + " core count");
+    // Every emergency/answer sentence must have a built-in clip.
+    for (const v of [...Object.values(STR[l].emergency), ...Object.values(STR[l].answers)])
+      assert.ok(manifest[l].clips[bw.normalizeSpeechText(v)], l + " missing " + v);
+    for (const [start, dur] of Object.values(manifest[l].clips))
+      assert.ok(start >= 0 && dur > 0.1 && dur < 30, l + " clip timing");
+  }
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  assert.ok(js.includes("builtinClips") && js.includes("audio/manifest.json"), "builtin playback");
+  assert.ok(js.includes("__BW_CORE_AUDIO__"), "single-file core audio");
+  // Sprites are CDN-hosted so the Amplify deploy zip stays small
+  // (10 MB upload failed); local copy + device TTS are fallbacks.
+  assert.ok(js.includes("cdn.jsdelivr.net/gh/xxnbyy63-cyber/bridgewords@main/audio/"),
+    "audio CDN base");
+  assert.ok(js.includes("audioSrcs") && js.includes("attempt(i + 1)"),
+    "audio source fallback chain");
+  const html2 = readFileSync(join(root, "index.html"), "utf8");
+  assert.ok(html2.includes("media-src 'self' data: https://cdn.jsdelivr.net"),
+    "CSP allows CDN audio");
+  const pkg = readFileSync(join(root, "package.json"), "utf8");
+  assert.ok(!pkg.includes("audio/*.mp3"), "deploy build excludes mp3 sprites");
+  const build = readFileSync(join(root, "tools/build.mjs"), "utf8");
+  assert.ok(build.includes('"audio/manifest.json", "audio/CREDITS.md"'),
+    "deploy zip carries manifest only");
+  const sw = readFileSync(join(root, "sw.js"), "utf8");
+  assert.ok(sw.includes("Content-Range"), "sw audio range from cache");
+  assert.strictEqual(bw.normalizeSpeechText("⚠ Allergies: penicillin"),
+    bw.normalizeSpeechText("allergies: penicillin."));
 });
 
 console.log(`\n${passed} tests passed.`);

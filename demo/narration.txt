@@ -3,11 +3,9 @@
 Voice: calm, clear, one voice for all six scenes (re-recorded 2026-12-16
 so the audio matches this text exactly, including "seventy-eight fixed,
 reviewed phrases in thirteen groups" and "thirty-one grouped questions").
-Each scene maps to one image (`scene-1.png` … `scene-6.png`): illustrative
-PIL mocks of the CURRENT UI, labeled as mocks on the image itself — not
-browser captures (no usable headless browser in the build sandbox).
-Replace with real captures of https://bridgewords.amplify.app if a
-browser becomes available, keeping the same order. `captions.srt` is
+The 2026-12-16 re-made video is a real browser screen recording of the
+current app (Spanish patient, English staff), edited with title/end
+cards, chapter captions, close-up zooms and burned-in subtitles. `captions.srt` is
 timed to this recording; the competition is mentioned orally at ~2:35.
 
 ## Scene 1 — The problem, and the elderly / low-literacy first screen

@@ -1,9 +1,12 @@
 # YouTube upload — BridgeWords demo
 
-Upload `demo-video.mp4` (2:45, under the 3-minute limit; re-recorded
-2026-12-16 so narration, captions and images match the current app:
-78 phrases / 13 groups, 31 staff questions, elderly first screen,
-handover lock, staff quick-look, single-file version and clinic poster),
+Upload `demo-video.mp4` (2:45, under the 3-minute limit; re-made
+2026-12-16 as a real browser screen recording of the current app —
+Spanish patient to English staff, emergency fullscreen, card,
+handover lock, staff quick-look and questions, allergy red box,
+pharmacy phrase, Arabic RTL, single-file version — with title/end
+cards, chapter captions and burned-in subtitles; previous mock-scene
+version kept as `demo-video-old.mp4`, do not upload that),
 visibility
 public. Then upload `captions.srt` as English subtitles
 (YouTube Studio → Subtitles → Add language: English → Upload file →
@@ -43,11 +46,10 @@ YouTube (do not add anything before it).
 
 ## Notes
 - Audience: "No, it's not made for kids".
-- Thumbnail: scene-1.png (big language buttons + 8 symptoms) or
-  scene-2.png (the bilingual card + "Give phone to staff").
-- Scene/screenshot PNGs are illustrative mocks of the current UI,
-  labeled as mocks on the image — not browser captures. Replace with
-  real captures of the live site if a browser becomes available.
+- Thumbnail: extract a frame from the video (e.g. staff quick-look
+  chapter) or use scene-1.png.
+- The video is a real screen recording, not mock scenes. The
+  scene/screenshot PNGs remain illustrative mocks.
 - Narration was fully re-recorded 2026-12-16 in one voice; audio,
   captions.srt and narration.txt all say 78 phrases / 13 groups and
   31 grouped staff questions. No known mismatch.
