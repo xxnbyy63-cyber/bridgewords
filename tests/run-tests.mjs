@@ -343,7 +343,7 @@ check("round5 staff point-to-hurt and wallet print hooks", () => {
 });
 check("round6 offline shell and budget still hold", () => {
   const sw=readFileSync(join(root,"sw.js"),"utf8");
-  assert.ok(sw.includes("bridgewords-v27") && sw.includes("caches.match"));
+  assert.ok(sw.includes("bridgewords-v30") && sw.includes("caches.match"));
   const files=["index.html","styles.css","app.js","sw.js","manifest.webmanifest","icon.svg"];
   const total=files.reduce((a,f)=>a+readFileSync(join(root,f)).length,0);
   assert.ok(total<480*1024,`payload ${total}`);
@@ -1929,6 +1929,132 @@ check("builtin1 built-in voice sprites cover fixed phrases", () => {
   assert.ok(sw.includes("Content-Range"), "sw audio range from cache");
   assert.strictEqual(bw.normalizeSpeechText("⚠ Allergies: penicillin"),
     bw.normalizeSpeechText("allergies: penicillin."));
+});
+
+check("builtin2 multi-sentence phrases match whole clips", () => {
+  const manifest = JSON.parse(readFileSync(join(root, "audio/manifest.json"), "utf8"));
+  // Default card + help line are two-sentence phrases with ONE clip;
+  // splitting first found nothing and fell back to silent device TTS.
+  for (const l of langs) {
+    const q = bw.buildSpeechQueue(
+      bw.splitSentences(STR[l].noSymptom + " " + STR[l].help), manifest[l].clips);
+    assert.ok(q.length >= 1 && q.every((x) => x.clip),
+      l + " default card fully covered: " + JSON.stringify(q));
+    const t = bw.buildSpeechQueue(
+      bw.splitSentences(STR[l].trustLine), manifest[l].clips);
+    if (manifest[l].clips[bw.normalizeSpeechText(STR[l].trustLine)])
+      assert.ok(t.every((x) => x.clip), l + " trustLine covered");
+  }
+  // Stop timer must start on "playing", not at seek (slow-network
+  // buffering paused clips before any sound came out).
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  assert.ok(js.includes("a.onplaying"), "timer starts on playing event");
+  assert.ok(js.includes("buildSpeechQueue(parts, builtin.clips, lang)"),
+    "speak uses greedy whole-phrase matching");
+});
+
+check("builtin3 sw range miss slices 206, seek guard present", () => {
+  // Regression: SW answered the media element's Range request with a
+  // plain 200 on cache miss; Chrome then reset every sprite seek to
+  // 0 and played the file's first phrase ("Call an ambulance…")
+  // whatever was tapped — heard as "voice doesn't match my language".
+  const sw = readFileSync(join(root, "sw.js"), "utf8");
+  assert.ok(sw.includes("slice206"), "sw slices range responses");
+  assert.ok(sw.includes("return res.blob().then"),
+    "cache miss fetches full file then slices 206, never 200 to Range");
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  assert.ok(js.includes("seekRetries") && js.includes("a.volume = 0"),
+    "app reloads sprite once if seek reset to 0");
+  // Language routing: card speaks clinic language, question/trust
+  // speak patient language — never swapped.
+  assert.ok(js.includes("buildMessage(state.clinicLang);\n    speakSegments(msg.speakParts, state.clinicLang)"),
+    "card speak uses clinicLang");
+  assert.ok(js.includes("speak(STR[state.patientLang].questions[state.question], state.patientLang)"),
+    "question speak uses patientLang");
+  const manifest = JSON.parse(readFileSync(join(root, "audio/manifest.json"), "utf8"));
+  for (const l of langs)
+    assert.strictEqual(manifest[l].file, l + "-v30.mp3", l + " sprite file mapping");
+});
+
+check("builtin4 segments, decomposition, no wrong-voice fallback", () => {
+  // Regression (v29 user report): card text was joined flat, so
+  // phrases without terminal punctuation glued onto the next
+  // sentence ("I don't know I need help."), no clip matched, and
+  // device TTS read English in a Chinese voice + "no voice" toast.
+  const manifest = JSON.parse(readFileSync(join(root, "audio/manifest.json"), "utf8"));
+  const queueFor = (segments, lang) => {
+    const q = [];
+    for (const seg of segments.filter(Boolean))
+      q.push(...bw.buildSpeechQueue(
+        bw.splitSentences(String(seg).replace(/⚠/g, "")), manifest[lang].clips, lang));
+    return q;
+  };
+  const covered = (segments, lang, label) => {
+    const q = queueFor(segments, lang);
+    assert.ok(q.length && q.every((x) => x.clip),
+      label + " " + lang + " uncovered: " + JSON.stringify(q.filter((x) => !x.clip)));
+  };
+  for (const l of langs) {
+    const st = bw.state;
+    const reset = () => Object.assign(st, {
+      patientLang: "zh", clinicLang: l, symptom: null, area: null, pain: null,
+      needs: {}, duration: null, emergency: null, answer: null, scenario: null,
+      number: null, allergyPicks: {}, medPicks: {}, who: null, painQuality: null,
+      conditionPicks: {}, appointment: null, temperature: null, showText: null,
+      showKind: null, redFlag: false, interpreterRequest: false,
+      childAge: null, childWeight: null, bloodType: null, teachBack: {},
+      allergyStatus: null, medStatus: null, sharedCard: false,
+      allergyText: "", medText: "" });
+    reset(); covered(bw.buildMessage(l).speakParts, l, "default");
+    for (const k of Object.keys(STR[l].answers)) {
+      reset(); st.answer = k; covered(bw.buildMessage(l).speakParts, l, "answer " + k);
+    }
+    for (const k of Object.keys(STR[l].questions))
+      covered([STR[l].questions[k]], l, "question " + k);
+    for (const k of Object.keys(STR[l].emergency)) {
+      reset(); st.emergency = k; covered(bw.buildMessage(l).speakParts, l, "emergency " + k);
+    }
+    for (const k of Object.keys(STR[l].scenarioPhrases)) {
+      reset(); st.scenario = k; covered(bw.buildMessage(l).speakParts, l, "scenario " + k);
+    }
+    // Multi-item lists decompose into single-item clips.
+    reset(); st.symptom = Object.keys(STR[l].symptoms)[0];
+    st.needs = Object.fromEntries(Object.keys(STR[l].needs).map((k) => [k, true]));
+    covered(bw.buildMessage(l).speakParts, l, "needs all");
+    reset();
+    st.allergyPicks = Object.fromEntries(Object.keys(STR[l].allergyOptions).map((k) => [k, true]));
+    st.medPicks = Object.fromEntries(Object.keys(STR[l].medOptions).map((k) => [k, true]));
+    st.conditionPicks = Object.fromEntries(Object.keys(STR[l].conditions).map((k) => [k, true]));
+    covered(bw.buildMessage(l).speakParts, l, "notes all");
+    for (const status of ["none", "unknown"]) {
+      reset(); st.allergyStatus = status; st.medStatus = status;
+      covered(bw.buildMessage(l).speakParts, l, "status " + status);
+    }
+    // Teach-back, numbers, temperature, child digits.
+    reset(); st.showKind = "teachback";
+    st.teachBack = Object.fromEntries(Object.keys(STR[l].teachBackItems).map((k) => [k, true]));
+    covered(bw.buildMessage(l).speakParts, l, "teachback all");
+    reset(); st.number = "13800138000"; covered(bw.buildMessage(l).speakParts, l, "number");
+    reset(); st.temperature = "38.5°C"; covered(bw.buildMessage(l).speakParts, l, "temp");
+    reset(); st.symptom = Object.keys(STR[l].symptoms)[0];
+    st.childAge = "5"; st.childWeight = "20";
+    covered(bw.buildMessage(l).speakParts, l, "child");
+    reset(); st.showKind = "handover";
+    st.allergyPicks = Object.fromEntries(Object.keys(STR[l].allergyOptions).slice(0, 2).map((k) => [k, true]));
+    covered(bw.buildMessage(l).speakParts, l, "handover");
+  }
+  // Normalize is idempotent/symmetric (French space before ? !).
+  for (const t of ["Où avez-vous mal ?", "Appelez une ambulance, s’il vous plaît !",
+                   "I need: a doctor.", "我需要：医生。"])
+    assert.strictEqual(bw.normalizeSpeechText(bw.normalizeSpeechText(t)),
+      bw.normalizeSpeechText(t), "normalize idempotent " + t);
+  assert.deepStrictEqual(bw.splitSentences("38.5°C\nNo allergies\nTakes no medicines"),
+    ["38.5°C", "No allergies", "Takes no medicines"]);
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  assert.ok(js.includes("speakSegments(msg.speakParts"), "card speaks segments");
+  assert.ok(js.includes("{ quiet: true }"), "uncovered sentences are quiet");
+  assert.ok(js.includes("if (!playedAny && failedAny)"), "toast only when nothing heard");
+  assert.ok(js.includes("quiet && plan.tier === \"default\""), "no wrong-voice reading");
 });
 
 console.log(`\n${passed} tests passed.`);

@@ -37,8 +37,10 @@ GAP = 0.25  # seconds of silence between clips in the sprite
 def normalize(text):
     import re
     t = re.sub(r"[⚠\u2066\u2069]", "", text)
-    t = re.sub(r"\s+", " ", t).strip()
-    t = re.sub(r"[.!?。！？:：]+$", "", t)
+    t = re.sub(r"\s+", " ", t)
+    t = re.sub(r"\s+([.!?。！？؟:：;؛,،])", r"\1", t)
+    t = re.sub(r"([:：])\s+", r"\1", t).strip()
+    t = re.sub(r"[.!?。！؟؟:：;؛,،\s]+$", "", t)
     return t.lower()
 
 def patch_zh_phonemize(voice):
@@ -114,13 +116,13 @@ def main():
         with wave.open(wav_path, "wb") as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate)
             w.writeframes(bytes(pcm))
-        mp3_path = os.path.join(audio_dir, lang + ".mp3")
+        mp3_path = os.path.join(audio_dir, lang + "-v30.mp3")
         # 24 kbps mono MP3: plays everywhere (incl. old Safari), tiny.
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", wav_path,
                         "-codec:a", "libmp3lame", "-b:a", "24k", "-ac", "1",
                         "-ar", "22050", mp3_path], check=True)
         os.remove(wav_path)
-        manifest[lang] = {"file": lang + ".mp3", "clips": entries, "core": core_entries}
+        manifest[lang] = {"file": lang + "-v30.mp3", "clips": entries, "core": core_entries}
         print(lang, "done", os.path.getsize(mp3_path), "bytes",
               round(len(pcm) / 2 / rate, 1), "s audio", flush=True)
     with open(manifest_path, "w", encoding="utf-8") as f:

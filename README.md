@@ -133,8 +133,12 @@ Built for the AWS Amplify Your Ideas hackathon, **Social Good** category.
 - **Patient / clinic view toggle** for two-way communication; clinic view
   adds a bilingual "Please tap your answer" instruction and a
   "point to where it hurts" question.
-- **Works offline** after first load (service worker caches the app shell).
-  No CDNs, no web fonts, no trackers, no network calls at all.
+- **Works offline** after first load (service worker caches the app shell;
+  each language's pre-generated voice file is cached after its first use).
+  No web fonts and no trackers. The only network request the app itself
+  makes is fetching that voice file from this repo via jsDelivr — it sends
+  no phrase, symptom, or patient data, and falls back to device speech
+  synthesis if the fetch fails.
 - **Smart alternatives to deliberate omissions**: type-and-show in the
   patient's own words (shown exactly as typed, labeled not
   machine-translated) plus a phrase-builder preview of reviewed fragments;

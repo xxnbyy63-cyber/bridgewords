@@ -11,6 +11,18 @@ var LANG_META = {
   vi: { name: "Tiếng Việt", speech: "vi-VN", dir: "ltr" }
 };
 
+/* Spoken fragments for composing numbers/temperatures from built-in
+   clips (digit by digit), so they never need a device voice either.
+   tools/phrases.mjs reads this to pre-generate the clips. */
+var SPEECH_FRAGMENTS = {
+  en: { point: "point", celsius: "degrees Celsius", fahrenheit: "degrees Fahrenheit" },
+  zh: { point: "点", celsius: "摄氏度", fahrenheit: "华氏度" },
+  es: { point: "coma", celsius: "grados Celsius", fahrenheit: "grados Fahrenheit" },
+  ar: { point: "فاصلة", celsius: "درجة مئوية", fahrenheit: "درجة فهرنهايت" },
+  fr: { point: "virgule", celsius: "degrés Celsius", fahrenheit: "degrés Fahrenheit" },
+  vi: { point: "phẩy", celsius: "độ C", fahrenheit: "độ F" }
+};
+
 var STR = {
   en: {
     tagline: "Show the doctor or nurse what you need. Nothing leaves this phone.",
@@ -1118,7 +1130,7 @@ var state = {
   consent: null, teachBackAt: "", pregnantAnswer: false,
   allergyText: "", medText: "", capturedQuestion: null, trend: null, sharedCard: false
 };
-var CACHE_VERSION = "bridgewords-v27";
+var CACHE_VERSION = "bridgewords-v30";
 var QUESTION_GROUPS = {
   triage: ["where","point_hurt","when","getting_worse","pain_spread_q","fever_q","breath"],
   history: ["allergy","meds","last_medicine","last_dose_q","diabetes_bp","blood_thinners","pregnant","alcohol_daily","vaccines_up_to_date","blood_type_q"],
@@ -1243,8 +1255,16 @@ function buildMessage(lang, notesOverride) {
   else if (complaintText(lang)) main = complaintText(lang);
   else if (state.answer) main = s.answers[state.answer];
   else main = s.noSymptom;
-  if (state.showKind === "handover")
-    return { main: main, detail: "", notes: "", hasWarning: notesText(lang, notesOverride).hasWarning };
+  if (state.showKind === "handover") {
+    var hnt = notesText(lang, notesOverride);
+    // speakParts: segments spoken one by one. Joining main/detail/notes
+    // into one flat string glued phrases without terminal punctuation
+    // onto the next sentence ("I don't know I need help."), so no
+    // built-in clip matched and playback fell back to device TTS.
+    var hparts = [s.handoverSentence].concat(hnt.notes ? hnt.notes.split("\n") : []);
+    return { main: main, detail: "", notes: "", hasWarning: hnt.hasWarning,
+      speakParts: hparts, speakPartsShort: hparts };
+  }
   var details = [];
   if (state.showKind === "typed") details.push(s.typedDetail);
   if (state.showKind === "address") details.push(s.addressDetail);
@@ -1273,7 +1293,10 @@ function buildMessage(lang, notesOverride) {
   if (!(state.answer === "yes" || state.answer === "no") && state.showKind !== "teachback")
     details.push(s.help);
   var nt = notesText(lang, notesOverride);
-  return { main: main, detail: details.join(" "), notes: nt.notes, hasWarning: nt.hasWarning };
+  var noteLines = nt.notes ? nt.notes.split("\n") : [];
+  return { main: main, detail: details.join(" "), notes: nt.notes, hasWarning: nt.hasWarning,
+    speakParts: [main].concat(details, noteLines),
+    speakPartsShort: [main].concat(details) };
 }
 
 
@@ -3386,8 +3409,19 @@ function showSpeechStatus(msg) {
   speechToastTimer = setTimeout(function () { toast.hidden = true; }, 5000);
 }
 function splitSentences(text) {
-  var raw = String(text).match(/[^.!?。！？]+[.!?。！？]*/g) || [String(text)];
-  return raw.map(function (p) { return p.trim(); }).filter(Boolean);
+  // Newlines are hard boundaries (allergy/medicine note lines have no
+  // terminal punctuation and must not glue onto the next line).
+  // Decimals ("38.5") are not sentence ends. Arabic ؟ ends a sentence.
+  var out = [];
+  String(text).split(/\n+/).forEach(function (line) {
+    var guarded = line.replace(/(\d)\.(\d)/g, "$1\u0001$2");
+    var raw = guarded.match(/[^.!?。！？؟]+[.!?。！？؟]*/g) || [];
+    raw.forEach(function (p) {
+      var t = p.replace(/\u0001/g, ".").trim();
+      if (t) out.push(t);
+    });
+  });
+  return out.length ? out : [String(text)];
 }
 /* Built-in voice: fixed phrases are pre-generated audio sprites
    (audio/<lang>.mp3 + audio/manifest.json, lazy-loaded per language;
@@ -3406,15 +3440,161 @@ var AUDIO_CDN_BASE =
 var audioManifest = null, audioManifestPromise = null;
 var speakToken = 0, spriteAudio = null;
 function normalizeSpeechText(text) {
+  // Must be idempotent and symmetric for manifest keys and lookups:
+  // French "mal ?" / "plaît !" previously normalized to a trailing
+  // space on lookup but not in the re-normalized manifest index, so
+  // every French question/emergency missed its clip.
   return String(text).replace(/[⚠\u2066\u2069]/g, "")
-    .replace(/\s+/g, " ").trim()
-    .replace(/[.!?。！？:：]+$/, "").toLowerCase();
+    .replace(/\s+/g, " ")
+    .replace(/\s+([.!?。！？؟:：;؛,،])/g, "$1")
+    .replace(/([:：])\s+/g, "$1")
+    .trim()
+    .replace(/[.!?。！？؟:：;؛,،\s]+$/, "").toLowerCase();
 }
 function audioSrcs(file) {
   var local = "audio/" + file;
   var host = (typeof location !== "undefined" && location.hostname) || "";
   if (!host || host === "localhost" || host === "127.0.0.1") return [local];
   return [AUDIO_CDN_BASE + file, local];
+}
+/* Clip lookup must match multi-sentence phrases as a whole: many
+   fixed phrases are two sentences ("Please help me. I need medical
+   care.") and the sprite holds ONE clip for the whole phrase.
+   Splitting first and looking up each sentence found nothing, so
+   playback fell back to device TTS — silent on phones without the
+   language pack. Greedy longest-match over consecutive sentences. */
+function templatePrefix(template) {
+  return String(template || "").split(/\{\w+\}/)[0].trim();
+}
+function buildSpeechQueue(parts, clips, lang) {
+  var index = {};
+  Object.keys(clips || {}).forEach(function (k) {
+    index[normalizeSpeechText(k)] = clips[k];
+  });
+  var lookup = function (text) { return index[normalizeSpeechText(text)] || null; };
+  var frag = (lang && SPEECH_FRAGMENTS[lang]) || null;
+  var str = (lang && STR[lang]) || null;
+
+  // Digit-by-digit composition: "38.5" -> 3, 8, point, 5 clips.
+  var digitClips = function (numText) {
+    var out = [];
+    for (var c = 0; c < numText.length; c++) {
+      var ch = numText[c];
+      var clip = ch === "." || ch === ","
+        ? (frag && lookup(frag.point)) : lookup(ch);
+      if (!clip) return null;
+      out.push({ clip: clip, text: ch });
+    }
+    return out.length ? out : null;
+  };
+  // A sentence with no whole clip may still decompose:
+  //  - list sentences ("I need: a doctor, a nurse.") into the
+  //    single-item sentences that do have clips;
+  //  - a list with a free-text item ("Allergies: 花生") into the
+  //    spoken prefix clip + the uncovered item (device voice only
+  //    if one exists for the language; see speak());
+  //  - number/temperature sentences and bare numbers into
+  //    prefix + digit clips.
+  var decompose = function (part) {
+    var clean = part.replace(/⚠/g, "").trim();
+    var bare = /^(\d+(?:[.,]\d+)?)\s*°?\s*([CF])?$/.exec(clean);
+    if (bare && frag) {
+      var dc = digitClips(bare[1]);
+      if (dc) {
+        if (bare[2]) {
+          var unit = lookup(bare[2] === "C" ? frag.celsius : frag.fahrenheit);
+          if (unit) dc.push({ clip: unit, text: bare[2] });
+        }
+        return dc;
+      }
+    }
+    if (str && frag) {
+      var templates = [str.numberSentence, str.tempSentence];
+      for (var t = 0; t < templates.length; t++) {
+        var pre = templatePrefix(templates[t]);
+        if (!pre || normalizeSpeechText(clean).indexOf(normalizeSpeechText(pre)) !== 0)
+          continue;
+        var rest = clean.slice(clean.toLowerCase().indexOf(pre.toLowerCase()) + pre.length);
+        var nm = /(\d+(?:[.,]\d+)?)\s*°?\s*([CF])?/.exec(rest);
+        if (!nm) continue;
+        var preClip = lookup(pre), dc2 = digitClips(nm[1]);
+        if (preClip && dc2) {
+          var out2 = [{ clip: preClip, text: pre }].concat(dc2);
+          if (nm[2]) {
+            var unit2 = lookup(nm[2] === "C" ? frag.celsius : frag.fahrenheit);
+            if (unit2) out2.push({ clip: unit2, text: nm[2] });
+          }
+          return out2;
+        }
+      }
+    }
+    if (str && str.childSentence) {
+      var frags = str.childSentence.split(/\{\w+\}/);
+      var nums = clean.match(/\d+(?:[.,]\d+)?/g);
+      if (frags.length === 3 && nums && nums.length >= 2 &&
+          normalizeSpeechText(clean).indexOf(normalizeSpeechText(frags[0])) === 0) {
+        var seq = [], okChild = true;
+        var pushFrag = function (f) {
+          var t = f.replace(/[.!?。！？؟,،]+\s*$/, "").trim();
+          if (!t) return;
+          var c = lookup(t);
+          if (!c) { okChild = false; return; }
+          seq.push({ clip: c, text: t });
+        };
+        pushFrag(frags[0]);
+        var dAge = digitClips(nums[0]); if (dAge) seq.push.apply(seq, dAge); else okChild = false;
+        pushFrag(frags[1]);
+        var dWt = digitClips(nums[1]); if (dWt) seq.push.apply(seq, dWt); else okChild = false;
+        pushFrag(frags[2]);
+        if (okChild && seq.length) return seq;
+      }
+    }
+    var colon = clean.search(/[:：]/);
+    if (colon > 0) {
+      var prefix = clean.slice(0, colon + 1);
+      var itemsText = clean.slice(colon + 1).replace(/[.!?。！？؟]+\s*$/, "");
+      var items = itemsText.split(/,\s*|、|،\s*/).map(function (x) {
+        return x.trim();
+      }).filter(Boolean);
+      if (items.length) {
+        var singles = items.map(function (item) {
+          var text = prefix + " " + item;
+          var clip = lookup(text);
+          return clip ? { clip: clip, text: text } : null;
+        });
+        if (singles.every(Boolean)) return singles;
+        var prefixClip = lookup(prefix.replace(/[:：]\s*$/, ""));
+        if (prefixClip && items.length === 1 && !singles[0])
+          return [{ clip: prefixClip, text: prefix }, { text: items[0] }];
+        if (singles.some(Boolean))
+          // Mixed known/free-text list: known items speak their
+          // single-item clip, free-text items stay uncovered.
+          return items.map(function (item, k) {
+            return singles[k] || { text: item };
+          });
+      }
+    }
+    return null;
+  };
+
+  var queue = [], i = 0;
+  while (i < parts.length) {
+    var hit = null, hitLen = 0;
+    for (var j = Math.min(parts.length, i + 6); j > i; j--) {
+      var joined = parts.slice(i, j).join(" ");
+      // CJK phrases join without a space after 。！？
+      var clip = lookup(joined) || lookup(parts.slice(i, j).join(""));
+      if (clip) { hit = { clip: clip, text: joined }; hitLen = j - i; break; }
+    }
+    if (hit) { queue.push(hit); i += hitLen; }
+    else {
+      var dec = decompose(parts[i]);
+      if (dec) queue.push.apply(queue, dec);
+      else queue.push({ text: parts[i] });
+      i++;
+    }
+  }
+  return queue;
 }
 function builtinClips(lang) {
   var embedded = (typeof window !== "undefined" && window.__BW_CORE_AUDIO__) || null;
@@ -3456,60 +3636,135 @@ function playClip(srcs, clip, rate, token, done) {
   var attempt = function (i) {
     if (token !== speakToken) return;
     if (i >= srcs.length) { finish(false); return; }
-    var timer = null, started = false;
-    a.onended = function () { finish(true); };
-    a.onerror = function () {
+    var timer = null, started = false, watchdog = null;
+    var clearTimers = function () {
       if (timer) clearTimeout(timer);
+      if (watchdog) clearTimeout(watchdog);
+    };
+    a.onended = function () { clearTimers(); finish(true); };
+    a.onerror = function () {
+      clearTimers();
       if (!started) attempt(i + 1); else finish(true);
     };
-    a.src = srcs[i];
+    // The stop timer starts on the real "playing" event, not on the
+    // play() call: on a slow connection the sprite buffers for
+    // seconds, and a timer started at seek time paused the clip
+    // before any sound came out.
+    var seekRetries = 0;
+    a.onplaying = function () {
+      // Seek-reset guard: if playback starts far before the clip,
+      // the seek was dropped (e.g. an old service worker answered a
+      // Range request with a plain 200) and a wrong phrase would
+      // play instead of the tapped one. Playback stays MUTED until
+      // the position is verified inside the clip, so a dropped seek
+      // is never audible; then reload + seek again (by then the
+      // sprite is cached and the range slice works).
+      if (a.currentTime < clip[0] - 1.5 || a.currentTime > clip[0] + clip[1] + 1) {
+        if (seekRetries < 2) {
+          seekRetries++;
+          a.pause();
+          a.volume = 0;
+          a.src = srcs[i];
+          a.onloadedmetadata = seek;
+          a.load();
+          return;
+        }
+        // Still misplaced after retries: stay silent for this clip
+        // rather than speak the wrong phrase.
+        a.pause();
+        clearTimers();
+        finish(false);
+        return;
+      }
+      started = true;
+      a.volume = 1;
+      if (timer) clearTimeout(timer);
+      var remain = Math.max(0.1, clip[0] + clip[1] - a.currentTime);
+      timer = setTimeout(function () { a.pause(); finish(true); },
+        (remain / a.playbackRate) * 1000 + 250);
+    };
     a.playbackRate = rate && rate < 0.8 ? 0.75 : 1;
+    a.volume = 0; // unmuted in onplaying once position is verified
     var seek = function () {
       try { a.currentTime = clip[0]; } catch (e) { /* seek on play */ }
       var p = a.play();
-      if (p && p.then) p.then(function () { started = true; },
-        function () { if (!started) attempt(i + 1); });
-      else started = true;
-      timer = setTimeout(function () { a.pause(); finish(true); },
-        (clip[1] / a.playbackRate) * 1000 + 250);
+      if (p && p.then) p.catch(function () {
+        if (!started) { clearTimers(); attempt(i + 1); }
+      });
     };
-    if (a.readyState >= 1 && a.currentSrc &&
-        a.currentSrc.indexOf(srcs[i].split("/").pop()) >= 0) seek();
-    else { a.onloadedmetadata = seek; a.load(); }
-    setTimeout(function () { if (timer) clearTimeout(timer); }, (clip[1] + 5) * 1000);
+    // Reuse the loaded sprite: resetting src for every sentence
+    // re-downloads/re-seeks and can lose the tap gesture on mobile.
+    var sameSrc = a.currentSrc && (srcs[i].indexOf("data:") === 0
+      ? a.currentSrc === srcs[i]
+      : a.currentSrc.slice(-(srcs[i].split("/").pop().length + 1)) ===
+          "/" + srcs[i].split("/").pop());
+    if (sameSrc && a.readyState >= 1) seek();
+    else {
+      if (!sameSrc) a.src = srcs[i];
+      a.onloadedmetadata = seek;
+      a.load();
+    }
+    // Watchdog: never hang the queue if the network stalls.
+    watchdog = setTimeout(function () {
+      if (!started) { clearTimers(); attempt(i + 1); }
+    }, 15000);
   };
   attempt(0);
 }
 function speak(text, lang, rate) {
+  return speakSegments([text], lang, rate);
+}
+function speakSegments(segments, lang, rate) {
   if (state.deafMode) { if (!handoffMode) showToStaff(); return false; }
   var token = ++speakToken;
   if (spriteAudio) spriteAudio.pause();
-  var parts = splitSentences(text);
+  // Segments are queued separately: greedy whole-phrase matching
+  // never glues across a segment boundary (main / detail / notes).
+  var segmentParts = (segments || []).filter(Boolean).map(function (seg) {
+    return splitSentences(String(seg).replace(/⚠/g, ""));
+  });
+  var flatText = segmentParts.map(function (p) { return p.join(" "); }).join(" ");
   var run = function () {
     if (token !== speakToken) return;
     var builtin = builtinClips(lang);
-    if (!builtin) { speakDevice(text, lang, rate); return; }
-    var queue = parts.map(function (part) {
-      var clip = builtin.clips[normalizeSpeechText(part)];
-      return clip ? { clip: clip, text: part } : { text: part };
+    if (!builtin) { speakDevice(flatText, lang, rate); return; }
+    var queue = [];
+    segmentParts.forEach(function (parts) {
+      queue.push.apply(queue, buildSpeechQueue(parts, builtin.clips, lang));
     });
-    if (!queue.some(function (q) { return q.clip; })) {
-      speakDevice(text, lang, rate); return;
-    }
+    var hasClip = queue.some(function (q) { return q.clip; });
+    if (!hasClip) { speakDevice(flatText, lang, rate); return; }
     showSpeechStatus("");
+    var playedAny = false, failedAny = false;
     var next = function (i) {
-      if (token !== speakToken || i >= queue.length) return;
+      if (token !== speakToken) return;
+      if (i >= queue.length) {
+        // Toast only when NOTHING was heard. A partly-covered card
+        // (free-text name, appointment date) must not end with a
+        // "no voice for this language" warning after the built-in
+        // voice just spoke — that read as a failure to patients.
+        if (!playedAny && failedAny)
+          showSpeechStatus(STR[state.patientLang].speechUnavailable);
+        return;
+      }
       var item = queue[i];
       if (item.clip) playClip(builtin.srcs, item.clip, rate, token, function (ok) {
-        // Sprite unreachable (CDN + local both failed): device TTS
-        // for this sentence instead of silence.
-        if (!ok) speakDevice(item.text, lang, rate);
+        if (ok) playedAny = true;
+        else {
+          failedAny = true;
+          // Sprite unreachable: device voice for this sentence, but
+          // only a voice that actually matches the language, and
+          // never a toast while other clips may still play.
+          speakDevice(item.text, lang, rate, { quiet: true });
+        }
         next(i + 1);
       });
       else {
-        // Uncovered sentence (free text / number / date): device TTS,
-        // then continue with the next built-in clip after a beat.
-        speakDevice(item.text, lang, rate);
+        // Uncovered sentence (free text / date): device voice only
+        // when one matches the language. Reading English with a
+        // Chinese default voice is the "wrong sound" patients
+        // reported; silence + the visible card is better.
+        speakDevice(item.text, lang, rate, { quiet: true });
         setTimeout(function () { next(i + 1); }, 1200 + item.text.length * 90);
       }
     };
@@ -3519,10 +3774,11 @@ function speak(text, lang, rate) {
   else loadAudioManifest().then(run);
   return true;
 }
-function speakDevice(text, lang, rate) {
+function speakDevice(text, lang, rate, opts) {
+  var quiet = !!(opts && opts.quiet);
   if (state.deafMode) { if (!handoffMode) showToStaff(); return false; }
   if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
-    showSpeechStatus(STR[state.patientLang].speechUnavailable);
+    if (!quiet) showSpeechStatus(STR[state.patientLang].speechUnavailable);
     return false;
   }
   // Speak synchronously inside the tap handler (waiting for
@@ -3535,9 +3791,10 @@ function speakDevice(text, lang, rate) {
   var voices = [];
   try { voices = synth.getVoices() || []; } catch (e) { voices = []; }
   var plan = resolveSpeechPlan(voices, lang);
+  if (quiet && plan.tier === "default") return false; // wrong-voice reading
   if (plan.tier === "default")
     showSpeechStatus(STR[state.patientLang].speechUnavailable);
-  else showSpeechStatus("");
+  else if (!quiet) showSpeechStatus("");
   // Only cancel when something is actually queued: cancel() right before
   // speak() swallows the new utterance on some Android/iOS builds.
   try {
@@ -3561,7 +3818,7 @@ function speakDevice(text, lang, rate) {
         if (ev && (ev.error === "interrupted" || ev.error === "canceled")) return;
         // language-unavailable / synthesis-failed: one retry with the
         // device default voice before giving up with guidance.
-        if (!retried && usePlan.tier !== "default") {
+        if (!quiet && !retried && usePlan.tier !== "default") {
           retried = true;
           var fresh = [];
           try { fresh = synth.getVoices() || []; } catch (e) { fresh = []; }
@@ -3572,18 +3829,19 @@ function speakDevice(text, lang, rate) {
                 tier: "default" });
           return;
         }
-        showSpeechStatus(STR[state.patientLang].speechUnavailable);
+        if (!quiet) showSpeechStatus(STR[state.patientLang].speechUnavailable);
       };
       try { synth.speak(utter); spoke = true; } catch (e) { /* reported below */ }
     });
   }
   queue(plan);
-  if (!spoke) showSpeechStatus(STR[state.patientLang].speechUnavailable);
+  if (!spoke && !quiet) showSpeechStatus(STR[state.patientLang].speechUnavailable);
   // Android Chrome sometimes leaves synthesis paused after a cancel.
   try { if (synth.paused) synth.resume(); } catch (e) { /* ignore */ }
   // Watchdog: some Android engines drop the utterance with no error
   // event at all. If nothing started and the queue is empty, retry
   // once with the broadest fallback, then show guidance.
+  if (quiet) return spoke; // one attempt only; no watchdog re-speak
   setTimeout(function () {
     if (started || retried || document.hidden) return;
     var busy = false;
@@ -3596,7 +3854,7 @@ function speakDevice(text, lang, rate) {
     if (retryPlan.tier === "none") retryPlan = { voice: null, utterLang: "", tier: "default" };
     queue(retryPlan);
     setTimeout(function () {
-      if (!started) showSpeechStatus(STR[state.patientLang].speechUnavailable);
+      if (!started && !quiet) showSpeechStatus(STR[state.patientLang].speechUnavailable);
     }, 1500);
   }, 1500);
   return spoke;
@@ -3814,7 +4072,7 @@ function init() {
 
   $("speak").addEventListener("click", function () {
     var msg = buildMessage(state.clinicLang);
-    speak(msg.main + " " + msg.detail + " " + msg.notes.replace(/⚠/g, ""), state.clinicLang);
+    speakSegments(msg.speakParts, state.clinicLang);
   });
   askClinicQuestion = function () {
     if (state.deafMode) {
@@ -4174,17 +4432,17 @@ function init() {
   var stickySpeak = $("sticky-speak");
   if (stickySpeak) stickySpeak.addEventListener("click", function () {
     var msg = buildMessage(state.clinicLang);
-    speak(msg.main + " " + msg.detail + " " + msg.notes.replace(/⚠/g, ""), state.clinicLang);
+    speakSegments(msg.speakParts, state.clinicLang);
   });
   var staffSpeak = $("staff-speak");
   if (staffSpeak) staffSpeak.addEventListener("click", function () {
     var msg = buildMessage(state.clinicLang);
-    speak(msg.main + " " + msg.detail + " " + msg.notes.replace(/⚠/g, ""), state.clinicLang);
+    speakSegments(msg.speakParts, state.clinicLang);
   });
   var staffSlow = $("staff-speak-slow");
   if (staffSlow) staffSlow.addEventListener("click", function () {
     var msg = buildMessage(state.clinicLang);
-    speak(msg.main + " " + msg.detail, state.clinicLang, 0.65);
+    speakSegments(msg.speakPartsShort, state.clinicLang, 0.65);
   });
   // Tremor guard + undo history: capture before the real handler runs.
   var lastTapKey = "", lastTapAt = 0;
@@ -4387,7 +4645,7 @@ function init() {
   var slowBtn = $("speak-slow");
   if (slowBtn) slowBtn.addEventListener("click", function () {
     var msg = buildMessage(state.clinicLang);
-    speak(msg.main + " " + msg.detail, state.clinicLang, 0.65);
+    speakSegments(msg.speakPartsShort, state.clinicLang, 0.65);
   });
   var shareBtn = $("share-card");
   if (shareBtn) shareBtn.addEventListener("click", function () {
@@ -4997,7 +5255,7 @@ if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     STR: STR, LANG_META: LANG_META, state: state, buildMessage: buildMessage, fill: fill,
     snapshotState: snapshotState, validSnapshot: validSnapshot, applySnapshot: applySnapshot,
-    addFavorite: addFavorite, pickVoice: pickVoice, resolveSpeechPlan: resolveSpeechPlan, voiceDiagnostic: voiceDiagnostic, splitSentences: splitSentences, normalizeSpeechText: normalizeSpeechText, safeParse: safeParse,
+    addFavorite: addFavorite, pickVoice: pickVoice, resolveSpeechPlan: resolveSpeechPlan, voiceDiagnostic: voiceDiagnostic, splitSentences: splitSentences, normalizeSpeechText: normalizeSpeechText, buildSpeechQueue: buildSpeechQueue, safeParse: safeParse,
     SYMPTOM_ICONS: SYMPTOM_ICONS, NEED_ICONS: NEED_ICONS, EMERGENCY_ICONS: EMERGENCY_ICONS,
     ANSWER_ICONS: ANSWER_ICONS, SCENARIO_ICONS: SCENARIO_ICONS, SCENARIO_GROUPS: SCENARIO_GROUPS,
     ALLERGY_ICONS: ALLERGY_ICONS, MED_ICONS: MED_ICONS, selectedLabels: selectedLabels,
@@ -5018,6 +5276,7 @@ if (typeof module !== "undefined" && module.exports) {
     answerLabel: answerLabel, nextSuggestedQuestion: nextSuggestedQuestion,
     swapLanguages: swapLanguages, tempBoth: tempBoth, summaryText: summaryText,
     complaintText: complaintText, notesText: notesText, wipePatientData: wipePatientData,
-    resetCardSelections: resetCardSelections, CACHE_VERSION: CACHE_VERSION
+    resetCardSelections: resetCardSelections, CACHE_VERSION: CACHE_VERSION,
+    SPEECH_FRAGMENTS: SPEECH_FRAGMENTS, templatePrefix: templatePrefix, speakSegments: speakSegments
   };
 }
