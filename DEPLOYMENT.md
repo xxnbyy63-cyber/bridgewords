@@ -21,7 +21,7 @@ connections.
 - Keep these limits in mind.
   - No PWA install / home-screen app (needs HTTPS hosting) — bookmark or
     keep the file instead.
-  - The v40 file is about 7.8 MB and embeds 145–146 core recordings per
+  - The v41 file is about 7.8 MB and embeds 145–146 core recordings per
     language. These include caregiver versions of seven urgent messages,
     four communication requests, clinic questions, common symptoms, preset allergies,
     medicines, conditions and blood groups. Other sentences on `file://`
@@ -46,11 +46,13 @@ connections.
 
 [Open the Amplify site](https://bridgewords.amplify.app/).
 
-The production site was updated to v40 on 2026-12-19 using AWS CLI v2
-and a prebuilt upload. The app files, worker, voice index and all six MP3s
-passed the public integrity and Range checks. The earlier v30/404 findings
-in `docs/audits/AUDIT_FLOW_COMPAT.md` describe the site before this deployment.
-See [the production deployment record](docs/releases/DEPLOYMENT_V40.md) for results and limits.
+V41 was deployed on 2026-12-19 through AWS CLI v2 using a verified prebuilt
+`dist/`. It adds a startup version check and recovery screen for mixed or
+incomplete app files. Public file-integrity, six-language MP3 and Range checks
+passed. Isolated desktop Chrome mouse checks also passed. See [the production
+deployment record](docs/releases/DEPLOYMENT_V41.md) for its identifier and limits.
+The hosted recordings remain the v40 files. Earlier v30/404 findings in
+`docs/audits/AUDIT_FLOW_COMPAT.md` describe the site before v40.
 
 ### Deploy the existing Gen3 app with the CLI
 
@@ -86,9 +88,9 @@ verification settings.
 
 ### Upload a source ZIP in the console
 
-- Build the v40 Amplify source package at the project root with
+- Build the v41 Amplify source package at the project root with
   `node tools/build.mjs --deploy`. A full build with `node tools/build.mjs`
-  creates this package too. Upload `bridgewords-amplify-v40.zip` through
+  creates this package too. Upload `bridgewords-amplify-v41.zip` through
   Amplify console → bridgewords → Deployments → Create deployment.
   Select "My file contains source code and needs to be built" and
   environment `production`. The archive includes `package.json`,
@@ -111,6 +113,36 @@ verification settings.
   download. Hosting and audio providers may log ordinary file requests.
   Requests do not contain the card text or patient notes.
 
+### v41 startup and cache recovery
+
+A reproduced upgrade failure involved an HTML page cached by the v39 service
+worker. That older page requested `app.js?v=39`, while the hosting origin could
+serve the then-current v40 JavaScript at that same query URL. The v40 startup
+code expected a control removed from the older HTML. Initialization then
+threw before the page had finished wiring its controls. This reproduces a
+mixed-release startup failure, but the actual files in the user's browser
+profile were not inspected, so it does not confirm that this was the cause on
+their device.
+
+V41 compares the HTML release marker with the loaded application version
+before initialization. The build also checks that the HTML, application and
+worker versions agree. When the versions differ, it performs one online
+replacement using the current versioned app and style URLs, plus a distinct
+`bw-update=41` query. It preserves the existing path, query and fragment. If
+the mismatch remains, automatic replacement stops and an accessible reload
+screen appears. The reload link adds a nonce and permits one further bounded
+network attempt. If the response remains stale, the recovery screen stays
+available instead of looping. Initialization errors use the same recovery
+screen. In shared-device mode, its message accounts for patient data already
+cleared by shared-mode startup while noting that settings remain.
+
+The fix does not clear browser caches or local storage. Tests use isolated
+browser profiles, synthetic stale v39 HTML and controlled current JS
+responses. They verify mismatch recovery, repeated stale responses, saved
+card preservation, query/hash retention, and mouse/keyboard use of the retry
+link across Chromium, Firefox and WebKit. They do not inspect or alter any
+visitor's existing browser profile. Physical device behavior, including the
+reported computer session, remains unverified unless separately tested there.
 ## 3. GitHub Pages — free mirror from the repo
 
 [Open the repository](https://github.com/xxnbyy63-cyber/bridgewords).
@@ -174,11 +206,11 @@ to refresh only the portable file. The Amplify source ZIP must include
 ```bash
 npm ci
 npx playwright-core install chromium firefox webkit
-node tools/build.mjs --deploy  # Amplify source ZIP at the project root
+node tools/build.mjs --deploy  # Amplify v41 source ZIP at the project root
 node tools/build.mjs           # portable HTML, source ZIP and full project ZIP
 npm run test:unit              # includes behavior and audio mapping checks
-npm test                       # Node tests and nine browser suites on three engines
-npm run test:browser           # ten suites, including hosted MP3 playback on three engines
+npm test                       # Node tests and browser suites on three engines
+npm run test:browser           # browser suites, including hosted MP3 playback on three engines
 npm run build                  # prepare the static hosting files in dist/
 npm run package:github         # create the flat GitHub source update ZIP
 npm run test:deployment -- https://your-final-site.example/
@@ -192,9 +224,9 @@ the checker does not follow redirects. Hosting-side file rewriting also
 produces a mismatch. Local fixture tests for this checker run with
 `npm run test:unit`.
 
-The build creates `bridgewords-amplify-v40.zip` at the project root.
+The build creates `bridgewords-amplify-v41.zip` at the project root.
 The full project package remains `../amplify-bridgewords.zip`.
-`npm run package:github` creates `bridgewords-github-update-v40.zip` with
+`npm run package:github` creates `bridgewords-github-update-v41.zip` with
 source files at the ZIP root. It excludes generated directories, other
 archives and extracted project copies. When updating an existing GitHub
 checkout, remove files that were removed from this release as well as
@@ -202,7 +234,7 @@ copying changed files. Copying alone retains obsolete repository files.
 The project pins `playwright-core` to 1.61.1. Browser checks fail when
 that dependency is missing or a required browser engine cannot launch.
 Browser results do not establish clinical approval, translation quality
-or behavior on every phone. The deployed v40 site passed the checks in
-`docs/releases/DEPLOYMENT_V40.md`. Xiaomi's built-in browser on a physical phone and
+or behavior on every phone. The deployed v41 site passed the checks in
+`docs/releases/DEPLOYMENT_V41.md`. Xiaomi's built-in browser on a physical phone and
 professional language and clinical review remain unchecked.
 See [LANGUAGE_REVIEW.md](LANGUAGE_REVIEW.md).

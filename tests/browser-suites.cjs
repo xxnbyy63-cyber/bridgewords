@@ -11,7 +11,7 @@ try {
   console.error(error.message);
   process.exit(1);
 }
-const suites = ["consultation", "privacy", "patient-flow", "communication", "reliability", "medical-consistency", "device-layout", "flow-audit", "compat-audit"];
+const suites = ["shell-compat", "consultation", "privacy", "patient-flow", "communication", "reliability", "medical-consistency", "device-layout", "desktop-interaction", "flow-audit", "compat-audit"];
 for (const file of strict ? ["browser", ...suites] : suites) {
   const flags = strict && file === "compat-audit" ? ["--media"] : [];
   const result = spawnSync(process.execPath, [join(__dirname, file + ".cjs"), ...flags, "chromium", "firefox", "webkit"],

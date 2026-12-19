@@ -3,6 +3,21 @@ import { createHash } from "node:crypto";
 import { createServer } from "node:http";
 import { once } from "node:events";
 import { checkDeployment } from "../tools/check-deployment.mjs";
+import { verifyShell } from "../tools/site.mjs";
+
+const shellHtml = '<html data-bridgewords-version="7"><link href="styles.css?v=7"><script src="app.js?v=7"></script>';
+const shellApp = 'var CACHE_VERSION = "bridgewords-v7";';
+const shellWorker = 'var CACHE = "bridgewords-v7"; var ASSETS = ["app.js?v=7", "styles.css?v=7", "audio/manifest.json?v=7"];';
+assert.equal(verifyShell(shellHtml, shellApp, shellWorker), "7");
+for (const [html, app, sw] of [
+  [shellHtml.replace('data-bridgewords-version="7"', ''), shellApp, shellWorker],
+  [shellHtml.replace('data-bridgewords-version="7"', 'data-bridgewords-version="6"'), shellApp, shellWorker],
+  [shellHtml, shellApp.replace("-v7", "-v6"), shellWorker],
+  [shellHtml, shellApp, shellWorker.replace("-v7", "-v6")],
+  [shellHtml.replace("app.js?v=7", "app.js?v=6"), shellApp, shellWorker],
+  [shellHtml, shellApp, shellWorker.replace("styles.css?v=7", "styles.css?v=6")],
+  [shellHtml, shellApp, shellWorker.replace("manifest.json?v=7", "manifest.json?v=6")]
+]) assert.throws(() => verifyShell(html, app, sw), /versions must match|matching.*reference/);
 
 const hash = data => createHash("sha256").update(data).digest("hex");
 const languages = ["ar", "en", "es", "fr", "vi", "zh"];

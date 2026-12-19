@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { verifyShell } from "./site.mjs";
 
 const sha256 = data => createHash("sha256").update(data).digest("hex");
 const cacheName = sw => sw.match(/\b(?:var|let|const)\s+CACHE\s*=\s*["']([^"']+)["']/)?.[1];
@@ -18,6 +19,7 @@ export function readExpectedRelease(root = fileURLToPath(new URL("../", import.m
   const read = path => readFileSync(join(root, path));
   const sw = read("sw.js").toString();
   const index = read("index.html");
+  verifyShell(index.toString(), read("app.js").toString(), sw);
   const { app, styles } = references(index.toString());
   const cache = cacheName(sw);
   const manifest = sw.match(/["'](audio\/manifest\.json\?v=[^"']+)["']/)?.[1];

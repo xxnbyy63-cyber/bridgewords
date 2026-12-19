@@ -10,7 +10,7 @@ import { readFileSync, writeFileSync, statSync, renameSync, rmSync } from "node:
 import { execFileSync } from "node:child_process";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { siteFiles, verifyAudio } from "./site.mjs";
+import { siteFiles, verifyAudio, verifyShell } from "./site.mjs";
 import { collectSourceFiles, createSourcePackage } from "./source-package.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -62,6 +62,7 @@ const round3 = (n) => Math.round(n * 1000) / 1000;
 const html = read("index.html");
 const css = read("styles.css");
 const js = read("app.js");
+verifyShell(html, js, read("sw.js"));
 const icon = read("icon.svg");
 const swVersion = (read("sw.js").match(/bridgewords-v\d+/) || ["unknown"])[0];
 if (js.includes("</script")) throw new Error("app.js contains </script, cannot inline safely");

@@ -241,7 +241,7 @@ await (async () => {
   const listeners = {};
   const sw = readFileSync(join(root, "sw.js"), "utf8");
   const current = bw.CACHE_VERSION;
-  const audio = current.replace("bridgewords-v", "bridgewords-audio-v");
+  const audio = sw.match(/var AUDIO_CACHE = "([^"]+)"/)[1];
   const old = ["bridgewords-v30", "bridgewords-v38", "bridgewords-audio-v30", "bridgewords-audio-v38"];
   const unrelated = ["another-app-v38", "bridgewords-settings", "bridgewords-audio-custom", "bridgewords-v38-extra"];
   const stored = new Set([...old, current, audio, ...unrelated]);

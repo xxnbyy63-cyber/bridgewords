@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<!-- BridgeWords single-file build (bridgewords-v40). Card text and 145–146 recorded core phrases per language are embedded for offline use. Other phrases need a matching device voice, which may require internet. Typed notes use local voices only. PWA installation needs the hosted version. -->
-<html lang="en">
+<!-- BridgeWords single-file build (bridgewords-v41). Card text and 145–146 recorded core phrases per language are embedded for offline use. Other phrases need a matching device voice, which may require internet. Typed notes use local voices only. PWA installation needs the hosted version. -->
+<html lang="en" data-bridgewords-version="41">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2933,7 +2933,7 @@ var state = {
   consent: null, teachBackAt: "", pregnantAnswer: false,
   allergyText: "", medText: "", capturedQuestion: null, trend: null, sharedCard: false
 };
-var CACHE_VERSION = "bridgewords-v40";
+var CACHE_VERSION = "bridgewords-v41";
 var ASSET_SUFFIX = "?v=" + CACHE_VERSION.split("-v")[1];
 var VOICE_INDEX = "audio/manifest.json" + ASSET_SUFFIX;
 var QUESTION_GROUPS = {
@@ -8476,13 +8476,92 @@ function setView(clinic) {
   if (target) target.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
 }
 
-if (typeof document !== "undefined") {
-  document.addEventListener("DOMContentLoaded", function () {
-    try { init(); } catch (e) {
-      if (window.console) console.error("BridgeWords init:", e);
-      try { renderAll(); } catch (e2) { /* static shell stays usable */ }
-    }
+// Check the HTML before any initialization can read or write a patient's card.
+// A query parameter in a script URL is not an immutable asset on every host.
+var startupFailureShown = false;
+function showStartupFailure(mismatch) {
+  if (startupFailureShown) return;
+  startupFailureShown = true;
+  if (window.__bwBlurTimer) clearTimeout(window.__bwBlurTimer);
+  try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+  // Retain the old nodes for pending callbacks, but keep them inaccessible.
+  var inactive = document.createElement("div");
+  inactive.id = "startup-inactive";
+  inactive.hidden = true;
+  inactive.setAttribute("inert", "");
+  inactive.setAttribute("aria-hidden", "true");
+  inactive.style.display = "none";
+  while (document.body.firstChild) inactive.appendChild(document.body.firstChild);
+  document.body.className = "";
+  document.body.appendChild(inactive);
+  var main = document.createElement("main");
+  main.id = "startup-failure";
+  main.setAttribute("role", "alert");
+  Object.assign(main.style, { minHeight:"100vh", boxSizing:"border-box", padding:"32px 24px",
+    maxWidth:"720px", margin:"0 auto", background:"#ffffff", color:"#172b3a", fontSize:"1.125rem", lineHeight:"1.6" });
+  var heading = document.createElement("h1");
+  heading.lang = "zh-Hans";
+  heading.textContent = mismatch ? "页面版本未同步" : "页面未能完成加载";
+  heading.tabIndex = -1;
+  main.appendChild(heading);
+  function message(text, lang) {
+    var p = document.createElement("p");
+    p.lang = lang; p.textContent = text; main.appendChild(p);
+  }
+  var sharedFailure = !mismatch && state.kiosk;
+  message(mismatch ? "请连接网络后重新加载页面。已保存的卡片和设置不会被清除。"
+    : sharedFailure ? "共享设备模式已清除上一位患者的信息。设置仍会保留。请重新加载页面后再试。"
+    : "请重新加载页面后再试。已保存的卡片和设置不会被清除。", "zh-Hans");
+  message(mismatch ? "The page files are from different versions. Connect to the internet and reload. Your saved cards and settings will be kept."
+    : sharedFailure ? "Shared-device mode cleared the previous patient's information. Settings are kept. Reload to try again."
+    : "BridgeWords could not finish loading. Reload to try again. Your saved cards and settings will be kept.", "en");
+  var retry = document.createElement("a");
+  retry.id = "startup-retry";
+  retry.textContent = "重新加载 / Reload";
+  try {
+    var url = new URL(location.href);
+    url.searchParams.set("bw-update", CACHE_VERSION.replace("bridgewords-v", ""));
+    url.searchParams.set("bw-retry", Date.now().toString(36));
+    retry.href = url.href;
+  } catch (e) { retry.href = location.href; }
+  Object.assign(retry.style, { display:"inline-flex", alignItems:"center", minHeight:"48px",
+    padding:"8px 20px", marginTop:"12px", borderRadius:"8px", background:"#0b5fa5", color:"#ffffff", fontWeight:"700" });
+  main.appendChild(retry);
+  document.body.appendChild(main);
+  // Native link navigation and keyboard defaults remain usable even if init
+  // already installed document-level event guards before it failed.
+  ["click", "keydown", "pointerdown", "touchstart", "input", "scroll"].forEach(function (type) {
+    window.addEventListener(type, function (event) { event.stopImmediatePropagation(); }, { capture:true });
   });
+  heading.focus({ preventScroll:true });
+}
+function compatibleStartupShell() {
+  var version = CACHE_VERSION.replace("bridgewords-v", "");
+  if (document.documentElement.getAttribute("data-bridgewords-version") === version) return true;
+  try {
+    var url = new URL(location.href);
+    // This survives reloads when sessionStorage is unavailable. A repeated
+    // mismatch gets a working recovery page instead of another automatic load.
+    if (/^https?:$/.test(url.protocol) && navigator.onLine !== false &&
+        (url.searchParams.get("bw-update") !== version || url.searchParams.has("bw-retry"))) {
+      url.searchParams.set("bw-update", version);
+      url.searchParams.delete("bw-retry");
+      location.replace(url.href);
+      return false;
+    }
+  } catch (e) { /* native retry remains available */ }
+  showStartupFailure(true);
+  return false;
+}
+function startApplication() {
+  if (!compatibleStartupShell()) return;
+  try { init(); } catch (e) {
+    if (window.console) console.error("BridgeWords init:", e);
+    showStartupFailure(false);
+  }
+}
+if (typeof document !== "undefined") {
+  document.addEventListener("DOMContentLoaded", startApplication);
 }
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {

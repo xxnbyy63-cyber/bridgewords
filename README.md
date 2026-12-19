@@ -14,14 +14,16 @@ Built for the AWS Amplify Your Ideas hackathon, **Social Good** category.
 [Amplify site](https://bridgewords.amplify.app/) ·
 [GitHub repository](https://github.com/xxnbyy63-cyber/bridgewords)
 
-This guide describes **v40**, deployed to the production Amplify site on
-2026-12-19. The public release passed file-integrity checks for the app,
-worker, voice index and all six MP3s, including Range responses. A fresh
-Chromium mobile context also played two default-card clips in each language
-from the same site without skips or device-speech fallback. Xiaomi's built-in
-browser still needs physical-device verification. See [the production deployment record](docs/releases/DEPLOYMENT_V40.md),
+This guide describes **v41**, which checks that cached HTML and the loaded
+application belong to the same release before wiring controls. It includes a
+bounded update reload and a usable recovery page if files remain out of sync
+or startup fails. V41 was deployed on 2026-12-19. Public file-integrity and
+six-language audio Range checks passed, along with isolated Chrome desktop
+mouse checks. The production deployment record documents the checks and limits.
+The language recordings remain the verified v40 audio files. Xiaomi's built-in
+browser still needs physical-device verification. See [the v41 deployment record](docs/releases/DEPLOYMENT_V41.md),
 [the interaction and compatibility audit](docs/audits/AUDIT_FLOW_COMPAT.md) and
-[the v40 record](docs/audits/AUDIT_V40.md) for completed checks and limitations.
+[the v40 audio record](docs/audits/AUDIT_V40.md) for relevant checks and limits.
 
 ## Manual test (no account)
 
@@ -213,7 +215,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 1. Connect the full repository to Amplify, or run `node tools/build.mjs --deploy`
    with FFmpeg and the system archive utility installed. Use the generated
-   `bridgewords-amplify-v40.zip` in the project root. This source archive
+   `bridgewords-amplify-v41.zip` in the project root. This source archive
    includes the six local MP3 files, about 18.4 MiB before compression.
 2. For this source ZIP, select the option to build source code. Amplify
    runs `npm run build` to prepare `dist/`. The build checks the local audio
@@ -319,17 +321,18 @@ npm ci
 npx playwright-core install chromium firefox webkit
 node tools/build.mjs --single  # refresh the portable file with FFmpeg
 npm run test:unit              # run Node tests, including recorded speech coverage
-npm test                       # Node tests and nine browser suites on three engines
-npm run test:browser           # ten suites, including hosted MP3 playback on three engines
+npm test                       # Node tests and browser suites on three engines
+npm run test:browser           # browser suites, including hosted MP3 playback on three engines
 npm run build                  # prepare the static hosting files in dist/
 npm run package:github         # create the flat GitHub source update ZIP
 ```
 
 The project pins `playwright-core` to 1.61.1. Browser checks fail if the
 dependency is missing, its version differs, or a required engine cannot
-launch. The nine regular suites cover consultations, privacy, patient flow,
+launch. The regular suites cover consultations, privacy, patient flow,
 communication, reliability, medical information consistency, device layouts,
-complete interaction flows and cache/download compatibility.
+desktop mouse interactions, complete interaction flows and cache/download
+compatibility.
 `npm run test:browser` adds the main app suite and real hosted MP3 touch
 playback on Chromium, Firefox and WebKit. Tests use isolated profiles.
 Optional Android checks use `node tests/android-smoke.cjs emulator-5580`

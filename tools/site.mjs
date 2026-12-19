@@ -18,6 +18,22 @@ export const siteFiles = [
   ...Object.keys(audioHashes)
 ];
 
+export function verifyShell(index, app, sw) {
+  const cache = sw.match(/\bvar\s+CACHE\s*=\s*["']bridgewords-v(\d+)["']/)?.[1];
+  const runtime = app.match(/\bvar\s+CACHE_VERSION\s*=\s*["']bridgewords-v(\d+)["']/)?.[1];
+  const marker = index.match(/\bdata-bridgewords-version=["'](\d+)["']/)?.[1];
+  if (!cache || runtime !== cache || marker !== cache)
+    throw new Error("HTML, application and service worker versions must match");
+  for (const file of ["app.js", "styles.css"]) {
+    const reference = file + "?v=" + cache;
+    if (!index.includes('"' + reference + '"') || !sw.includes('"' + reference + '"'))
+      throw new Error("Missing matching shell reference " + reference);
+  }
+  if (!sw.includes('"audio/manifest.json?v=' + cache + '"'))
+    throw new Error("Missing matching audio manifest reference");
+  return cache;
+}
+
 export function verifyAudio(file, data, info) {
   if (info.bytes !== data.length || info.sha256 !== audioHashes[file] ||
       createHash("sha256").update(data).digest("hex") !== audioHashes[file])
@@ -27,6 +43,7 @@ export function verifyAudio(file, data, info) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const root = fileURLToPath(new URL("../", import.meta.url));
+  verifyShell(...["index.html", "app.js", "sw.js"].map(file => readFileSync(join(root, file), "utf8")));
   const manifest = JSON.parse(readFileSync(join(root, "audio/manifest.json"), "utf8"));
   const files = Object.values(manifest).map(info => "audio/" + info.file);
   if (files.length !== Object.keys(audioHashes).length || new Set(files).size !== files.length ||
