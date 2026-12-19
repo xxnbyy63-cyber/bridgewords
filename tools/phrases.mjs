@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const require = createRequire(import.meta.url);
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const { STR, SPEECH_FRAGMENTS, COMMUNICATION_COPY, CAREGIVER_TEACHBACK_COPY, COMMON_SYMPTOMS,
-  emergencyPhrase, templatePrefix } = require(join(root, "app.js"));
+  emergencyPhrase, templatePrefix, symptomSentence } = require(join(root, "app.js"));
 
 function fill(t, vars) {
   return t.replace(/\{(\w+)\}/g, (_, k) => (vars[k] != null ? String(vars[k]) : ""));
@@ -25,6 +25,14 @@ export function normalizeSpeechText(text) {
     .toLowerCase();
 }
 
+/* Display keeps inclusive slash forms (seguro/a, اتصل/اتصلي,
+   évanoui(e)); the recording reads ONE form, never both. */
+export function spokenForm(text) {
+  return String(text)
+    // No-space slash forms are gender/pronoun variants: read one.
+    .replace(/([\p{L}]+)\/([\p{L}]+)/gu, "$1")
+    .replace(/\(e\)/g, "");
+}
 export function phrasesFor(lang) {
   const s = STR[lang];
   const out = new Map(); // normalized -> {text, core}
@@ -32,8 +40,12 @@ export function phrasesFor(lang) {
     if (!text) return;
     const clean = String(text).replace(/⚠/g, "").trim();
     const key = normalizeSpeechText(clean);
-    if (key && !out.has(key)) out.set(key, { text: clean, core });
-    else if (key && core) out.get(key).core = true;
+    if (key && !out.has(key)) {
+      const item = { text: clean, core };
+      const spoken = spokenForm(clean);
+      if (spoken !== clean) item.spokenText = spoken;
+      out.set(key, item);
+    } else if (key && core) out.get(key).core = true;
   };
   const dict = (obj, core = false) => Object.values(obj || {}).forEach((v) => add(v, core));
   const filled = (template, dictObj, varName, core = false) =>
@@ -45,10 +57,9 @@ export function phrasesFor(lang) {
   for (const key of ["repeat", "dont_understand", "check", "interpreter"])
     add(COMMUNICATION_COPY[lang][key], true);
   dict(s.questions, true);
+  dict(s.choices);
   dict(s.scenarioPhrases);
-  filled(s.symptomSentence, s.symptoms, "symptom");
-  for (const key of COMMON_SYMPTOMS) add(fill(s.symptomSentence, { symptom: s.symptoms[key] }), true);
-  add(s.symptoms.fainted + (lang === "zh" ? "。" : "."));
+  for (const key of Object.keys(s.symptoms)) add(symptomSentence(lang, key), COMMON_SYMPTOMS.includes(key));
   filled(s.areaSentence, s.areas, "area");
   filled(s.durationSentence, s.durations, "duration");
   for (let n = 0; n <= 10; n++) add(fill(s.painSentence, { n }));

@@ -270,7 +270,7 @@ test("caregiver lists use exact neutral single-item recordings", () => {
   assert.equal(mixed.length, 2); assert.ok(mixed[0].clip); assert.equal(mixed[1].text, "synthetic-note"); assert.equal(mixed[1].clip, undefined);
 });
 
-test("six-language caregiver allergy, medicine, illness and needs lists match the v40 recordings", () => {
+test("six-language caregiver allergy, medicine, illness and needs lists match the v42 recordings", () => {
   const c = runtime();
   for (const [lang, dict] of Object.entries(c.STR)) {
     for (const [key, prefix] of [["allergyOptions", dict.sumAllergies], ["medOptions", dict.sumMeds],

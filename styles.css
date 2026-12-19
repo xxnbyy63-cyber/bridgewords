@@ -886,7 +886,7 @@ body.easy-mode .chips+.chips{margin-top:16px}
    (two rows, anchor offset only 88px so nav targets landed UNDER the
    nav) + sticky bar 129px = most of the first screen was chrome, and
    content hid beneath it. Compact all three on phones. --- */
-.speech-toast{position:fixed;inset-inline:12px;bottom:calc(118px + env(safe-area-inset-bottom));
+.speech-toast{position:fixed;inset-inline:12px;top:calc(12px + env(safe-area-inset-top));bottom:auto;
   z-index:65;background:#8a2b0e;color:#fff;font-size:1.125rem;font-weight:800;text-align:center;
   padding:14px 16px;border-radius:16px;box-shadow:0 8px 28px rgba(20,32,43,.4)}
 .speech-toast[hidden]{display:none}
@@ -918,7 +918,7 @@ body.easy-mode .chips+.chips{margin-top:16px}
   body.one-hand .sticky-undo,body.one-hand .sticky-speak,body.one-hand .sticky-show{min-height:76px}
   body{padding-bottom:118px}
   body.easy-mode,body.one-hand{padding-bottom:140px}
-  .speech-toast{bottom:calc(112px + env(safe-area-inset-bottom))}
+  
   /* Language row: selects were truncating to "中…"/"Eng" at large text.
      Narrow the swap button, keep select text readable. */
   .lang-row{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px}
@@ -950,7 +950,7 @@ body.easy-mode .chips+.chips{margin-top:16px}
   .quick-nav{position:static;padding:6px 10px}
   .quick-nav a{min-height:48px}
   html{scroll-padding-top:12px;scroll-padding-bottom:96px}
-  .speech-toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+  
 }
 @media print{.speech-toast{display:none !important}}
 @media (max-width:430px){.offline-badge{display:none}}
@@ -1080,7 +1080,7 @@ body.low-power{scroll-behavior:auto}
 @media screen{
   html{scroll-padding-bottom:var(--bar-height,124px)}
   body,body.easy-mode,body.one-hand,body.large-text,body.xlarge-text{padding-bottom:var(--bar-height,146px)}
-  .speech-toast{bottom:var(--bar-height,146px)}
+  
 }
 
 /* v34 mobile language entry and explicit pain choices. */

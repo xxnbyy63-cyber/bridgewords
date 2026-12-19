@@ -1,8 +1,8 @@
 "use strict";
-var CACHE = "bridgewords-v41";
-var AUDIO_CACHE = "bridgewords-audio-v40";
-var AUDIO_INFO = {"en-v40.mp3":{"bytes":3130923,"sha256":"59f3ed37c7c8626a77e90e48df25ab9bebf40feb5fad9acf6a3f200c06216e8c"},"zh-v40.mp3":{"bytes":3366652,"sha256":"0686acbffdf4005ee557128628e60be0f9a26f54db7e789efd335693080152cd"},"es-v40.mp3":{"bytes":3240873,"sha256":"534b469029a99506925b11caaceacae7930594240741dbcb0ffb123b772b3b26"},"ar-v40.mp3":{"bytes":3745872,"sha256":"c79ea1ce06af9171835ef44df68f328293d13b45e9f7147e03fc3c8c01307c73"},"fr-v40.mp3":{"bytes":3320807,"sha256":"c1aef13540b7e529a9a6577a05e58832933bd9820b66fa0c43c9180dde129147"},"vi-v40.mp3":{"bytes":2522479,"sha256":"199faa8558acdc898af8698d504845055339dc2bf7f6541e8f54925dfce69de1"}};
-var ASSETS = ["./", "index.html", "styles.css?v=41", "app.js?v=41", "manifest.webmanifest", "icon.svg", "audio/manifest.json?v=41"];
+var CACHE = "bridgewords-v42";
+var AUDIO_CACHE = "bridgewords-audio-v42";
+var AUDIO_INFO = {"en-v42.mp3":{"bytes":3382248,"sha256":"13d2a134385c37f4a29569bffb2b7a124487601c5abb3258aa805dfc9af00d49"},"zh-v42.mp3":{"bytes":3805745,"sha256":"988f77d6b332f02c3ef0f56f19624f4974f6bef10ccb1a2a972096b8492f16f8"},"es-v42.mp3":{"bytes":3681063,"sha256":"e68a185225dbc184546eee2c2cb7389934b1f40efa409ee138efbf373669216a"},"ar-v42.mp3":{"bytes":4216077,"sha256":"b3eb4dfebdb851884ba0e5180d2bce43eb719e59a52d75779f63837e93e80c46"},"fr-v42.mp3":{"bytes":3668054,"sha256":"6afcdaaf6e1d4a96a47ac6cb578dab4dfb911cd7c1c5f27ae43e2d15d1ec4db6"},"vi-v42.mp3":{"bytes":2726705,"sha256":"e697d983c17042e967b7ef0613d40f50dbd59c4b7d17d1aedc64aed7d2cb7442"}};
+var ASSETS = ["./", "index.html", "styles.css?v=42", "app.js?v=42", "manifest.webmanifest", "icon.svg", "audio/manifest.json?v=42"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }));
   self.skipWaiting();
@@ -53,22 +53,47 @@ self.addEventListener("fetch", function (e) {
         });
       }).catch(function(){return null;});
     }
-    e.respondWith(caches.open(AUDIO_CACHE).then(function(c){return c.match(e.request.url);}).then(verified).then(function (hit) {
-      if (hit && range) return hit.blob().then(slice206);
-      if (hit) return hit;
+    function cacheFull() {
+      // Background: fetch + SHA-256 verify + cache for offline use.
       return fetch(e.request.url).then(verified).then(function (res) {
-        if (!res) return new Response(null,{status:502});
-        var copy = res.clone();
-        var caching = caches.open(AUDIO_CACHE).then(function (c) {
-          return c.put(e.request.url, copy);
-        }).catch(function () {});
-        if (!range) { e.waitUntil(caching); return res; }
-        return res.blob().then(function (blob) {
-          e.waitUntil(caching);
-          return slice206(blob);
+        if (!res) return null;
+        return caches.open(AUDIO_CACHE).then(function (c) {
+          return c.put(e.request.url, res.clone());
+        }).then(function () { return res; });
+      }).catch(function () { return null; });
+    }
+    e.respondWith(caches.open(AUDIO_CACHE).then(function(c){return c.match(e.request.url);})
+      .then(function (hit) {
+        if (hit && info) return hit.clone().blob().then(function (b) {
+          return b.size === info.bytes ? hit : null;
         });
-      });
-    }));
+        return hit || null;
+      }).then(function (hit) {
+        if (hit && range) return hit.blob().then(slice206);
+        if (hit) return hit;
+        if (range) {
+          // First play: pass the Range request through so the first
+          // phrase can start before the whole sprite downloads. A
+          // proper 206 is safe; if the server ignores Range (200),
+          // slice it ourselves (a raw 200 would poison seeking).
+          // The full file is verified + cached in the background.
+          e.waitUntil(cacheFull());
+          return fetch(e.request).then(function (res) {
+            if (res.status === 206) return res;
+            if (res.status === 200) return res.blob().then(slice206);
+            return cacheFull().then(function (full) {
+              return full ? full.blob().then(slice206) : new Response(null, { status: 502 });
+            });
+          }).catch(function () {
+            return cacheFull().then(function (full) {
+              return full ? full.blob().then(slice206) : new Response(null, { status: 502 });
+            });
+          });
+        }
+        return cacheFull().then(function (res) {
+          return res || new Response(null, { status: 502 });
+        });
+      }));
     return;
   }
   // Network-first: a deploy must never serve a mixed-version shell
@@ -77,7 +102,7 @@ self.addEventListener("fetch", function (e) {
   var fetchPromise;
   if (typeof AbortController !== "undefined") {
     var ctrl = new AbortController();
-    var timer = setTimeout(function () { ctrl.abort(); }, 3500);
+    var timer = setTimeout(function () { ctrl.abort(); }, e.request.mode === "navigate" ? 10000 : 3500);
     fetchPromise = fetch(e.request, { signal: ctrl.signal }).then(function (res) {
       clearTimeout(timer); return res;
     }, function (err) { clearTimeout(timer); throw err; });
@@ -86,7 +111,9 @@ self.addEventListener("fetch", function (e) {
   }
   e.respondWith(
     fetchPromise.then(function (res) {
-      if (res && (res.status === 408 || res.status === 429 || res.status >= 500)) {
+      if (res && (res.status === 404 || res.status === 408 || res.status === 429 || res.status >= 500)) {
+        // Deploy propagation can 404 a versioned asset briefly; the
+        // complete cached shell beats a blank page.
         return shellFallback(res);
       }
       if (res && res.ok && new URL(e.request.url).origin === self.location.origin) {

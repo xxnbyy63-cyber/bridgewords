@@ -1,6 +1,6 @@
 # Language and voice review status
 
-Status recorded on 2026-12-18 for v40.
+Status recorded on 2026-12-18 for v40; still pending for v42 (2026-12-19).
 
 BridgeWords supports communication between patients and clinic staff. It is
 not a translation service, interpreter, diagnostic tool, or source of medical
@@ -32,7 +32,7 @@ qualified interpreter for important medical decisions and consent.
 
 ## Recorded speech
 
-The v40 [audio manifest](audio/manifest.json) maps **2,661 spoken phrases**
+The [audio manifest](audio/manifest.json) maps **2,661 spoken phrases**
 to six Piper voice files. A mapping can reuse an audio clip when its wording
 matches. The portable file embeds the core set shown below.
 
@@ -81,7 +81,7 @@ need human review. See [audio credits and sources](audio/CREDITS.md).
 
 The hosted recordings for all eight blood groups were replaced in v39
 to say the group letters and positive or negative result explicitly.
-The written label retains its plus or minus symbol. Both v40 editions
+The written label retains its plus or minus symbol. Both editions
 include the caregiver blood group recordings and a spoken label for
 family statements. Reviewers should listen to all eight groups in both
 roles. Check that the listener can identify the speaker and distinguish
@@ -95,14 +95,14 @@ Typed notes require a matching voice the browser identifies as local.
 Device voices can be unavailable offline. The portable edition also needs
 a device voice for phrases outside its core set.
 
-The v40 tests verify recorded phrase mappings and simulated playback
+The tests verify recorded phrase mappings and simulated playback
 behavior across supported browser engines. They do not verify that the
 words are clinically accurate or that real-phone playback completes.
 Check the full playback on the target phone in both directions, online
 and offline. Confirm that the language matches the intended listener and
 that the last phrase finishes before any skipped-text message appears.
 If audio is incomplete or incorrect, show the full written card and ask
-for a qualified interpreter. Verification on the deployed v40 Amplify site
+for a qualified interpreter. Verification on the deployed Amplify site
 and in Xiaomi's built-in browser on a physical phone is still pending.
 
 ## Review record template

@@ -14,7 +14,7 @@ with this application.
 | fr | fr_FR-siwis-medium | CC BY 4.0, SIWIS French Speech Synthesis Database |
 | vi | vi_VN-vais1000-medium | CC BY 4.0, VAIS-1000 Vietnamese corpus |
 
-## Release v40
+## Release v42 (v40 base plus re-recorded fixes)
 
 All recordings are synthetic speech. Pronunciation, translation and clinical accuracy
 are awaiting qualified human review. Technical checks do not establish linguistic or
@@ -103,4 +103,4 @@ first recording for duplicate keys unless a replacement is explicitly marked.
 Keep the original WAVs for an identical merge
 with the same FFmpeg version. Fresh neural synthesis can vary and requires new
 timestamps, hashes and listening review. Model checksums and the release's source
-recordings are documented in [v40-provenance.json](v40-provenance.json).
+recordings are documented in [v42-provenance.json](v42-provenance.json).

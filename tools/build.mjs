@@ -65,8 +65,8 @@ const js = read("app.js");
 verifyShell(html, js, read("sw.js"));
 const icon = read("icon.svg");
 const swVersion = (read("sw.js").match(/bridgewords-v\d+/) || ["unknown"])[0];
-if (js.includes("</script")) throw new Error("app.js contains </script, cannot inline safely");
-if (css.includes("</style")) throw new Error("styles.css contains </style, cannot inline safely");
+if (/<\/script/i.test(js)) throw new Error("app.js contains </script, cannot inline safely");
+if (/<\/style/i.test(css)) throw new Error("styles.css contains </style, cannot inline safely");
 
 const core = coreAudio();
 const counts = Object.values(core).map(entry => Object.keys(entry.clips).length);
@@ -81,7 +81,8 @@ let single = html
   .replace(/<link rel="manifest"[^>]*>\n?/, "")
   .replace(/<link rel="icon" href="icon\.svg"[^>]*>/, `<link rel="icon" href="${iconUri}" type="image/svg+xml">`)
   .replace(/<link rel="apple-touch-icon"[^>]*>/, `<link rel="apple-touch-icon" href="${iconUri}">`)
-  .replace(/<script src="app\.js(\?v=\d+)?"><\/script>/, () => `<script>window.__BW_CORE_AUDIO__=${JSON.stringify(core)};<\/script>\n<script>\n${js}\n</script>`);
+  .replace(/<script src="app\.js(\?v=\d+)?"><\/script>/, () => `<script>window.__BW_CORE_AUDIO__=${JSON.stringify(core).replace(/<\//g, "<\\/")};<\/script>\n<script>\n${js}\n</script>`);
+if (!single.includes("connect-src 'none'")) throw new Error("single-file CSP replacement failed");
 for (const bad of ['href="styles.css', 'src="app.js', 'href="manifest.webmanifest"', 'href="icon.svg"'])
   if (single.includes(bad)) throw new Error("single-file still references " + bad);
 single = single.replace("<!DOCTYPE html>",
@@ -106,7 +107,7 @@ function archive(dest, files, cwd) {
 }
 
 /* ---- 2. Amplify source archive with local, verified offline voices. ---- */
-const deployFiles = [...siteFiles, "amplify.jsonc", "package.json", "package-lock.json", "tools/site.mjs", "tools/check-deployment.mjs"];
+const deployFiles = [...siteFiles, "amplify.jsonc", "customHttp.yml", "package.json", "package-lock.json", "tools/site.mjs", "tools/check-deployment.mjs"];
 const deployName = "bridgewords-amplify-" + swVersion.slice("bridgewords-".length) + ".zip";
 const deployZip = join(root, deployName);
 archive(deployZip, deployFiles, root);

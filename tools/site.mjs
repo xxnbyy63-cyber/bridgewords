@@ -1,20 +1,20 @@
 // Deployments contain all six local voice files and require no CDN at build time.
 import { createHash } from "node:crypto";
-import { mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 export const audioHashes = {
-  "audio/en-v40.mp3": "59f3ed37c7c8626a77e90e48df25ab9bebf40feb5fad9acf6a3f200c06216e8c",
-  "audio/zh-v40.mp3": "0686acbffdf4005ee557128628e60be0f9a26f54db7e789efd335693080152cd",
-  "audio/es-v40.mp3": "534b469029a99506925b11caaceacae7930594240741dbcb0ffb123b772b3b26",
-  "audio/ar-v40.mp3": "c79ea1ce06af9171835ef44df68f328293d13b45e9f7147e03fc3c8c01307c73",
-  "audio/fr-v40.mp3": "c1aef13540b7e529a9a6577a05e58832933bd9820b66fa0c43c9180dde129147",
-  "audio/vi-v40.mp3": "199faa8558acdc898af8698d504845055339dc2bf7f6541e8f54925dfce69de1"
+  "audio/en-v42.mp3": "13d2a134385c37f4a29569bffb2b7a124487601c5abb3258aa805dfc9af00d49",
+  "audio/zh-v42.mp3": "988f77d6b332f02c3ef0f56f19624f4974f6bef10ccb1a2a972096b8492f16f8",
+  "audio/es-v42.mp3": "e68a185225dbc184546eee2c2cb7389934b1f40efa409ee138efbf373669216a",
+  "audio/ar-v42.mp3": "b3eb4dfebdb851884ba0e5180d2bce43eb719e59a52d75779f63837e93e80c46",
+  "audio/fr-v42.mp3": "6afcdaaf6e1d4a96a47ac6cb578dab4dfb911cd7c1c5f27ae43e2d15d1ec4db6",
+  "audio/vi-v42.mp3": "e697d983c17042e967b7ef0613d40f50dbd59c4b7d17d1aedc64aed7d2cb7442"
 };
 export const siteFiles = [
   "index.html", "styles.css", "app.js", "sw.js", "manifest.webmanifest", "icon.svg",
-  "audio/manifest.json", "audio/CREDITS.md", "audio/BUILD_REQUIREMENTS.txt", "audio/v40-provenance.json",
+  "audio/manifest.json", "audio/CREDITS.md", "audio/BUILD_REQUIREMENTS.txt", "audio/v42-provenance.json",
   ...Object.keys(audioHashes)
 ];
 
@@ -44,6 +44,17 @@ export function verifyAudio(file, data, info) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const root = fileURLToPath(new URL("../", import.meta.url));
   verifyShell(...["index.html", "app.js", "sw.js"].map(file => readFileSync(join(root, file), "utf8")));
+  // sw.js embeds per-file audio hashes; they must match the manifest,
+  // or the deployed worker would reject every voice file.
+  const swText = readFileSync(join(root, "sw.js"), "utf8");
+  const swInfo = JSON.parse(swText.match(/var AUDIO_INFO = (\{.*?\});/s)?.[1] || "{}");
+  const manifestCheck = JSON.parse(readFileSync(join(root, "audio/manifest.json"), "utf8"));
+  for (const info of Object.values(manifestCheck)) {
+    const embedded = swInfo[info.file];
+    if (!embedded || embedded.bytes !== info.bytes || embedded.sha256 !== info.sha256)
+      throw new Error("sw.js AUDIO_INFO does not match audio/manifest.json for " + info.file);
+  }
+  rmSync(join(root, "dist"), { recursive: true, force: true });
   const manifest = JSON.parse(readFileSync(join(root, "audio/manifest.json"), "utf8"));
   const files = Object.values(manifest).map(info => "audio/" + info.file);
   if (files.length !== Object.keys(audioHashes).length || new Set(files).size !== files.length ||
@@ -58,10 +69,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     mkdirSync(dirname(output), { recursive: true });
     writeFileSync(output, data);
   }
-  // Repeated builds can otherwise ship unused files from earlier voice releases.
-  const audioDir = join(root, "dist", "audio");
-  for (const name of readdirSync(audioDir)) {
-    if (/^(?:(?:ar|en|es|fr|vi|zh)-v\d+\.mp3|v\d+-provenance\.json)$/.test(name) && !siteFiles.includes("audio/" + name))
-      unlinkSync(join(audioDir, name));
-  }
+  // (dist was wiped above, so no stale files can ship.)
 }

@@ -21,7 +21,7 @@ connections.
 - Keep these limits in mind.
   - No PWA install / home-screen app (needs HTTPS hosting) — bookmark or
     keep the file instead.
-  - The v41 file is about 7.8 MB and embeds 145–146 core recordings per
+  - The v42 file is about 7.9 MB and embeds 146–147 core recordings per
     language. These include caregiver versions of seven urgent messages,
     four communication requests, clinic questions, common symptoms, preset allergies,
     medicines, conditions and blood groups. Other sentences on `file://`
@@ -51,7 +51,7 @@ V41 was deployed on 2026-12-19 through AWS CLI v2 using a verified prebuilt
 incomplete app files. Public file-integrity, six-language MP3 and Range checks
 passed. Isolated desktop Chrome mouse checks also passed. See [the production
 deployment record](docs/releases/DEPLOYMENT_V41.md) for its identifier and limits.
-The hosted recordings remain the v40 files. Earlier v30/404 findings in
+The hosted recordings are the v42 files (same-origin only, no third-party CDN). Earlier v30/404 findings in
 `docs/audits/AUDIT_FLOW_COMPAT.md` describe the site before v40.
 
 ### Deploy the existing Gen3 app with the CLI
@@ -88,9 +88,9 @@ verification settings.
 
 ### Upload a source ZIP in the console
 
-- Build the v41 Amplify source package at the project root with
+- Build the v42 Amplify source package at the project root with
   `node tools/build.mjs --deploy`. A full build with `node tools/build.mjs`
-  creates this package too. Upload `bridgewords-amplify-v41.zip` through
+  creates this package too. Upload `bridgewords-amplify-v42.zip` through
   Amplify console → bridgewords → Deployments → Create deployment.
   Select "My file contains source code and needs to be built" and
   environment `production`. The archive includes `package.json`,
@@ -206,7 +206,7 @@ to refresh only the portable file. The Amplify source ZIP must include
 ```bash
 npm ci
 npx playwright-core install chromium firefox webkit
-node tools/build.mjs --deploy  # Amplify v41 source ZIP at the project root
+node tools/build.mjs --deploy  # Amplify v42 source ZIP at the project root
 node tools/build.mjs           # portable HTML, source ZIP and full project ZIP
 npm run test:unit              # includes behavior and audio mapping checks
 npm test                       # Node tests and browser suites on three engines
@@ -224,9 +224,9 @@ the checker does not follow redirects. Hosting-side file rewriting also
 produces a mismatch. Local fixture tests for this checker run with
 `npm run test:unit`.
 
-The build creates `bridgewords-amplify-v41.zip` at the project root.
+The build creates `bridgewords-amplify-v42.zip` at the project root.
 The full project package remains `../amplify-bridgewords.zip`.
-`npm run package:github` creates `bridgewords-github-update-v41.zip` with
+`npm run package:github` creates `bridgewords-github-update-v42.zip` with
 source files at the ZIP root. It excludes generated directories, other
 archives and extracted project copies. When updating an existing GitHub
 checkout, remove files that were removed from this release as well as

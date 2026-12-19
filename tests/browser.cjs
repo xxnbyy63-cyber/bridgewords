@@ -143,7 +143,7 @@ async function checkOffline(page) {
   await page.waitForFunction(() => !!navigator.serviceWorker.controller);
   assert.ok(await page.evaluate(async () => !!await caches.match(VOICE_INDEX, { cacheName: CACHE_VERSION })));
   const range = header => page.evaluate(async value => {
-    const res = await fetch("audio/en-v40.mp3", { headers: { Range: value } });
+    const res = await fetch("audio/en-v42.mp3", { headers: { Range: value } });
     return [res.status, (await res.blob()).size];
   }, header);
   assert.deepEqual(await range("bytes=10-35"), [206, 26]);
@@ -160,12 +160,12 @@ async function checkOffline(page) {
   // A host fallback page is not a downloaded voice, even with HTTP 200.
   await page.evaluate(async()=>{
     const c=await caches.open(AUDIO_CACHE);
-    await c.put(new URL("audio/vi-v40.mp3",document.baseURI),new Response("<html>fallback</html>"));
+    await c.put(new URL("audio/vi-v42.mp3",document.baseURI),new Response("<html>fallback</html>"));
     await refreshVoiceReadiness();
   });
   assert.equal(await page.evaluate(()=>audioReady.vi),false);
   await page.evaluate(async()=>{
-    const r=await fetch("audio/vi-v40.mp3",{headers:{Range:"bytes=5-19"}});
+    const r=await fetch("audio/vi-v42.mp3",{headers:{Range:"bytes=5-19"}});
     if(r.status!==206)throw Error("invalid voice did not recover");
     await downloadVoice("es");await refreshVoiceReadiness();
   });
@@ -178,7 +178,7 @@ async function checkOffline(page) {
   assert.equal(await page.evaluate(async()=>{await refreshShellStatus();return shellReady;}),true);
   assert.equal(await page.getAttribute('[data-download-language="es"]',"disabled"),"");
   assert.equal(await page.evaluate(async()=>{
-    const r=await fetch("audio/es-v40.mp3",{headers:{Range:"bytes=0-15"}});return r.status;
+    const r=await fetch("audio/es-v42.mp3",{headers:{Range:"bytes=0-15"}});return r.status;
   }),206);
   assert.deepEqual(await range("bytes=-10"), [206, 10]);
   assert.deepEqual(await range("bytes=10000000-"), [416, 0]);

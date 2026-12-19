@@ -9,9 +9,12 @@ const sourceDirectories=new Set(['audio','clinic-kit','docs','g2pW','tests','too
 const rootFiles=new Set(['README.md','DEPLOYMENT.md','LANGUAGE_REVIEW.md','LICENSE',
   'index.html','app.js','styles.css','sw.js','manifest.webmanifest','icon.svg',
   'bridgewords.html','package.json','package-lock.json','amplify.jsonc',
-  '.gitignore','.amplifyignore']);
+  '.gitignore','.amplifyignore','customHttp.yml']);
 const ignoredDirectories=new Set(['node_modules','dist','.git','.aws','__pycache__']);
-const ignoredFile=name=>/\.(?:zip|pyc|log|tmp|pem|p12|pfx|key)$/i.test(name)||/^\.env(?:\.|$)/i.test(name);
+const ignoredFile=name=>/\.(?:zip|pyc|log|tmp|pem|p12|pfx|key)$/i.test(name)
+  ||/^\.env(?:\.|$)/i.test(name)
+  ||/^(?:credentials.*|id_rsa.*|id_ed25519.*|\.npmrc|\.netrc|.*secret.*|.*\.keystore)$/i.test(name)
+  ||(/\.json$/i.test(name)&&!/^(?:manifest|package|package-lock|v\d+-provenance)\.json$/i.test(name));
 
 export function collectSourceFiles(root=defaultRoot){
   const files=[];

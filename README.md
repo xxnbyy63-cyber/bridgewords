@@ -14,16 +14,19 @@ Built for the AWS Amplify Your Ideas hackathon, **Social Good** category.
 [Amplify site](https://bridgewords.amplify.app/) ·
 [GitHub repository](https://github.com/xxnbyy63-cyber/bridgewords)
 
-This guide describes **v41**, which checks that cached HTML and the loaded
-application belong to the same release before wiring controls. It includes a
-bounded update reload and a usable recovery page if files remain out of sync
-or startup fails. V41 was deployed on 2026-12-19. Public file-integrity and
-six-language audio Range checks passed, along with isolated Chrome desktop
-mouse checks. The production deployment record documents the checks and limits.
-The language recordings remain the verified v40 audio files. Xiaomi's built-in
-browser still needs physical-device verification. See [the v41 deployment record](docs/releases/DEPLOYMENT_V41.md),
-[the interaction and compatibility audit](docs/audits/AUDIT_FLOW_COMPAT.md) and
-[the v40 audio record](docs/audits/AUDIT_V40.md) for relevant checks and limits.
+This guide describes **v42**, a review-fix release on top of v41: device-voice
+fallback is always local-only (no card text can reach a remote speech
+engine), shared-device mode cannot import or carry over an unreviewed
+language pack, service-worker updates never reload away an unsaved card,
+first audio playback streams by Range instead of downloading the whole
+sprite, there is no third-party audio CDN (voice files ship same-origin),
+imports ask for confirmation, and symptom/answer wording was corrected.
+Recordings are the v42 files (v40 base plus re-recorded fixes). Professional
+language/clinical review is still pending for all six languages — phrases
+are fixed and enumerated, not yet professionally reviewed. Offline speech
+needs the chosen language downloaded first. Xiaomi's built-in browser still
+needs physical-device verification. See [the v41 deployment record](docs/releases/DEPLOYMENT_V41.md)
+and [the interaction and compatibility audit](docs/audits/AUDIT_FLOW_COMPAT.md).
 
 ## Manual test (no account)
 
@@ -215,7 +218,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 1. Connect the full repository to Amplify, or run `node tools/build.mjs --deploy`
    with FFmpeg and the system archive utility installed. Use the generated
-   `bridgewords-amplify-v41.zip` in the project root. This source archive
+   `bridgewords-amplify-v42.zip` in the project root. This source archive
    includes the six local MP3 files, about 18.4 MiB before compression.
 2. For this source ZIP, select the option to build source code. Amplify
    runs `npm run build` to prepare `dist/`. The build checks the local audio

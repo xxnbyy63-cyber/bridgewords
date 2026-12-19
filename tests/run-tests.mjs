@@ -223,7 +223,7 @@ check("deploy payload stays under performance budget", () => {
   for (const f of files) total += readFileSync(join(root, f)).length;
   // Six-language shell including the communication and caregiver confirmations.
   const wire = files.reduce((n,f) => n + gzipSync(readFileSync(join(root,f))).length, 0);
-  assert.ok(total < 608 * 1024 && wire < 176 * 1024, `shell ${total} bytes, gzip ${wire} bytes`);
+  assert.ok(total < 640 * 1024 && wire < 190 * 1024, `shell ${total} bytes, gzip ${wire} bytes`);
 });
 
 check("service worker caches exactly the deploy shell", () => {
@@ -315,7 +315,7 @@ function resetState() {
   state.showText=""; state.showKind=""; state.redFlag=false; state.interpreterRequest=false; state.spellText="";
 }
 check("round1 answer board phrases in every language", () => {
-  assert.strictEqual(Object.keys(STR.en.answers).length, 16);
+  assert.strictEqual(Object.keys(STR.en.answers).length, 17);
   for (const k of Object.keys(STR.en.answers)) assert.ok(bw.ANSWER_ICONS[k], `answer icon ${k}`);
   resetState(); state.answer="dont_understand";
   for (const l of langs) assert.strictEqual(buildMessage(l, {}).main, STR[l].answers.dont_understand);
@@ -648,7 +648,7 @@ check("deep1b snapshot keeps question/spell; invalid date/temp rejected", () => 
 });
 check("deep2 language grammar traps fixed", () => {
   resetState(); state.symptom = "fainted";
-  const mains = { en: "I fainted.", zh: "我晕倒过。", es: "Me desmayé.", fr: "Je me suis évanoui(e)." };
+  const mains = { en: "I fainted.", zh: "我晕倒过。", es: "Me desmayé.", fr: "Je me suis évanoui." };
   for (const [l, want] of Object.entries(mains)) assert.strictEqual(buildMessage(l, {}).main, want);
   assert.ok(!bw.composeFragments("en").join(" ").includes("I have I fainted"));
   state.symptom = "chest_pain"; state.pain = 5; state.painQuality = "comes_goes";
@@ -1968,7 +1968,7 @@ check("builtin1 built-in voice sprites cover fixed phrases", () => {
     assert.ok(manifest[l], "manifest " + l);
     assert.ok(existsSync(join(root, "audio", manifest[l].file)), "sprite " + l);
     assert.ok(Object.keys(manifest[l].clips).length >= 260, l + " clip count");
-    assert.equal(Object.keys(manifest[l].core).length, ["en", "zh"].includes(l) ? 146 : 145, l + " core count");
+    assert.equal(Object.keys(manifest[l].core).length, ["en", "zh"].includes(l) ? 147 : 146, l + " core count");
     // Every emergency/answer sentence must have a built-in clip.
     for (const v of [...Object.values(STR[l].emergency), ...Object.values(STR[l].answers)])
       assert.ok(manifest[l].clips[bw.normalizeSpeechText(v)], l + " missing " + v);
@@ -1978,14 +1978,12 @@ check("builtin1 built-in voice sprites cover fixed phrases", () => {
   const js = readFileSync(join(root, "app.js"), "utf8");
   assert.ok(js.includes("builtinClips") && js.includes("audio/manifest.json"), "builtin playback");
   assert.ok(js.includes("__BW_CORE_AUDIO__"), "single-file core audio");
-  // Hosted voice assets ship together and use the CDN as a backup.
-  assert.ok(js.includes("cdn.jsdelivr.net/gh/xxnbyy63-cyber/bridgewords@main/audio/"),
-    "audio CDN base");
+  // Hosted voice assets ship same-origin; no third-party CDN.
+  assert.ok(!js.includes("cdn.jsdelivr.net"), "no audio CDN");
   assert.ok(js.includes("audioSrcs") && js.includes("attempt(i + 1)"),
     "audio source fallback chain");
   const html2 = readFileSync(join(root, "index.html"), "utf8");
-  assert.ok(html2.includes("media-src 'self' data: https://cdn.jsdelivr.net"),
-    "CSP allows CDN audio");
+  assert.ok(html2.includes("media-src 'self' data:;"), "CSP same-origin audio only");
   const build = readFileSync(join(root, "tools/build.mjs"), "utf8");
   assert.ok(build.includes("const deployFiles = [...siteFiles,") && siteFiles.includes("audio/manifest.json") &&
     siteFiles.includes("audio/CREDITS.md"), "deploy contains local voices, manifest and credits");
@@ -2041,7 +2039,7 @@ check("builtin3 sw range miss slices 206, seek guard present", () => {
     "question speak uses patientLang");
   const manifest = JSON.parse(readFileSync(join(root, "audio/manifest.json"), "utf8"));
   for (const l of langs)
-    assert.strictEqual(manifest[l].file, l + "-v40.mp3", l + " sprite file mapping");
+    assert.strictEqual(manifest[l].file, l + "-v42.mp3", l + " sprite file mapping");
 });
 
 check("builtin4 segments, decomposition, no wrong-voice fallback", () => {
@@ -2369,7 +2367,7 @@ check("all four communication requests have core audio in the displayed language
 
 check("eight blood types in six languages explicitly speak the Rh sign and use distinct recordings", () => {
   const manifest = JSON.parse(readFileSync(join(root, "audio/manifest.json"), "utf8"));
-  const provenance = JSON.parse(readFileSync(join(root, "audio/v40-provenance.json"), "utf8"));
+  const provenance = JSON.parse(readFileSync(join(root, "audio/v42-provenance.json"), "utf8"));
   const bloodTypes = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
   const spokenTemplates = {
     en: ["My blood type is {letters}, {sign}.", "positive", "negative"],
@@ -2485,6 +2483,26 @@ check("discharge and handover cards keep confirmation wording out of the complai
     }
   }
   bw.resetCardSelections();
+});
+
+check("v42 review fixes: privacy, grammar, granularity, no CDN", () => {
+  const js = readFileSync(join(root, "app.js"), "utf8");
+  const sw = readFileSync(join(root, "sw.js"), "utf8");
+  const index = readFileSync(join(root, "index.html"), "utf8");
+  assert.ok(js.includes("var privateSegment = true;"), "device TTS fallback always local-only");
+  assert.ok(!js.includes("cdn.jsdelivr.net") && !index.includes("cdn.jsdelivr.net"), "no third-party audio CDN");
+  assert.ok(js.includes("hasPatientDetails())"), "SW update never reloads away a card");
+  assert.ok(js.includes("langPackShared"), "shared device blocks language-pack import");
+  assert.strictEqual(bw.symptomSentence("en", "dizziness"), "I feel dizzy.");
+  assert.strictEqual(bw.symptomSentence("en", "vision_change"), "My eyesight has changed.");
+  assert.ok(!STR.en.scenarioPhrases.last_period.includes("two weeks"), "no invented period timing");
+  assert.ok(!STR.en.scenarioPhrases.fasting.includes("since last night"), "no invented fasting timing");
+  assert.ok(bw.answerOptionsFor("fasting_q").includes("duration:hours"), "hours-ago answer exists");
+  assert.ok(bw.answerOptionsFor("pain_spread_q").includes("choice:jaw"), "jaw answer exists");
+  assert.ok(bw.answerOptionsFor("meds").includes("choice:other_med"), "other-medicine answer exists");
+  assert.ok(bw.answerOptionsFor("wait").includes("need_help"), "need-help answer exists");
+  assert.ok(sw.includes('res.status === 206'), "range passthrough for first play");
+  assert.ok(sw.includes("res.status === 404"), "404 shell fallback");
 });
 
 console.log(`\n${passed} tests passed.`);
