@@ -23,7 +23,7 @@ body{
 }
 .brand h1{margin:0; font-size:1.5rem; letter-spacing:.2px}
 .brand p{margin:0; font-size:0.8125rem; opacity:.92}
-.view-toggle{display:flex; background:rgba(255,255,255,.18); border-radius:999px; padding:3px}
+.view-toggle{display:flex; background:rgba(255,255,255,.14); border-radius:999px; padding:3px}
 .toggle{
   border:0; background:transparent; color:#fff; padding:8px 16px; border-radius:999px;
   font-size:0.9375rem; cursor:pointer;
@@ -228,7 +228,7 @@ body.clinic-mode .answer-panel,body.clinic-mode .scenario-panel,body.clinic-mode
 .wallet-notes{white-space:pre-line;background:#fff1e8;border:2px solid #b33c17;border-radius:10px;padding:10px;font-weight:800;color:#6f1d05}
 #print-wallet{margin-top:12px;min-height:54px}
 /* Sunlight / high contrast: readable outdoors and for low vision */
-body.sunlight{--bg:#fff;--panel:#fff;--ink:#000;--muted:#1a1a1a;--line:#000;--blue:#003a70;--blue-dark:#002b52;--accent:#8a1c00}
+body.sunlight{color-scheme:light;--bg:#fff;--panel:#fff;--ink:#000;--muted:#1a1a1a;--line:#000;--blue:#003a70;--blue-dark:#002b52;--accent:#8a1c00}
 body.sunlight .topbar{background:#000}
 body.sunlight .panel,body.sunlight .tile,body.sunlight .chip,body.sunlight .quick-nav a{box-shadow:inset 0 0 0 2px #000}
 body.sunlight .card{border-color:#000;background:#fff;box-shadow:none}
@@ -431,7 +431,7 @@ button.primary,button.ghost,.file-label{min-height:60px;font-size:1.125rem}
 .lang-button span{font-size:1.0625rem;color:#33475c;font-weight:700}
 .lang-button.selected{border-color:var(--blue);background:#e3f0fa;box-shadow:inset 0 0 0 2px var(--blue)}
 .saved-indicator{min-height:26px;margin:10px 0 0;color:#14532d;font-size:1.0625rem;font-weight:900}
-.give-phone{background:#14532d !important}
+button.give-phone{background:#14532d !important;color:#fff}
 .start-again{border-width:2.5px;font-weight:900}
 .sticky-bar{position:fixed;inset-inline:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);border-top:3px solid var(--blue);box-shadow:0 -6px 24px rgba(20,32,43,.25);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
 .sticky-summary{display:block;max-width:980px;margin:0 auto 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1.0625rem;font-weight:800;color:var(--blue-dark);text-align:center}
@@ -530,6 +530,8 @@ html:has(body.reduce-motion){scroll-behavior:auto}
   .staff-overlay.visual-alert{animation:none;outline:8px solid #ffd400}
 }
 @media print{
+  /* A print preview must respect the screen privacy shield. */
+  body.privacy-active{display:none !important}
   .topbar,.quick-nav,.welcome-panel,.emergency-strip,.emergency-inline,.restored-banner,
   .settings-menu,.sticky-bar,.staff-overlay,.privacy-overlay,footer{display:none !important}
   main{padding:0}
@@ -538,6 +540,7 @@ html:has(body.reduce-motion){scroll-behavior:auto}
   body:not(.clinic-mode) #card-panel{display:block !important;border:0;padding:0}
   body:not(.clinic-mode) #card-panel>*{display:none !important}
   body:not(.clinic-mode) #card-panel #card{display:block !important}
+  body.print-wallet #card-panel #card{display:none !important}
   /* Wallet print: wallet lives inside a fold — unfold it for print */
   body.print-wallet #card-panel #saved-wallet-fold{display:block !important;border:0;padding:0}
   body.print-wallet #saved-wallet-fold>*{display:none !important}
@@ -828,7 +831,7 @@ body.easy-mode,body.one-hand{padding-bottom:156px}
 .number-display{text-indent:.08em}
 .spell-display{text-indent:.18em}
 @media (min-width:901px){.pictogram-grid{grid-template-columns:repeat(4,1fr)}}
-.capture-pain{display:grid;grid-template-columns:repeat(6,1fr)}
+.capture-pain{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(48px,100%),1fr))}
 .pain-btn{min-width:0;width:100%}
 #body-svg{width:170px}
 @media (max-width:560px){#body-svg{width:150px}}
@@ -1003,8 +1006,7 @@ html{font-size:100%}
 .voice-diagnostic{font-size:.9375rem;line-height:1.5;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;color:var(--ink);background:#f2f8fd;overflow-wrap:anywhere;margin:0}
 @media print{html{font-size:100% !important}}
 /* Large text levels: sticky bar wraps to two rows instead of clipping */
-body.large-text .sticky-actions{grid-template-columns:1fr 1fr}
-body.large-text .sticky-show{grid-column:1/-1}
+body.large-text .sticky-actions{grid-template-columns:1fr 1.15fr 1.6fr}
 body.large-text{padding-bottom:230px}
 body.xlarge-text{padding-bottom:260px}
 
@@ -1016,36 +1018,261 @@ body.xlarge-text{padding-bottom:260px}
 body.low-power *,body.low-power *::before,body.low-power *::after{
   box-shadow:none !important;animation:none !important;transition:none !important}
 body.low-power{scroll-behavior:auto}
-/* Dark mode: follow the phone; sunlight mode and print stay light */
-@media (prefers-color-scheme: dark){
-  :root{--bg:#0e1620;--panel:#182635;--ink:#eef4fa;--muted:#b9c9d8;--line:#33506e}
-  body{background:var(--bg);color:var(--ink)}
-  .panel,.welcome-panel,.lang-button,.tile,.chip,button.ghost,.settings-panel,
-  .sticky-bar,.fold,.scenario-group,.restored-banner{background:var(--panel);color:var(--ink)}
-  .card{background:linear-gradient(180deg,#1c2f45,#16263a);color:var(--ink)}
-  input,select,textarea{background:#101e2e;color:var(--ink);border-color:var(--line)}
-  .tile.selected,.chip.selected,.lang-button.selected{background:#123a5c}
-  .muted,.privacy-note{color:var(--muted)}
-  .voice-diagnostic{background:#101e2e;color:var(--ink)}
-  .sticky-speak{background:#123a5c;color:#fff}
-  .settings-panel .toggle{background:#101e2e;color:var(--ink)}
-  body.sunlight{--bg:#ffffff;--panel:#ffffff;--ink:#000000;--muted:#222222;--line:#000000}
-  body.sunlight .panel,body.sunlight .welcome-panel,body.sunlight .lang-button,
-  body.sunlight .tile,body.sunlight .chip,body.sunlight .card{background:#fff;color:#000}
+/* Dark surfaces share their foreground. Explicit sunlight mode takes priority,
+   and screen-only rules leave printed cards on the existing light palette. */
+@media screen and (prefers-color-scheme: dark){
+  body:not(.sunlight){
+    --bg:#0e1620;--panel:#182635;--ink:#eef4fa;--muted:#b9c9d8;--line:#5c7893;
+    --link:#9fd0ff;--alert:#ffb89f;--field-bg:#101e2e;
+  }
+  body:not(.sunlight) :is(.panel,.welcome-panel,.lang-button,.tile,.chip,
+    button.ghost,.settings-panel,.sticky-bar,.fold,.scenario-group,.restored-banner,
+    .staff-summary,.number-display,.number-pad button,.wallet-card,.builder-preview,
+    .letter-btn,.pictogram,.staff-tap-answer,.sticky-undo){background:var(--panel);color:var(--ink)}
+  body:not(.sunlight) .card{background:linear-gradient(180deg,#1c2f45,#16263a);color:var(--ink)}
+  body:not(.sunlight) :is(input,select,textarea,.voice-diagnostic){background:var(--field-bg);color:var(--ink);border-color:var(--line)}
+  body:not(.sunlight) :is(input,select,textarea)[aria-invalid="true"]{background:#43251e;border-color:var(--alert)}
+  body:not(.sunlight) ::placeholder{color:var(--muted)}
+  body:not(.sunlight) :is(.tile,.chip,.lang-button,.pictogram).selected,
+  body:not(.sunlight) .number-pad button:active{background:#123a5c;border-color:var(--link)}
+  body:not(.sunlight) :is(.muted,.lang-button span){color:var(--muted)}
+  body:not(.sunlight) :is(.fold>summary,.fold-panel>summary,.scenario-group>summary,
+    .staff-summary-list dt,.quick-nav a,.link-btn,.sticky-summary,.card-label,
+    .impact-stat strong,.captured-answer),
+  body:not(.sunlight) .scenario-group>summary::after{color:var(--link)}
+  body:not(.sunlight) :is(.fold-count,.staff-summary-list dd.warn,.emergency-heading,
+    .card-notes:not(.warning-box),.field-error),
+  body:not(.sunlight) .has-selection>summary::before{color:var(--alert)}
+  body:not(.sunlight) .privacy-note{background:#163b2c;border-color:#347451;color:#a7f3c2}
+  body:not(.sunlight) .sticky-speak{background:#123a5c;color:#fff}
+  body:not(.sunlight) .settings-panel .toggle{background:#101e2e;color:var(--ink)}
+  body:not(.sunlight) .settings-panel .toggle[aria-pressed="true"]{background:#123a5c;border-color:var(--link)}
+  body:not(.sunlight) :is(.trust-line,.saved-indicator){color:#7fe3ae}
+  body:not(.sunlight) .welcome-steps li{background:#123a5c;color:#fff}
+  /* Emergency chips retain their distinct warning colors and selected state. */
+  body:not(.sunlight) button.emergency-chip{background:#43251e;color:#ffcfbd;border-color:#ce8a70}
+  body:not(.sunlight) button.emergency-chip.selected{background:#b33c17;color:#fff;border-color:var(--alert)}
+  body:not(.sunlight) button.danger{color:var(--alert);border-color:var(--alert)}
+  body:not(.sunlight) :is(input:focus,select:focus,textarea:focus,button:focus-visible,
+    a:focus-visible,summary:focus-visible,.file-label:focus-within){outline-color:var(--link)}
+  body:not(.sunlight) .topbar :focus-visible{outline-color:#fff}
+  /* The handover sheet stays light so its safety warnings, controls, and visual
+     alert animation share the same stable palette. */
+  body:not(.sunlight) .staff-overlay{
+    --ink:#14202b;--muted:#42566a;--link:#084a82;--line:#d7e3ee;--field-bg:#fff;color:var(--ink)}
 }
 /* Windows forced-colors / high contrast */
 @media (forced-colors: active){
   .tile,.chip,button,.panel,.card,.lang-button{border:2px solid CanvasText}
   .tile.selected,.chip.selected,.lang-button.selected{outline:3px solid Highlight}
 }
-@media (prefers-color-scheme: dark){
-  .quick-nav a,.sticky-summary,.card-label{color:#9fd0ff}
-  .trust-line{color:#7fe3ae}
-  .welcome-steps li{background:#123a5c;color:#fff}
-  .welcome-steps a{color:#fff}
-  a{color:#9fd0ff}
-  body.sunlight .quick-nav a,body.sunlight .sticky-summary{color:#000}
-  body.sunlight .trust-line{color:#14532d}
-  body.sunlight .welcome-steps li{background:#fff;color:#000}
-  body.sunlight .welcome-steps a{color:#000}
+@media print{
+  :root{color-scheme:light}
+  .card,.staff-summary,.wallet-card{background:#fff;color:#000;box-shadow:none}
+}
+.speech-language{display:block;font-size:.8125rem;font-weight:700;line-height:1.4}
+.sticky-actions{grid-template-columns:1fr 1.15fr 1.6fr}
+.sticky-actions button{min-width:0;overflow-wrap:anywhere;padding:4px;line-height:1.2}
+.sticky-show{align-items:center}
+@media(max-width:430px){
+  .sticky-undo,.sticky-speak,.sticky-action{font-size:1rem}
+}
+@media screen{
+  html{scroll-padding-bottom:var(--bar-height,124px)}
+  body,body.easy-mode,body.one-hand,body.large-text,body.xlarge-text{padding-bottom:var(--bar-height,146px)}
+  .speech-toast{bottom:var(--bar-height,146px)}
+}
+
+/* v34 mobile language entry and explicit pain choices. */
+main > .welcome-panel{width:100%;margin:0}
+#quick-interpreter{width:100%;margin-bottom:14px}
+#patient-pain-buttons{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;direction:ltr;margin-bottom:12px}
+#patient-pain-buttons .chip{padding:8px;min-width:0;min-height:52px;font-size:1.25rem}
+#body-side{margin-top:12px}
+#body-view{margin-bottom:12px}
+@media(max-width:640px){
+  .brand p{display:none}
+  .topbar{padding:6px 10px;gap:6px}
+  .brand-mark{width:30px;height:30px}
+  .brand h1{font-size:1.125rem}
+  .view-toggle{margin-inline-start:0}
+  .view-toggle .toggle{min-height:44px;padding:6px 12px}
+  .settings-menu summary{min-height:44px;padding:6px 12px}
+  .quick-nav{position:static;padding:6px 10px}
+  .quick-nav a{min-height:44px;padding:6px 12px}
+  .emergency-strip{min-height:48px;margin-top:4px;margin-bottom:0;padding:8px 12px}
+  main{padding-top:10px}
+  .lang-panel{padding:12px}
+  .lang-panel h2{margin-bottom:8px;font-size:1.125rem}
+  #patient-lang-buttons{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}
+  #patient-lang-buttons .lang-button{min-height:56px;padding:8px 4px}
+  #patient-lang-buttons .lang-button strong{font-size:1.25rem}
+  #patient-lang-buttons .lang-button span{display:none}
+  #quick-interpreter{min-height:48px;font-size:1rem;margin-bottom:8px}
+  .lang-panel .lang-row select{min-height:48px}
+  .welcome-panel h2{font-size:1.375rem}
+  .welcome-panel .trust-line{font-size:1.0625rem}
+  .welcome-actions{gap:8px}
+  .welcome-actions button{flex-basis:130px;min-height:60px;font-size:1.0625rem}
+  body.easy-mode #patient-lang-buttons .lang-button{min-height:72px}
+  body.easy-mode #patient-lang-buttons .lang-button strong{font-size:1.5rem}
+}
+
+@media(max-width:400px){
+  #patient-pain-buttons{grid-template-columns:repeat(auto-fit,minmax(46px,1fr));gap:6px}
+  #swap-langs span{display:none}
+  .lang-panel .lang-row select{padding-inline:6px 18px}
+}
+@media(max-width:640px){
+  #body-side,#body-view{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #body-svg{margin-inline:auto}
+}
+
+.speech-player{position:fixed;z-index:102;inset-inline:12px;bottom:var(--bar-height,146px);border:2px solid var(--blue);border-radius:14px;background:var(--panel);color:var(--ink);padding:12px;max-height:45vh;overflow:auto;box-shadow:0 4px 20px #0005}
+.speech-player[hidden]{display:none}
+.speech-current{font-size:1rem;margin:6px 0;max-height:4.5em;overflow:auto;overflow-wrap:anywhere}
+.speech-controls{display:flex;gap:10px}
+.speech-controls button{flex:1;min-height:48px;background:var(--blue);color:#fff;border:0;border-radius:10px;font-size:1rem;font-weight:700}
+.speech-player details p{white-space:pre-wrap;overflow-wrap:anywhere}
+#staff-speech-player{bottom:max(12px,env(safe-area-inset-bottom))}
+.speech-player[data-mode="done"]:not(:has(details)){pointer-events:none;bottom:var(--bar-height,146px);width:fit-content;margin-inline:auto}
+.speech-player[data-mode="done"]:not(:has(details)) .speech-controls{display:none}
+.voice-download-row{display:grid;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.voice-download-row button{font-size:1rem;min-height:48px}
+@media print{.speech-player{display:none!important}}
+
+.settings-panel{color:var(--ink);max-height:calc(100vh - 160px);max-height:calc(100dvh - 160px);overflow-y:auto}
+body.sunlight .speech-player{background:#fff;color:#000;border-color:#000}
+body.sunlight .speech-controls button{background:#000;color:#fff}
+@media(prefers-color-scheme:dark){body:not(.sunlight) .settings-panel{color:var(--ink)}}
+
+/* Requests stay distinct from medical answers and require an explicit play tap. */
+.communication-aid{width:100%;max-width:920px;margin:18px auto;padding:16px;border:2px solid var(--line);border-radius:14px;text-align:start;background:var(--panel,#fff);color:var(--ink,#132d45)}
+.communication-title{margin:0 0 8px;font-size:1.125rem}
+.communication-title span,.communication-action span,.communication-request span{display:block}
+.communication-title span+span,.communication-action span+span,.communication-request span+span{margin-block-start:5px;font-size:.9em;font-weight:500}
+.communication-hint{margin:0 0 12px;line-height:1.5}
+.communication-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.communication-actions .communication-action{display:block;text-align:start;padding:12px;min-height:60px;height:auto;white-space:normal;overflow-wrap:anywhere}
+.communication-action[aria-pressed="true"]{border-color:var(--link,var(--blue-dark));outline:2px solid var(--link,var(--blue-dark));outline-offset:1px}
+.communication-result{scroll-margin-top:var(--anchor-offset)}
+.staff-overlay .communication-result{scroll-margin-top:16px}
+.communication-request{margin:0;padding-block:16px;font-size:1.25rem;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
+.communication-controls{display:flex;flex-wrap:wrap;gap:10px}
+.communication-aid [hidden],#teachback-grid[hidden],#show-teachback[hidden]{display:none !important}
+.communication-controls button{flex:1 1 180px;white-space:normal;overflow-wrap:anywhere}
+.staff-overlay .communication-aid{--panel:#fff;flex-shrink:0;font-size:1rem}
+@media(max-width:480px){.communication-actions{grid-template-columns:1fr}.communication-aid{padding:12px}}
+@media print{.communication-aid{display:none !important}}
+
+/* Keep the current consultation together while the patient answers. */
+.consultation{scroll-margin-top:16px;border-block-start:2px solid var(--line);margin-block:16px;padding-block:12px}
+.question-privacy{color:#14202b;padding:12px;border:2px solid var(--blue);border-radius:12px;background:#f2f8fd;font-weight:700}
+.question-privacy span,.answer-confirm-hint span,.captured-answer span{display:block;margin-block:4px}
+.qa-edit{margin-inline-start:10px;min-height:48px}
+#patient-play-question{margin-block:8px}
+#question-privacy[hidden],#handoff-question-privacy[hidden],#capture-pain-box[hidden]{display:none}
+@media print{#choose-question,#patient-play-question,#handoff-play-question{display:none !important}}
+
+.speech-player .urgent-skipped{color:#631a0a;background:#fff1e8;border:2px solid #943118;padding:8px;border-radius:10px;overflow-wrap:anywhere}
+.speech-player .urgent-skipped p{color:inherit;font-size:1.2rem;font-weight:800;white-space:pre-line}
+
+#speak-question[hidden],#patient-play-question[hidden],#handoff-play-question[hidden]{display:none !important}
+
+#start-over[hidden],#clinic-setup-link[hidden],#kiosk-linked[hidden]{display:none !important}
+
+/* Keep the person visible before any medical details are entered. */
+.person-entry{margin-block-start:16px;padding-block-start:12px;border-block-start:1px solid var(--line)}
+.person-entry h3{margin-block:0 10px}
+.role-change-review{padding:14px;margin-block:12px;border:2px solid var(--blue);border-radius:12px;background:var(--panel);color:var(--ink)}
+.role-change-review[hidden]{display:none}
+.role-change-review h3{margin-block:0 8px}
+.role-change-actions{display:flex;flex-wrap:wrap;gap:10px}
+.role-change-actions button{flex:1 1 200px;min-height:56px;white-space:normal;overflow-wrap:anywhere}
+.fold>summary>span,.fold-panel>summary>span,.scenario-group>summary>span{min-width:0;flex:1;overflow-wrap:anywhere}
+.fold>summary::before,.fold-panel>summary::before,.scenario-group>summary::before{flex:0 0 auto}
+
+.share-preview{position:fixed;inset:0;z-index:80;background:#101820b3;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto;overscroll-behavior:contain}
+.share-preview[hidden]{display:none}
+.share-preview-inner{width:100%;max-width:760px;max-height:calc(100dvh - 32px);overflow-y:auto;background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:20px;overflow-wrap:anywhere}
+.share-preview-inner h2{margin-block:0 12px}
+#share-preview-text{margin-block:16px;max-height:45dvh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext;font:inherit;line-height:1.6;padding:12px;border:1px solid var(--line);border-radius:8px;-webkit-user-select:text;user-select:text;touch-action:pan-y;-webkit-touch-callout:default}
+.share-preview-actions{display:flex;flex-wrap:wrap;gap:10px}
+.share-preview-actions button{flex:1 1 200px;min-height:52px;white-space:normal;overflow-wrap:anywhere}
+.staff-privacy-bar{position:sticky;top:0;z-index:2;align-self:stretch;display:flex;justify-content:flex-end;background:#fff;padding-block:4px;flex-shrink:0}
+#staff-privacy{min-height:48px;padding:8px 16px;font-size:1rem;border-radius:12px;white-space:normal;overflow-wrap:anywhere}
+#staff-privacy span{display:block}
+#staff-privacy-clinic:empty{display:none}
+.staff-captured{position:static}
+.staff-overlay>*{flex-shrink:0}
+.staff-overlay,.staff-overlay button{overflow-wrap:anywhere}
+.staff-exit{min-width:min(420px,100%);max-width:100%}
+@media(max-width:640px){
+  .sticky-actions,body.large-text .sticky-actions{grid-template-columns:.85fr 1.3fr 1.5fr;gap:6px}
+  #sticky-summary{display:none}
+  #sticky-bar{padding:6px max(8px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+  #sticky-bar .sticky-actions button{min-height:56px;padding:6px 4px;font-size:1rem}
+  #sticky-bar .sticky-show{grid-column:auto}
+  #sticky-bar .sticky-action{font-size:inherit}
+  #sticky-bar .sticky-undo span{font-size:.75rem}
+  #sticky-bar .speech-language{font-size:.625rem;white-space:nowrap}
+  .fold>summary,.fold-panel>summary,.scenario-group>summary{gap:4px;line-height:1.3;padding-block:8px}
+  .fold>summary::before,.fold-panel>summary::before,.scenario-group>summary::before{font-size:.5rem}
+  .fold>summary::after,.fold-panel>summary::after,.scenario-group>summary::after{font-size:1rem}
+  .fold>summary,.fold-panel>summary,.scenario-group>summary{font-size:1rem}
+  .fold>summary>span,.fold-panel>summary>span{font-size:1.0625rem}
+  .share-preview{padding:8px}
+  .share-preview-inner{padding:14px;max-height:calc(100dvh - 16px)}
+  .share-preview-actions button{flex-basis:100%}
+}
+@media print{.share-preview,.role-change-review,.staff-privacy-bar{display:none!important}}
+
+/* Keep settings anchored while allowing a tall wrapped header to scroll
+   away. The shortcut row sticks on its own without hiding under the header. */
+@media screen{
+  .topbar{position:relative}
+  .quick-nav{top:0;justify-content:flex-start}
+  .quick-nav a{white-space:nowrap}
+  /* Use the entire header as the containing block. Its height can change
+     after wrapping, language changes and zoom. On short screens the page
+     can scroll the header away to reveal the menu's minimum height. */
+  .settings-menu{position:static}
+  .settings-panel{
+    inset-inline:auto 12px;top:calc(100% + 8px);
+    width:min(320px,calc(100vw - 24px));min-width:0;overflow-wrap:anywhere;
+    min-height:min(160px,40vh);
+    max-height:calc(100vh - 100% - var(--bar-height,146px) - 16px);
+    max-height:calc(100dvh - 100% - var(--bar-height,146px) - 16px)
+  }
+  .settings-panel button{overflow-wrap:anywhere}
+}
+@media screen and (min-width:901px){.quick-nav{justify-content:center}}
+@media (max-width:640px),(max-height:480px){
+  .staff-exit{font-size:1rem;line-height:1.2;padding:8px 12px;border-radius:16px}
+}
+
+/* Let patients check their selection and show the card from the symptom list. */
+.patient-flow-heading{scroll-margin-top:calc(var(--anchor-offset,76px) + 16px)}
+@media(max-width:560px){.patient-flow-heading{scroll-margin-top:0}}
+.quick-nav .patient-flow-nav{white-space:nowrap}
+.patient-flow-review{margin-block:20px 8px;padding-block-start:16px;border-block-start:1px solid var(--line)}
+.patient-flow-review[hidden]{display:none}
+.patient-flow-review h3{margin-block:0 8px}
+.patient-flow-review .patient-flow-text{font-size:1.25rem;line-height:1.55;margin-block:8px;overflow-wrap:anywhere}
+.patient-flow-review .patient-flow-hint{margin-block:8px 12px;color:var(--muted)}
+.patient-flow-review button{width:100%;min-height:64px;white-space:normal;overflow-wrap:anywhere}
+body.easy-mode .patient-flow-review .patient-flow-text{font-size:1.5rem}
+body.easy-mode .patient-flow-review button{min-height:72px}
+@media print{.patient-flow-review{display:none}}
+
+/* Let translated labels reflow inside their controls at large font sizes. */
+@media screen and (max-width:640px){
+  main,main button,main summary,.emergency-strip,.welcome-steps li,main .tile,main .chip,main .lang-button{overflow-wrap:anywhere}
+  .card-actions>*,.inline-row>*,.communication-controls>*{min-width:0;max-width:100%}
+  .welcome-steps{grid-template-columns:repeat(auto-fit,minmax(min(4.5rem,100%),1fr))}
+  .letter-btn{padding-inline:0}
+  .number-pad{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .number-pad button{min-width:0;padding-inline:2px}
+  #number-clear{font-size:1rem}
+  #number-backspace{font-size:1.375rem}
 }

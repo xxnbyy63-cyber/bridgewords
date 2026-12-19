@@ -8,13 +8,13 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; media-src 'self' data: https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; font-src 'self'">
 <meta property="og:title" content="BridgeWords — Be understood at the clinic">
-<meta property="og:description" content="Privacy-first bilingual communication cards in six languages. No account, no data leaves the device, works offline.">
+<meta property="og:description" content="Privacy-first bilingual communication cards in six languages. No account needed. Save text and language audio for offline use.">
 <meta property="og:type" content="website">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="mobile-web-app-capable" content="yes">
 <title>BridgeWords — Be understood at the clinic</title>
-<link rel="stylesheet" href="styles.css?v=30">
+<link rel="stylesheet" href="styles.css?v=40">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -26,10 +26,10 @@
     <span class="brand-mark" aria-hidden="true">B</span>
     <div>
       <h1>BridgeWords</h1>
-      <p data-i18n="tagline">Show the doctor or nurse what you need. Nothing leaves this phone.</p>
+      <p data-i18n="tagline">Show the doctor or nurse what you need.</p>
     </div>
   </div>
-  <span id="offline-badge" class="offline-badge" role="status" aria-live="polite">✓ Works with no internet</span>
+  <span id="offline-badge" class="offline-badge" role="status" aria-live="polite"></span>
   <details id="settings-menu" class="settings-menu">
     <summary>⚙️ <span data-i18n="settings">Settings</span></summary>
     <div class="settings-panel">
@@ -38,7 +38,12 @@
       <button id="sunlight-mode" class="toggle mode-btn" type="button" aria-pressed="false" data-i18n="sunlightMode">Bright sun mode</button>
       <button id="reduce-motion" class="toggle mode-btn" type="button" aria-pressed="false" data-i18n="reduceMotion">Less movement</button>
       <button id="one-hand-mode" class="toggle mode-btn" type="button" aria-pressed="false" data-i18n="oneHandMode">Big buttons (one hand)</button>
-      <button id="voice-test" class="toggle mode-btn" type="button" data-i18n="voiceTest">Test sound</button>
+      <p id="shell-status" role="status"></p>
+      <button id="voice-test" class="toggle mode-btn" hidden type="button" data-i18n="voiceTest">Test sound</button>
+      <button id="voice-preview-patient" class="toggle" type="button" data-i18n="previewPatientVoice">Preview my language</button>
+      <button id="voice-preview-clinic" class="toggle" type="button" data-i18n="previewClinicVoice">Preview staff language</button>
+      <p data-i18n="downloadVoiceHint">Save voices before losing internet. Typed notes use this device’s voice only.</p>
+      <div id="voice-downloads"></div>
       <p id="voice-diagnostic" class="voice-diagnostic" role="status"></p>
     </div>
   </details>
@@ -50,6 +55,7 @@
 
 <nav class="quick-nav" aria-label="Quick shortcuts" data-i18n-aria="quickNav">
   <a href="#builder">🚑 <span data-i18n="navEmergency">Emergency</span></a>
+  <a href="#symptom-heading" class="patient-flow-nav"><span aria-hidden="true">🤒</span> <span id="symptom-nav-label">Symptoms</span></a>
   <a href="#answer-panel">✅ <span data-i18n="navAnswer">Answer</span></a>
   <a href="#scenario-panel">💊 <span data-i18n="navScenario">Pharmacy &amp; other help</span></a>
   <a href="#card-panel">📱 <span data-i18n="navCard">My card</span></a>
@@ -69,24 +75,13 @@
     <button id="restored-clear" class="ghost danger" type="button" data-i18n="startFresh">Start new</button>
   </div>
 </section>
-<section id="welcome-panel" class="welcome-panel" aria-labelledby="welcome-heading">
-  <h2 id="welcome-heading" data-i18n="welcomeTitle">You can do this.</h2>
-  <p class="trust-line" data-i18n="trustLine">Free. No sign-up. Nothing is sent.</p>
-  <ol class="welcome-steps">
-    <li><a href="#lang-panel"><span aria-hidden="true">🌐</span><span data-i18n="stepLang">Tap your language</span></a></li>
-    <li><a href="#builder"><span aria-hidden="true">👉</span><span data-i18n="stepTap">Tap a picture</span></a></li>
-    <li><a href="#card-panel"><span aria-hidden="true">📱</span><span data-i18n="stepShow">Show the phone</span></a></li>
-  </ol>
-  <div class="welcome-actions">
-    <button id="easy-mode" class="easy-mode-btn" type="button" aria-pressed="false">🔎 <span data-i18n="easyMode">Big words + big buttons</span></button>
-    <button id="sunlight-quick" class="sunlight-quick-btn" type="button" aria-pressed="false">☀️ <span data-i18n="sunlightMode">Bright sun mode</span></button>
-  </div>
-</section>
+
 
 <main>
   <section class="panel lang-panel" id="lang-panel" aria-labelledby="lang-heading">
     <h2 id="lang-heading" data-i18n="languages">Languages</h2>
     <div id="patient-lang-buttons" class="lang-buttons" role="group" aria-label="I speak" data-i18n-aria="iSpeak"></div>
+    <button id="quick-interpreter" class="ghost" type="button">🗣️ <span data-i18n="showInterpreterCard">Show card: I need a translator</span></button>
     <div class="lang-row">
       <label>
         <span>🌐 <span data-i18n="iSpeak">I speak</span></span>
@@ -112,23 +107,55 @@
         </select>
       </label>
     </div>
+    <div class="person-entry">
+      <h3 data-i18n="whoTitle">Who is this card for?</h3>
+      <div id="who-chips" class="chips" role="group" aria-label="Who is this card for?" data-i18n-aria="whoTitle"></div>
+      <section id="role-change-review" class="role-change-review" aria-labelledby="role-change-title" hidden>
+        <h3 id="role-change-title" tabindex="-1"></h3>
+        <p id="role-change-hint" role="status"></p>
+        <div class="role-change-actions">
+          <button id="role-change-new" class="primary" type="button"></button>
+          <button id="role-change-keep" class="ghost" type="button"></button>
+          <button id="role-change-cancel" class="ghost" type="button"></button>
+        </div>
+      </section>
+    </div>
   </section>
 
+<section id="welcome-panel" class="welcome-panel" aria-labelledby="welcome-heading">
+  <h2 id="welcome-heading" data-i18n="welcomeTitle">You can do this.</h2>
+  <p class="trust-line" data-i18n="trustLine">Free. No sign-up. You choose what to share.</p>
+  <ol class="welcome-steps">
+    <li><a href="#lang-panel"><span aria-hidden="true">🌐</span><span data-i18n="stepLang">Tap your language</span></a></li>
+    <li><a href="#builder"><span aria-hidden="true">👉</span><span data-i18n="stepTap">Tap a picture</span></a></li>
+    <li><a href="#card-panel"><span aria-hidden="true">📱</span><span data-i18n="stepShow">Show the phone</span></a></li>
+  </ol>
+  <div class="welcome-actions">
+    <button id="easy-mode" class="easy-mode-btn" type="button" aria-pressed="false">🔎 <span data-i18n="easyMode">Big words + big buttons</span></button>
+    <button id="sunlight-quick" class="sunlight-quick-btn" type="button" aria-pressed="false">☀️ <span data-i18n="sunlightMode">Bright sun mode</span></button>
+  </div>
+</section>
   <section class="panel" id="builder" aria-labelledby="symptom-heading">
-    <h2 id="symptom-heading" data-i18n="howFeel">How do you feel?</h2>
+    <h2 id="symptom-heading" class="patient-flow-heading" data-i18n="howFeel">How do you feel?</h2>
+    <p class="muted" data-i18n="selectSymptoms">Select all that apply. Tap again to remove.</p>
     <div id="symptom-grid" class="grid" role="group" aria-label="How do you feel?" data-i18n-aria="howFeel"></div>
     <details class="fold" id="symptom-more-fold">
       <summary>➕ <span data-i18n="moreFeelings">More feelings</span></summary>
       <div id="symptom-more-grid" class="grid" role="group" aria-label="More feelings" data-i18n-aria="moreFeelings"></div>
     </details>
+    <div id="symptom-review" class="patient-flow-review" hidden>
+      <h3 id="symptom-review-title">Check your symptoms</h3>
+      <p id="symptom-review-text" class="patient-flow-text"></p>
+      <p id="symptom-review-hint" class="patient-flow-hint">Show the full card now or add more details below.</p>
+      <button type="button" id="symptom-show" class="primary" data-i18n="showStaff" aria-describedby="symptom-review-text symptom-review-hint">Show staff in large text</button>
+    </div>
     <details class="fold" id="builder-more">
       <summary>➕ <span data-i18n="moreDetail">Add more — where, pain, what I need</span></summary>
     <h3 class="emergency-heading" data-i18n="emergencyTitle">Emergency — tap one to show it now</h3>
     <div id="emergency-grid" class="chips emergency-grid" role="group" aria-label="Emergency sentences" data-i18n-aria="emergencyPhrases"></div>
-    <h3 data-i18n="whoTitle">Who is this card for?</h3>
-    <div id="who-chips" class="chips" role="group" aria-label="Who is this card for?" data-i18n-aria="whoTitle"></div>
-
     <h3 data-i18n="wherePain">Where is the problem?</h3>
+    <p data-i18n="bodySideHint">Choose the patient’s own left or right.</p>
+    <div id="body-view" class="chips" role="group" data-i18n-aria="bodyView"></div>
     <div class="body-wrap">
       <svg id="body-svg" viewBox="0 0 200 340" role="group" aria-label="Tap where it hurts" data-i18n-aria="ariaBodyMap">
         <circle class="zone" data-area="head" cx="100" cy="38" r="30"></circle>
@@ -142,7 +169,9 @@
       <div id="area-chips" class="chips" role="group" aria-label="Where is the problem?" data-i18n-aria="wherePain"></div>
     </div>
 
+    <div id="body-side" class="chips" role="group" data-i18n-aria="bodySide"></div>
     <h3><span data-i18n="painLevel">Pain level</span>: <output id="pain-out">Not set</output><span id="pain-suffix">/10</span> <span id="pain-face" aria-hidden="true">🙂</span></h3>
+    <div id="patient-pain-buttons" role="group" data-i18n-aria="painLevel"></div>
     <input id="pain" type="range" min="0" max="10" step="1" value="0" aria-label="Pain level" data-i18n-aria="painLevel">
     <div class="pain-scale" aria-hidden="true"><span>0</span><span>5</span><span>10</span></div>
     <button id="pain-clear" class="ghost pain-clear" type="button" disabled><span data-i18n="clearPain">Clear pain level</span></button>
@@ -204,10 +233,11 @@
   <details class="panel fold-panel" id="journey-panel"><summary>🧰 <span data-i18n="journeyTitle">Before, during and after your visit</span></summary>
     <p class="muted" data-i18n="journeyHint">Get ready. Show staff. Leave knowing the plan.</p>
     <h3 data-i18n="prepareTitle">Get ready before you go</h3>
-    <p class="muted" data-i18n="prepareHint">Make your card at home. Save it. It works with no internet.</p>
+    <p class="muted" data-i18n="prepareHint">Make your card at home. Save your card on your own phone. Try it without internet before you leave.</p>
     <h3 data-i18n="childInfoTitle">Child age &amp; weight</h3>
     <div class="inline-row">
-      <label class="field"><span data-i18n="childAge">Age (e.g. 8 months / 3 years)</span><input id="child-age" type="text" autocomplete="off" maxlength="24" dir="auto"></label>
+      <label class="field"><span data-i18n="childAge">Age (e.g. 8 months / 3 years)</span><input id="child-age" type="text" inputmode="numeric" pattern="[0-9]{1,3}" autocomplete="off" maxlength="3" dir="ltr"></label>
+      <label class="field"><span data-i18n="ageUnit">Age unit</span><select id="child-age-unit"><option value="years" data-i18n="ageYears">years</option><option value="months" data-i18n="ageMonths">months</option></select></label>
       <label class="field"><span data-i18n="childWeight">Weight kg (e.g. 9.5)</span><input id="child-weight" type="number" inputmode="decimal" step="0.1" min="0" max="150" autocomplete="off" dir="ltr"></label>
     </div>
     <label class="field"><span data-i18n="bloodTypeTitle">My blood type (if known)</span>
@@ -220,7 +250,7 @@
     </div>
     <p class="muted" data-i18n="brightnessHint">Tip: make the screen bright. Turn the sound up.</p>
     <h3 data-i18n="teachBackTitle">Before you leave</h3>
-    <p class="muted" data-i18n="teachBackHint">Tap each one after staff explain it. Then show staff.</p>
+    <p class="muted" data-i18n="teachBackHint">Only choose what you understand. Ask staff to explain again if you need help.</p>
     <div id="teachback-grid" class="chips" role="group" aria-label="Before you leave" data-i18n-aria="teachBackTitle"></div>
     <div class="inline-row">
       <button id="show-teachback" class="primary" type="button">✅ <span data-i18n="showTeachBack">Show: I understand</span></button>
@@ -300,7 +330,7 @@
   </details>
 
   <details class="panel fold-panel notes-panel" id="notes-panel"><summary>💊 <span data-i18n="myNotes">Allergies &amp; medicines</span></summary>
-    <p class="privacy-note" data-i18n="notesPrivacy">Only on this phone. Never sent anywhere. You can erase it any time.</p>
+    <p class="privacy-note" data-i18n="notesPrivacy">Notes stay here unless shared. Only local voices read them aloud.</p>
     <h3 data-i18n="conditionsTitle">Illnesses I have (tap)</h3>
     <div id="condition-picks" class="chips" role="group" aria-label="Illnesses I have (tap)" data-i18n-aria="conditionsTitle"></div>
     <h3 data-i18n="quickAllergies">Tap your allergies</h3>
@@ -349,10 +379,11 @@
     </article>
     <div class="card-actions">
       <button id="speak" class="primary" type="button">🔊 <span data-i18n="speakAloud">Speak aloud for staff</span></button>
-      <button id="show-staff" class="primary" type="button">📱 <span data-i18n="showStaff">Show to staff (big words)</span></button>
+      <button id="show-staff" class="primary" type="button">📱 <span data-i18n="showStaff">Show staff in large text</span></button>
       <button id="give-phone" class="primary give-phone" type="button">🤝 <span data-i18n="givePhone">Give phone to staff</span></button>
       <button id="start-again" class="ghost start-again" type="button">↩️ <span data-i18n="startAgain">Start again</span></button>
     </div>
+    <section id="card-communication" class="communication-aid"></section>
     <p id="saved-indicator" class="saved-indicator" role="status" aria-live="polite"></p>
     <details class="fold" id="card-more-fold">
       <summary>➕ <span data-i18n="cardMoreActions">More things to do with this card</span></summary>
@@ -362,7 +393,7 @@
       <button id="speak-slow" class="ghost" type="button">🐢 <span data-i18n="slowSpeech">Speak slowly</span></button>
       <button id="share-card" class="ghost" type="button">↗ <span data-i18n="shareCard">Send the words</span></button>
       <button id="share-link" class="ghost" type="button">🔗 <span data-i18n="shareLink">Copy link for family</span></button>
-      <button id="start-over" class="ghost danger" type="button">🧹 <span data-i18n="startOver">Erase everything on this phone</span></button>
+      <button id="start-over" class="ghost danger" type="button">🧹 <span data-i18n="startOver">Clear saved BridgeWords data in this browser</span></button>
       </div>
     </details>
     <p id="copy-status" class="muted" role="status" aria-live="polite"></p>
@@ -385,19 +416,19 @@
       <div class="impact-stat"><strong id="impact-langs">0</strong><span data-i18n="impactLangs">languages used</span></div>
       <button id="impact-reset" class="ghost" type="button" data-i18n="impactReset">Clear these numbers</button>
     </div>
-    <p class="muted" data-i18n="impactNote">Counted only on this phone. Nothing is sent.</p>
+    <p class="muted" data-i18n="impactNote">Usage counts stay in this browser. They are not sent to BridgeWords.</p>
   </details>
 
   <section class="panel clinic-panel" id="clinic-panel" hidden aria-labelledby="staff-summary-heading">
     <h2 id="staff-summary-heading" data-i18n-clinic="staffSummaryTitle">For staff — quick look</h2>
     <article id="staff-summary" class="staff-summary" aria-live="polite"></article>
-    <p class="muted staff-trust"><span data-i18n-clinic="staffTrust">Fixed, checked sentences — not machine translation.</span>
+    <p class="muted staff-trust"><span data-i18n-clinic="staffTrust">Prepared phrases. Professional language review is pending.</span>
       <span data-i18n-clinic="staffTrust2">For big decisions, use a person to translate.</span></p>
     <h3 data-i18n-clinic="fixPatientLang">Patient language — tap to fix</h3>
     <div id="staff-patient-langs" class="lang-buttons" role="group" aria-label="Patient language — tap to fix" data-i18n-aria-clinic="fixPatientLang"></div>
     <h3 data-i18n-clinic="staffLangTitle">Staff language</h3>
     <div id="staff-clinic-langs" class="lang-buttons" role="group" aria-label="Staff language" data-i18n-aria-clinic="staffLangTitle"></div>
-    <h2 id="clinic-heading" data-i18n-clinic="clinicAsk">Staff: tap a question. The patient will see and hear it in their language.</h2>
+    <h2 id="clinic-heading" data-i18n-clinic="clinicAsk">Staff, choose a question. Private questions stay silent until the patient taps play.</h2>
     <p id="staff-quick" class="muted"></p>
     <h3 data-i18n-clinic="topQuestions">Most used — tap one</h3>
     <div id="top-questions" class="grid"></div>
@@ -408,26 +439,36 @@
     <input id="question-search" class="question-search" type="search" autocomplete="off"
       data-i18n-placeholder-clinic="searchQuestions" placeholder="Search questions…" aria-label="Search questions…" data-i18n-aria-clinic="searchQuestions">
     <div id="clinic-questions"></div>
+    <section id="consultation" class="consultation">
+    <button id="choose-question" class="ghost" type="button"></button>
     <article class="card question-card" aria-live="polite">
       <p class="card-main" id="question-patient"></p>
       <p class="card-detail" id="question-clinic"></p>
     </article>
     <button id="speak-question" class="primary" type="button">🔊 <span data-i18n-clinic="speakQuestion">Speak question</span></button>
+    <p id="question-privacy" class="question-privacy" hidden></p>
+    <button id="patient-play-question" class="primary" type="button"></button>
     <p id="staff-tap-answer" class="staff-tap-answer" aria-live="polite"></p>
     <h3 data-i18n-clinic="specificAnswers">Tap the best answer</h3>
     <div id="capture-answers" class="chips answer-grid" role="group" aria-label="Tap the best answer" data-i18n-aria-clinic="specificAnswers"></div>
     <div id="capture-child" class="capture-child" hidden>
       <label class="field"><span data-i18n-clinic="childAge">Age (e.g. 8 months / 3 years)</span>
-        <input id="capture-child-age" type="text" autocomplete="off" maxlength="24" dir="auto"></label>
+        <input id="capture-child-age" type="text" inputmode="numeric" pattern="[0-9]{1,3}" autocomplete="off" maxlength="3" dir="ltr"></label>
+      <label class="field"><span data-i18n-clinic="ageUnit">Age unit</span><select id="capture-child-age-unit"><option value="years" data-i18n-clinic="ageYears">years</option><option value="months" data-i18n-clinic="ageMonths">months</option></select></label>
       <label class="field"><span data-i18n-clinic="childWeight">Weight kg (e.g. 9.5)</span>
         <input id="capture-child-weight" type="number" inputmode="decimal" step="0.1" min="0" max="330" autocomplete="off" dir="ltr"></label>
       <select id="capture-child-unit" aria-label="Weight unit" data-i18n-aria-clinic="ariaWeightUnit"><option value="kg">kg</option><option value="lb">lb</option></select>
       <button id="capture-child-save" class="primary" type="button"><span data-i18n-clinic="childSave">Save age and weight</span></button>
     </div>
     <button id="next-question" class="ghost" type="button" hidden></button>
+    <div id="capture-pain-box">
     <h3 data-i18n-clinic="painAsk">Pain 0–10 — patient taps</h3>
     <div id="capture-pain" class="capture-pain" role="group" aria-label="Pain 0–10 — patient taps" data-i18n-aria-clinic="painAsk"></div>
+    </div>
+    <p id="answer-confirm-hint" class="answer-confirm-hint" hidden></p>
     <p id="captured-answer" class="captured-answer" role="status" aria-live="polite"></p>
+    <section id="clinic-communication" class="communication-aid"></section>
+    </section>
     <div id="qa-box" hidden>
       <h3 data-i18n-clinic="qaLogTitle">Asked and answered</h3>
       <ul id="qa-log" class="qa-log"></ul>
@@ -437,26 +478,30 @@
       <button id="print-summary" class="ghost" type="button">🖨 <span data-i18n-clinic="printSummary">Print this page</span></button>
       <button id="next-patient" class="ghost danger" type="button">🧹 <span data-i18n-clinic="nextPatient">Next patient — clear all</span></button>
       <button id="clinic-give-phone" class="primary give-phone" type="button">🤝 <span data-i18n-clinic="staffAskEntry">Let staff ask questions</span></button>
+      <button id="clinic-setup-link" class="ghost" type="button" data-i18n-clinic="clinicSetupLink">Copy clinic setup link</button>
       <button id="kiosk-mode" class="ghost" type="button" aria-pressed="false">🖥 <span data-i18n-clinic="kioskMode">Shared device mode</span></button>
     </div>
-    <p class="muted" data-i18n-clinic="kioskHint">Clears itself after 3 quiet minutes. Staff language stays.</p>
+    <p class="muted" data-i18n-clinic="kioskHint">Shared mode clears cards after 3 idle minutes. Device settings stay.</p>
+    <p id="kiosk-linked" class="muted" data-i18n-clinic="kioskLinked" hidden>This link opens shared mode. Close this tab to leave.</p>
     <p id="staff-status" class="muted" role="status" aria-live="polite"></p>
   </section>
 </main>
 
 <div id="kiosk-warning" class="kiosk-warning" hidden role="alert"></div>
+<section id="speech-player" class="speech-player" hidden aria-live="polite"></section>
 <div id="speech-toast" class="speech-toast" hidden role="status" aria-live="polite"></div>
 <div id="sticky-bar" class="sticky-bar">
   <span id="sticky-summary" class="sticky-summary"></span>
   <div class="sticky-actions">
-    <button id="sticky-undo" class="sticky-undo" type="button" disabled>↩️ <span data-i18n="undo">Undo</span></button>
-    <button id="sticky-speak" class="sticky-speak" type="button" aria-label="Speak aloud for staff" data-i18n-aria="speakAloud">🔊 <span data-i18n="speakLabel">Read aloud</span></button>
-    <button id="sticky-show" class="sticky-show" type="button"><span class="sticky-action">📱 <span data-i18n="showCardNow">Show card</span></span></button>
+    <button id="sticky-undo" class="sticky-undo" type="button" disabled><span data-i18n="undo">Undo</span></button>
+    <button id="sticky-speak" class="sticky-speak" type="button" aria-label="Speak aloud for staff" data-i18n-aria="speakAloud"><span data-i18n="speakLabel">Read</span></button>
+    <button id="sticky-show" class="sticky-show" type="button"><span class="sticky-action" data-i18n="showCardNow">Show card</span></button>
   </div>
 </div>
 
 <div id="privacy-overlay" class="privacy-overlay" hidden role="dialog" aria-modal="true" aria-label="Screen hidden. Tap to show again." data-i18n-aria="privacyBlurred"><button id="privacy-reveal" class="privacy-reveal" type="button"><span data-i18n="privacyBlurred">Screen hidden. Tap to show again.</span><span id="privacy-reveal-clinic" class="privacy-reveal-clinic"></span></button></div>
 <div id="staff-overlay" class="staff-overlay" hidden role="dialog" aria-modal="true" aria-label="Card shown to staff" data-i18n-aria-clinic="ariaCardShown">
+  <div class="staff-privacy-bar"><button id="staff-privacy" class="staff-control" type="button"><span data-i18n="privacyShield">Hide screen</span><span id="staff-privacy-clinic"></span></button></div>
   <p class="staff-time" id="staff-time"></p>
   <p class="staff-main" id="staff-main"></p>
   <p class="staff-detail" id="staff-detail"></p>
@@ -470,22 +515,41 @@
     <button id="handoff-more-questions" class="handoff-question-btn" type="button" aria-expanded="false" aria-controls="handoff-all-questions">More questions</button>
     <div id="handoff-all-questions" class="handoff-questions" hidden></div>
     <p id="handoff-question" class="handoff-question" aria-live="polite"></p>
+    <p id="handoff-question-privacy" class="question-privacy" hidden></p>
+    <button id="handoff-play-question" class="primary" type="button"></button>
     <h2 id="handoff-title" data-i18n="handoffTitle">For staff: tap an answer</h2>
     <div id="handoff-answer-grid" class="handoff-answer-grid" role="group" aria-label="For staff: tap an answer" data-i18n-aria-clinic="handoffTitle"></div>
     <div id="handoff-pain"></div>
   </div>
+  <section id="staff-speech-player" class="speech-player" hidden aria-live="polite"></section>
   <div class="staff-controls">
     <button id="staff-speak" class="staff-control" type="button">🔊 <span data-i18n="listenAgain">Listen again</span></button>
     <button id="staff-speak-slow" class="staff-control" type="button">🐢 <span data-i18n="slowSpeech">Speak slowly</span></button>
     <button id="staff-ask-entry" class="staff-control give-phone" type="button">🤝 <span data-i18n="staffAskEntry">Let staff ask questions</span></button>
   </div>
+  <section id="staff-communication" class="communication-aid"></section>
   <button id="staff-exit" class="staff-exit" type="button" data-i18n="exitStaff">Tap to exit</button>
 </div>
 
+<section id="share-preview" class="share-preview" hidden role="dialog" aria-modal="true" aria-labelledby="share-preview-title" aria-describedby="share-preview-warning">
+  <div class="share-preview-inner">
+    <h2 id="share-preview-title" data-i18n="sharePreviewTitle">Check before sharing</h2>
+    <p id="share-preview-warning" data-i18n="shareLinkWarning">Anyone with this link can read your card words.</p>
+    <pre id="share-preview-text" tabindex="0"></pre>
+    <p id="share-preview-limit" role="status" hidden></p>
+    <div class="share-preview-actions">
+      <button id="share-preview-link" class="primary" type="button" data-i18n="shareLink">Copy link for family</button>
+      <button id="share-preview-copy" class="ghost" type="button" data-i18n="copySummary">Copy the words</button>
+      <button id="share-preview-send" class="ghost" type="button" data-i18n="shareCard">Send the words</button>
+      <button id="share-preview-close" class="ghost" type="button" data-i18n="sharePreviewCancel">Go back</button>
+    </div>
+  </div>
+</section>
+
 <footer>
-  <p>BridgeWords · <span data-i18n="footer">Works with no internet after the first visit. No sign-up. Nothing is sent.</span></p>
+  <p>BridgeWords · <span data-i18n="footer">Before using the app without internet, check Settings for text and voice.</span></p>
 </footer>
 
-<script src="app.js?v=30"></script>
+<script src="app.js?v=40"></script>
 </body>
 </html>

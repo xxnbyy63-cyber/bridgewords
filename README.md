@@ -1,53 +1,67 @@
 # BridgeWords
 
-**Be understood at the clinic — no account, no data leaves this device.**
+**Be understood at the clinic. No account required. Cards stay in your browser until you share them.**
 
-BridgeWords is a privacy-first communication card app for patients who don't
-speak the local language at clinics and hospitals. A patient taps icons for
-their symptom, body area, pain level, and needs; the app instantly produces a
-large-print bilingual card they can show (or have spoken aloud) to clinic
-staff. Staff can switch to clinic view and tap questions that are shown and
-spoken back in the patient's language.
+BridgeWords is a communication card app for patients who do not speak the
+local language at a clinic or hospital. A patient can tap icons for symptoms,
+body area, pain level, and needs, then show a large-print bilingual card to
+staff. Speech is available when a matching recording or device voice works.
+Most staff questions can be read aloud in the patient's language. Questions
+marked private stay silent until the patient chooses to play them.
 
 Built for the AWS Amplify Your Ideas hackathon, **Social Good** category.
 
-**Live app:** https://bridgewords.amplify.app/
-**GitHub repo:** https://github.com/xxnbyy63-cyber/bridgewords
+[Amplify site](https://bridgewords.amplify.app/) ·
+[GitHub repository](https://github.com/xxnbyy63-cyber/bridgewords)
 
-## Judge test (60 seconds, no account)
+This guide describes **v40**, deployed to the production Amplify site on
+2026-12-19. The public release passed file-integrity checks for the app,
+worker, voice index and all six MP3s, including Range responses. A fresh
+Chromium mobile context also played two default-card clips in each language
+from the same site without skips or device-speech fallback. Xiaomi's built-in
+browser still needs physical-device verification. See [the production deployment record](docs/releases/DEPLOYMENT_V40.md),
+[the interaction and compatibility audit](docs/audits/AUDIT_FLOW_COMPAT.md) and
+[the v40 record](docs/audits/AUDIT_V40.md) for completed checks and limitations.
 
-1. Open the live URL. The first screen says, in plain words: free, no
-   sign-up, nothing is sent — then three steps: tap your language, tap a
-   picture, show the phone. Tap **Big words + big buttons** for easy mode.
-2. Tap the big **Tiếng Việt** language button (no dropdown needed), keep
-   **Staff speak** as English. Tap the emergency strip, then
-   "Tôi không thở được!" — the fullscreen card appears instantly.
-3. Tap **chest pain**, tap the chest on the body diagram, slide pain to 7,
-   pick "a few hours ago", tap **a doctor** + **an interpreter**. Watch the
-   bilingual card update live; the lower half is the patient's own language.
-4. Type allergy `penicillin`. Note the privacy line: stored only in this
-   browser. Turn on airplane mode and reload — the app still works offline.
-5. Tap **Show to staff (big words)**, then **Speak aloud for staff**. Switch to
-   **For staff** and tap "Are you taking blood thinners?" — it is shown
-   and spoken in Vietnamese, and the answer board stays visible below.
-6. Tap **I don't understand** on the answer board — it fills the screen.
-   Enter a phone number on the number pad and show it. Try a pharmacy
-   phrase ("I need a refill…") and quick-pick penicillin + insulin: the
-   allergy warning box appears on the card.
-7. Tap **My child** under "Who is this card for?", a burning pain quality,
-   and the diabetes condition quick-pick — all appear on the card. Open the
-   "Hearing, seeing & saying yes or no" group and tap the consent phrase.
-8. Open **More tools**: type a sentence in your own
-   language and show it huge (never machine-translated), tap **Please check me soon**, spell a medicine on the letter board, tap a
-   picture-board need, and pick a country to see its emergency number
-   behind a confirm step — the app never dials by itself.
-9. Tap **Bright sun mode** on the first screen. Use the bottom bar from
-   anywhere: **Undo**, **Speak**, **Show card**. Tap **Give phone to
-   staff**: the phone locks to the card plus big answer buttons, with
-   listen-again and slow speech; only a long press exits. Save the card
-   as a saved card and
-   reload: saved cards remain on this device, and the app asks before
-   continuing your last card — it is never silently applied to a new patient.
+## Manual test (no account)
+
+Use a fresh browser profile and fictional details to keep this test separate
+from anyone's saved cards.
+
+1. Select **Tiếng Việt** as the patient's language and **English** for staff.
+   Open **Settings** and preview both voices. Listen for Vietnamese on the
+   patient preview and English on the staff preview.
+2. Tap a symptom and expand the details. Choose the chest on the body map,
+   a pain score of 7, and a request for an interpreter. Check both halves of
+   the card and use **Speak aloud for staff**. Expect English. Try **Pause**,
+   **Resume**, and **Stop**. If speech skips a sentence, check the player
+   and show the full text.
+3. Switch to **For staff**. Select “Do you take blood-thinning medicine?”
+   Check the Vietnamese question and playback, then tap an answer and
+   change it. Check that both people can see the correction.
+4. Select the pregnancy question. It should stay silent until the patient
+   chooses to play it. Check the written question before playing it.
+5. On a personal device, save a test card and reload. Use the prompt to
+   continue only if the card belongs to the same person.
+
+## Before going offline
+
+On the hosted site, open **Settings** while connected. Confirm that the
+text is ready, download the recordings for both selected languages, then
+preview each voice. The app checks each download's size and SHA-256 hash
+before marking the recording ready. This confirms the file is intact.
+Turn on airplane mode and reopen the app in the same
+browser. Check a card and a staff question in both directions on the actual
+phone. A successful preview confirms only the phrase played.
+
+The portable `bridgewords.html` is about 7.8 MB. It includes text and
+145–146 core recordings per language. These cover clinic questions, common
+symptoms, preset allergies, medicines, conditions and blood groups, along
+with seven urgent caregiver messages and four communication requests.
+Other phrases, including dates and typed notes, may require a matching
+device voice. If playback sounds
+wrong, stops early, or misses a phrase, show the written card and ask for
+an interpreter. See [LANGUAGE_REVIEW.md](LANGUAGE_REVIEW.md) for details.
 
 ## Features
 
@@ -56,68 +70,80 @@ Built for the AWS Amplify Your Ideas hackathon, **Social Good** category.
   with low literacy, or with one hand.
 - **Emergency quick phrases** (call an ambulance, cannot breathe, about to
   faint, pregnant and in pain…) — one tap jumps straight to the fullscreen
-  card staff can read across the desk.
-- **Favorite cards + recent-state restore**: save up to five cards on the
-  device for repeat visits; on reload the last card is offered for explicit
-  continuation (or tap **Start new**), never silently applied. All local,
-  all erasable, nothing uploaded.
-- **Body-area selector**: tap a zone on the body diagram or use labeled chips.
-- **Pain scale 0–10** with a face indicator; it starts unset and asserts
-  no score until the patient actually moves it.
-- **Six languages** with pre-written fixed medical phrases: English,
-  Simplified Chinese, Spanish, Arabic (with correct right-to-left
-  rendering), French, and Vietnamese. Any patient language can pair with
-  any clinic language; automated tests verify full phrase parity.
-- **Large-print bilingual card**: clinic language big on top, the patient's
-  own language below so they can verify exactly what is being said.
-- **Speech synthesis** reads the card aloud in the clinic language, and reads
-  clinic questions aloud in the patient's language.
-- **Allergy & medication notes** kept **only on this device** in the
-  device — never uploaded, never sent, erasable with a two-tap confirm.
+  card staff can read across the desk. Seven urgent messages have recorded
+  caregiver versions in all six languages.
+- **Saved cards** can hold up to five cards in a personal browser when
+  storage is available. The app asks before continuing the last card.
+- **Choosing who the card is for** happens next to language selection.
+  If the card has details, choose whether to correct the person's role
+  and keep the history or start a new card for someone else. Changing
+  the role clears earlier confirmations. Staff see family members'
+  statements labeled separately and can check the patient's own decision.
+- **Corrections and visit details** stay consistent across the card,
+  speech and staff summary when the patient updates a pain trend.
+  A saved temperature and follow-up time stay on the card as the
+  conversation moves on. Each has its own remove button.
+- **Body area and pain** can be selected on the diagram or by name, with
+  front and back views and the patient's own left and right. The pain scale
+  starts unset. Selecting zero records a score of zero.
+- **Six languages** include English, Simplified Chinese, Spanish, Arabic
+  with right-to-left layout, French, and Vietnamese. Any two can be paired.
+  Tests check for corresponding phrase keys and placeholders. Professional
+  language and clinical review is pending.
+- **Bilingual cards** show the staff language in large print above the
+  patient's version. Typed notes appear in the original wording.
+- **Read-aloud support** uses recorded phrases or a matching phone voice in
+  the chosen language. Text stays available when a phrase cannot be spoken.
+  Speech coverage varies by phrase, voice pack, and platform. Xiaomi's
+  built-in browser has not been checked on a physical phone. See
+  [LANGUAGE_REVIEW.md](LANGUAGE_REVIEW.md).
+- **Allergy & medication notes** are stored in this browser and can be
+  erased with a two-tap confirm. Routine app and recorded-audio requests do
+  not include card text or notes. Copying, sharing, or exporting can expose
+  their contents. Typed notes use local device voices only.
 - **Printable emergency card** (print stylesheet outputs just the card).
 - **Show-to-staff fullscreen mode** with screen wake-lock where available,
   plus a one-tap **copyable text summary** (no QR code or account needed)
   for intake forms and messages.
-- **Accessibility**: visible focus states, `aria-live` card updates,
-  `prefers-reduced-motion` support, WCAG AA+ contrast (muted text 9.56:1,
-  body text 16.5:1), and a persistent large-text toggle.
-- **Local impact counter** (cards shown/shared, languages used) stored only
-  on the device and clearly labeled as local demo data.
-- **Answer board + number pad**: Yes / No / I don't know / I don't
+- **Accessibility controls** include visible focus, `aria-live` card updates,
+  reduced motion, high contrast, larger text, and larger buttons.
+- **Local usage counts** show cards presented and languages used in this
+  browser. They are separate from the patient's medical details.
+- **Answer board + number pad** offers Yes / No / I don't know / I don't
   understand / please write it down / speak slowly / I need an interpreter,
-  plus a giant digit display for phone numbers, room numbers, and doses
+  with a giant digit display for phone numbers, room numbers, and doses
   staff write down — one tap fills the screen.
-- **Whole-visit journey panel**: prepare the card before arrival, child
+- **Whole-visit journey panel** supports preparing the card before arrival, child
   age/weight and blood type on the card, a one-screen ambulance summary
-  summary (conditions, allergies, medicines, blood type), a privacy shield
+  (conditions, allergies, medicines, blood type), a privacy shield
   that hides the screen instantly (fullscreen auto-hides after 45 seconds),
-  a teach-back checklist before discharge, a copyable family-update
-  message, and an .ics calendar download for the follow-up appointment.
-- **Persona phrase groups** (78 scenario phrases in 13 groups): tests &
+  a checklist to confirm what the patient or caregiver understands before
+  going home, a copyable family-update message, and an .ics calendar
+  download for the follow-up appointment. Caregiver confirmations use
+  separate wording and identify the person who confirmed.
+- **Persona phrase groups** contain 78 scenario phrases in 13 groups covering tests &
   scans (MRI metal, fasting), feelings (afraid, overwhelmed, believe my
   pain), private matters (last period, contraception, unsafe at home),
   follow-up/bills/telehealth, and babies, birth, registration fear,
   hearing aids, falls, dementia wandering — in all six languages.
-- **Elderly / low-literacy first screen**: plain trust line, three icon
-  steps, big native-name language buttons with greetings, eight common
-  symptoms first (the other 16 folded), six core answers first, and a
-  one-tap **Big words + big buttons** easy mode (large text + one-hand
-  targets + hint text hidden). Tremor double-taps on the same tile are
-  ignored, every choice can be undone from the bottom bar, "Start again"
-  is always visible, and a saved-on-this-phone indicator shows state.
-- **Give phone to staff**: locks the phone to the card plus bilingual
-  answer buttons and repeat/slow speech, so staff cannot wander into
-  settings; exit needs a deliberate long press.
-- **Staff quick-look & shared-device mode**: clinic view opens with a
-  structured summary (main problem → onset → pain → allergies/medicines/
-  illnesses, card time, blood-thinner/pregnancy flags) where "no known
-  allergies" is never confused with "not asked yet". Questions are grouped
-  (first questions / health history / safety checks / papers), searchable in
-  either language, with most-used and just-asked rows; patient answers and
-  0–10 pain taps are captured into a Q&A log that copies with the summary
-  for the notes. "Next patient" clears everything but the staff language,
-  and shared-device mode auto-clears after 3 quiet minutes.
-- **Scenario phrase groups** for the moments after triage: pharmacy
+- **Simpler first screen** shows native language names and eight common
+  symptoms first. Patients can choose several symptoms, check a preview
+  in their own language and open the full staff-language card without
+  starting speech. **Big words + big buttons** makes text and tap targets
+  larger. Rapid repeat taps on the same tile are ignored.
+- **Give phone to staff** keeps the card, answer buttons, and replay controls
+  together in the app. A long press exits the handover view. This leaves
+  access to the device and browser under the user's control.
+- **Staff view** shows a summary and distinguishes “no known allergies”
+  from “not asked yet”. Staff can search 31 questions in either language
+  and review the patient's answers before copying them for their notes.
+- **Shared device mode** skips reading and saving patient cards in browser
+  storage. All views clear the session after three idle minutes, including
+  time in the background. If the browser suspends the page, the app checks
+  for expiry when it resumes. Tap **Next patient** after each visit to clear
+  the session immediately and keep language and accessibility settings.
+  Use a dedicated clinic browser profile.
+- **Scenario phrase groups** cover the moments after triage, including pharmacy
   (refill, how often, side effect, generic), discharge (when to return,
   how to take medicine at home, follow-up, warning signs), and
   registration (no insurance, interpreter, contact family, help with form).
@@ -126,36 +152,42 @@ Built for the AWS Amplify Your Ideas hackathon, **Social Good** category.
   red warning box on the card and fullscreen view.
 - **Sunlight high-contrast mode**, reduce-motion toggle, icon-first quick
   shortcuts, and a sticky one-tap **Show card** button for one-handed use.
-- **Offline-ready badge** that flips to "You are offline — BridgeWords
-  still works" when signal drops.
+- **Offline status badge** that reports whether the app is online and whether
+  its text shell is cached. Voice availability is shown separately. Offline
+  use depends on the app shell and required recordings having been saved.
 - **Printable small paper card** (86 mm) with emergency phrases in both
   languages plus allergy/medicine notes, for when the phone battery dies.
-- **Patient / clinic view toggle** for two-way communication; clinic view
+- **Patient / clinic view toggle** supports two-way communication. Clinic view
   adds a bilingual "Please tap your answer" instruction and a
   "point to where it hurts" question.
-- **Works offline** after first load (service worker caches the app shell;
-  each language's pre-generated voice file is cached after its first use).
-  No web fonts and no trackers. The only network request the app itself
-  makes is fetching that voice file from this repo via jsDelivr — it sends
-  no phrase, symptom, or patient data, and falls back to device speech
-  synthesis if the fetch fails.
-- **Smart alternatives to deliberate omissions**: type-and-show in the
-  patient's own words (shown exactly as typed, labeled not
-  machine-translated) plus a phrase-builder preview of reviewed fragments;
-  a red-flag card that asks staff to assess urgently without diagnosing;
-  an interpreter request card naming the patient's language and a locally
-  stored interpreter/family phone number with a tap-to-call link; address /
-  hotel big display; export/import of the allergy-medicine-condition
-  profile as a user-controlled JSON file; a copyable handoff link carrying
-  the card text in the URL fragment (with a privacy warning — no QR
-  encoder shipped, see Limitations); text-first deaf mode (speech buttons
-  become show-text, visual flash), a letter board for spelling names and
-  medicines, and an inline-SVG picture board; community language-pack
-  import validated for full phrase parity and labeled unreviewed; and an
-  emergency-number helper for 22 countries that shows the number and
-  requires confirmation before revealing a call link.
-- **Whole-journey coverage** (intent audit): who the card is for
-  (me / child / parent / spouse), pain quality (sharp, burning, pressure…),
+- **Offline support** after the hosted app shell and needed language audio
+  have been cached on this device. Language audio is requested when needed
+  and cached after use. The hosted app fetches a voice index and requests a
+  language file from the same site, with jsDelivr as a backup. File-request
+  metadata may be logged by hosting or audio providers. These routine
+  requests do not include card text or patient notes. Device speech may
+  depend on the selected phone voice and its platform service.
+- **Communication tools** include a text-only mode, a letter board, a
+  picture board, and a large display for typed words or an address. Typed
+  messages retain their original wording. Four bilingual requests help
+  people ask for repetition, explain that they do not understand, check
+  what the listener understood or ask for a qualified medical interpreter.
+  They play only after a separate tap and do not change medical answers
+  or consent. A request card can ask for urgent help. The emergency-number
+  helper requires confirmation before showing a call link.
+- **Sharing tools** include a JSON profile for export or import. Review
+  the card text before sharing it. On hosted sites, the link option is
+  disabled if the complete text would exceed the limit. Copy the full
+  text or send it using a supported device's share menu.
+  A failed or canceled share keeps the preview open without copying
+  medical details. Importing a new profile closes any previous preview.
+  The clinic setup link discards existing query parameters and the card
+  fragment. It includes only the
+  clinic view, built-in language pair, shared mode, and selected display
+  options for large controls, high contrast, and reduced motion.
+- **Whole-journey coverage** includes who the card is for
+  (me / child / parent / spouse or partner / other family member),
+  pain quality (sharp, burning, pressure…),
   chronic-condition quick-picks, child & caregiver phrases (including
   dementia), deaf / hard-of-hearing / low-vision phrases, consent and
   refusal phrases ("I need an interpreter before I consent"), pregnancy
@@ -165,33 +197,31 @@ Built for the AWS Amplify Your Ideas hackathon, **Social Good** category.
   appointment date-time big display, browser-language auto-detection on
   first visit, the three-step welcome panel, a red emergency strip on the
   first screen, collapsible situation groups so the page stays scannable
-  under stress, slow speech, Web Share summary, and a two-tap-confirm
-  "Erase everything on this phone" for shared phones.
+  under stress, slow speech, Web Share summary, and a two-tap action to clear
+  BridgeWords data saved in this browser. It does not erase other phone data.
 
 ## Run locally
 
-No build step. Either open `index.html` directly, or serve the folder:
+For the portable edition, open `bridgewords.html` directly. To test hosted
+features, serve the project folder and open [localhost](http://localhost:8000/).
 
 ```bash
-cd bridgewords
-python3 -m http.server 8000
-# open http://localhost:8000
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-## Deploy on AWS Amplify Hosting (free tier)
+## Deploy on AWS Amplify Hosting
 
-1. Push this folder to a GitHub repository (or zip it for manual deploy).
-2. In the AWS Console, open **AWS Amplify → Create new app → Host web app**.
-3. Connect the repository (or choose **Deploy without Git provider** and
-   upload `bridgewords-deploy-v2.zip`, which contains 8 files at the zip
-   root: index.html, styles.css, app.js, sw.js, manifest.webmanifest,
-   icon.svg, amplify.jsonc and package.json).
-   No build settings are needed — the app root is this folder.
-4. Deploy. You get a public `https://<branch>.<app-id>.amplifyapp.com` URL
-   with HTTPS, which also enables the service worker and speech features.
-
-Because there is no backend, there is nothing to secure, scale, or pay for
-beyond static hosting.
+1. Connect the full repository to Amplify, or run `node tools/build.mjs --deploy`
+   with FFmpeg and the system archive utility installed. Use the generated
+   `bridgewords-amplify-v40.zip` in the project root. This source archive
+   includes the six local MP3 files, about 18.4 MiB before compression.
+2. For this source ZIP, select the option to build source code. Amplify
+   runs `npm run build` to prepare `dist/`. The build checks the local audio
+   files' byte counts and SHA-256 hashes. It does not download audio during
+   the build. The hosted app can use jsDelivr as a runtime audio fallback.
+3. Check the deployed HTTPS site on the intended device. Repeat the
+   language and offline checks above after an update. See
+   [DEPLOYMENT.md](DEPLOYMENT.md) for the complete steps.
 
 ## Architecture
 
@@ -199,8 +229,9 @@ beyond static hosting.
 index.html   Page structure and accessible landmarks
 styles.css   Responsive layout, large-print card, print stylesheet
 app.js       Phrase dictionaries (en/zh/es/ar/fr/vi), state, rendering,
-             built-in pre-generated voice sprites (Piper, CC0/CC BY voices, see audio/CREDITS.md) with device speech synthesis fallback, localStorage notes; sprites load from the repo via jsDelivr CDN and cache offline — zero runtime dependencies
-sw.js        Service worker: stale-while-revalidate app shell for offline use
+             and local browser storage. Recorded voice files (Piper, see
+             audio/CREDITS.md) are cached after playback or download.
+sw.js        Network-first app shell with offline fallback and cached voice files
 icon.svg     Installable PWA icon
 manifest.webmanifest  Installable PWA metadata
 bridgewords.html  Single self-contained file build (USB / AirDrop / file://)
@@ -208,48 +239,60 @@ clinic-kit/poster.html  A4 waiting-room poster pointing patients to the app
 tools/build.mjs  Rebuilds bridgewords.html + deploy zip + full project zip
 ```
 
-All translations are pre-written, reviewed phrases — not machine translation
-at runtime. That is a deliberate safety choice: in a medical setting, a
-fixed, correct phrase beats a fluent-sounding wrong one, and it means the
-app works in a basement ER with no signal.
+All translations are pre-written phrases, with no machine translation at
+runtime. Professional clinical language review has not yet been documented
+for the six built-in languages. The app supports communication and does not
+replace a qualified interpreter. See [LANGUAGE_REVIEW.md](LANGUAGE_REVIEW.md)
+for the current review status and known audio gaps.
 
 ## Privacy design
 
-- **No accounts, no analytics, no third-party requests.** The page makes
-  zero network calls after load.
-- Allergy and medication notes are stored only in the browser's
-  `localStorage` on the patient's own device and are rendered only into
-  the card on screen. A two-tap-confirm erase button removes them.
-- Nothing is logged server-side because there is no server side.
-- The card shows the patient exactly what staff will read, in the patient's
-  own language — no hidden data, no surprises.
+- **Personal devices.** The browser can save a recent card, favorites, and
+  notes in `localStorage`. Clearing the current notes can leave copies in
+  saved cards. To remove saved cards, notes, and preferences, use **Clear
+  saved BridgeWords data in this browser** and confirm. Tabs sharing
+  the same site's browser storage clear their current patient session
+  on receiving the change or when a suspended tab resumes. This affects
+  only BridgeWords data in this browser. Files, prints, and copies shared
+  elsewhere remain accessible to their recipients.
+  The screen privacy shield also hides card contents in print previews.
+- **Shared devices.** Enabling shared mode on a clinic device clears
+  existing patient data after confirmation if needed. A clinic link that
+  opens shared mode in a separate tab leaves the owner's saved cards
+  untouched. Close that tab when finished.
+  When another tab clears the patient, old idle timers and warnings are
+  canceled so they cannot clear the next patient's card.
+- **Speech.** Routine page and language audio requests do not include card
+  text or patient notes. The site can use jsDelivr as an audio backup.
+  Providers may log file requests. A device voice can use an online speech
+  service for prepared wording. For typed notes, the app accepts only voices
+  the browser identifies as local. If no matching local voice is available,
+  show the text.
+- **Shared links.** A family link includes readable card details encoded in
+  the URL fragment. Anyone with the link may see those details. Only share
+  it with a trusted recipient. Use the clinic setup link for device settings.
 
 ## Cost estimate
 
-| Item | Cost |
-| --- | --- |
-| AWS Amplify Hosting (free tier: 1,000 build minutes, 5 GB stored, 15 GB served/month) | **$0** for this app (~387 KiB total) |
-| Backend / database / APIs | $0 — none |
-| Domain (optional) | ~$12/year if a custom domain is wanted |
-| **Total to run** | **$0/month** at hackathon and community-clinic scale |
-
-Even beyond the free tier, a ~387 KiB static app costs cents per month.
+BridgeWords uses static hosting with no patient-record server or database.
+Amplify charges depend on the AWS plan, builds, storage, and traffic.
+The six hosted language files total 19,327,606 bytes, about 18.4 MiB.
+Each language file is about 2.52–3.75 MB. Include audio downloads and any
+custom domain in the budget. Check current pricing before deployment.
 
 ## Limitations & roadmap
 
-- Six reviewed languages ship today. Community clinics can import a JSON
-  language pack (template downloadable in-app); import is rejected unless
-  every phrase and placeholder matches the English reference, and imported
-  packs are labeled **unreviewed** until a human checks them. No
-  machine-translated language is shipped.
-- Phrase set covers triage communication, not full consultations — it
-  complements, never replaces, professional interpreters.
-- No QR handoff: a correct, tested QR encoder would add significant code,
-  and a QR would put health text in front of any camera. The copyable
-  handoff link (card text in the URL fragment, never sent to a server) and
-  fullscreen big-text mode cover the same need with explicit sharing.
-- Roadmap: more reviewed languages (e.g. Ukrainian, Haitian Creole,
-  Pashto) contributed as language packs.
+- Professional clinical language review is pending for all six languages.
+  The app checks imported language packs for matching keys and placeholders
+  and labels them unreviewed. Older packs can show English for new optional
+  labels until translations are added. Use a qualified interpreter for
+  treatment decisions and consent.
+- The design aims to help older adults and people with limited literacy
+  communicate under stress. This repository does not document a usability
+  study with these groups.
+- The app supports explicit sharing by text and link. It has no QR handoff.
+- Future language packs could add reviewed languages such as Ukrainian,
+  Haitian Creole and Pashto.
 
 ## Plain language & low cognitive load
 
@@ -259,8 +302,8 @@ of professional terms (medication, discharge, registration, interpreter
 as a label, handover). Staff-facing sentences keep precise terms where
 safety needs them (drug names, "interpreter" in the request sentence).
 Advanced tools (visit journey, extra tools, usage counters, number pad,
-profile file, saved cards) start folded shut, so the first screen asks
-one question: tap how you feel, then show the card. Tests ban a jargon
+profile file, saved cards) start folded shut. The first screen asks people
+to tap how they feel, then show the card. Tests ban a jargon
 list in patient strings, cap sentence length, and budget visible panels.
 
 ## Disclaimer
@@ -269,25 +312,36 @@ BridgeWords helps people communicate. It does not diagnose, triage, or
 replace an interpreter or medical advice. In an emergency, call your local
 emergency number.
 
-## Tests & demo materials
+## Tests
 
 ```bash
-node tests/run-tests.mjs   # 119 tests: doctor-patient correspondence matrix (every staff question has a tappable answer that syncs the summary), staff quick-look/Q&A/kiosk, elderly/low-literacy paths,
-                           # plain-language
-                           # jargon ban, fold budget,
-                           # phrase parity, answer board, quick-picks, scenarios,
-                           # sunlight/offline/wallet hooks, fuzz, favorites,
-                           # voice picking, contrast, performance budget, no external URLs
+npm ci
+npx playwright-core install chromium firefox webkit
+node tools/build.mjs --single  # refresh the portable file with FFmpeg
+npm run test:unit              # run Node tests, including recorded speech coverage
+npm test                       # Node tests and nine browser suites on three engines
+npm run test:browser           # ten suites, including hosted MP3 playback on three engines
+npm run build                  # prepare the static hosting files in dist/
+npm run package:github         # create the flat GitHub source update ZIP
 ```
 
-`demo/narration.txt` + `demo/captions.srt` are the current 2:45, 6-scene
-video text, re-recorded 2026-12-16 so audio, captions and images match
-the current app (78 phrases / 13 groups, 31 staff questions, elderly
-first screen, handover lock, staff quick-look, single-file version,
-clinic poster). `demo/DEMO_SCRIPT.md` is the superseded earlier shot
-list. The PNGs in `demo/` are illustrative mocks of the current UI,
-labeled as mocks on the image — not browser captures. Replace them with
-real captures of the deployed site when a browser is available.
+The project pins `playwright-core` to 1.61.1. Browser checks fail if the
+dependency is missing, its version differs, or a required engine cannot
+launch. The nine regular suites cover consultations, privacy, patient flow,
+communication, reliability, medical information consistency, device layouts,
+complete interaction flows and cache/download compatibility.
+`npm run test:browser` adds the main app suite and real hosted MP3 touch
+playback on Chromium, Firefox and WebKit. Tests use isolated profiles.
+Optional Android checks use `node tests/android-smoke.cjs emulator-5580`
+with a running dedicated emulator and ADB. An Android 16 / Chrome 134
+emulator passed 58 assertions covering the card flow, six recorded
+languages and cached Spanish playback. This does not establish behavior
+on a physical Xiaomi phone or audible pronunciation quality.
+Chromium also checks fullscreen, print layout, offline reloads, old note
+migration and shared-device cleanup. Its touch tests cover the six
+recorded languages, playback speed, question and card language selection,
+and cancellation when switching languages. The system voice fallback
+is tested with a simulated voice list.
 
 ## License
 

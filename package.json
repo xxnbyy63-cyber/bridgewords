@@ -1,1 +1,15 @@
-{"name":"bridgewords","private":true,"scripts":{"build":"mkdir -p dist/audio && cp index.html styles.css app.js sw.js manifest.webmanifest icon.svg dist/ && cp audio/manifest.json audio/CREDITS.md dist/audio/"}}
+{
+  "name": "bridgewords",
+  "private": true,
+  "scripts": {
+    "build": "node tools/site.mjs",
+    "test": "npm run test:unit && node tests/browser-suites.cjs",
+    "test:unit": "node tests/run-tests.mjs && node tests/clinical.cjs && node tests/medical-consistency.cjs --unit && node tests/speech-resilience.cjs && node tests/audio-coverage.mjs && node tests/deployment-check.mjs",
+    "test:deployment": "node tools/check-deployment.mjs",
+    "test:browser": "node tests/browser-suites.cjs --all",
+    "package:github": "node tools/source-package.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.61.1"
+  }
+}

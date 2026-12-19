@@ -1,10 +1,15 @@
 // BridgeWords automated tests — node, no dependencies.
 // Run: node tests/run-tests.mjs
 import { createRequire } from "node:module";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve, sep } from "node:path";
+import { tmpdir } from "node:os";
+import { collectSourceFiles } from "../tools/source-package.mjs";
 import assert from "node:assert";
+import {gzipSync} from "node:zlib";
+import { audioHashes, siteFiles } from "../tools/site.mjs";
+import { phrasesFor, supplementalPhrasesFor } from "../tools/phrases.mjs";
 
 const require = createRequire(import.meta.url);
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -96,8 +101,8 @@ check("no external URLs referenced in shipped files", () => {
     const text = readFileSync(join(root, f), "utf8");
     // The SVG XML namespace identifier in the inline favicon is not a network fetch.
     // Sole external origin allowed: jsDelivr, only for built-in voice
-    // sprites from the public GitHub repo (deploy zip stays small;
-    // only the language file is requested, never patient data).
+    // sprites from the public GitHub repo as a runtime fallback.
+    // Only the language file is requested, never patient data.
     const urls = (text.match(/https?:\/\/[^\s"'`)<]+/g) || [])
       .filter((u) => u !== "http://www.w3.org/2000/svg")
       .filter((u) => !u.startsWith("https://cdn.jsdelivr.net")); // CSP entries end with ;
@@ -216,21 +221,46 @@ check("deploy payload stays under performance budget", () => {
   const files = ["index.html", "styles.css", "app.js", "sw.js", "manifest.webmanifest", "icon.svg"];
   let total = 0;
   for (const f of files) total += readFileSync(join(root, f)).length;
-  // Raw budget 480 KB (v26 built-in voice playback code); Amplify
-  // serves gzip/br, wire size ~130 KB. Voice sprites (~1.8 MB/lang)
-  // are lazy-loaded per language and excluded from first load.
-  assert.ok(total < 480 * 1024, `deploy payload ${total} bytes exceeds 480 KB budget`);
+  // Six-language shell including the communication and caregiver confirmations.
+  const wire = files.reduce((n,f) => n + gzipSync(readFileSync(join(root,f))).length, 0);
+  assert.ok(total < 608 * 1024 && wire < 176 * 1024, `shell ${total} bytes, gzip ${wire} bytes`);
 });
 
 check("service worker caches exactly the deploy shell", () => {
   const sw = readFileSync(join(root, "sw.js"), "utf8");
   const ver = (sw.match(/bridgewords-v(\d+)/) || [])[1];
   assert.ok(ver, "cache version present");
-  for (const f of ["index.html", `styles.css?v=${ver}`, `app.js?v=${ver}`, "manifest.webmanifest", "icon.svg"]) {
+  for (const f of ["index.html", `styles.css?v=${ver}`, `app.js?v=${ver}`, `audio/manifest.json?v=${ver}`, "manifest.webmanifest", "icon.svg"]) {
     assert.ok(sw.includes(`"${f}"`), `sw.js does not cache ${f}`);
   }
   assert.ok(Number(ver) >= 20, "cache version not bumped");
 });
+
+// Exercise activation with actual callback scheduling and isolated cache names.
+await (async () => {
+  const listeners = {};
+  const sw = readFileSync(join(root, "sw.js"), "utf8");
+  const current = bw.CACHE_VERSION;
+  const audio = current.replace("bridgewords-v", "bridgewords-audio-v");
+  const old = ["bridgewords-v30", "bridgewords-v38", "bridgewords-audio-v30", "bridgewords-audio-v38"];
+  const unrelated = ["another-app-v38", "bridgewords-settings", "bridgewords-audio-custom", "bridgewords-v38-extra"];
+  const stored = new Set([...old, current, audio, ...unrelated]);
+  let claimed = false;
+  require("node:vm").runInNewContext(sw, {
+    self: {
+      addEventListener: (name, handler) => { listeners[name] = handler; },
+      clients: { claim: async () => { claimed = true; } }
+    },
+    caches: { keys: async () => [...stored], delete: async key => stored.delete(key) }
+  });
+  let pending;
+  listeners.activate({ waitUntil: promise => { pending = promise; } });
+  await pending;
+  check("service worker upgrade clears old shell and audio without touching unrelated caches", () => {
+    assert.deepStrictEqual([...stored].sort(), [current, audio, ...unrelated].sort());
+    assert.ok(claimed, "activation completes before controlling clients");
+  });
+})();
 
 check("manifest is valid and installable-shaped", () => {
   const m = JSON.parse(readFileSync(join(root, "manifest.webmanifest"), "utf8"));
@@ -278,7 +308,7 @@ check("RTL and accessibility hooks present", () => {
 
 // --- Real-world rounds ---
 function resetState() {
-  state.symptom=null; state.area=null; state.pain=0; state.needs={};
+  state.symptom=null; state.otherSymptoms=[]; state.area=null; state.bodyView="front"; state.bodySide=null; state.pain=0; state.needs={};
   state.duration=null; state.emergency=null; state.answer=null;
   state.scenario=null; state.number=""; state.allergyPicks={}; state.medPicks={};
   state.who=null; state.painQuality=null; state.conditionPicks={}; state.appointment=""; state.temperature="";
@@ -343,10 +373,10 @@ check("round5 staff point-to-hurt and wallet print hooks", () => {
 });
 check("round6 offline shell and budget still hold", () => {
   const sw=readFileSync(join(root,"sw.js"),"utf8");
-  assert.ok(sw.includes("bridgewords-v30") && sw.includes("caches.match"));
+  assert.ok(sw.includes(bw.CACHE_VERSION) && sw.includes("caches.match"));
   const files=["index.html","styles.css","app.js","sw.js","manifest.webmanifest","icon.svg"];
   const total=files.reduce((a,f)=>a+readFileSync(join(root,f)).length,0);
-  assert.ok(total<480*1024,`payload ${total}`);
+  assert.ok(total<608*1024,`payload ${total}`);
 });
 check("round7 key medical terms present per language", () => {
   const terms={en:["penicillin","insulin","interpreter"],zh:["青霉素","胰岛素","翻译"],es:["penicilina","insulina","intérprete"],ar:["البنسلين","الأنسولين","مترجم"],fr:["pénicilline","insuline","interprète"],vi:["penicillin","insulin","thông dịch"]};
@@ -402,7 +432,7 @@ check("audit who-for, pain quality, conditions on card in every language", () =>
   resetState(); state.who="child"; state.symptom="fever"; state.pain=6; state.painQuality="burning";
   for (const l of langs) {
     const m=buildMessage(l,{allergies:"",medications:"",allergyPicks:{},medPicks:{},conditionPicks:{diabetes:true,asthma:true}});
-    assert.ok(m.detail.includes(STR[l].whoPhrases.child), `${l} who`);
+    assert.ok(m.main.startsWith(STR[l].whoPhrases.child), `${l} who`);
     assert.ok(m.detail.includes(STR[l].painQuality.burning), `${l} quality`);
     assert.ok(m.notes.includes(STR[l].conditions.diabetes), `${l} condition`);
     assert.ok(!/\{\w+\}/.test(m.main+m.detail+m.notes));
@@ -635,7 +665,8 @@ check("deep3 stress UX: emergency first, clinic answers visible, erase needs two
   const html = readFileSync(join(root, "index.html"), "utf8");
   const css = readFileSync(join(root, "styles.css"), "utf8");
   const js = readFileSync(join(root, "app.js"), "utf8");
-  assert.ok(html.indexOf('id="emergency-grid"') < html.indexOf('id="who-chips"'), "emergency before who");
+  assert.ok(html.indexOf('id="emergency-strip"') < html.indexOf('id="who-chips"'), "emergency before who");
+  assert.ok(html.indexOf('id="who-chips"') < html.indexOf('id="builder"'), "identity before medical details");
   assert.ok(css.includes("body.clinic-mode .answer-panel{display:block"), "answer board in clinic view");
   assert.ok(js.includes("armErase"), "two-tap erase");
   assert.ok(js.includes("suppressRecentOnce"), "erase does not resurrect recent");
@@ -665,16 +696,49 @@ check("deep4 import fuzz: profile/pack cannot crash or overwrite built-ins", () 
   assert.ok(js.includes("history.replaceState"), "shared-card hash cleared");
   assert.ok(js.includes("controllerchange"), "SW update flow");
 });
-check("deep5 competition materials match reality", () => {
-  const readme = readFileSync(join(root, "README.md"), "utf8");
-  const article = readFileSync(join(root, "ARTICLE.md"), "utf8");
-  const checklist = readFileSync(join(root, "SUBMISSION_CHECKLIST.md"), "utf8");
-  assert.ok(!readme.includes("hand-checked"), "no unverifiable hand-checked claim");
-  assert.ok(!article.includes("My first prototype used a translation API"), "no invented prototype history");
-  assert.ok(!article.includes("Building with the AWS Amplify skill"), "no unproven Agent Toolkit claim");
-  assert.ok(article.split(/\s+/).length > 500, "article 500+ words");
-  assert.ok(checklist.includes("#social-good") && checklist.includes("2027-01-15"));
-  assert.ok(readme.includes("Judge test"));
+check("documentation retains safety limits and valid local links", () => {
+  const readme=readFileSync(join(root,"README.md"),"utf8");
+  const review=readFileSync(join(root,"LANGUAGE_REVIEW.md"),"utf8");
+  assert.ok(!readme.includes("hand-checked"),"no unverifiable review claim");
+  assert.ok(readme.includes("Manual test")&&readme.includes("professional")&&review.includes("Pending"),"manual checks and pending professional review stay visible");
+  assert.ok(existsSync(join(root,"LICENSE"))&&existsSync(join(root,"audio/CREDITS.md")),"retain project and audio license information");
+  const docs=collectSourceFiles(root).filter(file=>file.endsWith(".md"));
+  for(const file of docs){
+    const content=readFileSync(join(root,file),"utf8");
+    assert.ok(!/\b[A-Za-z]:[\\/]/.test(content),file+" has no machine-specific absolute paths");
+    for(const match of content.matchAll(/\[[^\]\n]*\]\(\s*(?:<([^>]+)>|([^\s)]+))(?:\s+"[^"]*")?\s*\)/g)){
+      const target=match[1]||match[2];
+      if(/^[a-z][a-z0-9+.-]*:/i.test(target)||target.startsWith("#"))continue;
+      const path=decodeURIComponent(target.split(/[?#]/)[0]);
+      const absolute=resolve(root,dirname(file),path);
+      assert.ok(absolute.startsWith(resolve(root)+sep),file+" links stay inside the repository");
+      assert.ok(existsSync(absolute),file+" missing link target "+path);
+    }
+  }
+});
+
+check("GitHub source includes maintained docs and excludes local artifacts", () => {
+  const files=collectSourceFiles(root);
+  for(const file of [".gitignore","README.md","LICENSE","DEPLOYMENT.md","LANGUAGE_REVIEW.md","docs/audits/AUDIT_V40.md","docs/releases/DEPLOYMENT_V40.md","docs/review/LANGUAGE_REVIEW_URGENT.md","audio/CREDITS.md","tools/source-package.mjs"]){
+    assert.ok(files.includes(file),"source package includes "+file);
+  }
+  assert.ok(files.every(file=>!/(^|\/)(?:node_modules|dist|demo|\.git|\.aws|bridgewords-github-update-v\d+)(?:\/|$)/.test(file)&&!file.endsWith(".zip")),"no dependencies, outdated demos or nested source archives");
+  for(const file of ["ARTICLE.md","SUBMISSION_CHECKLIST.md","AGENT-TOOLKIT-PROOF.md"]){
+    assert.ok(!files.includes(file)&&!existsSync(join(root,file)),"competition file removed "+file);
+  }
+});
+
+check("source collector ignores extracted copies and credentials in fixtures", () => {
+  const temporary=mkdtempSync(join(tmpdir(),"bridgewords-package-fixture-"));
+  try{
+    for(const directory of ["tests","docs","node_modules","dist","bridgewords-github-update-v40"]){mkdirSync(join(temporary,directory),{recursive:true});}
+    for(const file of ["app.js","tests/fixture.cjs","docs/notes.md","tests/.env.local","tests/private.key","node_modules/dependency.js","dist/index.html","bridgewords-github-update-v40/index.html",".env","previous.zip"]){writeFileSync(join(temporary,file),"fixture");}
+    assert.deepEqual(collectSourceFiles(temporary),["app.js","docs/notes.md","tests/fixture.cjs"]);
+  }finally{
+    const path=resolve(temporary);
+    assert.ok(path.startsWith(resolve(tmpdir())+sep)&&path.split(sep).pop().startsWith("bridgewords-package-fixture-"));
+    rmSync(path,{recursive:true,force:true});
+  }
 });
 
 
@@ -706,7 +770,7 @@ check("deep6 adversarial review regressions", () => {
   assert.ok(js.includes("[A-Za-z0-9_-]{1,4000}"), "share hash cap");
   assert.strictEqual(bw.decodeShareHash("#card=" + "A".repeat(5000)), "");
   // body zones get localized labels
-  assert.ok(js.includes('zone.setAttribute("aria-label", p.areas[area]'), "zone aria-labels");
+  assert.ok(js.includes('zone.setAttribute("aria-label", (p.areas[area]'), "zone aria-labels");
   // number display cannot overflow 320px
   assert.ok(css.includes(".number-display{overflow-wrap:anywhere}"), "number wrap");
 });
@@ -997,8 +1061,8 @@ check("staff2 unknown vs none for allergies and medicines", () => {
   state.allergyStatus = null; state.medStatus = null;
   let sum = bw.staffSummary("en", { allergies:"", medications:"" });
   let byLabel = Object.fromEntries(sum.rows.map(r => [r.label, r]));
-  assert.strictEqual(byLabel[STR.en.sumAllergies].value, STR.en.allergyUnknown);
-  assert.strictEqual(byLabel[STR.en.sumMeds].value, STR.en.medsUnknown);
+  assert.strictEqual(byLabel[STR.en.sumAllergies].value, STR.en.allergyNotAsked);
+  assert.strictEqual(byLabel[STR.en.sumMeds].value, STR.en.medsNotAsked);
   state.allergyStatus = "none"; state.medStatus = "none";
   sum = bw.staffSummary("en", { allergies:"", medications:"" });
   byLabel = Object.fromEntries(sum.rows.map(r => [r.label, r]));
@@ -1118,7 +1182,7 @@ check("corr2 answers sync summary state", () => {
   assert.ok(state.medPicks.insulin && state.medPicks.blood_thinner);
   assert.ok(state.conditionPicks.hypertension);
   assert.strictEqual(state.bloodType, "A-");
-  assert.ok(bw.safetyFlags("en").some(f => f.includes("Pregnant")));
+  assert.ok(bw.safetyFlags("en").includes(STR.en.pregnancyPossible));
   const sum = bw.staffSummary("en", { allergies:"", medications:"" });
   const byLabel = Object.fromEntries(sum.rows.map(r => [r.label, r]));
   assert.strictEqual(byLabel[STR.en.sumAllergies].value, STR.en.allergyNone);
@@ -1174,7 +1238,7 @@ check("corr5 handoff lock asks and logs inside lock", () => {
                     "capture-child-age","capture-child-weight","capture-child-unit",
                     "capture-child-save","next-question"])
     assert.ok(html.includes(`id="${id}"`), id);
-  assert.ok(js.includes("recordAnswer(state.question, key)"), "handoff answers logged");
+  assert.ok(js.includes("recordAnswer(state.question, key, null, true)"), "handoff answers logged");
   assert.ok(js.includes("answerOptionsFor(state.question)"), "specific options rendered");
   assert.ok(js.includes("nextSuggestedQuestion()"), "next question suggested");
 });
@@ -1261,13 +1325,13 @@ check("fixH3 capture grid offers only recordable answers; pain is its own questi
 });
 check("fixH4 qaLog and captured answer survive snapshot round-trip, capped and validated", () => {
   fullReset();
-  state.qaLog = Array.from({ length: 35 }, (_, i) => ({ q: "where", a: "area:chest", t: "09:0" + (i % 10) }));
+  state.qaLog = Array.from({ length: 135 }, (_, i) => ({ q: "where", a: "area:chest", t: "09:0" + (i % 10) }));
   state.capturedAnswer = "pain:7"; state.capturedQuestion = "pain_score";
   const snap = bw.snapshotState();
-  assert.strictEqual(snap.qaLog.length, 30);
+  assert.strictEqual(snap.qaLog.length, 128);
   state.qaLog = []; state.capturedAnswer = null;
   bw.applySnapshot(JSON.parse(JSON.stringify(snap)));
-  assert.strictEqual(state.qaLog.length, 30);
+  assert.strictEqual(state.qaLog.length, 128);
   assert.strictEqual(state.capturedAnswer, "pain:7");
   const junk = bw.validSnapshot({ qaLog: [{ q: "bogus", a: "yes" }, { q: "where", a: "yes" }, "x", null],
     capturedAnswer: "yes", capturedQuestion: "allergy" });
@@ -1277,12 +1341,14 @@ check("fixH4 qaLog and captured answer survive snapshot round-trip, capped and v
 });
 check("fixH5 share link caps by encoded bytes, carries languages, suppresses local notes", () => {
   const long = "胸痛需要帮助".repeat(600);
-  const hash = bw.encodeShareHash(long, "zh", "ar");
+  assert.strictEqual(bw.encodeShareHash(long, "zh", "ar"), null, "never truncate a card to fit the link");
+  const short = "胸痛需要帮助".repeat(90) + " 🚑 مساعدة";
+  const hash = bw.encodeShareHash(short, "zh", "ar");
   assert.ok(hash.length <= 4006, `hash ${hash.length}`);
   const payload = bw.decodeSharePayload(hash);
   assert.strictEqual(payload.patientLang, "zh");
   assert.strictEqual(payload.clinicLang, "ar");
-  assert.ok(payload.text.length > 300, "CJK text not truncated to a stub");
+  assert.strictEqual(payload.text, short, "complete UTF-8 text");
   fullReset(); state.sharedCard = true; state.allergyText = "recipient-secret";
   state.allergyPicks = { penicillin: true }; state.showText = payload.text; state.showKind = "typed";
   const msg = buildMessage("en");
@@ -1374,8 +1440,8 @@ check("fixM2 status answers clear contradictions", () => {
 });
 check("fixM3 pending restore survives non-card controls", () => {
   const js = readFileSync(join(root, "app.js"), "utf8");
-  for (const sel of ["#patient-lang-buttons", "#welcome-panel", ".quick-nav", ".view-toggle", "#emergency-strip"])
-    assert.ok(js.includes(sel), `exempt ${sel}`);
+  assert.ok(js.includes("if (pendingRestore && hasCardSelections(snapshotState())) dismissRestore()"),
+    "only actual card selections dismiss the pending restore during render");
   assert.ok(js.includes("pendingRestore.patientLang = state.patientLang"), "held card follows language change");
 });
 check("fixM4 hasCardSelections covers picks, child, blood, teach-back, consent, status", () => {
@@ -1388,7 +1454,7 @@ check("fixM4 hasCardSelections covers picks, child, blood, teach-back, consent, 
 check("fixM5 undo persists picks; syncInputs clears and runs in renderAll", () => {
   const js = readFileSync(join(root, "app.js"), "utf8");
   const renderAll = js.slice(js.indexOf("function renderAll()"), js.indexOf("function summaryText()"));
-  assert.ok(renderAll.includes("syncInputsFromState") && renderAll.includes("persistPatientNotes"));
+  assert.ok(renderAll.includes("syncInputsFromState") && renderAll.includes("saveRecent()"));
   // typed draft survives unrelated re-renders; only a shown typed card syncs in
   assert.ok(js.includes('if (state.showKind === "typed") setVal("typed-input", state.showText);'));
   assert.ok(js.includes("document.activeElement !== el"), "focused field not clobbered");
@@ -1404,8 +1470,11 @@ check("fixM6 favorites and profile carry free text, status, blood, child; import
   assert.strictEqual(p.childAge, "3 years"); assert.strictEqual(p.childWeight, "14");
   assert.deepStrictEqual(bw.validateProfile(JSON.parse(JSON.stringify(p))), p);
   const js = readFileSync(join(root, "app.js"), "utf8");
-  assert.ok(js.includes("state.qaLog = []; state.capturedAnswer = null; state.capturedQuestion = null;\n      state.sharedCard = false;"),
-    "import replaces, does not merge");
+  const apply = js.slice(js.indexOf("var profile = validateProfile"), js.indexOf("state.patientLang = profile.patientLang"));
+  const wipe = js.slice(js.indexOf("function wipePatientData("), js.indexOf("function clinicLanguage("));
+  assert.ok(apply.includes("wipePatientData(") && wipe.includes("resetCardSelections()") &&
+    wipe.includes("undoStack = []") && wipe.includes("publishPatientClear()"),
+    "profile import replaces previous answers and undo history");
   fullReset();
 });
 check("fixM7 child capture validates and logs actual age/weight", () => {
@@ -1433,7 +1502,7 @@ check("fixM8 handoff lock has escape answers, pain row, more questions", () => {
 });
 check("fixM9 kiosk warns, counts scroll/pointer, blurs in handoff too", () => {
   const js = readFileSync(join(root, "app.js"), "utf8");
-  assert.ok(js.includes("150000") && js.includes("kioskWarning"), "warn before clear");
+  assert.ok(js.includes("Date.now() + 180000") && js.includes("setTimeout(showKioskWarning, remaining - 30000)") && js.includes("kioskWarning"), "warn before clear");
   assert.ok(js.includes('"pointerdown", "touchstart", "scroll"'), "scroll/pointer are activity");
   assert.ok(js.includes("function armBlurTimer()") && !js.includes("!handoffMode) $(\"privacy-overlay\")"),
     "auto-blur applies in handoff too");
@@ -1537,8 +1606,8 @@ check("deploy1 single-file build is self-contained", () => {
     assert.ok(!single.includes(bad), "no external ref " + bad);
   assert.ok(single.includes("connect-src 'none'"), "CSP blocks network");
   assert.ok(single.includes("<style>") && single.includes("emergencyStrip"), "css+js inlined");
-  // 1.33 MB: app + embedded core voice clips (26/language, base64).
-  assert.ok(Buffer.byteLength(single) < 1500000, "single file size sane");
+  // 145–146 core recordings in each language, including caregiver scenarios.
+  assert.ok(Buffer.byteLength(single) < 12000000, "single file size sane");
   assert.ok(single.includes("__BW_CORE_AUDIO__"), "core voice embedded");
 });
 check("deploy2 clinic poster + deployment doc", () => {
@@ -1552,7 +1621,7 @@ check("deploy2 clinic poster + deployment doc", () => {
 });
 check("deploy3 build script reproducible outputs", () => {
   const b = readFileSync(join(root, "tools/build.mjs"), "utf8");
-  assert.ok(b.includes("bridgewords.html") && b.includes("bridgewords-deploy-v2.zip"), "build outputs");
+  assert.ok(b.includes("bridgewords.html") && b.includes("bridgewords-amplify-") && b.includes("package-lock.json"), "build outputs");
 });
 
 check("regression mixed-version shell cannot blank panels", () => {
@@ -1712,7 +1781,7 @@ check("review2 flow: answer correction, entries, kiosk scope, restore notes", ()
   assert.ok(js.includes("pendingRestore.patientLang = code"), "big lang buttons sync restore");
   assert.ok(js.includes("heldNotes"), "previous notes held until continue");
   assert.ok(js.includes('state.patientLang = detected || "en"'), "detect fallback English");
-  assert.ok(js.includes("inStaffContext"), "kiosk only in staff context");
+  assert.ok(js.includes("checkKioskDeadline"), "shared-device deadline checked in every view");
   assert.ok(js.includes("popstate"), "back gesture closes overlay first");
   assert.ok(js.includes("pulseShowButton()"), "symptom pick points to Show");
   fullReset();
@@ -1812,24 +1881,24 @@ check("longpress1 no system callout/selection, hold-to-exit progress", () => {
   assert.ok(js.includes("holdDoneAt"), "trailing click ignored");
 });
 
-check("speech1 multi-level voice fallback never silent-fails", () => {
-  // Exact -> base -> related code (cmn/yue) -> device default -> none.
+check("speech1 system voices match the requested language", () => {
+  // Exact -> base -> related language code -> unavailable.
   let plan = bw.resolveSpeechPlan([{ lang: "zh-CN" }, { lang: "en-US" }], "zh");
   assert.strictEqual(plan.tier, "exact");
   plan = bw.resolveSpeechPlan([{ lang: "en_GB" }], "en");
   assert.strictEqual(plan.tier, "base"); assert.strictEqual(plan.utterLang, "en_GB");
   plan = bw.resolveSpeechPlan([{ lang: "cmn-CN" }], "zh");
   assert.strictEqual(plan.tier, "related");
-  plan = bw.resolveSpeechPlan([{ lang: "yue-HK" }], "zh");
-  assert.strictEqual(plan.tier, "related");
-  // No matching language: default voice reads original, lang matches voice
-  // (utter.lang=en-US with no en voice = Android language-unavailable).
+  for (const lang of ["yue-HK","zh-HK","zh-Hant-HK","zh-MO"]) {
+    assert.strictEqual(bw.resolveSpeechPlan([{lang}], "zh").tier, "none");
+  }
+  // An unrelated default voice must never read the requested text.
   plan = bw.resolveSpeechPlan([{ lang: "zh-CN", default: true }, { lang: "zh-TW" }], "en");
-  assert.strictEqual(plan.tier, "default");
-  assert.strictEqual(plan.utterLang, "zh-CN");
+  assert.strictEqual(plan.tier, "none");
+  assert.strictEqual(plan.voice, null);
   plan = bw.resolveSpeechPlan([{ lang: "zh-CN" }], "ar");
-  assert.strictEqual(plan.tier, "default"); assert.strictEqual(plan.utterLang, "zh-CN");
-  // Empty voice list: broad base tag, system picks.
+  assert.strictEqual(plan.tier, "none"); assert.strictEqual(plan.voice, null);
+  // Empty voice list cannot safely fall back to the phone's default voice.
   plan = bw.resolveSpeechPlan([], "zh");
   assert.strictEqual(plan.tier, "none"); assert.strictEqual(plan.utterLang, "zh");
   plan = bw.resolveSpeechPlan(null, "vi");
@@ -1840,7 +1909,7 @@ check("speech1 multi-level voice fallback never silent-fails", () => {
   assert.ok(d.list.includes("✓") && d.list.includes("✗"), d.list);
   const js = readFileSync(join(root, "app.js"), "utf8");
   const html = readFileSync(join(root, "index.html"), "utf8");
-  assert.ok(js.includes("utter.volume = 1"), "explicit volume");
+  assert.ok(js.includes("current.volume = 1"), "explicit volume");
   assert.ok(js.includes("Watchdog"), "silent-drop watchdog retry");
   assert.ok(html.includes('id="voice-diagnostic"') && html.includes('id="voice-test"'),
     "settings voice diagnostic + test");
@@ -1875,11 +1944,9 @@ check("device1 broad device adaptation, no old-browser killers", () => {
   assert.deepStrictEqual(bw.splitSentences("One. Two! 三。Four?"),
     ["One.", "Two!", "三。", "Four?"]);
   assert.deepStrictEqual(bw.splitSentences("no punctuation"), ["no punctuation"]);
-  // Voice name inference for OEM engines with empty lang tags.
-  let plan = bw.resolveSpeechPlan([{ lang: "", name: "Chinese (China)" }], "zh");
-  assert.strictEqual(plan.tier, "related"); assert.strictEqual(plan.utterLang, "zh-cn");
-  plan = bw.resolveSpeechPlan([{ lang: "", name: "English US" }], "en");
-  assert.strictEqual(plan.tier, "related");
+  // An empty language tag is not a safe fallback, even with a matching voice name.
+  for (const [name, lang] of [["Chinese (China)", "zh"],["English US","en"]])
+    assert.strictEqual(bw.resolveSpeechPlan([{ lang:"", name }], lang).tier, "none");
   // Dark mode, low-power, forced-colors, dvh fallback.
   assert.ok(css.includes("prefers-color-scheme: dark"), "dark mode");
   assert.ok(css.includes("body.low-power"), "low-power mode");
@@ -1901,7 +1968,7 @@ check("builtin1 built-in voice sprites cover fixed phrases", () => {
     assert.ok(manifest[l], "manifest " + l);
     assert.ok(existsSync(join(root, "audio", manifest[l].file)), "sprite " + l);
     assert.ok(Object.keys(manifest[l].clips).length >= 260, l + " clip count");
-    assert.ok(Object.keys(manifest[l].core).length >= 24, l + " core count");
+    assert.equal(Object.keys(manifest[l].core).length, ["en", "zh"].includes(l) ? 146 : 145, l + " core count");
     // Every emergency/answer sentence must have a built-in clip.
     for (const v of [...Object.values(STR[l].emergency), ...Object.values(STR[l].answers)])
       assert.ok(manifest[l].clips[bw.normalizeSpeechText(v)], l + " missing " + v);
@@ -1911,8 +1978,7 @@ check("builtin1 built-in voice sprites cover fixed phrases", () => {
   const js = readFileSync(join(root, "app.js"), "utf8");
   assert.ok(js.includes("builtinClips") && js.includes("audio/manifest.json"), "builtin playback");
   assert.ok(js.includes("__BW_CORE_AUDIO__"), "single-file core audio");
-  // Sprites are CDN-hosted so the Amplify deploy zip stays small
-  // (10 MB upload failed); local copy + device TTS are fallbacks.
+  // Hosted voice assets ship together and use the CDN as a backup.
   assert.ok(js.includes("cdn.jsdelivr.net/gh/xxnbyy63-cyber/bridgewords@main/audio/"),
     "audio CDN base");
   assert.ok(js.includes("audioSrcs") && js.includes("attempt(i + 1)"),
@@ -1920,11 +1986,13 @@ check("builtin1 built-in voice sprites cover fixed phrases", () => {
   const html2 = readFileSync(join(root, "index.html"), "utf8");
   assert.ok(html2.includes("media-src 'self' data: https://cdn.jsdelivr.net"),
     "CSP allows CDN audio");
-  const pkg = readFileSync(join(root, "package.json"), "utf8");
-  assert.ok(!pkg.includes("audio/*.mp3"), "deploy build excludes mp3 sprites");
   const build = readFileSync(join(root, "tools/build.mjs"), "utf8");
-  assert.ok(build.includes('"audio/manifest.json", "audio/CREDITS.md"'),
-    "deploy zip carries manifest only");
+  assert.ok(build.includes("const deployFiles = [...siteFiles,") && siteFiles.includes("audio/manifest.json") &&
+    siteFiles.includes("audio/CREDITS.md"), "deploy contains local voices, manifest and credits");
+  assert.ok(langs.every(l => {
+    const file = "audio/" + manifest[l].file;
+    return siteFiles.includes(file) && /^[0-9a-f]{64}$/.test(audioHashes[file]);
+  }), "the hosting build includes and verifies all six voice sprites");
   const sw = readFileSync(join(root, "sw.js"), "utf8");
   assert.ok(sw.includes("Content-Range"), "sw audio range from cache");
   assert.strictEqual(bw.normalizeSpeechText("⚠ Allergies: penicillin"),
@@ -1973,7 +2041,7 @@ check("builtin3 sw range miss slices 206, seek guard present", () => {
     "question speak uses patientLang");
   const manifest = JSON.parse(readFileSync(join(root, "audio/manifest.json"), "utf8"));
   for (const l of langs)
-    assert.strictEqual(manifest[l].file, l + "-v30.mp3", l + " sprite file mapping");
+    assert.strictEqual(manifest[l].file, l + "-v40.mp3", l + " sprite file mapping");
 });
 
 check("builtin4 segments, decomposition, no wrong-voice fallback", () => {
@@ -2052,9 +2120,371 @@ check("builtin4 segments, decomposition, no wrong-voice fallback", () => {
     ["38.5°C", "No allergies", "Takes no medicines"]);
   const js = readFileSync(join(root, "app.js"), "utf8");
   assert.ok(js.includes("speakSegments(msg.speakParts"), "card speaks segments");
-  assert.ok(js.includes("{ quiet: true }"), "uncovered sentences are quiet");
+  assert.ok(js.includes("if (!voice)"), "uncovered sentences require a matching voice");
   assert.ok(js.includes("if (!playedAny && failedAny)"), "toast only when nothing heard");
-  assert.ok(js.includes("quiet && plan.tier === \"default\""), "no wrong-voice reading");
+  for (const lang of langs) {
+    const other = lang === "zh" ? "en-US" : "zh-CN";
+    assert.equal(bw.pickVoice([{ lang: other, default: true }], lang), null, lang);
+    assert.equal(bw.pickVoice([], lang), null, lang + " empty voice list");
+  }
+});
+
+check("onset survives corrections to medication and fasting times", () => {
+  for (const q of ["last_medicine", "last_dose_q", "fasting_q"]) {
+    bw.resetCardSelections();
+    bw.recordAnswer("when", "duration:today");
+    bw.recordAnswer(q, "duration:today");
+    bw.recordAnswer(q, "choice:yesterday");
+    assert.strictEqual(state.duration, "today");
+    bw.recordAnswer("when", "not_sure");
+    assert.strictEqual(state.duration, null);
+  }
+});
+
+check("neither diabetes nor hypertension keeps unrelated medical history", () => {
+  bw.resetCardSelections();
+  state.conditionPicks = { asthma: true, diabetes: true, epilepsy: true, hypertension: true };
+  bw.recordAnswer("diabetes_bp", "choice:neither");
+  assert.deepStrictEqual(state.conditionPicks, { asthma: true, epilepsy: true });
+});
+
+check("answers cannot erase an independent selection after save and restore", () => {
+  bw.resetCardSelections();
+  state.symptom = "cough";
+  state.allergyPicks = { latex: true };
+  bw.recordAnswer("cough_rash_travel", "choice:cough");
+  bw.recordAnswer("allergy", "allergy:latex");
+  bw.applySnapshot(JSON.parse(JSON.stringify(bw.snapshotState())));
+  bw.recordAnswer("cough_rash_travel", "choice:recent_travel");
+  bw.recordAnswer("allergy", "allergy:penicillin");
+  assert.strictEqual(state.symptom, "cough");
+  assert.deepStrictEqual(state.allergyPicks, { latex: true, penicillin: true });
+  bw.recordAnswer("allergy", "none");
+  assert.deepStrictEqual(state.allergyPicks, {});
+});
+
+check("blood thinner flag and chart follow corrected answers", () => {
+  bw.resetCardSelections();
+  bw.recordAnswer("meds", "med:blood_thinner");
+  bw.recordAnswer("blood_thinners", "yes");
+  bw.recordAnswer("meds", "med:insulin");
+  assert.ok(bw.safetyFlags("en").includes(STR.en.flagBloodThinner));
+  bw.recordAnswer("blood_thinners", "no");
+  assert.ok(!state.medPicks.blood_thinner && state.medPicks.insulin);
+  assert.ok(state.qaLog.some(e => e.q === "meds" && e.a === "med:insulin"));
+  bw.recordAnswer("meds", "none");
+  bw.recordAnswer("blood_thinners", "yes");
+  assert.ok(!state.qaLog.some(e => e.q === "meds" && e.a === "none"));
+});
+
+check("recording and correcting child measurements keeps the chart in sync", () => {
+  bw.resetCardSelections();
+  bw.recordAnswer("child_weight_q", "child:5|20");
+  assert.strictEqual(state.childWeight, "20");
+  bw.recordAnswer("child_weight_q", "child:6|23.5");
+  assert.strictEqual(state.childAge, "6");
+  assert.match(bw.chartText("en"), /23\.5 kg/);
+  bw.recordAnswer("child_weight_q", "not_sure");
+  assert.strictEqual(state.childWeight + state.childAge, "");
+  assert.doesNotMatch(bw.chartText("en"), /23\.5 kg/);
+});
+
+check("invalid child measurements and dates stay out of snapshots", () => {
+  for (const weight of ["12kg", "0.01", "0", "151", "-1", "9..5"]) {
+    assert.strictEqual(bw.validChildWeight(weight), "");
+    assert.deepStrictEqual(bw.validSnapshot({ qaLog: [{q:"child_weight_q", a:"child:5|" + weight}] }).qaLog, []);
+  }
+  assert.strictEqual(bw.validAppointment("2028-02-29T23:59junk"), "");
+  assert.strictEqual(bw.validAppointment("2028-02-29T23:59"), "2028-02-29T23:59");
+});
+
+check("zero pain is an explicit selection in previews and saved cards", () => {
+  bw.resetCardSelections();
+  assert.ok(!bw.hasCardSelections(bw.snapshotState()));
+  state.pain = 0;
+  assert.ok(bw.hasCardSelections(bw.snapshotState()));
+  for (const lang of langs) assert.ok(bw.composeFragments(lang).includes(bw.fill(STR[lang].painSentence, { n: 0 })));
+});
+
+check("chart, copied summary and card share the same current notes", () => {
+  bw.resetCardSelections();
+  state.allergyText = "sample-A";
+  state.medText = "sample-B";
+  for (const lang of langs) {
+    state.clinicLang = lang;
+    for (const text of [bw.summaryText(), bw.chartText(lang), buildMessage(lang).notes]) {
+      assert.ok(text.includes("sample-A") && text.includes("sample-B"));
+    }
+  }
+  bw.recordAnswer("allergy", "none");
+  assert.doesNotMatch(bw.chartText("en"), /sample-A/);
+  assert.match(bw.summaryText(), /sample-B/);
+});
+
+check("spoken child measurements never substitute part of an age for weight", () => {
+  const audio = JSON.parse(readFileSync(join(root, "audio/manifest.json"), "utf8"));
+  for (const lang of langs) {
+    const text = bw.fill(STR[lang].childSentence, { age: "1 year 2 months", weight: "9" });
+    const queue = bw.buildSpeechQueue([text], audio[lang].clips, lang);
+    assert.deepStrictEqual(queue, [{ text }], lang);
+  }
+});
+
+check("regional language share headers decode without leaking into card text", () => {
+  const pack = { code:"pt-br", name:"test", dir:"ltr", speech:"pt-BR", strings:STR.en };
+  assert.ok(bw.registerLanguagePack(pack).ok);
+  const hash = bw.encodeShareHash("hello", "pt-br", "en");
+  assert.deepStrictEqual(bw.decodeSharePayload(hash), { patientLang:"pt-br", clinicLang:"en", text:"hello" });
+  delete STR["pt-br"]; delete LANG_META["pt-br"];
+  assert.strictEqual(bw.decodeShareHash(hash), "hello");
+});
+
+check("v33 proxy cards, multiple symptoms, translated age units and urgent context", () => {
+  bw.resetCardSelections();
+  Object.assign(state,{who:"child", childAge:"8个月", area:"arm", duration:"hours", pain:6});
+  bw.toggleSymptom("fever"); bw.toggleSymptom("cough");
+  const saved = bw.snapshotState();
+  for (const l of langs) {
+    const msg = buildMessage(l);
+    assert.equal(msg.speakParts[0], STR[l].whoPhrases.child);
+    for (const symptom of ["fever","cough"]) assert.ok(msg.main.includes(STR[l].symptoms[symptom]));
+    assert.ok(msg.detail.includes(STR[l].ageMonths) && !msg.detail.includes("—"));
+  }
+  assert.doesNotMatch(buildMessage("en").detail, /my arm|my pain/i);
+  bw.toggleSymptom("fever"); assert.equal(state.symptom,"cough");
+  bw.applySnapshot(saved); assert.deepEqual(state.otherSymptoms, ["cough"]);
+  state.emergency = "cant_breathe";
+  assert.equal(buildMessage("en").detail,"");
+  assert.ok(!bw.staffSummary("en").rows.some(r=>r.label===STR.en.sumPain));
+  bw.resetCardSelections();
+  assert.deepEqual(state.otherSymptoms,[]);
+});
+check("v33 concurrent symptoms and devices survive individual edits", () => {
+  fullReset();
+  for (const a of ["cough", "rash", "recent_travel"]) bw.recordAnswer("cough_rash_travel","choice:" + a);
+  bw.recordAnswer("metal_q", "choice:metal_implant");
+  bw.recordAnswer("metal_q", "choice:pacemaker");
+  assert.equal(state.qaLog.length, 5);
+  bw.recordAnswer("cough_rash_travel","choice:cough",null,true);
+  assert.equal(state.symptom, "rash");
+  assert.equal(state.qaLog.length, 4);
+  bw.recordAnswer("cough_rash_travel","choice:neither");
+  assert.equal(state.symptom, null);
+  fullReset();
+});
+
+check("v34 body side survives snapshots and appears in staff summary", () => {
+  fullReset(); Object.assign(state,{area:"arm",bodySide:"left",bodyView:"back"});
+  const snapshot=bw.snapshotState(); fullReset(); bw.applySnapshot(snapshot);
+  assert.equal(state.bodySide,"left"); assert.equal(state.bodyView,"back");
+  assert.match(bw.buildMessage("en").detail,/Patient’s left/);
+  assert.match(bw.staffSummary("zh").rows.find(r=>r.label===STR.zh.sumArea).value,/患者左侧/);
+  assert.equal(bw.validSnapshot({area:"arm",bodySide:"bad"}).bodySide,null);
+  bw.resetCardSelections(); assert.equal(state.bodySide,null);
+});
+
+check("v33 clinical selections survive corrections and do not diagnose pregnancy", () => {
+  bw.resetCardSelections();
+  for (const [q,a,b] of [["allergy","allergy:peanuts","allergy:penicillin"],["meds","med:insulin","med:inhaler"],["diabetes_bp","condition:diabetes","condition:hypertension"]]) {
+    bw.recordAnswer(q,a); bw.recordAnswer(q,b);
+    assert.deepEqual(state.qaLog.filter(e=>e.q===q).map(e=>e.a),[a,b]);
+    bw.recordAnswer(q,b,null,true);
+    assert.deepEqual(state.qaLog.filter(e=>e.q===q).map(e=>e.a),[a]);
+  }
+  bw.recordAnswer("allergy","unknown"); bw.recordAnswer("pregnant","yes");
+  for (const l of langs) {
+    assert.ok(buildMessage(l).notes.includes(STR[l].allergyUnknown));
+    assert.ok(bw.safetyFlags(l).includes(STR[l].pregnancyPossible));
+    assert.ok(!bw.safetyFlags(l).includes(STR[l].flagPregnant));
+  }
+  bw.resetCardSelections();
+});
+
+check("v35 integrity metadata and complete slow speech", () => {
+  const manifest=JSON.parse(readFileSync(join(root,"audio/manifest.json"),"utf8"));
+  const sw=readFileSync(join(root,"sw.js"),"utf8");
+  bw.resetForNextPatient();
+  state.medText="test-note";
+  for(const lang of langs){
+    const info=manifest[lang];
+    assert.equal(info.bytes,readFileSync(join(root,"audio",info.file)).length);
+    assert.ok(sw.includes(info.sha256));
+    const msg=buildMessage(lang);
+    assert.ok(msg.speakParts.join(" ").includes("test-note"));
+    assert.deepEqual(msg.speakPartsShort,msg.speakParts);
+  }
+  bw.resetForNextPatient();
+});
+
+const caregiverRoles = ["child", "parent", "spouse", "family"];
+
+function assertRecordedSegments(segments, clips, lang, context) {
+  assert.ok(segments.length, context + " empty playback");
+  for (const segment of segments) {
+    const queue = bw.buildSpeechQueue(bw.splitSentences(segment), clips, lang);
+    assert.ok(queue.length, context + " empty queue for " + segment);
+    for (const part of queue) assert.ok(part.clip, context + " needs device speech for " + part.text);
+  }
+}
+
+check("core speech covers caregiver identity and seven urgent reports in every language", () => {
+  const manifest = JSON.parse(readFileSync(join(root, "audio/manifest.json"), "utf8"));
+  const reports = {
+    help_now: "urgentPatient", cant_breathe: "patientBreath", faint: "patientFaint",
+    pregnant_pain: "patientPregnancy", stroke_signs: "patientStroke",
+    seizure_now: "patientSeizure", suicidal_help: "patientRisk"
+  };
+  bw.resetCardSelections();
+  for (const lang of langs) {
+    const s = STR[lang];
+    for (const [key, field] of Object.entries(reports)) {
+      state.emergency = key;
+      state.who = "me";
+      assert.deepStrictEqual(buildMessage(lang).speakParts, [s.emergency[key]], lang + " self " + key);
+      for (const who of caregiverRoles) {
+        state.who = who;
+        const msg = buildMessage(lang), context = [lang, who, key].join(" ");
+        assert.deepStrictEqual(msg.speakParts, [s.whoPhrases[who], s[field]], context);
+        assert.strictEqual(msg.main, msg.speakParts.join(" "), context);
+        for (const part of msg.speakParts) {
+          assert.ok(manifest[lang].core[bw.normalizeSpeechText(part)], context + " missing " + part);
+        }
+        assertRecordedSegments(msg.speakParts, manifest[lang].core, lang, context);
+      }
+    }
+  }
+  bw.resetCardSelections();
+});
+
+check("all four communication requests have core audio in the displayed language", () => {
+  const manifest = JSON.parse(readFileSync(join(root, "audio/manifest.json"), "utf8"));
+  for (const lang of langs) {
+    const copy = bw.COMMUNICATION_COPY[lang];
+    for (const key of ["repeat", "dont_understand", "check", "interpreter"]) {
+      assert.ok(manifest[lang].core[bw.normalizeSpeechText(copy[key])], lang + " missing " + key);
+      assertRecordedSegments([copy[key]], manifest[lang].core, lang, lang + " " + key);
+    }
+  }
+});
+
+check("eight blood types in six languages explicitly speak the Rh sign and use distinct recordings", () => {
+  const manifest = JSON.parse(readFileSync(join(root, "audio/manifest.json"), "utf8"));
+  const provenance = JSON.parse(readFileSync(join(root, "audio/v40-provenance.json"), "utf8"));
+  const bloodTypes = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
+  const spokenTemplates = {
+    en: ["My blood type is {letters}, {sign}.", "positive", "negative"],
+    zh: ["我的血型是{letters}型，{sign}。", "阳性", "阴性"],
+    es: ["Mi grupo sanguíneo es {letters}, {sign}.", "positivo", "negativo"],
+    ar: ["فَصِيلَةُ دَمِي {letters}، {sign}.", "مُوجَب", "سَالِب"],
+    fr: ["Mon groupe sanguin est {letters}, {sign}.", "positif", "négatif"],
+    vi: ["Nhóm máu của tôi là {letters}, {sign}.", "dương tính", "âm tính"]
+  };
+  bw.resetCardSelections();
+  for (const lang of langs) {
+    const replacements = supplementalPhrasesFor(lang, "blood-types");
+    const generatedPhrases = phrasesFor(lang);
+    const recorded = provenance.voices[lang].bloodTypeReplacements;
+    const normalizedKeys = new Set();
+    let previousEnd = 0;
+    assert.deepStrictEqual(replacements.map(phrase => phrase.key), bloodTypes, lang);
+    assert.strictEqual(recorded.length, bloodTypes.length, lang);
+    for (const [i, key] of bloodTypes.entries()) {
+      const context = lang + " " + key;
+      const phrase = replacements[i];
+      const [template, positive, negative] = spokenTemplates[lang];
+      const expectedSpoken = template.replace("{letters}", key.slice(0, -1))
+        .replace("{sign}", key.endsWith("+") ? positive : negative);
+      const displayed = bw.fill(STR[lang].bloodSentence, { value: key });
+      const normalized = bw.normalizeSpeechText(displayed);
+      assert.strictEqual(phrase.normalized, normalized, context);
+      assert.strictEqual(phrase.spokenText, expectedSpoken, context);
+      assert.strictEqual(phrase.replace, true, context);
+      assert.strictEqual(generatedPhrases.find(item => bw.normalizeSpeechText(item.text) === normalized)?.spokenText,
+        expectedSpoken, context + " full audio generation");
+      assert.deepStrictEqual(recorded[i], { lookup: phrase.text, spoken: expectedSpoken }, context + " recording source");
+      const clip = manifest[lang].clips[normalized];
+      assert.ok(clip && clip[0] >= 0 && clip[1] > 0, context + " missing recording");
+      assert.ok(clip[0] >= previousEnd, context + " overlaps or reorders blood type recordings");
+      previousEnd = clip[0] + clip[1];
+      normalizedKeys.add(normalized);
+      const queue = bw.buildSpeechQueue(bw.splitSentences(displayed), manifest[lang].clips, lang);
+      assert.strictEqual(queue.length, 1, context + " must use one complete blood type recording");
+      assert.deepStrictEqual(queue[0].clip, clip, context + " playback mapping");
+      state.bloodType = key;
+      const message = buildMessage(lang);
+      assert.strictEqual(message.notes, displayed, context + " displayed card");
+      assert.ok(message.speakParts.includes(displayed), context + " spoken card");
+    }
+    assert.strictEqual(normalizedKeys.size, bloodTypes.length, lang + " preserves both Rh signs");
+  }
+  bw.resetCardSelections();
+});
+
+check("every discharge topic combination uses the right speaker, confirmation label and full audio", () => {
+  const manifest = JSON.parse(readFileSync(join(root, "audio/manifest.json"), "utf8"));
+  const topics = ["medicine", "warning", "followup", "cost"];
+  const selfPossessives = {
+    en: /\bmy (?:medicine|next visit)\b/i, zh: /我(?:的)?(?:下次就诊|药)/,
+    es: /\bmi (?:medicina|próxima visita)\b/i, ar: /دوائي|زيارتي/,
+    fr: /\b(?:mon médicament|ma prochaine visite)\b/i, vi: /của tôi/i
+  };
+  for (const lang of langs) {
+    const s = STR[lang], caregiver = bw.CAREGIVER_TEACHBACK_COPY[lang];
+    assert.notStrictEqual(caregiver.summaryLabel, s.sumTeachBack, lang);
+    const separator = lang === "zh" ? "、" : lang === "ar" ? "، " : ", ";
+    for (const who of ["me", ...caregiverRoles]) {
+      const proxy = who !== "me";
+      const labels = proxy ? caregiver.items : s.teachBackItems;
+      const template = proxy ? caregiver.template : s.teachBackConfirm;
+      const summaryLabel = proxy ? caregiver.summaryLabel : s.sumTeachBack;
+      for (let mask = 1; mask < (1 << topics.length); mask++) {
+        bw.resetCardSelections();
+        const selected = topics.filter((key, i) => mask & (1 << i));
+        const context = [lang, who, ...selected].join(" ");
+        state.who = who;
+        state.teachBack = Object.fromEntries(selected.map(key => [key, true]));
+        const isConfirmation = row => [s.sumTeachBack, caregiver.summaryLabel].includes(row.label);
+        assert.ok(!bw.staffSummary(lang).rows.some(isConfirmation), context + " before confirmation");
+        state.teachBackAt = "10:25";
+        state.showKind = "teachback";
+        const expected = template.replace("{items}", selected.map(key => labels[key]).join(separator));
+        assert.strictEqual(bw.teachBackText(lang), expected, context);
+        if (proxy) assert.doesNotMatch(expected, selfPossessives[lang], context);
+        const parts = buildMessage(lang).speakParts;
+        assert.deepStrictEqual(parts, proxy ? [s.whoPhrases[who], expected] : [expected], context);
+        assertRecordedSegments(parts, manifest[lang].clips, lang, context);
+        const confirmed = bw.staffSummary(lang).rows.filter(isConfirmation);
+        assert.deepStrictEqual(confirmed.map(row => row.label), [summaryLabel], context);
+        assert.strictEqual(confirmed[0].value, expected + " · 10:25", context);
+        assert.strictEqual(state.consent, null, context);
+      }
+    }
+  }
+  bw.resetCardSelections();
+});
+
+check("single file includes the current app code, styles and cache revision", () => {
+  const single = readFileSync(join(root, "bridgewords.html"), "utf8").replace(/\r\n/g, "\n");
+  for (const f of ["styles.css", "app.js"]) {
+    const source = readFileSync(join(root, f), "utf8").replace(/\r\n/g, "\n").trim();
+    assert.ok(single.includes(source), "refresh bridgewords.html with node tools/build.mjs --single");
+  }
+  assert.ok(single.slice(0, 180).includes(bw.CACHE_VERSION));
+});
+
+check("discharge and handover cards keep confirmation wording out of the complaint", () => {
+  for (const lang of langs) for (const who of ["me", ...caregiverRoles]) {
+    for (const showKind of ["teachback", "handover"]) {
+      bw.resetCardSelections();
+      Object.assign(state, { who, showKind, teachBack: { followup: true }, teachBackAt: "10:30" });
+      const rows = () => bw.staffSummary(lang).rows.filter(row => row.label === STR[lang].sumComplaint);
+      assert.deepStrictEqual(rows(), [], [lang, who, showKind].join(" "));
+      assert.ok(!bw.chartText(lang).includes(STR[lang].sumComplaint + ":"));
+      state.symptom = "fever";
+      assert.deepStrictEqual(rows().map(row => row.value), [bw.complaintText(lang)]);
+    }
+  }
+  bw.resetCardSelections();
 });
 
 console.log(`\n${passed} tests passed.`);

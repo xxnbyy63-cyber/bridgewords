@@ -1,103 +1,208 @@
-# BridgeWords — deployment options, ranked by ease + reliability
+# BridgeWords deployment options
 
-BridgeWords is a static app. After load the only network call is the
-built-in voice sprite for the language being spoken (~1.8 MB, once,
-then service-worker cached for offline use). That makes
-it unusually easy to deploy: any static host works, and a single HTML file
-works with no host at all. Options, best first for each situation:
+BridgeWords is a static app. The hosted version caches a voice index
+and loads one audio file per spoken language (about 2.52–3.75 MB each,
+depending on language). A static host can serve the app. A self-contained
+HTML file can be opened without a host.
 
-## 1. Single file — easiest, most reliable offline (clinics, poor internet)
+## 1. Single file for transfer without a host
 
-`bridgewords.html` (built by `node tools/build.mjs`) is the whole app in
-one self-contained file (~400 KB): CSS, JS and icon inlined, no external
-references, strict CSP (`connect-src 'none'`).
+`bridgewords.html` (built by `node tools/build.mjs --single`) is a
+self-contained file with CSS, JS, a core set of voice clips and icon
+inlined. Its content security policy blocks the page from making network
+connections.
 
-- **Use:** double-click it, or open from USB stick, AirDrop, Bluetooth,
-  WhatsApp/email attachment, clinic shared drive. Works on `file://`.
-- **Pros:** no server, no account, no internet ever; cannot go down;
-  copy it to every waiting-room tablet; version is whatever file you sent.
-- **Cons / honest limits:**
+- The file can be opened in a browser using `file://`. Transfer it using
+  a USB stick, AirDrop, Bluetooth or a shared drive. An attachment viewer
+  may require opening the file in a browser before scripts can run.
+- No server or account is required. The file itself makes no network
+  requests. Copy it to each waiting-room tablet and track which version
+  is installed.
+- Keep these limits in mind.
   - No PWA install / home-screen app (needs HTTPS hosting) — bookmark or
     keep the file instead.
-  - Speech: core emergency/answer clips are embedded in the file and
-    play on any device. Other sentences use the device's built-in
-    voices on `file://`; the hosted version lazy-loads a full
-    built-in voice sprite per language (~1.8 MB, cached offline).
+  - The v40 file is about 7.8 MB and embeds 145–146 core recordings per
+    language. These include caregiver versions of seven urgent messages,
+    four communication requests, clinic questions, common symptoms, preset allergies,
+    medicines, conditions and blood groups. Other sentences on `file://`
+    require a device voice for the requested language. The hosted version
+    loads the built-in voice file for each language when needed
+    (about 2.52–3.75 MB, cached after use).
+    Additional device speech can depend on the phone's voice service and
+    may be unavailable offline.
   - Saved notes (allergies etc.) use browser storage keyed to the file
-    location; moving/renaming the file may start with empty notes.
-    Export/import in the app moves them safely.
-  - Updates are manual: send the new file. Check the version comment at
+    location. Moving or renaming the file may start with empty notes.
+    Export/import in the app can transfer a profile. Exported files may
+    contain sensitive details and need to be stored securely.
+  - Updates are manual. Send the new file and check the version comment at
     the top of the file (`bridgewords-vNN`).
+  - Embedded MP3 playback needs a working browser media decoder. Windows
+    Playwright WebKit could not reliably decode the single-file data URLs
+    during this audit. Hosted MP3 playback passed on the same engine.
+    This result does not establish iPhone behavior. Check the file on the
+    intended device before relying on its audio.
 
-## 2. AWS Amplify — primary hosted version (competition)
+## 2. AWS Amplify — primary hosted version
 
-Live: https://bridgewords.amplify.app
+[Open the Amplify site](https://bridgewords.amplify.app/).
 
-- **Update:** Amplify console → bridgewords → Deployments → Create
-  deployment → upload `bridgewords-deploy-v2.zip` → "My file contains
-  source code and needs to be built" → environment `production`.
-  (`amplify.jsonc` + `package.json` build copies the site files to
-  `dist/`; selecting "built assets" fails with BUILD_CONFIG_NOT_FOUND.)
-  The deploy zip is small (~170 KB, no audio): the voice sprites live
-  in the GitHub repo `audio/` folder and load via jsDelivr CDN
-  (`cdn.jsdelivr.net/gh/xxnbyy63-cyber/bridgewords@main/audio/`),
-  because a 10 MB zip upload kept failing with "Cannot reach
-  Amplify". Keep `audio/*.mp3` + `audio/manifest.json` in the repo;
-  only the language file is requested, never phrase/patient data.
-  If the CDN is unreachable, speech falls back to device voices.
-- **Pros:** HTTPS, PWA install, service-worker offline after first visit,
-  free tier, required for the Amplify competition.
-- **Cons:** needs an AWS account; redeploy is a manual console upload;
-  returning browsers may show the previous version once (service worker
-  stale-while-revalidate) — reload once more to get the new one.
+The production site was updated to v40 on 2026-12-19 using AWS CLI v2
+and a prebuilt upload. The app files, worker, voice index and all six MP3s
+passed the public integrity and Range checks. The earlier v30/404 findings
+in `docs/audits/AUDIT_FLOW_COMPAT.md` describe the site before this deployment.
+See [the production deployment record](docs/releases/DEPLOYMENT_V40.md) for results and limits.
+
+### Deploy the existing Gen3 app with the CLI
+
+Use AWS CLI v2 version 2.43.0 or newer. Its `aws amplifygen3` commands
+manage this Gen3 app. The npm package `@aws-amplify/cli` provides the
+Gen1 command set.
+
+The existing BridgeWords app is in `ap-southeast-2`. Use a named profile
+with access to that app. The login command opens a browser so you can
+select your AWS console session and approve temporary CLI access. Keep
+credentials and the `.aws` directory outside the repository.
+
+```powershell
+aws configure set region ap-southeast-2 --profile bridgewords
+aws login --profile bridgewords
+aws sts get-caller-identity --profile bridgewords
+aws amplifygen3 app get --app bridgewords --profile bridgewords --region ap-southeast-2
+npm run test:unit
+npm run build
+aws amplifygen3 deploy --app bridgewords --env production --prebuilt dist --profile bridgewords --region ap-southeast-2 --cli-connect-timeout 300 --cli-read-timeout 900
+npm run test:deployment -- https://bridgewords.amplify.app/
+```
+
+Confirm the app and production domain before deploying. No `create` or
+`init` command is needed for this existing app. The prebuilt command
+uploads the contents of `dist/` and skips a cloud build. It does not upload
+the project ZIPs, audit documents or local dependencies.
+
+The successful upload used the explicit timeouts above after two earlier
+attempts timed out. If an upload reports an unknown outcome, inspect the
+existing deployments before retrying and retain the current proxy and TLS
+verification settings.
+
+### Upload a source ZIP in the console
+
+- Build the v40 Amplify source package at the project root with
+  `node tools/build.mjs --deploy`. A full build with `node tools/build.mjs`
+  creates this package too. Upload `bridgewords-amplify-v40.zip` through
+  Amplify console → bridgewords → Deployments → Create deployment.
+  Select "My file contains source code and needs to be built" and
+  environment `production`. The archive includes `package.json`,
+  `package-lock.json` and `tools/site.mjs`, so Amplify runs
+  `npm run build` to prepare `dist/`.
+  The source ZIP includes six local MP3 files totaling 19,327,606 bytes
+  (about 18.4 MiB before ZIP compression). Its build checks their byte
+  counts and SHA-256 hashes before copying them to `dist/audio/`. Amplify
+  then serves the audio from the app's own URL. The hosted app may also
+  try jsDelivr at runtime when a same-site recording cannot be played.
+- Amplify supports HTTPS, PWA install and an app shell that can be used
+  offline after it has been cached. Check AWS's current pricing and free-tier
+  eligibility before deployment.
+- **Updates** use an AWS account with access to the app, through the CLI
+  or a manual console upload. The service
+  worker tries the network first and falls back to cached app files when
+  offline. The voice index uses the same version query as the app script
+  so an older unversioned HTTP cache cannot select obsolete recordings.
+  Voice audio is fetched by language and cached after playback or
+  download. Hosting and audio providers may log ordinary file requests.
+  Requests do not contain the card text or patient notes.
 
 ## 3. GitHub Pages — free mirror from the repo
 
-Repo: https://github.com/xxnbyy63-cyber/bridgewords
+[Open the repository](https://github.com/xxnbyy63-cyber/bridgewords).
 
-- **Steps:** repo Settings → Pages → Source: Deploy from a branch →
-  `main` / `(root)` → Save. Site appears at
-  `https://xxnbyy63-cyber.github.io/bridgewords/` in a minute or two.
+- In repository Settings → Pages, select Deploy from a branch →
+  `main` / `(root)` → Save. Include the six current audio files and
+  `audio/manifest.json` in the published folder.
+  [Confirm the mirror URL](https://xxnbyy63-cyber.github.io/bridgewords/)
+  after deployment.
   Every push to `main` republishes automatically.
-- **Pros:** free, HTTPS, auto-updates with the repo, good backup mirror.
-- **Cons:** public repo required on free plan; first load needs internet
+- GitHub Pages provides HTTPS and auto-updates with the repository.
+- The free plan requires a public repository. First load needs internet
   (then offline via service worker, same as Amplify).
 
 ## 4. Netlify Drop — fastest hosted copy, no Git
 
-- **Steps:** log in at app.netlify.com first (deploying logged-out creates
-  a password-locked temporary site), open app.netlify.com/drop, drag
-  `bridgewords-deploy-v2.zip` (or the unzipped folder). To update an
-  existing site, drag the new zip onto its Deploys page.
-- **Pros:** ~30 seconds, HTTPS, PWA works.
-- **Cons:** another account; URL is random unless renamed; manual updates.
+- In the project folder, run `npm run build`. Log in to
+  [Netlify Drop](https://app.netlify.com/drop) and drag the generated
+  `dist/` folder. To update an existing site, use its Deploys page.
+- Netlify supports HTTPS and PWA installation.
+- A Netlify account is required. The URL is random unless renamed and
+  updates are manual.
 
 ## Offline reliability checklist (hosted versions)
 
-1. Open the site once on good internet; wait for "✓ Works with no
-   internet" badge.
+1. Open the site once on good internet. Confirm that the app shell reports
+   text ready for offline use. In Settings, download each needed language
+   voice or play the phrases you will need and confirm the voice is ready.
 2. Add to home screen (browser menu → Add to Home screen / Install app)
    so staff/patients don't hunt for the URL.
 3. Turn on airplane mode, reopen from the home-screen icon, build a card,
    show it fullscreen. That is the real offline test — do it on the
    actual clinic device.
-4. After an update, open once online and reload once; the service worker
-   serves the old shell first, then swaps in the new one
-   (`bridgewords-vNN` cache, old caches deleted on activate).
+4. After an update, open online and reload once. Activation removes
+   earlier versioned app-shell and audio caches. Download needed language
+   voices again and confirm their readiness.
 5. Keep `bridgewords.html` on a USB stick at reception as the fallback
-   that needs nothing at all.
+   with embedded text and core recordings. Test the file on the clinic
+   device as well.
+
+On Xiaomi's built-in browser, verify both selected languages, a complete
+multi-sentence card and any required caregiver phrases. Check replay,
+pause, resume, cancellation after switching language, and airplane mode.
+This repository does not document validation on a physical Xiaomi phone.
+Keep the written card available if any speech is incomplete or incorrect.
 
 ## Clinic kit
 
-- `clinic-kit/poster.html` — A4 waiting-room poster, big URL, steps in
-  all 6 languages. Paste in a QR code before printing (none is embedded:
-  we could not generate+verify one locally, and a wrong QR is worse than
-  none — test any code you add with a phone camera).
+- `clinic-kit/poster.html` — A4 waiting-room poster with the URL and steps
+  in all six languages. No QR code is embedded. If adding one, point it
+  to the deployed clinic URL and test the printed code with a phone.
 - `bridgewords.html` — put on waiting-room tablets / reception USB.
 
-## Rebuild everything (one command)
+## Rebuild and test locally
 
+Use Node.js and FFmpeg. ZIP creation uses the system `tar.exe` on
+Windows and `zip` on macOS/Linux. Run `node tools/build.mjs --single`
+to refresh only the portable file. The Amplify source ZIP must include
+`tools/site.mjs` so `npm run build` works after extraction.
+
+```bash
+npm ci
+npx playwright-core install chromium firefox webkit
+node tools/build.mjs --deploy  # Amplify source ZIP at the project root
+node tools/build.mjs           # portable HTML, source ZIP and full project ZIP
+npm run test:unit              # includes behavior and audio mapping checks
+npm test                       # Node tests and nine browser suites on three engines
+npm run test:browser           # ten suites, including hosted MP3 playback on three engines
+npm run build                  # prepare the static hosting files in dist/
+npm run package:github         # create the flat GitHub source update ZIP
+npm run test:deployment -- https://your-final-site.example/
 ```
-node tools/build.mjs      # single file + deploy zip + full zip
-node tests/run-tests.mjs  # full test suite
-```
+
+The read-only deployment check compares the public page, scripts, styles,
+worker and voice index to the current workspace, then verifies all six MP3
+hashes and Range responses. It fails on old files, missing voices or a
+response that differs from the local candidate. Use the final URL because
+the checker does not follow redirects. Hosting-side file rewriting also
+produces a mismatch. Local fixture tests for this checker run with
+`npm run test:unit`.
+
+The build creates `bridgewords-amplify-v40.zip` at the project root.
+The full project package remains `../amplify-bridgewords.zip`.
+`npm run package:github` creates `bridgewords-github-update-v40.zip` with
+source files at the ZIP root. It excludes generated directories, other
+archives and extracted project copies. When updating an existing GitHub
+checkout, remove files that were removed from this release as well as
+copying changed files. Copying alone retains obsolete repository files.
+The project pins `playwright-core` to 1.61.1. Browser checks fail when
+that dependency is missing or a required browser engine cannot launch.
+Browser results do not establish clinical approval, translation quality
+or behavior on every phone. The deployed v40 site passed the checks in
+`docs/releases/DEPLOYMENT_V40.md`. Xiaomi's built-in browser on a physical phone and
+professional language and clinical review remain unchecked.
+See [LANGUAGE_REVIEW.md](LANGUAGE_REVIEW.md).
