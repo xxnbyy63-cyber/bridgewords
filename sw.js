@@ -1,8 +1,8 @@
 "use strict";
-var CACHE = "bridgewords-v42";
+var CACHE = "bridgewords-v43";
 var AUDIO_CACHE = "bridgewords-audio-v42";
 var AUDIO_INFO = {"en-v42.mp3":{"bytes":3382248,"sha256":"13d2a134385c37f4a29569bffb2b7a124487601c5abb3258aa805dfc9af00d49"},"zh-v42.mp3":{"bytes":3805745,"sha256":"988f77d6b332f02c3ef0f56f19624f4974f6bef10ccb1a2a972096b8492f16f8"},"es-v42.mp3":{"bytes":3681063,"sha256":"e68a185225dbc184546eee2c2cb7389934b1f40efa409ee138efbf373669216a"},"ar-v42.mp3":{"bytes":4216077,"sha256":"b3eb4dfebdb851884ba0e5180d2bce43eb719e59a52d75779f63837e93e80c46"},"fr-v42.mp3":{"bytes":3668054,"sha256":"6afcdaaf6e1d4a96a47ac6cb578dab4dfb911cd7c1c5f27ae43e2d15d1ec4db6"},"vi-v42.mp3":{"bytes":2726705,"sha256":"e697d983c17042e967b7ef0613d40f50dbd59c4b7d17d1aedc64aed7d2cb7442"}};
-var ASSETS = ["./", "index.html", "styles.css?v=42", "app.js?v=42", "manifest.webmanifest", "icon.svg", "audio/manifest.json?v=42"];
+var ASSETS = ["./", "index.html", "styles.css?v=43", "app.js?v=43", "manifest.webmanifest", "icon.svg", "audio/manifest.json?v=43"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }));
   self.skipWaiting();

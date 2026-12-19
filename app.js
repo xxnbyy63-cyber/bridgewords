@@ -1099,7 +1099,7 @@ var state = {
   consent: null, teachBackAt: "", pregnantAnswer: false,
   allergyText: "", medText: "", capturedQuestion: null, trend: null, sharedCard: false
 };
-var CACHE_VERSION = "bridgewords-v42";
+var CACHE_VERSION = "bridgewords-v43";
 var ASSET_SUFFIX = "?v=" + CACHE_VERSION.split("-v")[1];
 var VOICE_INDEX = "audio/manifest.json" + ASSET_SUFFIX;
 var QUESTION_GROUPS = {
@@ -4435,10 +4435,10 @@ function splitSentences(text) {
   });
   return out.length ? out : [String(text)];
 }
-/* The hosted app loads and caches one MP3 per language with jsDelivr
-   as a backup. Requests contain no patient text. The portable file
-   embeds core phrases in window.__BW_CORE_AUDIO__. Other phrases
-   need a matching device voice. Private text needs a local one. */
+/* The hosted app loads and caches one MP3 per language same-origin.
+   Requests contain no patient text. The portable file embeds core
+   phrases in window.__BW_CORE_AUDIO__. Other phrases need a matching
+   device voice. Private text needs a local one. */
 /* No third-party audio fallback: the deployment ships same-origin
    voice files, so playback never reveals language/timing to a CDN. */
 var audioManifest = null, audioManifestPromise = null;

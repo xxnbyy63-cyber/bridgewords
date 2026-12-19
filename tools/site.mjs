@@ -13,7 +13,7 @@ export const audioHashes = {
   "audio/vi-v42.mp3": "e697d983c17042e967b7ef0613d40f50dbd59c4b7d17d1aedc64aed7d2cb7442"
 };
 export const siteFiles = [
-  "index.html", "styles.css", "app.js", "sw.js", "manifest.webmanifest", "icon.svg",
+  "index.html", "styles.css", "app.js", "sw.js", "manifest.webmanifest", "icon.svg", "customHttp.yml",
   "audio/manifest.json", "audio/CREDITS.md", "audio/BUILD_REQUIREMENTS.txt", "audio/v42-provenance.json",
   ...Object.keys(audioHashes)
 ];
