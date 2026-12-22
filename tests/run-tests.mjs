@@ -100,12 +100,9 @@ check("no external URLs referenced in shipped files", () => {
   for (const f of files) {
     const text = readFileSync(join(root, f), "utf8");
     // The SVG XML namespace identifier in the inline favicon is not a network fetch.
-    // Sole external origin allowed: jsDelivr, only for built-in voice
-    // sprites from the public GitHub repo as a runtime fallback.
-    // Only the language file is requested, never patient data.
+    // No external origin allowed: voice sprites ship same-origin.
     const urls = (text.match(/https?:\/\/[^\s"'`)<]+/g) || [])
       .filter((u) => u !== "http://www.w3.org/2000/svg")
-      .filter((u) => !u.startsWith("https://cdn.jsdelivr.net")); // CSP entries end with ;
     assert.deepStrictEqual(urls, [], `${f} references external URLs: ${urls.join(", ")}`);
   }
 });
@@ -1600,8 +1597,7 @@ check("resp3 touch targets at least 48px in base rules", () => {
 
 check("deploy1 single-file build is self-contained", () => {
   const single = readFileSync(join(root, "bridgewords.html"), "utf8");
-  // CDN base string is in inlined JS but unreachable single-file:
-  // embedded core audio wins, file:// skips manifest, CSP blocks net.
+  // Embedded core audio wins, file:// skips manifest, CSP blocks net.
   for (const bad of ['href="styles.css"','src="app.js"','href="manifest.webmanifest"','href="icon.svg"',"src=\"http"])
     assert.ok(!single.includes(bad), "no external ref " + bad);
   assert.ok(single.includes("connect-src 'none'"), "CSP blocks network");
@@ -2503,6 +2499,17 @@ check("v42 review fixes: privacy, grammar, granularity, no CDN", () => {
   assert.ok(bw.answerOptionsFor("wait").includes("need_help"), "need-help answer exists");
   assert.ok(sw.includes('res.status === 206'), "range passthrough for first play");
   assert.ok(sw.includes("res.status === 404"), "404 shell fallback");
+});
+
+check("customHttp security headers ship in dist with matchable patterns", () => {
+  const yml = readFileSync(join(root, "customHttp.yml"), "utf8");
+  assert.ok(siteFiles.includes("customHttp.yml"), "customHttp.yml copied to dist root");
+  assert.ok(yml.includes('pattern: "**/*"'), "security headers on all paths");
+  assert.ok(yml.includes('pattern: "index.html"') && yml.includes('pattern: "sw.js"'),
+    "no-cache patterns without leading slash");
+  assert.ok(!yml.includes('pattern: "/'), "Amplify patterns match paths without leading slash");
+  for (const h of ["X-Frame-Options", "Referrer-Policy", "X-Content-Type-Options"])
+    assert.ok(yml.includes(h), h);
 });
 
 console.log(`\n${passed} tests passed.`);

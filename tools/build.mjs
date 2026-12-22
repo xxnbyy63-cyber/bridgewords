@@ -107,7 +107,7 @@ function archive(dest, files, cwd) {
 }
 
 /* ---- 2. Amplify source archive with local, verified offline voices. ---- */
-const deployFiles = [...siteFiles, "amplify.jsonc", "customHttp.yml", "package.json", "package-lock.json", "tools/site.mjs", "tools/check-deployment.mjs"];
+const deployFiles = [...siteFiles, "amplify.jsonc", "package.json", "package-lock.json", "tools/site.mjs", "tools/check-deployment.mjs"];
 const deployName = "bridgewords-amplify-" + swVersion.slice("bridgewords-".length) + ".zip";
 const deployZip = join(root, deployName);
 archive(deployZip, deployFiles, root);

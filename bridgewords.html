@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<!-- BridgeWords single-file build (bridgewords-v42). Card text and 146–147 recorded core phrases per language are embedded for offline use. Other phrases need a matching device voice, which may require internet. Typed notes use local voices only. PWA installation needs the hosted version. -->
-<html lang="en" data-bridgewords-version="42">
+<!-- BridgeWords single-file build (bridgewords-v43). Card text and 146–147 recorded core phrases per language are embedded for offline use. Other phrases need a matching device voice, which may require internet. Typed notes use local voices only. PWA installation needs the hosted version. -->
+<html lang="en" data-bridgewords-version="43">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2934,7 +2934,7 @@ var state = {
   consent: null, teachBackAt: "", pregnantAnswer: false,
   allergyText: "", medText: "", capturedQuestion: null, trend: null, sharedCard: false
 };
-var CACHE_VERSION = "bridgewords-v42";
+var CACHE_VERSION = "bridgewords-v43";
 var ASSET_SUFFIX = "?v=" + CACHE_VERSION.split("-v")[1];
 var VOICE_INDEX = "audio/manifest.json" + ASSET_SUFFIX;
 var QUESTION_GROUPS = {
@@ -6270,10 +6270,10 @@ function splitSentences(text) {
   });
   return out.length ? out : [String(text)];
 }
-/* The hosted app loads and caches one MP3 per language with jsDelivr
-   as a backup. Requests contain no patient text. The portable file
-   embeds core phrases in window.__BW_CORE_AUDIO__. Other phrases
-   need a matching device voice. Private text needs a local one. */
+/* The hosted app loads and caches one MP3 per language same-origin.
+   Requests contain no patient text. The portable file embeds core
+   phrases in window.__BW_CORE_AUDIO__. Other phrases need a matching
+   device voice. Private text needs a local one. */
 /* No third-party audio fallback: the deployment ships same-origin
    voice files, so playback never reveals language/timing to a CDN. */
 var audioManifest = null, audioManifestPromise = null;

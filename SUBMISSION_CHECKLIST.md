@@ -1,10 +1,7 @@
 # BridgeWords — Amplify Your Ideas submission checklist
 
 Category: **Social Good** (`#social-good` tag). Deadline: **2027-01-15 11:59 PM PT**.
-Updated: 2026-12-16 (materials synced to the current app: 119 tests,
-multi-device layout, single-file `bridgewords.html`, clinic poster,
-staff quick-look / 31 questions, handover lock, elderly first screen;
-narration fully re-recorded, scene/screenshot mocks redrawn).
+Updated: 2026-12-19 (v43 is the submission version (v42 review fixes + security headers/docs; v42 pushed to GitHub and deployed to production Amplify 2026-12-19, v43 deployed to production 2026-12-19 via installed aws-amplify skill, deployment c0oboa7mmc SUCCEEDED, live app.js?v=43; customHttp security headers X-Frame-Options/Referrer-Policy missing live — verified 2026-12-19 as current-Amplify platform limit for plain static sites, not pending) and verified for integrity/Range/isolated Chrome desktop mouse checks; recorded voice is the v42 files, fetched per language same-origin only (no third-party CDN); professional clinical language review of all six languages pending per LANGUAGE_REVIEW.md; Xiaomi physical-device check pending).
 
 ## Accounts (entrant does these personally)
 - [ ] AWS Builder profile created at builder.aws.com
@@ -15,63 +12,84 @@ narration fully re-recorded, scene/screenshot mocks redrawn).
 ## Deploy (Amplify free tier)
 - [x] Deployed 2026-12-15: https://bridgewords.amplify.app/ (live, verified)
 - [x] Live URL in README.md and ARTICLE.md
-- [ ] **Entrant: re-upload `bridgewords-deploy-v2.zip`** (8 files at zip
-      root, including amplify.jsonc + package.json; choose "source code
-      needs to be built" + production) in the Amplify console so the
-      live site matches the current version (119 tests: elderly/
-      low-literacy first screen, staff quick-look + 31 questions,
-      handover lock, multi-device layout), then try it on your phone
+- [x] v41 deployed to production Amplify 2026-12-19 and verified
+      (integrity, Range, isolated Chrome desktop mouse checks;
+      see docs/releases/DEPLOYMENT_V41.md in repo)
+- [ ] Entrant: physical Xiaomi-browser check of v43 voice, text size and long-press on phone
 - [ ] Keep the app live through judging; finalists may be asked to refine
 
 ## GitHub repo
 - [x] Public repo `bridgewords` created and checked
 - [x] MIT `LICENSE` added (OSI-approved) + License section in README
-- [ ] **Entrant: push the updated files to GitHub** using the NEW
-      `bridgewords-github-update.zip` (rebuilt 2026-12-16; files at the
-      zip root with demo/, tests/, clinic-kit/, tools/ subfolders;
-      includes code, docs, LICENSE, `bridgewords.html` single-file
-      build, clinic poster, build script, demo text/captions/images;
-      excludes demo-video.mp4 and *.mp3 — the video goes to YouTube,
-      not the repo). Unzip and drag the contents into the repo's
-      Add file → Upload files page so the repo matches the deployed
-      site. Do not use any older github-update zip.
+- [x] GitHub repo synced to v41 (2026-12-19, commit 75285e2); do not upload older
+      github-update / deploy zips
+- [x] GitHub repo + Amplify synced to v42 (2026-12-19); live site serves
+      app.js?v=42 and six v42 audio files are in the repo
+- [x] Old audio files deleted from GitHub repo audio/ (2026-12-19);
+      only the six *-v42.mp3 remain (v39/v40-provenance.json small files
+      may remain, harmless)
+- [ ] Entrant: sync GitHub repo to v43 with
+      `bridgewords-github-v43-FINAL-20261220.zip` (code + ARTICLE.md +
+      AGENT-TOOLKIT-PROOF.md + this checklist + proof/ screenshots +
+      demo/YOUTUBE.md + captions.srt); older github-update zips are
+      superseded — do not upload them
 
 ## Agent Toolkit proof
-- [x] Official install command verified; install attempted 2026-12-16 and
-      deployment audit done against the Amplify skill guidance —
-      see `AGENT-TOOLKIT-PROOF.md` (install clone failed in the sandbox's
-      restricted network; recorded honestly, not faked)
-- [ ] **Entrant: run on your own computer**
+- [x] Entrant installed on own computer 2026-12-19:
       `npx skills add aws/agent-toolkit-for-aws/skills --skill aws-amplify`
-      in the project folder, restart your coding agent, and keep a
-      screenshot of the successful install as the submission proof
+      — Installation complete, aws-amplify copied; verified `npx skills list`
+      (proof/agent-toolkit-install.png, proof/agent-toolkit-list.png)
+- [x] Entrant used the skill in coding agent for v43 production update:
+      package/Gen 3 check, build + pre-deploy checks, deployment
+      c0oboa7mmc SUCCEEDED, site 200, live checks
+      (proof/agent-toolkit-use.png; see AGENT-TOOLKIT-PROOF.md)
+- [x] Security headers investigated 2026-12-19: live response missing
+      X-Frame-Options / Referrer-Policy because current Amplify does not
+      apply customHttp.yml and plain static sites cannot set custom
+      response headers there (https://docs.aws.amazon.com/amplify/latest/userguide/custom-headers.html); no entrant action, materials
+      state this honestly
 
 ## Demo video (< 3 minutes)
-- [x] New video rendered: `demo/demo-video.mp4`, **2:45** (165.4 s),
-      narration fully re-recorded in one voice 2026-12-16; audio,
-      captions and text all say 78 phrases / 13 groups, 31 questions
-- [x] Narration orally mentions the competition at ~2:35:
+- [x] Video re-rendered 2026-12-19: `demo/demo-video.mp4`, **2:38**
+      (158.4 s, under the 3-minute limit). Visuals are a real browser
+      screen recording from 2026-12-19 with English patient interface
+      (Chinese clinic card, English staff view; no Spanish UI); narration was
+      fully re-synthesized in one Piper English voice so the two corrected
+      claims are spoken, not just captioned: 78 fixed phrases / 13 groups
+      with professional language review still pending, and recordings
+      download by language (same site only) before offline use —
+      no "reviewed phrases", no "zero network calls" in audio, burned-in
+      subtitles, side text, `captions.srt` or `narration.txt`
+- [x] Narration orally mentions the competition at ~2:30:
       "BridgeWords was built for the AWS Amplify Your Ideas Competition."
 - [x] `demo/YOUTUBE.md` description first line is `#AWSAmplifyCompetition`;
-      `demo/captions.srt` regenerated to match
-- [x] No narration mismatch: scene 5 audio now says
-      seventy-eight phrases / thirteen groups
-- [ ] Scene/screenshot PNGs are illustrative mocks of the CURRENT UI,
-      labeled as mocks on the image (no usable headless browser in the
-      build sandbox) — recapture from the live site in a real browser
-      before using them as evidence of the live UI
-- [ ] **Entrant: upload the NEW `demo-video.mp4` to YouTube** (public;
-      do not use the old 2:45 cut), paste the description keeping
-      `#AWSAmplifyCompetition` as the very first line, add captions.srt,
-      test the link in a private window
+      `demo/captions.srt` regenerated to the new timing
+- [ ] Scene/screenshot PNGs (`scene-*.png`, `screenshot-*.png`) are
+      illustrative mocks of the UI, labeled as mocks on the image — they
+      are NOT the video: the video itself is a real screen recording.
+      Do not submit the PNGs as evidence of the live UI; recapture from
+      the live site in a real browser if stills are needed
+- [ ] **Entrant: upload the NEW English-UI `demo-video.mp4` to YouTube**
+      (public; do not use `demo-video-old.mp4`,
+      `demo-video-spanish-ui-backup.mp4`, or
+      `demo-video-pre-v42fix.mp4`, the pre-correction 2:45 cut), paste the
+      description keeping `#AWSAmplifyCompetition` as the very first
+      line, add captions.srt, test the link in a private window
 
 ## Article (500+ words)
-- [x] `ARTICLE.md` ~2,400 words with live URL + GitHub link at the top,
-      `#social-good` category, and an honest Agent Toolkit section
+- [x] `ARTICLE.md` 3,174 words (wc -w, 2026-12-19) with live URL + GitHub
+      link at the top, `#social-good` category, honest Agent Toolkit
+      section, pending professional language review, per-language
+      recording download before offline use, and 22 emergency-number
+      entries (some multi-country/regional)
 - [ ] Publish/submit the article with the Social Good category tag
 
 ## Final checks
-- [x] `node tests/run-tests.mjs` — 119 tests passing (doctor–patient correspondence, staff quick-look/Q&A, handover lock, elderly/low-literacy, multi-device, single-file/poster/build)
+- [x] v43 test run: 166 unit tests + 20/20 speech-resilience
+      checks (unit, clinical-consistency, medical-consistency,
+      audio-coverage, deployment suites; browser suites on top) — record
+      3,372 recorded queues verified; tests verify
+      software behavior, not clinical wording (review pending)
 - [ ] No fake impact claims: the on-device counter is labeled local demo data
 - [ ] **Entrant: register on AWS Builder and submit** before
       2027-01-15 11:59 PM PT; keep app + repo public after

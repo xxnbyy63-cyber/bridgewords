@@ -14,7 +14,7 @@ Built for the AWS Amplify Your Ideas hackathon, **Social Good** category.
 [Amplify site](https://bridgewords.amplify.app/) ·
 [GitHub repository](https://github.com/xxnbyy63-cyber/bridgewords)
 
-This guide describes **v42**, a review-fix release on top of v41: device-voice
+This guide describes **v43** (v42 review fixes plus security-header and documentation corrections; recordings remain the v42 files), on top of v41: device-voice
 fallback is always local-only (no card text can reach a remote speech
 engine), shared-device mode cannot import or carry over an unreviewed
 language pack, service-worker updates never reload away an unsaved card,
@@ -168,8 +168,8 @@ an interpreter. See [LANGUAGE_REVIEW.md](LANGUAGE_REVIEW.md) for details.
 - **Offline support** after the hosted app shell and needed language audio
   have been cached on this device. Language audio is requested when needed
   and cached after use. The hosted app fetches a voice index and requests a
-  language file from the same site, with jsDelivr as a backup. File-request
-  metadata may be logged by hosting or audio providers. These routine
+  language file from the same site only (no third-party CDN). File-request
+  metadata may be logged by the hosting provider. These routine
   requests do not include card text or patient notes. Device speech may
   depend on the selected phone voice and its platform service.
 - **Communication tools** include a text-only mode, a letter board, a
@@ -218,12 +218,12 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 1. Connect the full repository to Amplify, or run `node tools/build.mjs --deploy`
    with FFmpeg and the system archive utility installed. Use the generated
-   `bridgewords-amplify-v42.zip` in the project root. This source archive
-   includes the six local MP3 files, about 18.4 MiB before compression.
+   `bridgewords-amplify-v43.zip` in the project root. This source archive
+   includes the six local MP3 files, about 20.5 MiB before compression.
 2. For this source ZIP, select the option to build source code. Amplify
    runs `npm run build` to prepare `dist/`. The build checks the local audio
    files' byte counts and SHA-256 hashes. It does not download audio during
-   the build. The hosted app can use jsDelivr as a runtime audio fallback.
+   the build. The hosted app serves voice files same-origin only.
 3. Check the deployed HTTPS site on the intended device. Repeat the
    language and offline checks above after an update. See
    [DEPLOYMENT.md](DEPLOYMENT.md) for the complete steps.
@@ -268,8 +268,7 @@ for the current review status and known audio gaps.
   When another tab clears the patient, old idle timers and warnings are
   canceled so they cannot clear the next patient's card.
 - **Speech.** Routine page and language audio requests do not include card
-  text or patient notes. The site can use jsDelivr as an audio backup.
-  Providers may log file requests. A device voice can use an online speech
+  text or patient notes. Voice files are same-origin only; the hosting provider may log file requests. A device voice can use an online speech
   service for prepared wording. For typed notes, the app accepts only voices
   the browser identifies as local. If no matching local voice is available,
   show the text.
@@ -281,8 +280,8 @@ for the current review status and known audio gaps.
 
 BridgeWords uses static hosting with no patient-record server or database.
 Amplify charges depend on the AWS plan, builds, storage, and traffic.
-The six hosted language files total 19,327,606 bytes, about 18.4 MiB.
-Each language file is about 2.52–3.75 MB. Include audio downloads and any
+The six hosted language files total 21,479,892 bytes, about 20.5 MiB.
+Each language file is about 2.7–4.2 MB. Include audio downloads and any
 custom domain in the budget. Check current pricing before deployment.
 
 ## Limitations & roadmap

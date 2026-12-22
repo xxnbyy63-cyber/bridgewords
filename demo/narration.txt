@@ -1,12 +1,14 @@
-# BridgeWords — Demo Narration (English, 2:45, under 3:00)
+# BridgeWords — Demo Narration (English, 2:38, under 3:00)
 
-Voice: calm, clear, one voice for all six scenes (re-recorded 2026-12-16
-so the audio matches this text exactly, including "seventy-eight fixed,
-reviewed phrases in thirteen groups" and "thirty-one grouped questions").
-The 2026-12-16 re-made video is a real browser screen recording of the
-current app (Spanish patient, English staff), edited with title/end
-cards, chapter captions, close-up zooms and burned-in subtitles. `captions.srt` is
-timed to this recording; the competition is mentioned orally at ~2:35.
+Voice: one Piper English voice for all six scenes, fully re-synthesized
+2026-12-19 so the audio matches this text exactly, including
+"seventy-eight fixed phrases in thirteen groups; professional language
+review is still pending" and the per-language recording download before
+offline use. Visuals are a 2026-12-19 real browser screen recording of the app
+(English patient interface, Chinese clinic card, English staff view),
+with burned-in subtitles.
+`captions.srt` is timed to this recording; the competition is mentioned
+orally at ~2:30.
 
 ## Scene 1 — The problem, and the elderly / low-literacy first screen
 Imagine you're sick in a city where you don't speak the language.
@@ -38,18 +40,19 @@ appear in a red warning box on the card and the fullscreen view. Cards can
 be for your child or your parent, with pain quality and chronic conditions,
 because the person who is ill is not always the person holding the phone.
 
-## Scene 5 — The whole visit, not just triage (78 phrases / 13 groups)
+## Scene 5 — The whole visit, not just triage (78 phrases / 13 groups, review pending)
 Care doesn't end at the front desk. BridgeWords covers the pharmacy — "I
 need a refill of this medicine" — discharge — "How do I take this at home?"
 — registration, consent, pregnancy, cost, and private matters. Seventy-eight
-fixed, reviewed phrases in thirteen groups. We deliberately refused machine
+fixed phrases in thirteen groups; professional language review is still pending. We deliberately refused machine
 translation and triage advice; instead, type-and-show and an urgent-
 assessment request do the job safely.
 
 ## Scene 6 — Private, offline, six languages, single file, poster, paper card
-Nothing leaves the device: no server, no account, zero network calls after
-first load — it works offline in a basement ER, in six languages including
-right-to-left Arabic, on phone, tablet, or clinic computer. A single-file
+Your card text never leaves the device: no server, no account. Recordings
+download by language from the same site only; download first,
+then work offline in six languages, including right-to-left Arabic, on
+phone, tablet, or clinic computer. A single-file
 version travels by USB, a waiting-room poster points patients to it, and a
 printable paper card speaks when the phone dies. It runs on AWS Amplify's
 free tier. BridgeWords was built for the AWS Amplify Your Ideas Competition.

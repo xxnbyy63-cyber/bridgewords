@@ -25,6 +25,7 @@ async function crossTab(browser, url) {
     const a = await context.newPage(), b = await context.newPage();
     const diagnostics = [];
     for (const [name, page] of [['a',a],['b',b]]) {
+      page.on('dialog', dialog => dialog.accept()); // import preview confirm
       page.on('pageerror',error=>diagnostics.push({page:name,error:error.message}));
       await page.addInitScript(() => {
         window.sessionEvents=[];
@@ -184,7 +185,9 @@ async function shareIntegrity(browser, url) {
       value:{ writeText: async text => { window.copiedText = text; } } });
   });
   try {
-    const page = await context.newPage(); await page.goto(url);
+    const page = await context.newPage();
+    page.on('dialog', dialog => dialog.accept()); // import preview confirm
+    await page.goto(url);
     await page.evaluate(() => {
       state.patientLang = 'zh'; state.clinicLang = 'ar'; state.showKind = 'typed';
       state.showText = '虚构多语言测试'.repeat(500); renderAll();

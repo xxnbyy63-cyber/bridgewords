@@ -88,19 +88,18 @@ verification settings.
 
 ### Upload a source ZIP in the console
 
-- Build the v42 Amplify source package at the project root with
+- Build the v43 Amplify source package at the project root with
   `node tools/build.mjs --deploy`. A full build with `node tools/build.mjs`
-  creates this package too. Upload `bridgewords-amplify-v42.zip` through
+  creates this package too. Upload `bridgewords-amplify-v43.zip` through
   Amplify console → bridgewords → Deployments → Create deployment.
   Select "My file contains source code and needs to be built" and
   environment `production`. The archive includes `package.json`,
   `package-lock.json` and `tools/site.mjs`, so Amplify runs
   `npm run build` to prepare `dist/`.
-  The source ZIP includes six local MP3 files totaling 19,327,606 bytes
-  (about 18.4 MiB before ZIP compression). Its build checks their byte
+  The source ZIP includes six local MP3 files totaling 21,479,892 bytes
+  (about 20.5 MiB before ZIP compression). Its build checks their byte
   counts and SHA-256 hashes before copying them to `dist/audio/`. Amplify
-  then serves the audio from the app's own URL. The hosted app may also
-  try jsDelivr at runtime when a same-site recording cannot be played.
+  then serves the audio from the app's own URL, same-origin only.
 - Amplify supports HTTPS, PWA install and an app shell that can be used
   offline after it has been cached. Check AWS's current pricing and free-tier
   eligibility before deployment.
@@ -110,7 +109,7 @@ verification settings.
   offline. The voice index uses the same version query as the app script
   so an older unversioned HTTP cache cannot select obsolete recordings.
   Voice audio is fetched by language and cached after playback or
-  download. Hosting and audio providers may log ordinary file requests.
+  download. The hosting provider may log ordinary file requests.
   Requests do not contain the card text or patient notes.
 
 ### v41 startup and cache recovery
@@ -206,7 +205,7 @@ to refresh only the portable file. The Amplify source ZIP must include
 ```bash
 npm ci
 npx playwright-core install chromium firefox webkit
-node tools/build.mjs --deploy  # Amplify v42 source ZIP at the project root
+node tools/build.mjs --deploy  # Amplify v43 source ZIP at the project root
 node tools/build.mjs           # portable HTML, source ZIP and full project ZIP
 npm run test:unit              # includes behavior and audio mapping checks
 npm test                       # Node tests and browser suites on three engines
@@ -224,9 +223,9 @@ the checker does not follow redirects. Hosting-side file rewriting also
 produces a mismatch. Local fixture tests for this checker run with
 `npm run test:unit`.
 
-The build creates `bridgewords-amplify-v42.zip` at the project root.
+The build creates `bridgewords-amplify-v43.zip` at the project root.
 The full project package remains `../amplify-bridgewords.zip`.
-`npm run package:github` creates `bridgewords-github-update-v42.zip` with
+`npm run package:github` creates `bridgewords-github-update-v43.zip` with
 source files at the ZIP root. It excludes generated directories, other
 archives and extracted project copies. When updating an existing GitHub
 checkout, remove files that were removed from this release as well as

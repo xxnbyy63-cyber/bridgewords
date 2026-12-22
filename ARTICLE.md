@@ -26,8 +26,9 @@ BridgeWords is built for those first five minutes.
 
 ## What I built
 
-BridgeWords is a single-page web app with no account, no backend, and no
-network calls. A patient picks their language and the clinic's language
+BridgeWords is a single-page web app with no account and no backend. Card
+text and patient notes are never sent anywhere; the only downloads are the
+app's own files and, per selected language, its recorded-voice file. A patient picks their language and the clinic's language
 (six languages today — English, Simplified Chinese, Spanish, Arabic,
 French, and Vietnamese — in any pairing, with automated tests guaranteeing
 every language carries every phrase),
@@ -44,7 +45,7 @@ chronic patients return to the same desk again and again. Instantly, the
 app renders a large-print bilingual card: the clinic's language big on top
 for staff, and the patient's own language below, so the patient can verify
 exactly what is being said about them. A speak button reads the card aloud
-using the device's speech synthesis. Allergy and medication notes can be
+using pre-generated recorded phrases in all six languages, with device speech only as a fallback. Allergy and medication notes can be
 saved for repeat visits, and the card can be printed, including a small paper
 version for a phone case. A big-words "show to staff" mode keeps the screen awake
 while staff read, a text summary copies in one tap for intake forms, and a
@@ -97,17 +98,14 @@ about symptoms.
 
 The aha moment was realizing the phrase set is *small*. Triage
 communication is a bounded set of sentences. A bounded set can be
-translated once, carefully, reviewed, and shipped inside the app. No API, no latency, no
-hallucinated medical advice, no data leaving the device. The constraint that
+translated once, carefully, and shipped with the app. No translation API, no hallucinated medical advice, and no card text leaving the device; hosted recordings are fetched as language files only. One honest limit: professional clinical language review of all six built-in languages is still pending (recorded in `LANGUAGE_REVIEW.md` in the repository), so "fixed" does not yet mean "professionally reviewed" — phrase-parity tests check that every language carries every phrase, not that the wording is clinically perfect, and important medical decisions still need a qualified interpreter. The constraint that
 looked like a limitation — a fixed phrasebook — turned out to be the safety
 feature. In a medical setting, a correct canned sentence beats a creative
 one, every time.
 
 That decision cascaded into everything else. With no API, there is no
 backend. With no backend, there is nothing to breach, and allergy notes can
-live only in the phone's local storage, erasable with a two-tap confirm. With a ~387 KiB
-static site, hosting is free, the app works offline after first load, and a
-community clinic can deploy its own copy in minutes.
+live only in the phone's local storage, erasable with a two-tap confirm. With a static site and about 20.5 MiB of hosted recordings, hosting is free. Offline use is real but not magic: the hosted app first caches its text shell, and the patient downloads the recordings for the two selected languages in Settings (each file fetched from the same site only (no third-party CDN) and checked by size and SHA-256); after that download it works offline, and a community clinic can deploy its own copy in minutes.
 
 ## A tip that helped
 
@@ -135,15 +133,14 @@ fallback by reasoning, not by holding the phone.
 I would also add languages based on local need rather than global speaker
 counts: a clinic in one city needs Pashto and Ukrainian; another needs
 Haitian Creole and Portuguese. The dictionary structure makes each new
-language a single reviewed file, and I'd love community clinics to own their
-own phrase sets.
+language a bounded piece of work — a full phrase dictionary that must pass parity validation, plus its recordings — and I'd love community clinics to own their own phrase sets. Until a fluent language professional and a clinician or qualified medical interpreter have checked a language, it stays honestly labeled unreviewed; that professional review is still pending for all six built-in languages today.
 
 ## Smarter alternatives instead of unsafe features
 
 Every deliberate omission got a safer alternative rather than a shrug.
 Instead of machine translation, patients can type in their own language
 and show it huge, exactly as typed and labeled untranslated, while a
-phrase builder composes reviewed fragments. Instead of triage advice, a
+phrase builder composes fixed fragments (professional review pending, as noted above). Instead of triage advice, a
 red-flag card asks staff to assess urgently. Instead of booking
 interpreters, the app shows a request card naming the patient's language
 and keeps an interpreter's phone number on-device. Instead of accounts
@@ -153,13 +150,11 @@ in its fragment with a privacy warning. For deaf patients, speech buttons
 become show-text buttons with a visual flash, a letter board spells names
 and medicines, and an SVG picture board covers core needs. New languages
 arrive as community packs that must pass full parity validation and stay
-labeled unreviewed. And emergency numbers for 22 countries sit behind a
-confirm step: the app shows the number, the human decides to call.
+labeled unreviewed. And 22 emergency-number entries — some covering several countries or a whole region, such as United States / Canada, United Kingdom / Ireland, and most of Europe — sit behind a confirm step: the app shows the number, the human decides to call.
 
 ## What it costs to run
 
-Essentially nothing. The whole app is about 387 KiB of HTML, CSS, and
-JavaScript with zero dependencies, no web fonts, and no API calls. On AWS
+Essentially nothing. The app code is static HTML, CSS, and JavaScript with no runtime dependencies or web fonts; the six hosted recording files total about 20.5 MiB and are downloaded per language. On AWS
 Amplify Hosting's free tier — 5 GB stored and 15 GB served per month — it
 costs $0, and even at a hundred times hackathon traffic it would cost cents.
 There is no database to run, no server to patch, and no per-request AI bill.
@@ -168,8 +163,7 @@ The only optional cost is a custom domain, around $12 a year.
 That economics matters for the mission. The clinics that need BridgeWords
 most — community health centers, refugee resettlement programs, rural
 hospitals — are exactly the ones that cannot adopt tools with per-seat
-pricing or compliance reviews for a new data processor. A free, offline,
-no-data-collected web page slips past every one of those barriers.
+pricing or compliance reviews for a new data processor. A free web page that collects no patient data and works offline once the needed language recordings are downloaded slips past every one of those barriers.
 
 ## Closing
 
@@ -180,23 +174,30 @@ understood — clearly, privately, and for free.
 
 ## A note on the AWS Agent Toolkit
 
-For the final deployment check I followed the published guidance of the
-AWS Agent Toolkit's Amplify skill (`aws-amplify`, official install command:
-`npx skills add aws/agent-toolkit-for-aws/skills --skill aws-amplify`):
-confirm the app is a plain static site with `index.html` at the root, no
-build step and no output-directory mismatch, relative asset paths so it
-works at the root of its Amplify domain, and no API keys or secrets in the
-browser code. BridgeWords passes each of those checks — six static files,
-zero dependencies, zero network calls after first load — which is why the
-manual Amplify Hosting upload serves it correctly over HTTPS, and why the
-service worker and speech features light up on the live URL above. The
-install attempt and the full deployment check are recorded honestly in
-`AGENT-TOOLKIT-PROOF.md` in the repository.
+I installed the AWS Agent Toolkit's Amplify skill on my own machine
+(`npx skills add aws/agent-toolkit-for-aws/skills --skill aws-amplify`,
+verified with `npx skills list`) and used it in my coding agent for the
+v43 production update: it checked the v43 package and Amplify Gen 3
+configuration, ran the build and local pre-deployment checks (version
+marker v43, manifest-matched v42 recordings, all hashes matching),
+uploaded to production — deployment `c0oboa7mmc` SUCCEEDED, site 200 —
+and ran final live checks. The underlying checks are the ones that
+matter for this app: a plain static site with `index.html` at the root,
+relative asset paths, no API keys or secrets in the browser code, and
+per-language recordings fetched from the same site only and cached for
+offline use after download. Install and use screenshots plus the full
+record are in `AGENT-TOOLKIT-PROOF.md` and `proof/` in the submission
+materials. One honest platform limit: the live response does not carry
+the `X-Frame-Options` and `Referrer-Policy` headers from
+`customHttp.yml`, because the current Amplify experience does not apply
+`customHttp.yml` and a plain static site cannot set custom response
+headers there (https://docs.aws.amazon.com/amplify/latest/userguide/custom-headers.html). The file stays in the repo for hosts that do
+support it; the headers are not claimed as live.
 
 
 ## Built for real people, whole visits
 
-The latest round started from personas, not features: an elderly immigrant alone with a tremor, a parent with a feverish infant at 2 a.m., a person in labor, a refugee afraid that registration data will be shared, a patient who is not safe at home. Each got phrases and flows: child age and weight on the card, contraction timing and birth-partner requests, "will this information be shared?", "please talk to me alone, without my companion", hearing-aid and falls phrases, dementia wandering warnings. The visit itself is covered end to end — prepare the card at the hotel, hand over one screen to the ambulance crew, survive imaging and blood tests, dispute a bill line by line, join a telehealth visit, and leave only after an understanding checklist confirms the medicine, warning signs, follow-up, and cost were understood. A privacy shield hides sensitive screens instantly, and one-hand mode enlarges every target. All of it stays offline, fixed-phrase, and free to run.
+The latest round started from personas, not features: an elderly immigrant alone with a tremor, a parent with a feverish infant at 2 a.m., a person in labor, a refugee afraid that registration data will be shared, a patient who is not safe at home. Each got phrases and flows: child age and weight on the card, contraction timing and birth-partner requests, "will this information be shared?", "please talk to me alone, without my companion", hearing-aid and falls phrases, dementia wandering warnings. The visit itself is covered end to end — prepare the card at the hotel, hand over one screen to the ambulance crew, survive imaging and blood tests, dispute a bill line by line, join a telehealth visit, and leave only after an understanding checklist confirms the medicine, warning signs, follow-up, and cost were understood. A privacy shield hides sensitive screens instantly, and one-hand mode enlarges every target. All of it keeps card data on the device, uses fixed phrases, works offline after the selected languages' recordings are downloaded, and is free to run.
 
 
 ## Designed for the hardest first ten seconds
@@ -205,7 +206,7 @@ The newest iteration simulated a 75-year-old with poor vision, a tremor,
 slow reading, and little smartphone experience. That audit found real
 friction: symptoms hidden inside a fold, language choice behind
 dropdowns, small grey hints, and no safe way to hand the phone over.
-Now the first screen says "Free. No sign-up. Nothing is sent." and shows
+Now the first screen says "Free. No sign-up. Nothing is sent." — meaning no card text or patient notes are sent; the app's own files and the selected languages' recording files are still downloaded — and shows
 three steps with icons. Languages are big buttons in their own names
 with greetings. Eight common symptoms come first; the rest fold away.
 One tap turns on big words and big buttons. A tremor double-tap on the
@@ -218,7 +219,7 @@ and the patient stays in control.
 
 ## The staff side of the desk
 
-A triage nurse has thirty seconds and a queue, so the staff view now opens with a quick-look summary in the order staff actually read: main problem, when it started, pain, then allergies, medicines and illnesses — with the time the card was made and flags for blood-thinning medicine and pregnancy. Crucially, "no known allergies" (the patient said none) is never shown the same way as "not asked yet": an empty box used to look like a safe answer, and it is not. Questions are grouped the way a visit flows — first questions, health history, safety checks (cough/rash/recent travel, falls, thoughts of self-harm, living alone), papers and next steps — searchable in either language, with the five most-used questions and the just-asked ones one tap away. When the patient taps an answer or a pain number, it lands in a Q&A log that copies, with the summary, straight into the notes. And because departments share devices, "next patient" clears everything except the staff language, while shared-device mode clears itself after three quiet minutes. The staff view also says plainly what this is: fixed, checked sentences, not machine translation — and that big decisions still need a person to translate.
+A triage nurse has thirty seconds and a queue, so the staff view now opens with a quick-look summary in the order staff actually read: main problem, when it started, pain, then allergies, medicines and illnesses — with the time the card was made and flags for blood-thinning medicine and pregnancy. Crucially, "no known allergies" (the patient said none) is never shown the same way as "not asked yet": an empty box used to look like a safe answer, and it is not. Questions are grouped the way a visit flows — first questions, health history, safety checks (cough/rash/recent travel, falls, thoughts of self-harm, living alone), papers and next steps — searchable in either language, with the five most-used questions and the just-asked ones one tap away. When the patient taps an answer or a pain number, it lands in a Q&A log that copies, with the summary, straight into the notes. And because departments share devices, "next patient" clears everything except the staff language, while shared-device mode clears itself after three quiet minutes. The staff view also says plainly what this is: fixed sentences, not machine translation, with professional language review still pending — and that big decisions still need a person to translate.
 
 ## Any device, even with no internet at all
 
@@ -228,9 +229,60 @@ clinics have no usable internet, BridgeWords also ships as one single
 HTML file (`bridgewords.html`) that travels by USB or AirDrop and runs
 by double-click, plus a printable A4 waiting-room poster
 (`clinic-kit/poster.html`) that points patients to the address in all
-six languages. A 119-test suite guards the whole thing: phrase parity
+six languages. An automated test suite (unit, clinical-consistency, speech-resilience, audio-coverage, deployment and browser suites) guards the whole thing: phrase parity
 across languages, a doctor–patient correspondence matrix (every one of
 the 31 staff questions has a tappable answer that syncs the summary),
 the elderly and low-literacy paths, the handover lock, plain-language
 rules for patient-facing text, and reproducible builds of the
 single-file, deploy and full-project packages.
+
+
+## v40: recorded voice that does not depend on the phone
+
+Real-device testing exposed a failure the lab had missed: a phone with no
+voice pack for the clinic's language stayed silent. v40 therefore ships
+pre-generated recordings for the fixed phrasebook in all six languages.
+The hosted site serves each language file from the same origin only
+(no third-party CDN), checks size and SHA-256 before marking a download ready, and lets
+patients download both selected languages in Settings for offline use.
+Playback has pause, resume and stop; private staff questions stay silent
+until the patient chooses to play them. The portable single file (about
+7.8 MB) embeds 145–146 core recordings per language. v40 was deployed to
+the production Amplify site on 2026-12-19 and verified for file integrity,
+Range responses and Chromium mobile playback in all six languages; a
+physical Xiaomi-browser check remains honestly listed as pending.
+
+## v41: startup that survives a mixed cache
+
+A later desktop session exposed another real-world failure: HTML cached by
+an older service worker could load a newer application whose controls it did
+not contain, leaving parts of the interface inert. v41 checks that the page
+and runtime belong to the same release before wiring controls, performs at
+most one bounded update reload while preserving path, query and fragment, and
+otherwise shows an accessible recovery page instead of a half-working screen.
+The v42 recordings re-record gender-slash phrases and new wording on the v40 base. v41 was deployed to the production
+Amplify site on 2026-12-19; public file-integrity, six-language audio Range
+and isolated Chrome desktop mouse checks passed. The affected user profile's
+exact cache state, physical Xiaomi/iPhone behavior and professional clinical
+and language review remain honestly listed as pending.
+
+## v42–v43: the submission version
+
+v43 is the version prepared for this submission (v42 review fixes plus
+security-header and documentation corrections), deployed to production
+on 2026-12-19 using the installed `aws-amplify` skill (deployment
+`c0oboa7mmc` SUCCEEDED; live site serving `app.js?v=43`), building on
+the deployed v41 mixed-cache startup recovery; the recorded voice
+files remain the v42 recordings. The `customHttp.yml` security headers
+are not present on the live response (`X-Frame-Options` /
+`Referrer-Policy` missing): verified 2026-12-19 against the current
+Amplify docs, which state a static site without a supported framework
+cannot set custom response headers and `customHttp.yml` is not applied
+in the new experience. This is a platform limit, not a pending fix. The automated baseline in
+v43 is 166 unit tests plus 20/20 speech-resilience checks, spanning unit,
+clinical-consistency, medical-consistency, audio-coverage and deployment
+suites, with browser suites on top. Those tests verify software behavior —
+phrase parity, playback mapping, offline caching, startup recovery. They do
+not substitute for the still-pending professional clinical language review
+of the six languages, or for a physical Xiaomi-browser check, both of which
+remain honestly listed as pending.
