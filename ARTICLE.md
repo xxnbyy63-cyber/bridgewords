@@ -3,6 +3,7 @@
 **Live app:** https://bridgewords.amplify.app/
 **GitHub:** https://github.com/xxnbyy63-cyber/bridgewords
 **Category:** #social-good
+**Demo video:** https://www.youtube.com/watch?v=nkeLggJpQwM
 
 
 ## The problem
