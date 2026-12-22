@@ -1,1 +1,0 @@
-Imagine you're sick in a city where you don't speak the language. BridgeWords was built for exactly this moment. Its first screen suits older patients and low literacy: three simple steps, big language buttons with greetings, eight common symptoms first. No account, no download. In an emergency, one tap on the red strip shows "I cannot breathe!" fullscreen, instantly.
