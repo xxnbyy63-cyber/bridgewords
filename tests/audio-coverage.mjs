@@ -7,7 +7,7 @@ import { phrasesFor, supplementalPhrasesFor } from "../tools/phrases.mjs";
 
 const read = file => readFileSync(new URL("../" + file, import.meta.url));
 const manifest = JSON.parse(read("audio/manifest.json"));
-const provenance = JSON.parse(read("audio/v42-provenance.json"));
+const provenance = JSON.parse(read("audio/v44-provenance.json"));
 const single = JSON.parse(read("bridgewords.html").toString().split("window.__BW_CORE_AUDIO__=")[1].split(";</script>")[0]);
 const initial = JSON.stringify(app.state);
 const groups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];

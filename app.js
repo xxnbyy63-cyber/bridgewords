@@ -1099,7 +1099,7 @@ var state = {
   consent: null, teachBackAt: "", pregnantAnswer: false,
   allergyText: "", medText: "", capturedQuestion: null, trend: null, sharedCard: false
 };
-var CACHE_VERSION = "bridgewords-v43";
+var CACHE_VERSION = "bridgewords-v45";
 var ASSET_SUFFIX = "?v=" + CACHE_VERSION.split("-v")[1];
 var VOICE_INDEX = "audio/manifest.json" + ASSET_SUFFIX;
 var QUESTION_GROUPS = {
@@ -4447,7 +4447,7 @@ var speakToken = 0, spriteAudio = null;
 var speechSession = { active:false, paused:false, text:"", status:"", skipped:[] };
 var audioReady = {}, audioDownloading = {}, audioDownloadErrors = {};
 var audioReadinessRevision = {};
-var AUDIO_CACHE = "bridgewords-audio-v42";
+var AUDIO_CACHE = "bridgewords-audio-v44";
 localize({
   previewPatientVoice:["Preview my language","试听我的语言","Probar mi idioma","تجربة لغتي","Écouter ma langue","Nghe thử tiếng của tôi"],
   previewClinicVoice:["Preview staff language","试听医护语言","Probar idioma del personal","تجربة لغة الطاقم","Écouter la langue du personnel","Nghe thử tiếng nhân viên"],
@@ -4769,8 +4769,22 @@ function buildSpeechQueue(parts, clips, lang) {
           var clip = lookup(text);
           return clip ? { clip: clip, text: text } : null;
         });
+        var prefixClip = lookup(prefix.replace(/[:：·\s]+$/, ""));
+        // Multi-item lists read the category once, then each item
+        // ("Allergies: penicillin, peanuts"), instead of repeating
+        // the full single-item sentence per item, which sounded
+        // stilted and disconnected on the phone. Item-only clips are
+        // recorded for every fixed list value; free-text items keep
+        // the single-item fallback below.
+        if (items.length > 1 && prefixClip) {
+          var itemClips = items.map(function (item) {
+            var clip = lookup(item);
+            return clip ? { clip: clip, text: item } : null;
+          });
+          if (itemClips.every(Boolean))
+            return [{ clip: prefixClip, text: prefix }].concat(itemClips);
+        }
         if (singles.every(Boolean)) return singles;
-        var prefixClip = lookup(prefix.replace(/[:：]\s*$/, ""));
         if (prefixClip && items.length === 1 && !singles[0])
           return [{ clip: prefixClip, text: prefix }, { text: items[0] }];
         if (singles.some(Boolean))
@@ -4844,17 +4858,25 @@ function loadAudioManifest() {
   });
   return audioManifestPromise;
 }
-function playClip(srcs, clip, rate, token, done) {
+function playClip(srcs, clip, rate, token, done, continuous) {
   var a = spriteAudio || (spriteAudio = new Audio());
-  a.pause();
+  // Recorded clips carry ~0.12s of guard silence at both ends.
+  // Playing it all back made every sentence sound detached, so trim
+  // most of it; the remaining guard still absorbs seek error.
+  var trim = Math.min(0.06, clip[1] * 0.12);
+  var clipStart = clip[0] + trim;
+  var clipEnd = clip[0] + clip[1] - trim;
+  a.muted = true; // seek below; never pause between queued clips
   var settled = false;
   var finish = function (ok, src, unavailable) {
     if (settled) return;
     settled = true;
     if (token === speakToken) {
       a.oncanplay = a.onseeked = a.onplaying = a.onloadedmetadata = a.onended = a.onerror = null;
-      a.muted = true;
-      a.pause();
+      // Continuous queue: leave the element playing into the guard
+      // silence; the next clip mutes and seeks in the same tick, so
+      // there is no pause/play gap between sentences.
+      if (!(ok && continuous)) { a.muted = true; a.pause(); }
       done(ok, src, unavailable);
     }
   };
@@ -4868,8 +4890,9 @@ function playClip(srcs, clip, rate, token, done) {
     var clearTimers = function () {
       if (timer) clearTimeout(timer);
       if (watchdog) clearTimeout(watchdog);
+      clearTimeout(startPoll);
     };
-    a.onended = function () { clearTimers(); finish(started && a.currentTime >= clip[0] + clip[1] - 0.15, srcs[i]); };
+    a.onended = function () { clearTimers(); finish(started && a.currentTime >= clipEnd - 0.15, srcs[i]); };
     a.onerror = function () {
       clearTimers();
       if (!started) attempt(i + 1); else finish(false);
@@ -4878,20 +4901,19 @@ function playClip(srcs, clip, rate, token, done) {
     // play() call: on a slow connection the sprite buffers for
     // seconds, and a timer started at seek time paused the clip
     // before any sound came out.
-    var seekRetries = 0, generation = 0, priming = false, playing = false;
-    var end = clip[0] + clip[1], lastTime = 0, lastProgress = 0;
+    var seekRetries = 0, generation = 0, priming = false, playing = false, seekIssued, startPoll;
+    var end = clipEnd, lastTime = 0, lastProgress = 0;
     function checkEnd() {
       if (token !== speakToken || settled || activeSource !== i) return;
       var now = Date.now();
       if(speechSession.paused){lastProgress=now;timer=setTimeout(checkEnd,200);return;}
       if (a.currentTime > lastTime) { lastTime = a.currentTime; lastProgress = now; }
       if (a.currentTime >= end || now - lastProgress > 8000) {
-        a.muted = true;
-        a.pause();
+        if (!(continuous && a.currentTime >= end)) { a.muted = true; a.pause(); }
         finish(a.currentTime >= end, srcs[i]);
       } else timer = setTimeout(checkEnd, Math.max(20, Math.min(200, (end - a.currentTime) / a.playbackRate * 1000)));
     }
-    a.onplaying = function () {
+    function verifyPlaying() {
       if (settled || activeSource !== i || token !== speakToken) return;
       if(speechSession.paused){a.pause();return;}
       playing = true;
@@ -4907,8 +4929,8 @@ function playClip(srcs, clip, rate, token, done) {
       // sprite is cached and the range slice works).
       // The first playing event must be near the requested start. Later
       // playing events can be resumes or rebuffering within the same clip.
-      if (!Number.isFinite(a.currentTime) || a.currentTime < clip[0] - 0.15 ||
-          a.currentTime > (started ? end : clip[0] + Math.min(0.12, clip[1] / 4))) {
+      if (!Number.isFinite(a.currentTime) || a.currentTime < clipStart - 0.15 ||
+          a.currentTime > (started ? end : clipStart + Math.min(0.12, clip[1] / 4))) {
         a.muted = true;
         if (started) { clearTimers(); finish(false); return; }
         if (seekRetries < 2) {
@@ -4928,35 +4950,45 @@ function playClip(srcs, clip, rate, token, done) {
       if (!started) {
         started = true;
         clearTimeout(watchdog);
+        clearTimeout(startPoll);
         a.onseeked = a.onloadedmetadata = null;
         lastProgress = Date.now();
         a.volume = 1;
         a.muted = false;
         checkEnd();
       }
-    };
+    }
+    a.onplaying = verifyPlaying;
     a.muted = true; // volume setters alone are ignored by some phones
     function start() {
       if(speechSession.paused)return;
       var id = ++generation;
       var p = a.play();
-      if (p && p.then) p.catch(function () {
+      if (p && p.then) p.then(function () {
+        if (seekIssued && !a.seeking && !a.paused) verifyPlaying();
+      }).catch(function () {
         if (!settled && id === generation && !started && !speechSession.paused && activeSource === i && token === speakToken) { clearTimers(); attempt(i + 1); }
       });
     }
     function seek() {
       if (settled || activeSource !== i || token !== speakToken) return;
       priming = false;
+      seekIssued = true;
       a.oncanplay = a.onloadedmetadata = null;
       a.playbackRate = rate && rate < 0.8 ? 0.75 : 1;
-      try { a.currentTime = clip[0]; } catch (e) { /* verify on playing */ }
+      try { a.currentTime = clipStart; } catch (e) { /* verify on playing */ }
       start();
+      var pollTries = 0, pollStart = function () {
+        if (started || settled || activeSource !== i || token !== speakToken) return;
+        if (!a.paused && !a.seeking) verifyPlaying();
+        else if (++pollTries < 40) startPoll = setTimeout(pollStart, 50);
+      };
+      startPoll = setTimeout(pollStart, 50);
     }
     function prepare(reload) {
       playing = false;
-      a.onseeked = function () {
-        if (playing && !settled && activeSource === i && token === speakToken && !a.paused) a.onplaying();
-      };
+      seekIssued = false;
+      a.onseeked = function () { if (seekIssued && !a.paused) verifyPlaying(); };
       // Keep the tap gesture by starting muted immediately. On a fresh
       // source, WebKit can discard a seek issued before canplay.
       if (reload || a.src !== new URL(srcs[i], document.baseURI).href) a.src = srcs[i];
@@ -5056,6 +5088,7 @@ function speakSegments(segments, lang, rate, source) {
         else speakDevice(item.text, lang, rate, advance, item.localOnly);
       }
       speechSession.mode = item.clip && sources && sources.length ? "clip" : "device";
+      var nextItem = queue[i + 1];
       if (item.clip && sources.length) playClip(sources, item.clip, rate, token, function (ok, src, unavailable) {
         if (token !== speakToken) return;
         if (ok) {
@@ -5068,7 +5101,7 @@ function speakSegments(segments, lang, rate, source) {
           speechSession.mode="device";
           device();
         }
-      });
+      }, !!(nextItem && nextItem.clip));
       else device();
     }
     next(0);

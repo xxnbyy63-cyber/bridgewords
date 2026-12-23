@@ -1602,7 +1602,7 @@ check("deploy1 single-file build is self-contained", () => {
     assert.ok(!single.includes(bad), "no external ref " + bad);
   assert.ok(single.includes("connect-src 'none'"), "CSP blocks network");
   assert.ok(single.includes("<style>") && single.includes("emergencyStrip"), "css+js inlined");
-  // 145–146 core recordings in each language, including caregiver scenarios.
+  // 167–168 core recordings in each language, including caregiver scenarios.
   assert.ok(Buffer.byteLength(single) < 12000000, "single file size sane");
   assert.ok(single.includes("__BW_CORE_AUDIO__"), "core voice embedded");
 });
@@ -1792,7 +1792,7 @@ check("review3 alignment: grid chips, fold inset, edges, RTL", () => {
   assert.ok(!css.includes("flex-direction:row-reverse"), "no RTL double reverse");
   assert.ok(css.includes('[dir="rtl"] .fold>summary::after'), "RTL arrow mirrored");
   assert.ok(css.includes(".staff-overlay{justify-content:flex-start}"), "overlay top aligned");
-  assert.ok(css.includes(".staff-exit{position:sticky"), "exit sticky in overlay");
+  assert.ok(css.includes(".staff-exit{position:static"), "exit in controls row, not floating over card");
   assert.ok(css.includes("grid-template-columns:1fr auto 1fr"), "lang row equal selects");
 });
 
@@ -1964,7 +1964,7 @@ check("builtin1 built-in voice sprites cover fixed phrases", () => {
     assert.ok(manifest[l], "manifest " + l);
     assert.ok(existsSync(join(root, "audio", manifest[l].file)), "sprite " + l);
     assert.ok(Object.keys(manifest[l].clips).length >= 260, l + " clip count");
-    assert.equal(Object.keys(manifest[l].core).length, ["en", "zh"].includes(l) ? 147 : 146, l + " core count");
+    assert.equal(Object.keys(manifest[l].core).length, ["en", "zh"].includes(l) ? 168 : 167, l + " core count");
     // Every emergency/answer sentence must have a built-in clip.
     for (const v of [...Object.values(STR[l].emergency), ...Object.values(STR[l].answers)])
       assert.ok(manifest[l].clips[bw.normalizeSpeechText(v)], l + " missing " + v);
@@ -2035,7 +2035,7 @@ check("builtin3 sw range miss slices 206, seek guard present", () => {
     "question speak uses patientLang");
   const manifest = JSON.parse(readFileSync(join(root, "audio/manifest.json"), "utf8"));
   for (const l of langs)
-    assert.strictEqual(manifest[l].file, l + "-v42.mp3", l + " sprite file mapping");
+    assert.strictEqual(manifest[l].file, l + "-v44.mp3", l + " sprite file mapping");
 });
 
 check("builtin4 segments, decomposition, no wrong-voice fallback", () => {
@@ -2363,7 +2363,7 @@ check("all four communication requests have core audio in the displayed language
 
 check("eight blood types in six languages explicitly speak the Rh sign and use distinct recordings", () => {
   const manifest = JSON.parse(readFileSync(join(root, "audio/manifest.json"), "utf8"));
-  const provenance = JSON.parse(readFileSync(join(root, "audio/v42-provenance.json"), "utf8"));
+  const provenance = JSON.parse(readFileSync(join(root, "audio/v44-provenance.json"), "utf8"));
   const bloodTypes = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
   const spokenTemplates = {
     en: ["My blood type is {letters}, {sign}.", "positive", "negative"],

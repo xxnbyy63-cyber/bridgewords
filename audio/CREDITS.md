@@ -14,7 +14,7 @@ with this application.
 | fr | fr_FR-siwis-medium | CC BY 4.0, SIWIS French Speech Synthesis Database |
 | vi | vi_VN-vais1000-medium | CC BY 4.0, VAIS-1000 Vietnamese corpus |
 
-## Release v42 (v40 base plus re-recorded fixes)
+## Release v44 (v42 base plus item-only list clips)
 
 All recordings are synthetic speech. Pronunciation, translation and clinical accuracy
 are awaiting qualified human review. Technical checks do not establish linguistic or
@@ -54,7 +54,7 @@ names and Arabic vowel marks. Listen for the pain score and the patient's own
 left or right side. The wording of requests to contact family also needs a check
 for the intended speaker in each language.
 
-The single-file build embeds 146 core recordings for English and Chinese and 145
+The single-file build embeds 168 core recordings for English and Chinese and 167
 for Spanish, Arabic, French and Vietnamese. It includes urgent requests, short
 answers, four caregiver identities, four communication requests, all 31 fixed
 staff questions, the eight quick symptoms, and preset allergies, medicines,
@@ -103,4 +103,4 @@ first recording for duplicate keys unless a replacement is explicitly marked.
 Keep the original WAVs for an identical merge
 with the same FFmpeg version. Fresh neural synthesis can vary and requires new
 timestamps, hashes and listening review. Model checksums and the release's source
-recordings are documented in [v42-provenance.json](v42-provenance.json).
+recordings are documented in [v44-provenance.json](v44-provenance.json).

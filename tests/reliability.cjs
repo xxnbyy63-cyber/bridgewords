@@ -332,7 +332,7 @@ async function serviceFailure(browser, url, name) {
     assert.equal(fresh.status(), 200, 'a new tab should open without the origin');
     assert.equal(fresh.fromServiceWorker(), true);
     assert.equal(await reopened.locator('#builder').isVisible(), true);
-    assert.equal(await reopened.evaluate(async () => (await loadAudioManifest()).en.file), 'en-v42.mp3');
+    assert.equal(await reopened.evaluate(async () => (await loadAudioManifest()).en.file), 'en-v44.mp3');
     if (name !== 'webkit') {
       await context.setOffline(true);
       assert.equal((await page.reload()).status(), 200);

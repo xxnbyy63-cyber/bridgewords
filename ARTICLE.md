@@ -267,23 +267,34 @@ and isolated Chrome desktop mouse checks passed. The affected user profile's
 exact cache state, physical Xiaomi/iPhone behavior and professional clinical
 and language review remain honestly listed as pending.
 
-## v42–v43: the submission version
+## v42–v45: the submission version
 
-v43 is the version prepared for this submission (v42 review fixes plus
-security-header and documentation corrections), deployed to production
-on 2026-12-19 using the installed `aws-amplify` skill (deployment
-`c0oboa7mmc` SUCCEEDED; live site serving `app.js?v=43`), building on
-the deployed v41 mixed-cache startup recovery; the recorded voice
-files remain the v42 recordings. The `customHttp.yml` security headers
-are not present on the live response (`X-Frame-Options` /
-`Referrer-Policy` missing): verified 2026-12-19 against the current
-Amplify docs, which state a static site without a supported framework
-cannot set custom response headers and `customHttp.yml` is not applied
-in the new experience. This is a platform limit, not a pending fix. The automated baseline in
-v43 is 166 unit tests plus 20/20 speech-resilience checks, spanning unit,
-clinical-consistency, medical-consistency, audio-coverage and deployment
-suites, with browser suites on top. Those tests verify software behavior —
-phrase parity, playback mapping, offline caching, startup recovery. They do
-not substitute for the still-pending professional clinical language review
-of the six languages, or for a physical Xiaomi-browser check, both of which
-remain honestly listed as pending.
+v43 was deployed to production on 2026-12-19 using the installed
+`aws-amplify` skill (deployment `c0oboa7mmc` SUCCEEDED), building on the
+deployed v41 mixed-cache startup recovery. Then a real phone test found
+what automated tests had not: the full-screen card's hide-screen control
+was a full-width bar covering the text below it, the tap-to-exit area was
+oversized, and list playback repeated the category before every item
+("Allergy: penicillin. Allergy: peanuts."), which sounded broken. v44
+shrinks the hide control to a small corner button, moves exit into a
+compact pill in the control row, and re-records item-only clips so a list
+reads once as "Allergy: penicillin, peanuts" — the v44 recording files,
+167–168 core recordings per language. That fix exposed a subtler bug on
+the phone: when queued clips advance by seeking while audio is still
+playing, the phone fires `seeked` but not a fresh `playing` event, so
+everything after the first sentence stayed muted. v45 unmutes on three
+independent signals (`seeked`, the `play()` promise, and a short position
+poll) while keeping the position check that prevents the wrong sentence
+from ever sounding, with regression tests that reproduce the phone
+behavior first. The automated baseline now includes 23/23
+speech-resilience checks plus unit, clinical-consistency,
+medical-consistency, audio-coverage and deployment suites, with browser
+suites on top. The `customHttp.yml` security headers are not present on
+the live response (`X-Frame-Options` / `Referrer-Policy` missing):
+verified against the current Amplify docs, which state a static site
+without a supported framework cannot set custom response headers and
+`customHttp.yml` is not applied in the new experience. This is a platform
+limit, not a pending fix. The tests verify software behavior — phrase
+parity, playback mapping, offline caching, startup recovery. They do not
+substitute for the still-pending professional clinical language review
+of the six languages, which remains honestly listed as pending.

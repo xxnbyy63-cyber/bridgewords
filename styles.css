@@ -1276,3 +1276,47 @@ body.easy-mode .patient-flow-review button{min-height:72px}
   #number-clear{font-size:1rem}
   #number-backspace{font-size:1.375rem}
 }
+
+/* v44 phone feedback: the hide-screen control was a full-width sticky
+   white bar that covered card text while scrolling, and the exit
+   button was a near-full-width bar. Both become compact pills that
+   stay reachable without covering the card: hide floats in the top
+   corner (only its own small area can overlap, never a whole line),
+   exit is a centred pill with a >=52px tap target. */
+.staff-privacy-bar{position:sticky;top:0;z-index:3;align-self:flex-end;
+  margin-inline-start:auto;width:fit-content;max-width:72vw;
+  background:transparent;padding:0;pointer-events:none}
+#staff-privacy{pointer-events:auto;min-height:44px;padding:6px 14px;
+  font-size:.9375rem;line-height:1.25;border-radius:999px;
+  background:rgba(255,255,255,.92);box-shadow:0 2px 10px rgba(20,32,43,.18);
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}
+#staff-privacy::before{content:"🫣";font-size:1rem}
+#staff-privacy span{display:inline}
+#staff-privacy-clinic{font-size:.8125rem;font-weight:700;opacity:.75}
+#staff-privacy-clinic:not(:empty)::before{content:"· "}
+.staff-exit{min-width:0;width:fit-content;max-width:min(320px,86vw);
+  min-height:52px;padding:10px 26px;font-size:1rem;border-radius:999px;
+  bottom:calc(10px + env(safe-area-inset-bottom))}
+@media (max-width:640px),(max-height:480px){
+  .staff-exit{font-size:1rem;padding:10px 22px;border-radius:999px}
+  #staff-privacy{font-size:.875rem;padding:6px 12px}
+}
+@media print{.staff-privacy-bar{display:none!important}}
+
+/* v44.1: shrink the floating pills further on phones and let the
+   last card content scroll clear of the sticky exit pill. */
+.staff-overlay{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+@media (max-width:640px){
+  #staff-privacy{min-height:40px;padding:4px 10px;font-size:.8125rem;max-width:58vw}
+  #staff-privacy #staff-privacy-clinic{display:none}
+  .staff-exit{min-height:48px;padding:8px 18px;font-size:.9375rem;max-width:min(260px,78vw)}
+}
+
+/* v44.2: exit sits in the controls row instead of floating sticky
+   over card content; background tap and Esc still exit too. */
+.staff-exit{position:static;margin:0;align-self:center}
+.staff-overlay{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+@media (max-width:640px){
+  .staff-controls{gap:8px}
+  .staff-control{min-height:52px;padding:8px 14px;font-size:1rem}
+}

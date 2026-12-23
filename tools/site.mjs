@@ -5,16 +5,16 @@ import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 export const audioHashes = {
-  "audio/en-v42.mp3": "13d2a134385c37f4a29569bffb2b7a124487601c5abb3258aa805dfc9af00d49",
-  "audio/zh-v42.mp3": "988f77d6b332f02c3ef0f56f19624f4974f6bef10ccb1a2a972096b8492f16f8",
-  "audio/es-v42.mp3": "e68a185225dbc184546eee2c2cb7389934b1f40efa409ee138efbf373669216a",
-  "audio/ar-v42.mp3": "b3eb4dfebdb851884ba0e5180d2bce43eb719e59a52d75779f63837e93e80c46",
-  "audio/fr-v42.mp3": "6afcdaaf6e1d4a96a47ac6cb578dab4dfb911cd7c1c5f27ae43e2d15d1ec4db6",
-  "audio/vi-v42.mp3": "e697d983c17042e967b7ef0613d40f50dbd59c4b7d17d1aedc64aed7d2cb7442"
+  "audio/en-v44.mp3": "8e6fa81503e7d17fb6d354226afca653eba8dbde67913e5e28e67f6946238efc",
+  "audio/zh-v44.mp3": "f1505dbe6027942a54fcc77f46c19537e65a16014b69b03196eba49b5de34f1c",
+  "audio/es-v44.mp3": "4284a4a153b29a3c47eb8ab710c68311a4fbd2353666f97d0fd6bf0a24cdc1d5",
+  "audio/ar-v44.mp3": "eff0f9d527c054d5b83fb47a9a8644e8d1863224898792227edac736db67b44b",
+  "audio/fr-v44.mp3": "6abb39bf0c9b0ce08fcd3a9e05fd31ba19054d2cc0a22d4032ee99958256f697",
+  "audio/vi-v44.mp3": "53bce22382575742a1f458fa7bf3dab1ea67a1e5b43b06cbc92cbe4489120ab5"
 };
 export const siteFiles = [
   "index.html", "styles.css", "app.js", "sw.js", "manifest.webmanifest", "icon.svg", "customHttp.yml",
-  "audio/manifest.json", "audio/CREDITS.md", "audio/BUILD_REQUIREMENTS.txt", "audio/v42-provenance.json",
+  "audio/manifest.json", "audio/CREDITS.md", "audio/BUILD_REQUIREMENTS.txt", "audio/v44-provenance.json",
   ...Object.keys(audioHashes)
 ];
 

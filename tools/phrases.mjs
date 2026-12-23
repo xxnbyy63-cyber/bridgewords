@@ -68,6 +68,16 @@ export function phrasesFor(lang) {
   filled(s.allergySentence, s.allergyOptions, "value", true);
   filled(s.medSentence, s.medOptions, "value", true);
   filled(s.conditionSentence, s.conditions, "value", true);
+  // Item-only clips: multi-item lists speak the category prefix once
+  // and then each item (see decompose() in app.js), instead of
+  // repeating the whole single-item sentence per item.
+  dict(s.needs);
+  dict(s.allergyOptions, true);
+  dict(s.medOptions, true);
+  dict(s.conditions, true);
+  dict(s.teachBackItems);
+  // Caregiver list category labels, spoken once before the items.
+  for (const k of ["sumAllergies", "sumMeds", "sumConditions", "sumNeeds"]) add(s[k], k !== "sumNeeds");
   for (const phrase of [...supplementalPhrasesFor(lang, "blood-types"),
     ...supplementalPhrasesFor(lang, "caregiver-clinical")]) {
     add(phrase.text, phrase.core ?? true);

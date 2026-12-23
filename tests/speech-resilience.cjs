@@ -130,7 +130,7 @@ test("a new sprite primes synchronously, seeks only at canplay and stays muted u
   assert.equal(a.currentTime,0);
   assert.equal(a.muted,true);
   a.readyState=4; a.seeking=true; a.oncanplay();
-  assert.equal(a.currentTime,714.888);
+  assert.equal(a.currentTime,714.948); // clip start + guard-silence trim
   assert.equal(a.oncanplay,null);
   a.onplaying();
   assert.equal(a.muted,true);
@@ -147,13 +147,38 @@ test("a source can become ready while paused and stopped callbacks cannot revive
   c.playClip(["audio/en.mp3"],[24,2],1,c.speakToken,ok=>results.push(ok));
   const ready=a.oncanplay;
   c.speechSession.paused=true; a.pause(); a.readyState=4; ready();
-  assert.equal(a.currentTime,24); assert.equal(a.paused,true); assert.equal(a.muted,true);
+  assert.equal(a.currentTime,24.06); assert.equal(a.paused,true); assert.equal(a.muted,true);
   c.speechSession.paused=false; a.play(); a.seeking=true; a.onplaying();
   const seeked=a.onseeked;
   c.stopSpeech();
   assert.equal(a.oncanplay,null); assert.equal(a.onseeked,null);
   a.seeking=false; ready(); seeked(); c.tick(20000);
   assert.equal(a.muted,true); assert.equal(a.paused,true); assert.deepEqual(results,[]);
+});
+
+test("continuous queued clip unmutes on seeked without a new playing event", () => {
+  const c=runtime(); c.useAudio(); const a=c.spriteAudio=new c.Audio();
+  // Previous queued clip is still playing (continuous handoff): seeking
+  // while playing fires seeked but NOT playing on phones, so unmute must
+  // not depend on a fresh playing event.
+  Object.assign(a,{src:"https://test.invalid/audio/en-v44.mp3",readyState:4,seeking:false,paused:false,currentTime:12.9,muted:false});
+  const results=[];
+  c.playClip(["audio/en-v44.mp3"],[20,2],0.65,c.speakToken,ok=>results.push(ok),true);
+  assert.equal(a.currentTime,20.06); assert.equal(a.muted,true); assert.equal(a.playbackRate,0.75);
+  a.onseeked();
+  assert.equal(a.muted,false);
+  a.currentTime=21.95; c.tick(300); assert.deepEqual(results,[true]);
+});
+
+test("continuous queued clip unmutes via poll if seeked is dropped", () => {
+  const c=runtime(); c.useAudio(); const a=c.spriteAudio=new c.Audio();
+  Object.assign(a,{src:"https://test.invalid/audio/en-v44.mp3",readyState:4,seeking:false,paused:false,currentTime:12.9,muted:false});
+  const results=[];
+  c.playClip(["audio/en-v44.mp3"],[20,2],1,c.speakToken,ok=>results.push(ok),true);
+  assert.equal(a.muted,true);
+  c.tick(120);
+  assert.equal(a.muted,false);
+  a.currentTime=21.95; c.tick(300); assert.deepEqual(results,[true]);
 });
 
 test("permanent pending synthesis is canceled and reported as unspoken", () => {
@@ -270,7 +295,7 @@ test("caregiver lists use exact neutral single-item recordings", () => {
   assert.equal(mixed.length, 2); assert.ok(mixed[0].clip); assert.equal(mixed[1].text, "synthetic-note"); assert.equal(mixed[1].clip, undefined);
 });
 
-test("six-language caregiver allergy, medicine, illness and needs lists match the v42 recordings", () => {
+test("six-language caregiver lists read the category once, then each item (v44 recordings)", () => {
   const c = runtime();
   for (const [lang, dict] of Object.entries(c.STR)) {
     for (const [key, prefix] of [["allergyOptions", dict.sumAllergies], ["medOptions", dict.sumMeds],
@@ -278,11 +303,21 @@ test("six-language caregiver allergy, medicine, illness and needs lists match th
       const labels = Object.values(dict[key]);
       const phrase = prefix + " · " + c.listJoin(labels, lang);
       const queue = c.buildSpeechQueue([phrase], manifest[lang].clips, lang);
-      assert.equal(queue.length, labels.length, lang + " " + key);
+      assert.equal(queue.length, labels.length + 1, lang + " " + key + " prefix once + items");
       assert.ok(queue.every(item => item.clip), lang + " " + key + " missing " + queue.filter(item => !item.clip).map(item => item.text));
       const mixed = c.buildSpeechQueue([prefix + " · " + c.listJoin([labels[0], "synthetic-private-note"], lang)], manifest[lang].clips, lang);
       assert.equal(mixed.length, 2); assert.ok(mixed[0].clip); assert.equal(mixed[1].clip, undefined);
       assert.equal(mixed[1].text, "synthetic-private-note");
     }
   }
+});
+
+test("multi-item lists speak the prefix once, not per item", () => {
+  const c = runtime();
+  const queue = c.buildSpeechQueue(["过敏：青霉素、花生"], manifest.zh.clips, "zh");
+  assert.equal(queue.map(item => item.text).join("|"), "过敏：|青霉素|花生");
+  assert.ok(queue.every(item => item.clip));
+  const needs = c.buildSpeechQueue(["I need: a doctor, water."], manifest.en.clips, "en");
+  assert.equal(needs.length, 3);
+  assert.ok(needs.every(item => item.clip));
 });

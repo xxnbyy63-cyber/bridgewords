@@ -115,7 +115,7 @@ const bounded = promise => Promise.race([promise.catch(()=>{}), new Promise(r=>s
     await page.waitForFunction(()=>!speechSession.active);
     const offlineRecords=await page.evaluate(()=>audioRecords);
     assert.equal(offlineRecords.length,2);
-    assert.ok(offlineRecords.every(r=>r.ok && r.src.endsWith("/audio/es-v42.mp3")),JSON.stringify(offlineRecords));
+    assert.ok(offlineRecords.every(r=>r.ok && r.src.endsWith("/audio/es-v44.mp3")),JSON.stringify(offlineRecords));
     assert.deepEqual(await page.evaluate(()=>speechSession.skipped),[]);
     await context.setOffline(false);
     assert.deepEqual(errors,[]);

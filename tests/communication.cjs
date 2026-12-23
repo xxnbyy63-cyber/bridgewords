@@ -28,7 +28,8 @@ async function communication(page) {
   const visibleResult = (root, footer) => page.waitForFunction(([root, footer]) => {
     const rect = selector => document.querySelector(selector).getBoundingClientRect();
     return rect(root + " .communication-request").top >= 0 &&
-      rect(root + " .communication-controls").bottom <= rect(footer).top + 1;
+      rect(root + " .communication-controls").bottom <=
+        (footer ? rect(footer).top + 1 : innerHeight + 1);
   }, [root, footer]);
   for (const key of ["repeat", "dont_understand", "check", "interpreter"]) {
     await request(key).focus(); await page.keyboard.press("Enter");
@@ -75,7 +76,7 @@ async function communication(page) {
   await page.waitForFunction(() => !document.querySelector("#staff-overlay").classList.contains("guarding"));
   assert.ok(await page.isVisible("#staff-communication .communication-request"));
   await page.click('#staff-communication [data-request="check"]');
-  await visibleResult("#staff-communication", "#staff-exit");
+  await visibleResult("#staff-communication", null); // exit now sits in the controls row above
   await page.locator("#staff-exit").focus();
   await page.keyboard.down("Space");
   await page.locator("#staff-overlay").waitFor({ state: "hidden" });

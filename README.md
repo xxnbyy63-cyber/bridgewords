@@ -14,14 +14,14 @@ Built for the AWS Amplify Your Ideas hackathon, **Social Good** category.
 [Amplify site](https://bridgewords.amplify.app/) ·
 [GitHub repository](https://github.com/xxnbyy63-cyber/bridgewords)
 
-This guide describes **v43** (v42 review fixes plus security-header and documentation corrections; recordings remain the v42 files), on top of v41: device-voice
+This guide describes **v45** (fixes a v44 continuous-playback bug where queued clips after the first stayed muted on phones because seeking while already playing fires no new "playing" event; unmute now also verifies on "seeked"/poll. Recordings remain the v44 files), on top of v44 (phone-feedback fixes on v43: the hide-screen control is a compact corner pill that no longer covers card text, the exit button is a small centred pill, and recorded speech trims guard silence, plays queued clips without pause/play gaps, and reads multi-item lists as category-once plus each item, with new item-only recordings in the v44 voice files), on top of v41: device-voice
 fallback is always local-only (no card text can reach a remote speech
 engine), shared-device mode cannot import or carry over an unreviewed
 language pack, service-worker updates never reload away an unsaved card,
 first audio playback streams by Range instead of downloading the whole
 sprite, there is no third-party audio CDN (voice files ship same-origin),
 imports ask for confirmation, and symptom/answer wording was corrected.
-Recordings are the v42 files (v40 base plus re-recorded fixes). Professional
+Recordings are the v44 files (v42 base plus item-only list clips). Professional
 language/clinical review is still pending for all six languages — phrases
 are fixed and enumerated, not yet professionally reviewed. Offline speech
 needs the chosen language downloaded first. Xiaomi's built-in browser still
@@ -60,7 +60,7 @@ browser. Check a card and a staff question in both directions on the actual
 phone. A successful preview confirms only the phrase played.
 
 The portable `bridgewords.html` is about 7.8 MB. It includes text and
-145–146 core recordings per language. These cover clinic questions, common
+167–168 core recordings per language. These cover clinic questions, common
 symptoms, preset allergies, medicines, conditions and blood groups, along
 with seven urgent caregiver messages and four communication requests.
 Other phrases, including dates and typed notes, may require a matching
@@ -218,7 +218,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 1. Connect the full repository to Amplify, or run `node tools/build.mjs --deploy`
    with FFmpeg and the system archive utility installed. Use the generated
-   `bridgewords-amplify-v43.zip` in the project root. This source archive
+   `bridgewords-amplify-v45.zip` in the project root. This source archive
    includes the six local MP3 files, about 20.5 MiB before compression.
 2. For this source ZIP, select the option to build source code. Amplify
    runs `npm run build` to prepare `dist/`. The build checks the local audio
