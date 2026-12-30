@@ -1,10 +1,27 @@
 "use strict";
-var CACHE = "bridgewords-v45";
-var AUDIO_CACHE = "bridgewords-audio-v44";
-var AUDIO_INFO = {"en-v44.mp3":{"bytes":3617272,"sha256":"8e6fa81503e7d17fb6d354226afca653eba8dbde67913e5e28e67f6946238efc"},"zh-v44.mp3":{"bytes":4023137,"sha256":"f1505dbe6027942a54fcc77f46c19537e65a16014b69b03196eba49b5de34f1c"},"es-v44.mp3":{"bytes":3950803,"sha256":"4284a4a153b29a3c47eb8ab710c68311a4fbd2353666f97d0fd6bf0a24cdc1d5"},"ar-v44.mp3":{"bytes":4468028,"sha256":"eff0f9d527c054d5b83fb47a9a8644e8d1863224898792227edac736db67b44b"},"fr-v44.mp3":{"bytes":3900178,"sha256":"6abb39bf0c9b0ce08fcd3a9e05fd31ba19054d2cc0a22d4032ee99958256f697"},"vi-v44.mp3":{"bytes":2897076,"sha256":"53bce22382575742a1f458fa7bf3dab1ea67a1e5b43b06cbc92cbe4489120ab5"}};
-var ASSETS = ["./", "index.html", "styles.css?v=45", "app.js?v=45", "manifest.webmanifest", "icon.svg", "audio/manifest.json?v=45"];
+var CACHE = "bridgewords-v72";
+var AUDIO_CACHE = "bridgewords-audio-v49";
+var AUDIO_INFO = {"en-v49.mp3":{"bytes":3617089,"sha256":"e7eec304e8363d02aea7e402ab7e52ef1bbbb2f6cdbb72961ee0b7987db63587"},"zh-v65.mp3":{"bytes":5882532,"sha256":"b9bfdc4b5cc631096cc870cd86c9722a91ec601337f48205ff435f7ae2ece5af"},"es-v49.mp3":{"bytes":3950620,"sha256":"291d255be64819140fc6de77dd083f26ed268793c8f5b556336a700c2d4e4aef"},"ar-v49.mp3":{"bytes":4467845,"sha256":"3229ab2caa2bf82bfd8b714c5bb7f0f8cba7ce46ec66649eccb81c6ac747cb09"},"fr-v49.mp3":{"bytes":3899995,"sha256":"36b8b4a7c822f47f824dee647089fa4ad35be9eecebc4618794a97115ccafc43"},"vi-v49.mp3":{"bytes":2896893,"sha256":"a5d3394426e19a61902790d012ad7cbe6e1f985f84394babbf712d8c148ad228"}};
+var ASSETS = ["./", "index.html", "styles.css?v=72", "app.js?v=72", "manifest.webmanifest", "icon.svg", "audio/manifest.json?v=72"];
+// Share one verified full-file transfer across range requests, retries and tabs.
+var audioTransfers = {}, audioTransferStates = {}, audioTransferRevision = 0;
+function reportAudioTransfer(url, info, phase, received) {
+  var state = {type:"BW_AUDIO_PROGRESS",file:new URL(url).pathname.split("/").pop(),
+  phase:phase,received:received,total:info.bytes,revision:Date.now()*1000+(audioTransferRevision++%1000)};
+  audioTransferStates[url] = state;
+  return self.clients.matchAll({type:"window"}).then(function(clients){
+    clients.forEach(function(client){client.postMessage(state);});
+  }).catch(function(){});
+}
+self.addEventListener("message",function(e){
+  if(!e.data || e.data.type!=="BW_AUDIO_STATUS" || !e.source)return;
+  e.source.postMessage({type:"BW_AUDIO_SNAPSHOT",revision:Date.now()*1000+(audioTransferRevision++%1000),
+    states:Object.keys(audioTransfers).map(function(url){return audioTransferStates[url];}).filter(Boolean)});
+});
 self.addEventListener("install", function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }));
+  e.waitUntil(caches.open(CACHE).then(function (c) {
+    return c.addAll(ASSETS.map(function (url) { return new Request(url, { cache:"reload" }); }));
+  }));
   self.skipWaiting();
 });
 self.addEventListener("activate", function (e) {
@@ -15,14 +32,7 @@ self.addEventListener("activate", function (e) {
 });
 self.addEventListener("fetch", function (e) {
   if (e.request.method !== "GET") return;
-  // Built-in voice sprites: cache-first (immutable per version, ~2 MB
-  // per language, loaded lazily). A Range request must ALWAYS get a
-  // 206 slice, cache hit or miss: answering the media element's
-  // "bytes=0-" request with a plain 200 full body poisons Chrome's
-  // demuxer — every later seek inside the sprite silently resets to
-  // 0 and the FIRST phrase in the file plays instead of the tapped
-  // one (verified headless: seek to 578s played from 0). So on a
-  // miss, fetch the full file, cache it, then slice the 206.
+  // Always serve media ranges as 206. A plain 200 can reset a seek to the first phrase.
   if (/\/audio\/[^/]+\.mp3$/.test(new URL(e.request.url).pathname)) {
     var range = e.request.headers.get("range");
     var slice206 = function (blob) {
@@ -43,40 +53,79 @@ self.addEventListener("fetch", function (e) {
       });
     };
     var info=AUDIO_INFO[new URL(e.request.url).pathname.split("/").pop()];
-    function verified(res){
+    function verifiedBlob(res){
       if(!info || !res || res.status!==200)return Promise.resolve(null);
-      return res.clone().arrayBuffer().then(function(data){
-        if(data.byteLength!==info.bytes)return null;
-        return crypto.subtle.digest("SHA-256",data).then(function(hash){
+      return res.blob().then(function(blob){
+        if(blob.size!==info.bytes)return null;
+        return blob.arrayBuffer().then(function(data){return crypto.subtle.digest("SHA-256",data);}).then(function(hash){
           var hex=Array.from(new Uint8Array(hash)).map(function(n){return n.toString(16).padStart(2,"0");}).join("");
-          return hex===info.sha256?res:null;
+          if(hex!==info.sha256)return null;
+          return blob;
         });
       }).catch(function(){return null;});
     }
     function cacheFull() {
-      // Background: fetch + SHA-256 verify + cache for offline use.
-      return fetch(e.request.url).then(verified).then(function (res) {
-        if (!res) return null;
-        return caches.open(AUDIO_CACHE).then(function (c) {
-          return c.put(e.request.url, res.clone());
-        }).then(function () { return res; });
-      }).catch(function () { return null; });
+      var url=e.request.url;
+      if(audioTransfers[url])return audioTransfers[url].then(function(res){return res && res.clone();});
+      if(!info)return Promise.resolve(null);
+      var ctrl=typeof AbortController!=="undefined"?new AbortController():null;
+      var timer,reader,received=0,lastReported=0;
+      function timeout(){if(ctrl)ctrl.abort();if(reader)reader.cancel().catch(function(){});}
+      function heartbeat(){clearTimeout(timer);timer=setTimeout(timeout,45000);}
+      reportAudioTransfer(url,info,"downloading",0);heartbeat();
+      var deadline=setTimeout(timeout,300000);
+      var transfer=fetch(url,ctrl?{signal:ctrl.signal}:{}).then(function(res){
+        if(res.status!==200)throw Error("audio status");
+        var body;
+        if(res.body && res.body.getReader){
+          reader=res.body.getReader();var chunks=[];
+          function read(){return reader.read().then(function(part){
+            if(part.done)return new Blob(chunks,{type:"audio/mpeg"});
+            received+=part.value.byteLength;
+            if(received>info.bytes)throw Error("audio size");
+            chunks.push(part.value);heartbeat();
+            if(Date.now()-lastReported>=150){lastReported=Date.now();reportAudioTransfer(url,info,"downloading",received);}
+            return read();
+          });}
+          body=read();
+        }else body=res.blob();
+        return body.then(function(blob){
+          if(blob.size!==info.bytes)throw Error("audio size");
+          reportAudioTransfer(url,info,"checking",blob.size);
+          return verifiedBlob(new Response(blob)).then(function(valid){
+            if(!valid)throw Error("audio hash");
+            var headers=new Headers({"Content-Type":"audio/mpeg","Content-Length":String(blob.size),
+            "Accept-Ranges":"bytes","X-BridgeWords-SHA256":info.sha256});
+            var verified=new Response(blob,{status:200,headers:headers});
+            return caches.open(AUDIO_CACHE).then(function(c){return c.put(url,verified.clone());})
+            .then(function(){return reportAudioTransfer(url,info,"ready",blob.size);}).then(function(){return verified;});
+          });
+        });
+      }).catch(function(){timeout();return reportAudioTransfer(url,info,"error",Math.min(received,info.bytes)).then(function(){return null;});})
+      .then(function(res){clearTimeout(timer);clearTimeout(deadline);delete audioTransfers[url];return res;});
+      audioTransfers[url]=transfer;
+      return transfer.then(function(res){return res && res.clone();});
     }
     e.respondWith(caches.open(AUDIO_CACHE).then(function(c){return c.match(e.request.url);})
       .then(function (hit) {
-        if (hit && info) return hit.clone().blob().then(function (b) {
-          return b.size === info.bytes ? hit : null;
+        if (!hit) return null;
+        if (info && hit.headers.get("X-BridgeWords-SHA256") === info.sha256)
+          return range ? hit.blob().then(slice206) : hit;
+        return verifiedBlob(range ? hit : hit.clone()).then(function (blob) {
+          if (!blob) return null;
+          var headers = new Headers(hit.headers);
+          headers.set("X-BridgeWords-SHA256", info.sha256);
+          var verified = new Response(blob, { status:200, headers:headers });
+          return caches.open(AUDIO_CACHE).then(function(c) {
+            return c.put(e.request.url, verified.clone()).then(function() {
+              return range ? blob : verified;
+            });
+          }).then(function(result) { return range ? slice206(result) : result; });
         });
-        return hit || null;
       }).then(function (hit) {
-        if (hit && range) return hit.blob().then(slice206);
         if (hit) return hit;
         if (range) {
-          // First play: pass the Range request through so the first
-          // phrase can start before the whole sprite downloads. A
-          // proper 206 is safe; if the server ignores Range (200),
-          // slice it ourselves (a raw 200 would poison seeking).
-          // The full file is verified + cached in the background.
+          // Stream immediately while caching the verified full file.
           e.waitUntil(cacheFull());
           return fetch(e.request).then(function (res) {
             if (res.status === 206) return res;
@@ -103,11 +152,11 @@ self.addEventListener("fetch", function (e) {
   if (typeof AbortController !== "undefined") {
     var ctrl = new AbortController();
     var timer = setTimeout(function () { ctrl.abort(); }, e.request.mode === "navigate" ? 10000 : 3500);
-    fetchPromise = fetch(e.request, { signal: ctrl.signal }).then(function (res) {
+    fetchPromise = fetch(e.request, { signal: ctrl.signal, cache:"no-store" }).then(function (res) {
       clearTimeout(timer); return res;
     }, function (err) { clearTimeout(timer); throw err; });
   } else {
-    fetchPromise = fetch(e.request);
+    fetchPromise = fetch(e.request, { cache:"no-store" });
   }
   e.respondWith(
     fetchPromise.then(function (res) {

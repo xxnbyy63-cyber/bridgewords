@@ -76,7 +76,7 @@ async function communication(page) {
   await page.waitForFunction(() => !document.querySelector("#staff-overlay").classList.contains("guarding"));
   assert.ok(await page.isVisible("#staff-communication .communication-request"));
   await page.click('#staff-communication [data-request="check"]');
-  await visibleResult("#staff-communication", null); // exit now sits in the controls row above
+  await visibleResult("#staff-communication", null); // Exit is above the scroll area.
   await page.locator("#staff-exit").focus();
   await page.keyboard.down("Space");
   await page.locator("#staff-overlay").waitFor({ state: "hidden" });
@@ -114,6 +114,7 @@ async function communication(page) {
   await page.keyboard.press("Escape");
   await page.locator("#staff-overlay").waitFor({ state: "hidden" });
   await page.locator("#builder-more > summary").click();
+  await page.locator('#person-entry > summary').click();
   await page.locator('[data-focus-key="who-chips-child"]').click();
   await page.locator("#role-change-keep").click();
   assert.deepEqual(await page.evaluate(() => [state.teachBack, state.teachBackAt, state.showKind, state.consent]), [{}, "", "", null]);

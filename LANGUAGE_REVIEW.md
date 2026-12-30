@@ -1,6 +1,6 @@
 # Language and voice review status
 
-Status recorded on 2026-12-18 for v40; still pending for v42 (2026-12-19).
+Status for v72. Professional review remains pending for all six languages. The phrase review notes are in [VOICE_REVIEW.md](docs/review/VOICE_REVIEW.md).
 
 BridgeWords supports communication between patients and clinic staff. It is
 not a translation service, interpreter, diagnostic tool, or source of medical
@@ -32,21 +32,21 @@ qualified interpreter for important medical decisions and consent.
 
 ## Recorded speech
 
-The [audio manifest](audio/manifest.json) maps **2,661 spoken phrases**
+The [audio manifest](audio/manifest.json) maps **3,091 phrase mappings**
 to six Piper voice files. A mapping can reuse an audio clip when its wording
 matches. The portable file embeds the core set shown below.
 
 | Language | Phrase mappings | Portable core clips |
 | --- | ---: | ---: |
-| English | 444 | 146 |
-| Simplified Chinese | 445 | 146 |
-| Spanish | 443 | 145 |
-| Arabic | 444 | 145 |
-| French | 443 | 145 |
-| Vietnamese | 442 | 145 |
+| English | 518 | 168 |
+| Simplified Chinese | 520 | 168 |
+| Spanish | 513 | 167 |
+| Arabic | 515 | 167 |
+| French | 515 | 167 |
+| Vietnamese | 510 | 167 |
 
-The six hosted MP3 files total **19,327,606 bytes** (about 18.4 MiB).
-The portable `bridgewords.html` is about 7.8 MB. Its core adds clinic
+The six hosted MP3 files total **24,714,974 bytes** (about 23.6 MiB).
+The portable `bridgewords.html` is about 9.1 MiB. Its core adds clinic
 questions, common symptoms, preset allergies, medicines, conditions and
 blood groups to the urgent and communication phrases. Other wording can
 still require an appropriate device voice, depending on the selected phrase

@@ -97,7 +97,7 @@ async function exitStaff(page) {
 
 async function importWhileShielded(page, url, onStaff = true) {
   await page.goto(url);
-  await page.selectOption("#patient-lang", "zh");
+  await page.locator('#patient-lang-buttons [data-lang='+"zh"+']').click();
   await page.selectOption("#clinic-lang", "en");
   await page.evaluate(() => {
     state.symptom = "headache"; state.allergyText = "SYNTHETIC-OLD-ALLERGY"; renderAll();
@@ -115,10 +115,13 @@ async function importWhileShielded(page, url, onStaff = true) {
     await page.click("#privacy-shield");
   }
   assert.ok(await page.locator("#privacy-reveal").isVisible());
+  let confirmText;
+  page.once("dialog", async dialog => { confirmText = dialog.message(); await dialog.accept(); });
   await page.evaluate(() => finishImport(JSON.stringify(makeProfile({
     who:"child", patientLang:"ar", clinicLang:"fr", allergies:"SYNTHETIC-NEW-ALLERGY"
   }))));
   await page.waitForFunction(() => state.allergyText === "SYNTHETIC-NEW-ALLERGY");
+  assert.doesNotMatch(confirmText, /SYNTHETIC-NEW-ALLERGY/, "a native prompt must not reveal details over the shield");
   await page.waitForFunction(() => !document.fullscreenElement);
   assert.equal(await page.locator("#staff-overlay").isHidden(), true);
   assert.equal(await page.locator("#privacy-overlay").isVisible(), true,
@@ -173,6 +176,7 @@ async function importInAnotherTab(page, url) {
     const file = await other.evaluate(() => JSON.stringify(makeProfile({
       patientLang:"fr", clinicLang:"en", allergies:"SYNTHETIC-NEW-ALLERGY"
     })));
+    other.once("dialog", dialog => dialog.accept());
     await other.locator("#import-profile").setInputFiles({
       name:"fictional.json", mimeType:"application/json", buffer:Buffer.from(file)
     });
@@ -203,6 +207,7 @@ async function patientJourney(page, url) {
   };
   await page.click("#patient-lang-buttons [data-lang=zh]");
   await page.selectOption("#clinic-lang", "en");
+  await open('person-entry');
   await tile("who-chips-child").click();
   await tile("symptom-headache").click();
   await open("notes-panel");
@@ -267,6 +272,7 @@ async function patientJourney(page, url) {
   await page.reload();
   assert.equal(await page.locator("#restored-banner").isVisible(), false);
   assert.doesNotMatch(await page.locator("body").innerText(), /SYNTHETIC-ALLERGY/);
+  page.once("dialog", dialog => dialog.accept());
   await page.locator("#import-profile").setInputFiles(await download.path());
   await page.waitForFunction(() => state.allergyText === "SYNTHETIC-ALLERGY");
   assert.deepEqual(await page.evaluate(() => [state.who, state.trend, state.temperature, state.appointment,

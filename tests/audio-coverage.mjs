@@ -7,7 +7,8 @@ import { phrasesFor, supplementalPhrasesFor } from "../tools/phrases.mjs";
 
 const read = file => readFileSync(new URL("../" + file, import.meta.url));
 const manifest = JSON.parse(read("audio/manifest.json"));
-const provenance = JSON.parse(read("audio/v44-provenance.json"));
+const release = app.CACHE_VERSION.replace("bridgewords-", "");
+const provenance = JSON.parse(read("audio/" + release + "-provenance.json"));
 const single = JSON.parse(read("bridgewords.html").toString().split("window.__BW_CORE_AUDIO__=")[1].split(";</script>")[0]);
 const initial = JSON.stringify(app.state);
 const groups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
@@ -25,9 +26,20 @@ for (const [lang, s] of Object.entries(app.STR)) {
   const audio = read("audio/" + info.file);
   assert.equal(audio.length, info.bytes);
   assert.equal(createHash("sha256").update(audio).digest("hex"), info.sha256);
+  assert.equal(audio.subarray(0, 256).includes(Buffer.from("Info")), false,
+    lang + " MP3 must not carry the inaccurate Xing duration index that truncated WebKit seeks");
+  assert.equal(audio.subarray(0, 256).includes(Buffer.from("Xing")), false,
+    lang + " MP3 duration must be scanned from its complete frame stream");
   assert.equal(provenance.voices[lang].file, info.file);
   assert.equal(provenance.voices[lang].sha256, info.sha256);
   const portable = single[lang].clips;
+  const embedded = Buffer.from(single[lang].src.split(",")[1], "base64");
+  assert.doesNotMatch(embedded.subarray(0,256).toString("latin1"), /Info|Xing/);
+  for (const [data, map] of [[audio, info.clips], [embedded, portable]]) {
+    // All published files are constant 24 kbps. Allow for leading ID3 metadata.
+    const lastEnd = Math.max(...Object.values(map).map(([start,duration]) => start + duration));
+    assert.ok(lastEnd <= (data.length - 46) / 3000, lang + " final clip must fit in the recording");
+  }
   assert.deepEqual(Object.keys(portable).sort(), Object.keys(info.core).sort(), lang + " stale single-file audio");
   const verify = (parts, core) => {
     for (const [name, clips] of [["hosted", info.clips], ...(core ? [["single", portable]] : [])]) {

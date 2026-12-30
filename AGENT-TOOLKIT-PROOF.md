@@ -1,68 +1,43 @@
-# AWS Agent Toolkit — Amplify skill: installed and used
+# AWS Agent Toolkit evidence
 
-Date: 2026-12-19 (Asia/Shanghai)
-Project: BridgeWords — https://bridgewords.amplify.app/
-Repo: https://github.com/xxnbyy63-cyber/bridgewords
+[Project](https://bridgewords.amplify.app/) ·
+[Repository](https://github.com/xxnbyy63-cyber/bridgewords)
 
-## What the rules require
+## Original installation evidence
 
-Proof that the AWS Amplify skill from the AWS Agent Toolkit was installed
-and used to build/deploy the project.
-
-## Installed
-
-On the entrant's own computer:
+The existing submission materials recorded installation on 2026-12-19 with the
+command below, followed by `npx skills list`.
 
 ```bash
 npx skills add aws/agent-toolkit-for-aws/skills --skill aws-amplify
 ```
 
-Result: "Installation complete — Installed 1 skill: aws-amplify (copied)",
-installed to the agent skills directories (including
-`~/.agents/skills/aws-amplify` and `~/.claude/skills/aws-amplify`).
+Original screenshots remain unaltered.
 
-Verified with:
+- [Installation](proof/agent-toolkit-install.png)
+- [Skill list](proof/agent-toolkit-list.png)
+- [Historical use](proof/agent-toolkit-use.png)
 
-```bash
-npx skills list
-```
+The use screenshot depicts the earlier v43 deployment. It does not depict v72.
 
-which lists `aws-amplify` at `~/.agents/skills/aws-amplify`.
+## Current release use
 
-Screenshots: `proof/agent-toolkit-install.png`,
-`proof/agent-toolkit-list.png`.
+The coding agent read the installed aws-amplify skill and deployment reference,
+inspected the existing Gen 3 configuration and verified AWS access. Source and
+all 21 allowlisted dist files matched before upload.
 
-(An earlier install attempt in a restricted sandbox workspace failed on
-network clone; the install above on the entrant's own machine succeeded
-and supersedes that record.)
+Following the user's request, prebuilt dist was deployed to the bridgewords
+production environment in ap-southeast-2. Deployment `9okwttqcmq` succeeded
+and the CLI reported HTTP 200.
 
-## Used
+[Production record](docs/releases/DEPLOYMENT_V72.md) ·
+[AWS console record](https://ap-southeast-2.console.aws.amazon.com/amplifygen3/apps/bridgewords/deployments/production/9okwttqcmq)
 
-The entrant then used the installed `aws-amplify` skill in their coding
-agent to update the project with the v43 package
-(`bridgewords-amplify-v43.zip`). Per the skill's guidance the agent:
+Post-deployment checks matched app-shell, manifest and six MP3 hashes and verified
+byte-range responses. Isolated Chromium opened the update entry, restored a
+synthetic card and showed playback controls in the ordinary footer.
 
-1. Checked the v43 package and Amplify Gen 3 configuration first;
-2. Built and ran local pre-deployment checks — version marker v43,
-   recordings are the manifest-matched v42 files, all hashes match;
-3. Verified AWS credentials and uploaded to production;
-4. Deployment `c0oboa7mmc` returned **SUCCEEDED**, site returned 200;
-5. Ran final live checks (file hashes, audio Range, key buttons).
-
-Screenshot: `proof/agent-toolkit-use.png`.
-Live site verified serving `app.js?v=43`.
-
-## Deployment check summary
-
-| Check | BridgeWords | Result |
-| --- | --- | --- |
-| Static site, `index.html` at root, relative asset paths | Yes | ✅ |
-| Build output matches deploy package | v43 shell + `audio/manifest.json` + six `audio/*-v42.mp3` recordings (~20.5 MiB) | ✅ |
-| No catch-all rewrite serving HTML for JS/CSS | No rewrite rules; hash links only | ✅ |
-| No API keys / secrets in browser code | Zero runtime dependencies, no keys; recordings fetched same-site only (no third-party CDN), size + SHA-256 checked; offline after downloading selected languages | ✅ |
-| HTTPS public URL | https://bridgewords.amplify.app/ live, `app.js?v=43` | ✅ |
-| Production deploy confirmed by entrant | Deployment `c0oboa7mmc` SUCCEEDED, 2026-12-19 | ✅ |
-| Security headers (`customHttp.yml`) | Live response missing `X-Frame-Options` / `Referrer-Policy`; verified 2026-12-19 as a current-Amplify platform limit for plain static sites (`customHttp.yml` not applied, per https://docs.aws.amazon.com/amplify/latest/userguide/custom-headers.html), not a pending fix | ℹ️ |
-
-Conclusion: the `aws-amplify` skill was installed on the entrant's machine
-and used for the v43 production deployment update and its pre/post checks.
+The browser check substituted silent playback to inspect controls. It does not
+establish physical-phone listening or rotation. Professional language and clinical
+review remain pending. No claim is made that the current static production host
+applies customHttp.yml response headers.

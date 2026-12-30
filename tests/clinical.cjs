@@ -38,9 +38,10 @@ check("history distinguishes not asked, unsure, no history and unclear answers i
     bw.recordAnswer("allergy", "dont_understand");
     bw.recordAnswer("meds", "dont_understand");
     bw.recordAnswer("diabetes_bp", "dont_understand");
-    assert.equal(summaryRow(lang, STR[lang].sumAllergies).value, STR[lang].conditionsUnclear);
-    assert.equal(summaryRow(lang, STR[lang].sumMeds).value, STR[lang].conditionsUnclear);
-    assert.equal(summaryRow(lang, STR[lang].conditionsLabel).value, STR[lang].conditionsUnclear);
+    assert.equal(summaryRow(lang, STR[lang].sumAllergies).value, STR[lang].allergyNone);
+    assert.equal(summaryRow(lang, STR[lang].sumMeds).value, STR[lang].medsNone);
+    assert.equal(summaryRow(lang, STR[lang].conditionsLabel).value, STR[lang].conditionsNeither);
+    for(const q of ["allergy","meds","diabetes_bp"])assert.equal(bw.questionState(q),"clarify");
   }
 });
 

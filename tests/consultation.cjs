@@ -32,6 +32,10 @@ async function consultation(page, url) {
       window.questionCalls.push({ text, lang });
       speechSession.active = true;
     };
+    window.speakSegments = (parts,lang) => {
+      window.questionCalls.push({text:parts.join(' '),lang});
+      speechSession.active = true;
+    };
   });
   const calls = () => page.evaluate(() => window.questionCalls);
   const active = () => page.evaluate(() => speechSession.active);
@@ -53,8 +57,8 @@ async function consultation(page, url) {
       for (const label of group) assert.ok(texts[i].includes(label), q + " missing " + label);
     });
   };
-  const silent = async (trigger, q) => {
-    assert.ok(await active(), q + " follows active speech");
+  const silent = async (trigger, q, expectedActive=true) => {
+    assert.equal(await active(),expectedActive,q + " prior speech state");
     const before = await calls();
     await trigger.click();
     assert.equal(await page.evaluate(() => state.question), q);
@@ -113,8 +117,7 @@ async function consultation(page, url) {
   }
   await question("child_weight_q").click();
   await page.click("#capture-child-save");
-  assert.deepEqual(await checkBilingual("#captured-answer"),
-    await page.evaluate(() => [STR.ar.childInvalid, STR.en.childInvalid]));
+  for(const text of await checkBilingual("#captured-answer"))assert.ok(text.includes('120')&&text.includes('150'),'invalid child form explains age and weight limits');
   await question("where").click();
   await answer("pain-0").click();
   assert.deepEqual(await records("pain_score"), ["pain:0"]);
@@ -124,11 +127,16 @@ async function consultation(page, url) {
 
   await page.click("#clinic-give-phone");
   await page.waitForFunction(() => !document.querySelector("#staff-overlay").classList.contains("guarding"));
-  const handoff = async q => page.locator("#handoff-questions").getByRole("button", {
-    name: await page.evaluate(q => STR.en.questions[q], q), exact: true
-  });
+  const handoff = async q => {
+    const stage=await page.locator('#staff-overlay').getAttribute('data-handoff-stage');
+    if(stage==='answer')await page.locator('#staff-speak-slow').click();
+    if(stage==='review')await page.locator('#staff-speak').click();
+    return page.locator("#handoff-questions").getByRole("button", {name:await page.evaluate(q=>STR.en.questions[q],q),exact:true});
+  };
   await (await handoff("when")).click();
-  await silent(await handoff("pregnant"), "pregnant");
+  await silent(await handoff("pregnant"), "pregnant",false);
+  assert.equal(await page.locator('#staff-overlay').getAttribute('data-handoff-stage'),'review');
+  await page.locator('#handoff-ask-again').click();
   await checkBilingual("#handoff-question-privacy");
   await manual("#handoff-play-question", "pregnant");
   assert.ok(staffPlayHidden, "Only the patient control should be shown for sensitive questions");

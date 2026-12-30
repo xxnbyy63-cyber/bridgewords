@@ -5,6 +5,34 @@ const { pathToFileURL } = require("node:url");
 const engines = require("playwright-core");
 const url = pathToFileURL(join(__dirname, "..", "index.html")).href;
 
+async function longCardExit(page) {
+  await page.goto(url);
+  if(await page.locator("#restored-continue").isVisible())await page.locator("#restored-continue").click();
+  await page.evaluate(() => {
+    state.patientLang="zh"; state.clinicLang="en";
+    state.showText="Long card text. ".repeat(120);
+    renderAll();
+  });
+  for (const [width,height] of [[320,568],[812,375],[1366,768]]) {
+    await page.setViewportSize({width,height});
+    await page.click("#sticky-show");
+    await page.waitForFunction(() => !document.getElementById("staff-overlay").classList.contains("guarding"));
+    for (const portion of [0,1,0.5]) {
+      const visible = await page.evaluate(portion => {
+        const scroll = document.getElementById("staff-scroll") || document.getElementById("staff-overlay");
+        if (scroll.scrollHeight <= scroll.clientHeight) throw Error("expected a long card");
+        scroll.scrollTop = (scroll.scrollHeight - scroll.clientHeight) * portion;
+        const exit = document.getElementById("staff-exit");
+        const r = exit.getBoundingClientRect();
+        return r.top>=0 && r.bottom<=innerHeight && exit===document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+      },portion);
+      assert.ok(visible,"exit reachable at "+width+"px scroll "+portion);
+    }
+    await page.click("#staff-exit");
+    await page.waitForFunction(() => document.getElementById("staff-overlay").hidden && !document.fullscreenElement);
+  }
+}
+
 async function patientFlow(page) {
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
@@ -139,6 +167,7 @@ async function patientFlow(page) {
         locale: "en-US", reducedMotion: "reduce", colorScheme: "dark", viewport: { width: 360, height: 800 }
       });
       await patientFlow(page);
+      await longCardExit(page);
       console.log("PASS", engine, browser.version(), "mobile symptom selection, privacy and full-card display");
     } catch (error) {
       console.error(engine, error);

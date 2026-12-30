@@ -88,6 +88,96 @@ test("one failed clip does not suppress the remaining recording", () => {
   assert.equal(c.speechSession.active, false);
 });
 
+test("Android network error before the next clip reloads once and keeps the rest of the card", async () => {
+  const c = runtime(); c.useAudio(); c.audioManifest = manifest;
+  const a = c.spriteAudio = new c.Audio();
+  Object.assign(a, { readyState:4, seeking:false });
+  const parts = ["when", "where", "allergy"].map(key => c.STR.ar.questions[key]);
+  const clips = parts.map(text => manifest.ar.clips[c.normalizeSpeechText(text)]);
+  c.speakSegments(parts, "ar");
+  await c.flush();
+  a.currentTime = clips[0][0] + clips[0][1]; c.tick(200);
+  a.readyState = 1; a.error = { code:2 }; a.onerror();
+  assert.equal(a.muted, true);
+  assert.equal(typeof a.oncanplay, "function");
+  a.readyState = 4; a.error = null; a.oncanplay();
+  for (const [start, duration] of clips.slice(1)) {
+    await c.flush();
+    assert.ok(Math.abs(a.currentTime - start) < 0.1);
+    assert.equal(a.muted, false);
+    a.currentTime = start + duration; c.tick(200);
+  }
+  assert.equal(c.speechSession.active, false);
+  assert.equal(c.speechSession.skipped.length, 0);
+});
+
+test("an interrupted audible phrase is reported once, never repeated by device speech", async () => {
+  const c=runtime(); c.useAudio(); c.useSynth(); c.audioManifest=manifest;
+  const a=c.spriteAudio=new c.Audio();
+  a.readyState=4;
+  const q=c.STR.en.questions;
+  c.speakSegments([q.when,q.where],"en");
+  await c.flush();
+  assert.equal(a.muted,false);
+  const failed=a.onerror;
+  a.currentTime+=0.4; a.error={code:2}; a.readyState=1; failed();
+  assert.equal(c.utterances.length,0);
+  a.error=null; a.readyState=4; a.oncanplay(); await c.flush();
+  failed();
+  const [start,duration]=manifest.en.clips[c.normalizeSpeechText(q.where)];
+  assert.ok(Math.abs(a.currentTime-start)<0.1);
+  assert.equal(a.muted,false);
+  a.currentTime=start+duration; c.tick(250);
+  assert.equal(c.speechSession.active,false);
+  assert.equal(c.speechSession.skipped.length,1);
+  assert.equal(c.speechSession.skipped[0].text,q.when);
+});
+
+test("the verified recovery copy is reused for the rest of one card and released", async () => {
+  const c=runtime(); c.useAudio(); c.audioManifest=manifest;
+  const info=manifest.en, requests=[], revoked=[];
+  c.URL=class extends URL {
+    static createObjectURL(blob) { assert.equal(blob.size, info.bytes); return "blob:recovered"; }
+    static revokeObjectURL(url) { revoked.push(url); }
+  };
+  c.fetch=async src=>{
+    requests.push(src);
+    return { status:200, headers:{get:()=>info.sha256}, blob:async()=>({size:info.bytes}) };
+  };
+  const a=c.spriteAudio=new c.Audio(); a.readyState=1;
+  const texts=[c.STR.en.questions.when,c.STR.en.questions.where];
+  c.speakSegments(texts,"en");
+  a.error={code:2}; a.onerror(); await c.flush();
+  assert.equal(a.src,"blob:recovered");
+  a.error=null; a.readyState=4; a.oncanplay();
+  for(const text of texts){
+    await c.flush();
+    const [start,duration]=info.clips[c.normalizeSpeechText(text)];
+    assert.equal(a.src,"blob:recovered");
+    assert.ok(Math.abs(a.currentTime-start)<0.1);
+    assert.equal(a.muted,false);
+    a.currentTime=start+duration; c.tick(250);
+  }
+  assert.equal(c.speechSession.active,false);
+  assert.deepEqual(requests,["audio/"+info.file]);
+  assert.deepEqual(revoked,["blob:recovered"]);
+});
+
+test("stopping during Android recovery prevents a delayed replay", async () => {
+  const c=runtime(); c.useAudio(); c.audioManifest=manifest;
+  let resolve;
+  c.fetch=()=>new Promise(r=>{resolve=r;});
+  const a=c.spriteAudio=new c.Audio(); a.readyState=1;
+  c.speakSegments([c.STR.en.help],"en");
+  a.error={code:2}; a.onerror();
+  assert.equal(typeof c.speechSession.cancelCopy,"function");
+  c.stopSpeech();
+  resolve(null); await c.flush(); c.tick(30000);
+  assert.equal(c.speechSession.active,false);
+  assert.equal(a.paused,true);
+  assert.equal(a.muted,true);
+});
+
 test("first start near the recording end remains muted and cannot succeed", () => {
   const c = runtime(); c.useAudio(); const results = [];
   c.playClip(["audio/test.mp3"], [10, 3], 1, c.speakToken, ok => results.push(ok));
@@ -110,6 +200,20 @@ test("pause and resume in the middle of a clip retain position", () => {
   c.spriteAudio.currentTime = 13.01; c.tick(300); assert.deepEqual(results, [true]);
 });
 
+test("a clip retains the complete onset guard and recorded final consonant", () => {
+  const c=runtime(); c.useAudio(); const results=[];
+  c.playClip(["audio/test.mp3"],[10,3],1,c.speakToken,ok=>results.push(ok));
+  assert.equal(c.spriteAudio.currentTime,10,"do not skip the guard before the first syllable");
+  c.spriteAudio.onplaying();
+  c.spriteAudio.currentTime=12.94; c.tick(200);
+  assert.deepEqual(results,[]);
+  assert.equal(c.spriteAudio.muted,false);
+  c.spriteAudio.currentTime=12.99; c.tick(100);
+  assert.deepEqual(results,[]);
+  c.spriteAudio.currentTime=13; c.tick(20);
+  assert.deepEqual(results,[true]);
+});
+
 test("wrong initial seek retries without exposing the wrong phrase", () => {
   const c = runtime(); c.useAudio(); let result;
   c.playClip(["audio/test.mp3"], [10, 3], 1, c.speakToken, ok => { result = ok; });
@@ -129,13 +233,15 @@ test("a new sprite primes synchronously, seeks only at canplay and stays muted u
   a.onplaying();
   assert.equal(a.currentTime,0);
   assert.equal(a.muted,true);
+  assert.notEqual(c.speechSession.ready,true,'priming does not announce audible playback');
   a.readyState=4; a.seeking=true; a.oncanplay();
-  assert.equal(a.currentTime,714.948); // clip start + guard-silence trim
+  assert.equal(a.currentTime,714.888); // retain the complete leading guard
   assert.equal(a.oncanplay,null);
   a.onplaying();
   assert.equal(a.muted,true);
   a.seeking=false; a.onseeked();
   assert.equal(a.muted,false);
+  assert.equal(c.speechSession.ready,true,'verified unmuted playback leaves the preparing state');
   a.currentTime=718.49; c.tick(300);
   assert.deepEqual(results,[true]);
 });
@@ -147,7 +253,7 @@ test("a source can become ready while paused and stopped callbacks cannot revive
   c.playClip(["audio/en.mp3"],[24,2],1,c.speakToken,ok=>results.push(ok));
   const ready=a.oncanplay;
   c.speechSession.paused=true; a.pause(); a.readyState=4; ready();
-  assert.equal(a.currentTime,24.06); assert.equal(a.paused,true); assert.equal(a.muted,true);
+  assert.equal(a.currentTime,24); assert.equal(a.paused,true); assert.equal(a.muted,true);
   c.speechSession.paused=false; a.play(); a.seeking=true; a.onplaying();
   const seeked=a.onseeked;
   c.stopSpeech();
@@ -161,24 +267,24 @@ test("continuous queued clip unmutes on seeked without a new playing event", () 
   // Previous queued clip is still playing (continuous handoff): seeking
   // while playing fires seeked but NOT playing on phones, so unmute must
   // not depend on a fresh playing event.
-  Object.assign(a,{src:"https://test.invalid/audio/en-v44.mp3",readyState:4,seeking:false,paused:false,currentTime:12.9,muted:false});
+  Object.assign(a,{src:"https://test.invalid/audio/en-v49.mp3",readyState:4,seeking:false,paused:false,currentTime:12.9,muted:false});
   const results=[];
-  c.playClip(["audio/en-v44.mp3"],[20,2],0.65,c.speakToken,ok=>results.push(ok),true);
-  assert.equal(a.currentTime,20.06); assert.equal(a.muted,true); assert.equal(a.playbackRate,0.75);
+  c.playClip(["audio/en-v49.mp3"],[20,2],0.65,c.speakToken,ok=>results.push(ok),true);
+  assert.equal(a.currentTime,20); assert.equal(a.muted,true); assert.equal(a.playbackRate,0.75);
   a.onseeked();
   assert.equal(a.muted,false);
-  a.currentTime=21.95; c.tick(300); assert.deepEqual(results,[true]);
+  a.currentTime=22; c.tick(300); assert.deepEqual(results,[true]);
 });
 
 test("continuous queued clip unmutes via poll if seeked is dropped", () => {
   const c=runtime(); c.useAudio(); const a=c.spriteAudio=new c.Audio();
-  Object.assign(a,{src:"https://test.invalid/audio/en-v44.mp3",readyState:4,seeking:false,paused:false,currentTime:12.9,muted:false});
+  Object.assign(a,{src:"https://test.invalid/audio/en-v49.mp3",readyState:4,seeking:false,paused:false,currentTime:12.9,muted:false});
   const results=[];
-  c.playClip(["audio/en-v44.mp3"],[20,2],1,c.speakToken,ok=>results.push(ok),true);
+  c.playClip(["audio/en-v49.mp3"],[20,2],1,c.speakToken,ok=>results.push(ok),true);
   assert.equal(a.muted,true);
   c.tick(120);
   assert.equal(a.muted,false);
-  a.currentTime=21.95; c.tick(300); assert.deepEqual(results,[true]);
+  a.currentTime=22; c.tick(300); assert.deepEqual(results,[true]);
 });
 
 test("permanent pending synthesis is canceled and reported as unspoken", () => {
@@ -270,6 +376,21 @@ test("a successful family attribution allows the scene after an identity clip fa
   c.speakSegments(c.buildMessage("en").speakParts, "en");
   assert.equal(played.includes(manifest.en.clips[c.normalizeSpeechText(c.STR.en.scenarioPhrases.afraid)]), true);
   assert.equal(c.speechSession.skipped.length, 1);
+});
+
+test("a skipped final scene cannot leave the preceding recording playing", () => {
+  const c = runtime(); c.useAudio(); c.audioManifest = manifest;
+  Object.assign(c.state, { who: "child", scenario: "afraid" });
+  const phrase = c.STR.en.questions.when, scene = c.STR.en.scenarioPhrases.afraid;
+  c.speakSegments([phrase, scene], "en", undefined, "card");
+  const audio = c.spriteAudio, [start, duration] = manifest.en.clips[c.normalizeSpeechText(phrase)];
+  audio.onplaying();
+  assert.equal(audio.muted, false);
+  audio.currentTime = start + duration;
+  c.tick(200);
+  assert.equal(c.speechSession.active, false);
+  assert.equal(c.speechSession.skipped[0].text, scene);
+  assert.equal(audio.paused || audio.muted, true, "the audio sprite must not spill into another phrase");
 });
 
 test("the default patient can hear a first-person scene without family attribution", () => {

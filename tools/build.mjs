@@ -29,7 +29,7 @@ function coreAudio() {
     verifyAudio(file, readFileSync(source), info);
     const pcm = execFileSync("ffmpeg", ["-v", "error", "-i", source,
       "-ac", "1", "-ar", String(rate), "-f", "s16le", "pipe:1"],
-      { maxBuffer: 64 * 1024 * 1024, windowsHide: true });
+      { maxBuffer: 128 * 1024 * 1024, windowsHide: true });
     const clips = Object.entries(info.core).sort((a, b) => a[1][0] - b[1][0]);
     const map = {};
     const parts = [gap];
@@ -40,14 +40,16 @@ function coreAudio() {
       if (first < 0 || length < 1 || (first + length) * 2 > pcm.length ||
           info.clips[key]?.[0] !== start || info.clips[key]?.[1] !== duration)
         throw new Error("Invalid core clip in " + file + ": " + key);
-      map[key] = [round3(samples / rate), duration];
+      // Without the Info header, the LAME encoder's 576 leading samples
+      // are part of the decoded timeline, including in the portable file.
+      map[key] = [round3((samples + 576) / rate), duration];
       parts.push(pcm.subarray(first * 2, (first + length) * 2), gap);
       samples += length + gap.length / 2;
     }
     const tmp = join(root, "audio", `.core-${lang}-${process.pid}.mp3`);
     try {
       execFileSync("ffmpeg", ["-y", "-v", "error", "-f", "s16le", "-ac", "1",
-        "-ar", String(rate), "-i", "pipe:0", "-codec:a", "libmp3lame", "-b:a", "24k", tmp],
+        "-ar", String(rate), "-i", "pipe:0", "-codec:a", "libmp3lame", "-b:a", "24k", "-write_xing", "0", tmp],
         { input: Buffer.concat(parts), windowsHide: true });
       out[lang] = { src: "data:audio/mpeg;base64," + readFileSync(tmp).toString("base64"), clips: map };
     } finally {
@@ -79,6 +81,7 @@ let single = html
     `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; font-src data:; media-src data:">`)
   .replace(/<link rel="stylesheet"[^>]*>/, () => `<style>\n${css}\n</style>`)
   .replace(/<link rel="manifest"[^>]*>\n?/, "")
+  .replace(/<a href="update-v71\.html"[^>]*>[^<]*<\/a>/, "")
   .replace(/<link rel="icon" href="icon\.svg"[^>]*>/, `<link rel="icon" href="${iconUri}" type="image/svg+xml">`)
   .replace(/<link rel="apple-touch-icon"[^>]*>/, `<link rel="apple-touch-icon" href="${iconUri}">`)
   .replace(/<script src="app\.js(\?v=\d+)?"><\/script>/, () => `<script>window.__BW_CORE_AUDIO__=${JSON.stringify(core).replace(/<\//g, "<\\/")};<\/script>\n<script>\n${js}\n</script>`);

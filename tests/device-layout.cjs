@@ -63,7 +63,7 @@ async function phoneReflow(browser) {
   const page = await startPage(browser, 320, 640, "en-US", 200);
   try {
     for (const lang of ["fr", "es", "ar", "zh", "vi", "en"]) {
-      await page.selectOption("#patient-lang", lang);
+      await page.locator('#patient-lang-buttons [data-lang='+lang+']').click();
       const overflow = await page.evaluate(() => {
         // Open the tools too. The root clips overflow, so measure actual controls and the body.
         for (const fold of document.querySelectorAll("main details")) fold.open = true;
@@ -75,6 +75,7 @@ async function phoneReflow(browser) {
         }).map(el => [el.id || el.className || el.tagName, Math.round(el.getBoundingClientRect().left),
           Math.round(el.getBoundingClientRect().right)]);
       });
+      if(overflow.length) console.error('Overflow details',await page.evaluate(()=>Array.from(document.querySelectorAll('body *')).filter(el=>{const r=el.getBoundingClientRect();return r.width&&r.right>innerWidth+1&&!el.closest('[hidden]')}).slice(0,20).map(el=>({id:el.id,tag:el.tagName,cls:el.className,text:el.textContent.slice(0,80),right:el.getBoundingClientRect().right}))));
       assert.deepEqual(overflow, [], lang + " narrow phone " + JSON.stringify(overflow.slice(0, 12)));
     }
   } finally { await page.close(); }

@@ -15,3 +15,7 @@ customHeaders:
     headers:
       - key: "Cache-Control"
         value: "no-cache"
+  - pattern: "update-v71.*"
+    headers:
+      - key: "Cache-Control"
+        value: "no-store"

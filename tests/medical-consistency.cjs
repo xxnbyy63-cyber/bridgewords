@@ -29,7 +29,7 @@ check("a trend correction preserves the complaint and is still spoken", () => {
   assert.equal(state.answer, null);
   for (const lang of Object.keys(STR)) {
     const msg = bw.buildMessage(lang);
-    assert.ok(msg.main.includes(STR[lang].symptoms.chest_pain));
+    assert.ok(msg.main.includes(bw.symptomSentence(lang,"chest_pain")));
     assert.ok(msg.speakParts.join(" ").includes(STR[lang].answers.worse));
     assert.ok(!msg.speakParts.join(" ").includes(STR[lang].answers.better));
   }
@@ -56,10 +56,11 @@ check("old contradictory snapshots use the recorded corrected trend", () => {
 check("communication feedback never becomes a medical trend", () => {
   state.answer = "better";
   bw.recordAnswer("getting_worse", "dont_understand");
-  assert.equal(state.answer, null);
+  assert.equal(state.answer, "better");
   assert.equal(state.trend, null);
   bw.applySnapshot(JSON.parse(JSON.stringify(bw.snapshotState())));
   assert.equal(state.trend, null);
+  assert.equal(state.questionHelp.getting_worse, "dont_understand");
   assert.ok(!bw.staffSummary("en").rows.some(row => row.label === STR.en.questions.getting_worse));
 });
 check("profile export and import preserve the person whose history is saved", () => {
@@ -75,10 +76,12 @@ check("profile export and import preserve the person whose history is saved", ()
 });
 check("older language packs receive only the new optional interface defaults", () => {
   const strings = JSON.parse(JSON.stringify(STR.en));
-  const optional = ["familyWords", "familyResponse", "familyConsentNo", "familyConsentYes", "familyConsentAsk",
+  const optional = ["staffVoiceSkipped", "childAgeInvalid", "childWeightInvalid", "familyWords", "familyResponse", "familyConsentNo", "familyConsentYes", "familyConsentAsk",
     "sharePreviewTitle", "sharePreviewCancel", "shareTooLong", "shareFailed", "shareClosed",
     "roleChangeTitle", "roleChangeHint", "roleChangeNew", "roleChangeKeep", "roleChangeCancel",
-    "clearTemperature", "clearAppointment"];
+    "clearTemperature", "clearAppointment", "soundGuideTitle", "soundGuideHint", "soundGuideHeard", "soundGuideLater",
+    "soundGuideNoSound", "soundGuideFix", "soundGuideBrowser", "soundGuideUrgent", "voicePreparing", "voiceNotStarted", "retrySpeech", "speechText",
+    "voiceStillSilent", "voiceHeardQuestion", "voiceVolumeHint", "voiceUnheard", "voiceCheckNetwork"];
   optional.forEach(key => delete strings[key]);
   const pack = { code: "xy", speech: "xy", name: "Synthetic language", dir: "ltr", strings };
   assert.ok(bw.validateLanguagePack(pack).ok);
@@ -111,6 +114,7 @@ async function browserChecks(engine) {
       recordAnswer("pregnant", "yes");
       renderAll();
       document.querySelector("#builder-more").open = true;
+      document.querySelector('#person-entry').open = true;
     });
     await page.locator('[data-focus-key="who-chips-child"]').click();
     assert.equal(await page.evaluate(() => state.who), null, "role is unchanged until a choice is made");

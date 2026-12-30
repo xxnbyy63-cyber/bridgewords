@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.zip
+.DS_Store
+proof/v*/
+proof/audit-*/
+qa-*/
+__pycache__/
+*.pyc
+.env
+.env.*
+.aws/

@@ -11,6 +11,7 @@ const { readFile } = require("node:fs/promises");
 const { join } = require("node:path");
 const { execFileSync } = require("node:child_process");
 const { _android } = require("playwright-core");
+const manifest = require("../audio/manifest.json");
 const serial = process.argv[2];
 if (!/^emulator-\d+$/.test(serial || "")) throw Error("Pass a dedicated Android emulator serial.");
 const root = join(__dirname, "..");
@@ -20,7 +21,19 @@ const server = createServer(async (req, res) => {
   const file = new URL(req.url, "http://localhost").pathname.slice(1) || "index.html";
   const type = types[file.split(".").pop()];
   if (!type || !/^(?:audio\/)?[\w-]+\.\w+$/.test(file)) return res.writeHead(404).end();
-  try { res.writeHead(200, {"Content-Type":type}).end(await readFile(join(root,file))); }
+  if (file === "audio/manifest.json") await new Promise(resolve => setTimeout(resolve, 2000));
+  try {
+    const data=await readFile(join(root,file));
+    if (file.endsWith(".mp3") && req.headers.range) {
+      const match=/^bytes=(\d+)-(\d*)$/.exec(req.headers.range);
+      if (match) {
+        const start=Number(match[1]), end=match[2]?Math.min(Number(match[2]),data.length-1):data.length-1;
+        return res.writeHead(206,{"Content-Type":"audio/mpeg","Content-Range":"bytes "+start+"-"+end+"/"+data.length,
+          "Content-Length":end-start+1,"Accept-Ranges":"bytes"}).end(data.subarray(start,end+1));
+      }
+    }
+    res.writeHead(200, {"Content-Type":type}).end(data);
+  }
   catch { res.writeHead(404).end(); }
 });
 const bounded = promise => Promise.race([promise.catch(()=>{}), new Promise(r=>setTimeout(r,3000))]);
@@ -39,10 +52,37 @@ const bounded = promise => Promise.race([promise.catch(()=>{}), new Promise(r=>s
     page.setDefaultTimeout(20000);
     const errors=[];
     page.on("pageerror",e=>errors.push(e.message));
-    await page.goto("http://127.0.0.1:"+port+"/");
+    await page.addInitScript(()=>{
+      window.firstTapPlayCalls=0;
+      let inTap=false;
+      const listen=EventTarget.prototype.addEventListener;
+      EventTarget.prototype.addEventListener=function(type,handler,options){
+        if(type==="click"&&this.id==="sticky-speak"){
+          const button=this;
+          return listen.call(button,type,function(event){
+            inTap=event.isTrusted;
+            try{return handler.call(button,event);}finally{inTap=false;}
+          },options);
+        }
+        return listen.call(this,type,handler,options);
+      };
+      const play=HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play=function(){
+        if(inTap)window.firstTapPlayCalls++;
+        return play.apply(this,arguments);
+      };
+    });
+    await page.goto("http://127.0.0.1:"+port+"/?clinic=es");
     console.log("BROWSER",await page.evaluate(()=>navigator.userAgent));
+    await page.locator("#sticky-speak").tap();
+    await page.waitForFunction(()=>!speechSession.active);
+    assert.ok(await page.evaluate(()=>firstTapPlayCalls>0),"first touch starts media during the tap");
+    assert.deepEqual(await page.evaluate(()=>speechSession.skipped),[]);
+    assert.ok(await page.evaluate(file=>spriteAudio.currentSrc.endsWith("/"+file),manifest.es.file));
+    console.log("PASS Android Chrome cold first tap reads selected Spanish MP3");
+    await page.selectOption("#clinic-lang","en");
     await page.waitForFunction(()=>navigator.serviceWorker.controller && audioManifest);
-    await page.selectOption("#patient-lang","zh");
+    await page.locator('#patient-lang-buttons [data-lang='+"zh"+']').click();
     await page.locator('[data-focus-key="symptom-chest_pain"]').tap();
     assert.match(await page.textContent("#clinic-main"),/chest pain/);
     await page.locator("#sticky-show").tap();
@@ -62,8 +102,12 @@ const bounded = promise => Promise.race([promise.catch(()=>{}), new Promise(r=>s
       state.patientLang="zh";
       renderAll();
       window.audioRecords=[];
+      spriteAudio.addEventListener("error",()=>{
+        const last=audioRecords[audioRecords.length-1];
+        if(last)last.errors=(last.errors||[]).concat(spriteAudio.error?.code);
+      });
       const original=playClip;
-      window.playClip=(sources,clip,rate,token,done)=>{
+      window.playClip=(sources,clip,rate,token,done,continuous)=>{
         const result={}; audioRecords.push(result);
         let timer=null;
         const capture=()=>{
@@ -74,13 +118,13 @@ const bounded = promise => Promise.race([promise.catch(()=>{}), new Promise(r=>s
           spriteAudio.removeEventListener("seeked",capture);
           spriteAudio.removeEventListener("playing",capture);
         };
-        original(sources,clip,rate,token,(ok,src)=>{
+        original(sources,clip,rate,token,(ok,src,unavailable,started)=>{
           clearInterval(timer);
           spriteAudio.removeEventListener("seeked",capture);
           spriteAudio.removeEventListener("playing",capture);
-          Object.assign(result,{ok,end:spriteAudio.currentTime});
-          done(ok,src);
-        });
+          Object.assign(result,{ok,source:spriteAudio.currentSrc,end:spriteAudio.currentTime,duration:spriteAudio.duration,ready:spriteAudio.readyState,network:spriteAudio.networkState,error:spriteAudio.error&&spriteAudio.error.code});
+          done(ok,src,unavailable,started);
+        },continuous);
         if(result.ok===undefined){
           spriteAudio.addEventListener("seeked",capture);
           spriteAudio.addEventListener("playing",capture);
@@ -90,6 +134,7 @@ const bounded = promise => Promise.race([promise.catch(()=>{}), new Promise(r=>s
     });
     for(const lang of ["en","es","ar","fr","vi","zh"]){
       await page.selectOption("#clinic-lang",lang);
+      console.log("ANDROID LANGUAGE",lang);
       const expected=await page.evaluate(lang=>{
         audioRecords.length=0;
         return [STR[lang].noSymptom,STR[lang].help].map(t=>audioManifest[lang].clips[normalizeSpeechText(t)]);
@@ -98,15 +143,49 @@ const bounded = promise => Promise.race([promise.catch(()=>{}), new Promise(r=>s
       await page.waitForFunction(()=>!speechSession.active);
       const records=await page.evaluate(()=>audioRecords);
       assert.equal(records.length,expected.length,JSON.stringify(records));
-      records.forEach((r,i)=>{
-        assert.ok(r.ok && r.muted===false,JSON.stringify(r));
+      const skipped=await page.evaluate(()=>speechSession.skipped);
+      for(const [i,r] of records.entries()){
+        assert.ok(r.ok && r.muted===false,lang+" phrase "+i+"/"+records.length+" "+JSON.stringify({record:r,skipped}));
         assert.ok(Math.abs(r.start-expected[i][0])<0.2,JSON.stringify({r,expected:expected[i]}));
         assert.ok(Math.abs(r.end-expected[i][0]-expected[i][1])<0.2,JSON.stringify({r,expected:expected[i]}));
-      });
-      assert.deepEqual(await page.evaluate(()=>speechSession.skipped),[]);
-      console.log("PASS Android Chrome real MP3 tap",lang,records.length);
+      }
+      assert.deepEqual(skipped,[]);
+      console.log("PASS Android Chrome real MP3 tap",lang,records.length,"recovered errors",records.flatMap(r=>r.errors||[]));
     }
-    await page.evaluate(async()=>{await downloadVoice("es");await refreshVoiceReadiness("es");});
+    for(const lang of ["zh","en","ar","es","fr","vi"]){
+      await page.evaluate(lang=>{
+        resetCardSelections();
+        Object.assign(state,{patientLang:lang,symptom:"chest_pain",otherSymptoms:["fever","cough"],area:"chest",bodySide:"left",pain:7,duration:"today",needs:{doctor:true,interpreter:true},allergyPicks:{penicillin:true,peanuts:true},medPicks:{insulin:true},conditionPicks:{diabetes:true},bloodType:"AB-"});
+        renderAll();audioRecords.length=0;
+      },lang);
+      const expectedQueue=await page.evaluate(lang=>{
+        const card=buildMessage(lang), builtin=builtinClips(lang);
+        return card.speakParts.flatMap(segment=>buildSpeechQueue(splitSentences(String(segment).replace(/⚠/g,"")),builtin.clips,lang))
+          .filter(item=>item.clip).map(item=>({text:item.text,clip:item.clip}));
+      },lang);
+      await page.selectOption("#clinic-lang",lang);
+      await page.locator("#sticky-speak").tap();
+      await page.waitForFunction(()=>!speechSession.active,undefined,{timeout:180000});
+      const records=await page.evaluate(()=>audioRecords);
+      const skipped=await page.evaluate(()=>speechSession.skipped);
+      assert.deepEqual(skipped,[],lang+" full card skipped "+JSON.stringify({count:records.length,expected:expectedQueue.length,skipped}));
+      assert.equal(expectedQueue.length,16,lang+" all preset items have recordings");
+      assert.equal(records.length,expectedQueue.length,lang+" full card clip count "+JSON.stringify({records:records.length,expected:expectedQueue.length}));
+      for(const [i,r] of records.entries()){
+        const expected=expectedQueue[i];
+        assert.ok(r.ok && r.muted===false,lang+" full card clip "+i+" failed "+JSON.stringify({record:r,expected,skipped}));
+        assert.ok(Math.abs(r.start-expected.clip[0])<0.2,lang+" full card clip starts at wrong offset "+JSON.stringify({i,r,expected}));
+        assert.ok(Math.abs(r.end-expected.clip[0]-expected.clip[1])<0.2,lang+" full card clip ended early "+JSON.stringify({i,r,expected}));
+      }
+      console.log("PASS Android full patient card",lang,records.length,"recorded clips, recovered errors",records.flatMap(r=>r.errors||[]));
+    }
+    await page.evaluate(async()=>{
+      resetCardSelections();
+      Object.assign(state,{patientLang:"es"});
+      renderAll();
+      await downloadVoice("es");
+      await refreshVoiceReadiness("es");
+    });
     assert.equal(await page.evaluate(()=>audioReady.es),true);
     await context.setOffline(true);
     await page.selectOption("#clinic-lang","es");
@@ -115,7 +194,7 @@ const bounded = promise => Promise.race([promise.catch(()=>{}), new Promise(r=>s
     await page.waitForFunction(()=>!speechSession.active);
     const offlineRecords=await page.evaluate(()=>audioRecords);
     assert.equal(offlineRecords.length,2);
-    assert.ok(offlineRecords.every(r=>r.ok && r.src.endsWith("/audio/es-v44.mp3")),JSON.stringify(offlineRecords));
+    assert.ok(offlineRecords.every(r=>r.ok && r.src.endsWith("/audio/"+manifest.es.file)),JSON.stringify(offlineRecords));
     assert.deepEqual(await page.evaluate(()=>speechSession.skipped),[]);
     await context.setOffline(false);
     assert.deepEqual(errors,[]);

@@ -4,6 +4,7 @@
   --good:#1d7a4f; --radius:16px;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{
   margin:0; background:var(--bg); color:var(--ink);
@@ -14,7 +15,7 @@ body{
   position:sticky; top:0; z-index:10; display:flex; flex-wrap:wrap; gap:12px;
   align-items:center; justify-content:space-between;
   padding:12px 20px; background:var(--blue); color:#fff;
-  box-shadow:0 2px 10px rgba(8,74,130,.35);
+  box-shadow:0 2px 10px rgba(20,32,43,.16);
 }
 .brand{display:flex; gap:12px; align-items:center}
 .brand-mark{
@@ -107,12 +108,12 @@ footer{text-align:center; color:var(--muted); font-size:0.875rem; padding:0 16px
   .card-label{color:#000}
 }
 
-/* --- Accessibility & new features --- */
+
 :root{--muted:#42566a}
 :focus-visible{outline:3px solid #084a82; outline-offset:2px}
 .topbar :focus-visible{outline-color:#ffffff}
 button,.tile,.chip,select,input{transition:border-color .15s ease, background-color .15s ease}
-/* large-text scales via html font-size (see applyTextScale) */
+
 body.large-text .panel h2{font-size:1.5rem}
 body.large-text .panel h3{font-size:1.25rem}
 body.large-text .tile,body.large-text .chip{font-size:1.1875rem}
@@ -125,20 +126,13 @@ body.large-text .muted,body.large-text .privacy-note{font-size:1.0625rem}
 .impact-stat{display:grid; gap:2px; min-width:130px}
 .impact-stat strong{font-size:2.25rem; color:var(--blue-dark); line-height:1.1}
 .impact-stat span{color:var(--muted); font-size:0.875rem}
-.staff-overlay{
-  position:fixed; inset:0; z-index:50; background:#fff; color:var(--ink);
-  display:flex; flex-direction:column; justify-content:center; gap:18px;
-  padding:32px 26px; text-align:center;
-}
+
 .staff-overlay[hidden]{display:none}
-.staff-overlay[dir="rtl"]{text-align:center}
-.staff-main{margin:0; font-size:clamp(2.375rem,9vw,4.5rem); font-weight:800; line-height:1.2}
-.staff-detail{margin:0; font-size:clamp(1.5rem,5.5vw,2.375rem); line-height:1.35}
-.staff-notes{margin:0; font-size:clamp(1.25rem,4.5vw,1.875rem); color:#8a2b0e; font-weight:700; white-space:pre-line}
-.staff-exit{
-  align-self:center; margin-top:14px; border:2px solid var(--line); background:#f2f8fd;
-  color:var(--blue-dark); border-radius:999px; padding:12px 26px; font-size:1.0625rem; cursor:pointer;
-}
+
+
+
+
+
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none !important; animation:none !important}
@@ -147,7 +141,7 @@ body.large-text .muted,body.large-text .privacy-note{font-size:1.0625rem}
   .impact-panel,.staff-overlay,#copy-status{display:none !important}
 }
 
-/* --- Round 2 polish: emergency, favorites, RTL, mobile, print --- */
+
 .emergency-heading{color:#8a2b0e}
 .emergency-grid{margin-bottom:14px}
 .emergency-chip{
@@ -166,7 +160,7 @@ body.large-text .muted,body.large-text .privacy-note{font-size:1.0625rem}
 .panel{box-shadow:0 1px 4px rgba(20,32,43,.06)}
 .card{box-shadow:0 4px 18px rgba(11,95,165,.12)}
 button.primary:active,button.ghost:active,.chip:active,.tile:active{transform:translateY(1px)}
-/* RTL: logical alignment follows document direction */
+
 [dir="rtl"] .card-side{text-align:right}
 [dir="rtl"] .favorite-use{text-align:right}
 [dir="rtl"] select,[dir="rtl"] input[type="text"]{text-align:right}
@@ -196,7 +190,7 @@ button.primary:active,button.ghost:active,.chip:active,.tile:active{transform:tr
   }
 }
 
-/* --- Real-world rounds: answer board, scenarios, sunlight, wallet --- */
+
 body{padding-bottom:86px}
 .offline-badge{border:1.5px solid rgba(255,255,255,.65);border-radius:999px;padding:7px 12px;font-size:0.875rem;font-weight:700}
 .offline-badge.is-offline{background:#fff;color:#8a2b0e}
@@ -227,7 +221,7 @@ body.clinic-mode .answer-panel,body.clinic-mode .scenario-panel,body.clinic-mode
 .wallet-card ul{margin:0;padding-inline-start:22px}
 .wallet-notes{white-space:pre-line;background:#fff1e8;border:2px solid #b33c17;border-radius:10px;padding:10px;font-weight:800;color:#6f1d05}
 #print-wallet{margin-top:12px;min-height:54px}
-/* Sunlight / high contrast: readable outdoors and for low vision */
+
 body.sunlight{color-scheme:light;--bg:#fff;--panel:#fff;--ink:#000;--muted:#1a1a1a;--line:#000;--blue:#003a70;--blue-dark:#002b52;--accent:#8a1c00}
 body.sunlight .topbar{background:#000}
 body.sunlight .panel,body.sunlight .tile,body.sunlight .chip,body.sunlight .quick-nav a{box-shadow:inset 0 0 0 2px #000}
@@ -255,7 +249,7 @@ body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{tr
   .wallet-card{border-color:#000}
 }
 
-/* --- Intent audit additions --- */
+
 .emergency-strip{display:block;width:calc(100% - 28px);margin:12px auto 0;min-height:64px;border:3px solid #8a2b0e;border-radius:16px;background:#b33c17;color:#fff;font-size:1.375rem;font-weight:900;cursor:pointer}
 .onboarding{max-width:980px;margin:12px auto 0;padding:16px 20px;background:#e3f0fa;border:3px solid var(--blue);border-radius:16px;font-size:1.1875rem;font-weight:700}
 .onboarding button{min-height:56px;padding:10px 22px}
@@ -269,13 +263,13 @@ body.clinic-mode .emergency-strip,body.clinic-mode .onboarding{display:none}
 body.sunlight .emergency-strip{background:#000;border-color:#ffd400}
 @media print{.emergency-strip,.onboarding{display:none !important}}
 
-/* --- Smart alternatives --- */
+
 .more-panel textarea{width:100%;font-size:1.1875rem;padding:12px;border:2px solid var(--line);border-radius:12px;font-family:inherit}
 .builder-preview{background:#f2f8fd;border:2px dashed var(--blue);border-radius:12px;padding:12px;font-size:1.1875rem;font-weight:700;min-height:56px}
 .link-btn{display:inline-block;text-decoration:none;text-align:center}
 .file-label{display:inline-block;cursor:pointer}
-.letter-board{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;margin:10px 0}
-.letter-btn{min-height:56px;font-size:1.375rem;font-weight:800;border:2px solid var(--line);border-radius:12px;background:#fbfdff;color:var(--ink);cursor:pointer}
+.letter-board{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(3.5rem,100%),1fr));gap:8px;margin:10px 0}
+.letter-btn{min-height:56px;padding-inline:0;font-size:1.375rem;font-weight:800;border:2px solid var(--line);border-radius:12px;background:#fbfdff;color:var(--ink);cursor:pointer}
 .spell-display{letter-spacing:.18em;word-break:break-all}
 .pictogram-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
 .pictogram{border:3px solid var(--line);background:#fbfdff;border-radius:16px;padding:14px 8px;display:grid;gap:8px;justify-items:center;font-size:1.0625rem;font-weight:800;color:var(--ink);cursor:pointer;min-height:128px}
@@ -292,11 +286,11 @@ body.reduce-motion .staff-overlay.visual-alert{animation:none;outline:8px solid 
 body.clinic-mode .more-panel{display:none}
 @media print{.more-panel{display:none !important}}
 
-/* --- Deep review round: clinic answers, small screens, landscape --- */
+
 body.clinic-mode .answer-panel{display:block;order:3}
 body.clinic-mode .clinic-panel{order:2}
 body.clinic-mode main>.panel:first-child{order:1}
-.staff-overlay{overflow-y:auto}
+
 @media (max-width:560px){
   .topbar{position:static}
   .quick-nav{top:0}
@@ -304,8 +298,8 @@ body.clinic-mode main>.panel:first-child{order:1}
   .number-display{font-size:clamp(2.25rem,11vw,3.5rem)}
 }
 @media (max-height:480px) and (orientation:landscape){
-  .staff-main{font-size:clamp(1.875rem,7vw,3rem)}
-  .staff-detail{font-size:clamp(1.25rem,4vw,1.875rem)}
+
+
   .topbar{position:static}
   .quick-nav{position:static}
 }
@@ -313,7 +307,7 @@ body.clinic-mode main>.panel:first-child{order:1}
   html{scroll-behavior:auto}
 }
 
-/* --- Adversarial review fixes --- */
+
 .emergency-chip.selected{background:#b33c17;border-color:#8a2b0e}
 .sticky-show{background:#b33c17}
 .number-display{overflow-wrap:anywhere}
@@ -322,7 +316,7 @@ body.clinic-mode main>.panel:first-child{order:1}
   body.print-wallet .card-panel #wallet-card{display:block !important}
 }
 
-/* --- Real-browser friction fixes --- */
+
 :root{--anchor-offset:158px}
 main section[id],#emergency-inline,#restored-banner{scroll-margin-top:var(--anchor-offset)}
 .settings-menu{position:relative;margin-inline-start:auto}
@@ -349,15 +343,15 @@ input[type="range"]::-webkit-slider-runnable-track{height:12px;border-radius:999
 input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:42px;height:42px;margin-top:-15px;border-radius:50%;background:#b33c17;border:4px solid #fff;box-shadow:0 2px 8px rgba(20,32,43,.35)}
 input[type="range"]::-moz-range-track{height:12px;border-radius:999px;background:#c9dcee}
 input[type="range"]::-moz-range-thumb{width:36px;height:36px;border-radius:50%;background:#b33c17;border:4px solid #fff;box-shadow:0 2px 8px rgba(20,32,43,.35)}
-.staff-exit{min-height:60px;padding:16px 34px;font-size:1.1875rem;font-weight:800}
-.staff-own{margin:0 auto;max-width:900px;padding:14px 18px;border:2px dashed var(--blue);border-radius:16px;background:#f2f8fd;color:var(--blue-dark);font-size:clamp(1.1875rem,4vw,1.75rem);font-weight:800;line-height:1.35}
-.staff-own:empty{display:none}
+
+
+
 .card-label{text-transform:none;letter-spacing:.02em;font-size:0.9375rem}
 .sticky-show{display:grid;gap:2px;justify-items:center;max-width:min(520px,calc(100vw - 32px));padding:12px 22px}
 .sticky-summary{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:0.9375rem;font-weight:800;opacity:.96}
 .sticky-summary:empty{display:none}
 .sticky-action{font-size:1.25rem;font-weight:900}
-body.clinic-mode .emergency-inline,body.clinic-mode .restored-banner{display:none}
+body.clinic-mode .emergency-inline{display:none}
 body.sunlight .settings-panel{background:#fff;border-color:#000}
 body.sunlight .emergency-inline,body.sunlight .restored-banner{border-color:#000;background:#fff}
 @media (max-width:560px){
@@ -372,7 +366,7 @@ body.sunlight .emergency-inline,body.sunlight .restored-banner{border-color:#000
 }
 @media print{.emergency-inline,.restored-banner,.settings-menu{display:none !important}}
 
-/* Persona/journey additions */
+
 .journey-panel .field { flex: 1 1 160px; }
 .teachback-chip { min-height: 56px; font-size: 1.05rem; }
 .privacy-overlay { position: fixed; inset: 0; z-index: 90; background: #101820; display: flex; align-items: center; justify-content: center; }
@@ -384,7 +378,7 @@ body.one-hand main { padding-bottom: 120px; }
 body.one-hand .quick-nav a { min-height: 60px; display: flex; align-items: center; }
 @media print { .journey-panel, .privacy-overlay { display: none !important; } }
 
-/* --- Low-cognitive-load folds: advanced tools start closed --- */
+
 .fold{border:2px solid var(--line);border-radius:14px;padding:6px 14px;margin:14px 0;background:#fbfdff}
 .fold>summary,.fold-panel>summary{font-size:1.1875rem;font-weight:900;cursor:pointer;min-height:56px;display:flex;align-items:center;gap:8px;list-style:none;color:var(--blue-dark)}
 .fold>summary::-webkit-details-marker,.fold-panel>summary::-webkit-details-marker{display:none}
@@ -398,7 +392,7 @@ body.one-hand .fold>summary,body.one-hand .fold-panel>summary{min-height:68px}
 @media print{.fold,.fold-panel{display:none !important}}
 
 
-/* --- Elderly + low-literacy round --- */
+
 body{font-size:1.125rem;padding-bottom:132px}
 .brand p{font-size:0.9375rem}
 .panel h2{font-size:1.375rem}
@@ -451,11 +445,14 @@ body.clinic-mode .sticky-bar,body.clinic-mode .welcome-panel{display:none}
 .handoff-answer strong{font-size:1.5625rem}
 .handoff-answer span{font-size:1.125rem;color:#33475c;font-weight:800}
 .handoff-answer.selected{background:#e3f0fa;box-shadow:inset 0 0 0 3px var(--blue)}
-.staff-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.staff-control{min-height:68px;border:3px solid var(--blue);border-radius:999px;background:#e3f0fa;color:var(--blue-dark);padding:12px 24px;font-size:1.25rem;font-weight:900;cursor:pointer}
-.staff-exit{position:relative;overflow:hidden;min-height:72px;min-width:min(420px,88vw)}
+
+
+
+
+
+
 .staff-exit.holding{background:#ffd400}
-/* easy-mode scales via html font-size */
+
 body.easy-mode .panel h2{font-size:1.6875rem}
 body.easy-mode .panel h3{font-size:1.375rem}
 body.easy-mode .tile{min-height:136px;font-size:1.25rem}
@@ -484,7 +481,7 @@ body.sunlight .trust-line,body.sunlight .saved-indicator{color:#000}
 }
 @media print{.welcome-panel,.sticky-bar,.handoff-panel,.staff-controls{display:none !important}body{padding-bottom:0}}
 
-/* --- Staff round: quick look, grouped questions, capture, kiosk --- */
+
 .staff-summary{border:3px solid var(--blue);border-radius:16px;padding:14px 16px;background:#f2f8fd}
 .staff-flag{margin:0 0 8px;font-size:1.3125rem;font-weight:900;color:#6f1d05;background:#fff1e8;border:3px solid #b33c17;border-radius:12px;padding:10px 12px}
 .staff-summary-list{display:grid;grid-template-columns:minmax(110px,auto) 1fr;gap:6px 14px;margin:0;font-size:1.1875rem}
@@ -500,8 +497,8 @@ body.sunlight .trust-line,body.sunlight .saved-indicator{color:#000}
 .pain-btn.selected{background:var(--blue);color:#fff}
 .captured-answer{font-size:1.5rem;font-weight:900;color:var(--blue-dark);min-height:32px}
 .qa-log{font-size:1.1875rem;line-height:1.5}
-.staff-time{margin:0;font-size:1.1875rem;font-weight:800;color:#6f1d05}
-.staff-time:empty{display:none}
+
+
 body.clinic-mode .clinic-panel{order:1}
 @media print{body.clinic-mode .quick-nav,body.clinic-mode .welcome-panel,body.clinic-mode .emergency-strip,body.clinic-mode #question-search,body.clinic-mode .staff-actions{display:none !important}}
 
@@ -512,7 +509,7 @@ body.clinic-mode .clinic-panel{order:1}
 .capture-child{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:10px 0}
 #next-question{margin:10px 0;min-height:52px}
 
-/* --- Final polish: focus, sunlight selection, motion, print --- */
+
 select:focus,input:focus,button:focus-visible{outline:3px solid #084a82;outline-offset:2px}
 #body-svg .zone:focus-visible{outline:none;stroke:#084a82;stroke-width:5}
 body.sunlight .chip.selected,body.sunlight .tile.selected,body.sunlight .lang-button.selected,
@@ -530,22 +527,22 @@ html:has(body.reduce-motion){scroll-behavior:auto}
   .staff-overlay.visual-alert{animation:none;outline:8px solid #ffd400}
 }
 @media print{
-  /* A print preview must respect the screen privacy shield. */
+  
   body.privacy-active{display:none !important}
   .topbar,.quick-nav,.welcome-panel,.emergency-strip,.emergency-inline,.restored-banner,
   .settings-menu,.sticky-bar,.staff-overlay,.privacy-overlay,footer{display:none !important}
   main{padding:0}
-  /* Patient print: just the bilingual card */
+  
   body:not(.clinic-mode) main>*{display:none !important}
   body:not(.clinic-mode) #card-panel{display:block !important;border:0;padding:0}
   body:not(.clinic-mode) #card-panel>*{display:none !important}
   body:not(.clinic-mode) #card-panel #card{display:block !important}
   body.print-wallet #card-panel #card{display:none !important}
-  /* Wallet print: wallet lives inside a fold — unfold it for print */
+  
   body.print-wallet #card-panel #saved-wallet-fold{display:block !important;border:0;padding:0}
   body.print-wallet #saved-wallet-fold>*{display:none !important}
   body.print-wallet #saved-wallet-fold #wallet-card{display:block !important;width:86mm;max-width:86mm}
-  /* Staff print: quick-look summary + Q&A log only */
+  
   body.clinic-mode main>*{display:none !important}
   body.clinic-mode #clinic-panel{display:block !important;border:0;padding:0}
   body.clinic-mode #clinic-panel>*{display:none !important}
@@ -556,16 +553,16 @@ html:has(body.reduce-motion){scroll-behavior:auto}
   body.clinic-mode #clinic-panel #qa-box[hidden]{display:none !important}
 }
 
-/* --- Responsive / multi-device round --- */
+
 html,body{overflow-x:clip}
 img,svg,video{max-width:100%}
 .panel,.card,.staff-summary,.welcome-panel{min-width:0}
 .chip,.tile,.answer-chip,.scenario-chip,.lang-button,.handoff-answer,.welcome-steps li,
 .staff-summary-list dd,.qa-log li,.card-main,.card-detail{overflow-wrap:break-word;hyphens:auto}
-.staff-overlay{height:100dvh;max-height:100dvh;padding-top:calc(24px + env(safe-area-inset-top));padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+
 .privacy-overlay{height:100dvh}
 .sticky-bar{padding-left:calc(14px + env(safe-area-inset-left));padding-right:calc(14px + env(safe-area-inset-right))}
-/* Small phone 320px + 200% zoom reflow */
+
 @media (max-width:360px){
   main{padding:10px 8px 24px;gap:10px}
   .panel{padding:12px}
@@ -586,16 +583,16 @@ img,svg,video{max-width:100%}
   .pictogram-grid{grid-template-columns:repeat(2,1fr)}
   .letter-board{grid-template-columns:repeat(auto-fill,minmax(48px,1fr))}
 }
-/* Phone landscape / short height: shrink chrome, keep show bar reachable */
+
 @media (max-height:480px) and (orientation:landscape){
   body{padding-bottom:104px}
   .sticky-bar{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
   .sticky-summary{display:none}
   .sticky-undo,.sticky-speak,.sticky-show{min-height:56px}
   .welcome-steps li{min-height:52px;padding:8px}
-  .staff-overlay{gap:10px;justify-content:flex-start;overflow-y:auto}
+
 }
-/* Tablet portrait + foldable inner (600-900px): two-column comfort */
+
 @media (min-width:600px) and (max-width:900px){
   main{max-width:820px;padding:20px 20px 36px}
   .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
@@ -605,7 +602,7 @@ img,svg,video{max-width:100%}
   .welcome-steps{grid-template-columns:repeat(3,1fr)}
   :root{--anchor-offset:140px}
 }
-/* Tablet landscape + desktop: wider reading column, denser grids, centered bars */
+
 @media (min-width:901px){
   main{max-width:980px}
   .grid{grid-template-columns:repeat(auto-fill,minmax(156px,1fr))}
@@ -616,22 +613,21 @@ img,svg,video{max-width:100%}
   .quick-nav a{flex:0 1 220px}
   .card-main{font-size:clamp(2rem,3.4vw,2.75rem)}
 }
-/* Very wide desktop: cap line length, don't stretch cards */
+
 @media (min-width:1600px){
   main{max-width:1040px}
   .welcome-panel,.emergency-strip{max-width:1040px}
 }
-/* Coarse pointers (touch) anywhere: keep targets big */
+
 @media (pointer:coarse){
   .chip,.toggle,.quick-nav a,.scenario-group summary{min-height:52px}
   input[type="checkbox"],input[type="radio"]{width:28px;height:28px}
 }
-/* Large system font / text scaling: allow wrap, no fixed heights clipping */
+
 .tile,.chip,.lang-button,.welcome-steps li,.handoff-answer{height:auto}
 
-/* --- Interaction audit round: inputs, states, linkage display --- */
-/* One input system: every field same height, size, border, radius.
-   Font >=16px everywhere so iOS Safari never auto-zooms on focus. */
+
+
 input[type="text"],input[type="tel"],input[type="number"],input[type="search"],
 input[type="datetime-local"],select,textarea{
   width:100%;min-height:56px;padding:12px 14px;font-size:1.0625rem;line-height:1.35;
@@ -664,20 +660,19 @@ input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 [dir="rtl"] input[type="tel"],[dir="rtl"] input[type="number"],
 [dir="rtl"] input[type="datetime-local"]{text-align:left}
-/* Disabled + armed + guarding states are visible, not silent */
+
 button:disabled{opacity:.45;cursor:not-allowed;transform:none !important}
 button.armed,.favorite-del.armed{background:#b33c17 !important;color:#fff !important;border-color:#8a2b0e !important}
-/* Guarding state stays opaque: a translucent sticky exit garbles the
-   answer buttons scrolling underneath it (screenshot-verified). */
+
 .staff-exit.guarding{background:#d7e3ee;color:#47617a}
 .pain-clear{margin-top:10px;min-height:52px}
-/* Selected chips get the same inset ring as tiles/language buttons */
+
 .chip.selected{box-shadow:inset 0 0 0 1.5px var(--blue)}
 .emergency-chip.selected{box-shadow:inset 0 0 0 1.5px #8a2b0e}
 .capture-answers .chip strong{display:block;font-size:1.1875rem}
 .capture-answers .chip span{font-weight:700;color:#33475c}
 .capture-answers .chip.selected span{color:var(--blue-dark)}
-/* Fold summaries show a dot when a selection lives inside */
+
 .fold.has-selection>summary::before,.fold-panel.has-selection>summary::before,
 .scenario-group.has-selection>summary::before{
   content:"●";color:var(--accent);font-size:1rem;margin-inline-end:2px}
@@ -688,11 +683,11 @@ button.armed,.favorite-del.armed{background:#b33c17 !important;color:#fff !impor
 .scenario-group>summary::after{content:"▸";margin-inline-start:auto;font-size:1.5rem;color:var(--blue-dark)}
 .scenario-group[open]>summary::after{content:"▾"}
 .fold>summary,.fold-panel>summary,.scenario-group>summary{gap:8px}
-/* File inputs: keyboard reachable, label shows focus */
+
 .file-label{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:60px}
 .file-input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .file-label:focus-within{outline:3px solid #084a82;outline-offset:2px}
-/* Top strips align with the content column at every width */
+
 .emergency-strip,.emergency-inline,.restored-banner,.welcome-panel{
   width:min(980px,calc(100% - 28px));margin-inline:auto}
 @media (min-width:1600px){
@@ -702,9 +697,7 @@ button.armed,.favorite-del.armed{background:#b33c17 !important;color:#fff !impor
   .emergency-strip,.emergency-inline,.restored-banner,.welcome-panel{width:calc(100% - 20px)}
   .brand p{display:none}
   .offline-badge{font-size:0.8125rem;padding:6px 10px}
-  /* Settings panel anchors to the full-width topbar, not the summary pill:
-     the pill wraps to different sides per language, so anchoring to it
-     pushed the panel off-screen (zh/ar/es). */
+  
   .topbar{position:relative}
   .settings-menu{position:static}
   .settings-panel{position:absolute;inset-inline:12px;top:calc(100% + 8px);
@@ -712,13 +705,19 @@ button.armed,.favorite-del.armed{background:#b33c17 !important;color:#fff !impor
   .topbar{gap:8px}
   .view-toggle{margin-inline-start:auto}
 }
-/* Clinic view order: languages, staff panel, answer board */
+
 body.clinic-mode .lang-panel{order:1}
 body.clinic-mode .clinic-panel{order:2}
 body.clinic-mode .answer-panel{order:3}
-/* Staff question tiles: scannable rows, not giant centered tiles */
+
 .question-tile{min-height:72px;text-align:start;justify-items:start;align-content:center;
   font-size:1.0625rem;font-weight:700;padding:12px 14px}
+.question-status{display:block;width:fit-content;max-width:100%;margin-top:8px;padding:2px 8px;border:1px solid #c5d0da;border-radius:5px;background:#f0f3f6;color:#42566a;font-size:.875rem;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+[data-question-state="answered"]>.question-status{background:#eaf6ef;border-color:#a9cbb6;color:#154d2e}
+[data-question-state="answered"]>.question-status::before{content:"✓ ";}
+[data-question-state="waiting"]>.question-status,[data-question-state="clarify"]>.question-status{background:#fff5df;border-color:#d5b465;color:#654500}
+.question-progress-summary{margin:0 0 14px;color:var(--muted);font-size:1rem;line-height:1.5;overflow-wrap:anywhere}
+.question-filter{max-width:100%;width:100%;min-height:44px;margin-bottom:16px;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--field-bg);color:var(--ink)}
 .staff-lang-btn{min-height:60px;font-size:1.1875rem;font-weight:800}
 .handoff-question-btn{min-height:56px;border:2px solid var(--line);background:#fbfdff;
   color:var(--ink);font-weight:700;cursor:pointer}
@@ -726,7 +725,7 @@ body.clinic-mode .answer-panel{order:3}
   box-shadow:inset 0 0 0 1.5px var(--blue)}
 .qa-log{padding-inline-start:22px}
 .no-questions{font-size:1.0625rem;font-weight:700;padding:8px 2px}
-/* Mode scaling reaches inputs too */
+
 body.large-text input,body.large-text select,body.large-text textarea{font-size:1.25rem}
 body.easy-mode input,body.easy-mode select,body.easy-mode textarea{
   font-size:1.25rem;min-height:64px}
@@ -751,7 +750,7 @@ body.sunlight .scenario-group.has-selection>summary::before{color:#000}
   .pain-clear,.no-questions{display:none !important}
 }
 
-/* --- Review round: alignment, grids, flow polish --- */
+
 :root{--page-pad:14px}
 @media (max-width:560px){:root{--page-pad:10px}}
 @media (max-width:360px){:root{--page-pad:8px}}
@@ -769,7 +768,7 @@ main{padding-inline:var(--page-pad)}
 @media (max-width:560px){:root{--anchor-offset:88px}}
 @media (max-height:480px) and (orientation:landscape){:root{--anchor-offset:16px}}
 .sticky-actions,.sticky-summary{max-width:952px}
-/* chips: grid tracks so last-row orphans keep track width */
+
 .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(160px,100%),1fr));align-items:stretch}
 .answer-grid{grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr))}
 .scenario-chips{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
@@ -790,7 +789,7 @@ button.ghost{border-width:2px}
   .tile .icon{font-size:2.125rem}
   .quick-nav{display:grid;grid-template-columns:1fr 1fr;overflow:visible}
 }
-/* fold content aligns with panel content column */
+
 .fold{padding-inline:0}
 .fold>summary{padding-inline:14px}
 .fold>*:not(summary){margin-inline:14px}
@@ -803,7 +802,7 @@ button.ghost{border-width:2px}
 [dir="rtl"] .scenario-group[open]>summary::after{content:"▾"}
 .settings-menu>summary::after{content:"▸";margin-inline-start:2px}
 .settings-menu[open]>summary::after{content:"▾"}
-/* selection dot reserves its space: no title shift */
+
 .fold>summary::before,.fold-panel>summary::before,.scenario-group>summary::before{
   content:"●";color:transparent;font-size:1rem;margin-inline-end:2px}
 .fold.has-selection>summary::before,.fold-panel.has-selection>summary::before,
@@ -812,11 +811,11 @@ button.ghost{border-width:2px}
 body.sunlight .fold.has-selection>summary::before,
 body.sunlight .fold-panel.has-selection>summary::before,
 body.sunlight .scenario-group.has-selection>summary::before{color:#000}
-/* language row: two equal selects + swap, never wraps lopsided */
+
 .lang-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:end}
 .lang-row label{min-width:0}
 @media (max-width:360px){.swap{min-width:72px;padding-inline:8px}}
-/* radius converge: outer 16, nested 12, pill 999 */
+
 .card,.welcome-panel{border-radius:16px}
 .fold,.scenario-group,.tile,.number-pad button,.wallet-card{border-radius:12px}
 .privacy-reveal{border-radius:16px}
@@ -831,27 +830,25 @@ body.easy-mode,body.one-hand{padding-bottom:156px}
 .number-display{text-indent:.08em}
 .spell-display{text-indent:.18em}
 @media (min-width:901px){.pictogram-grid{grid-template-columns:repeat(4,1fr)}}
-.capture-pain{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(48px,100%),1fr))}
+.capture-pain{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(3.5rem,100%),1fr))}
 .pain-btn{min-width:0;width:100%}
 #body-svg{width:170px}
 @media (max-width:560px){#body-svg{width:150px}}
-/* welcome steps are links */
+
 .welcome-steps li{padding:0}
 .welcome-steps a{display:flex;align-items:center;gap:10px;width:100%;min-height:72px;
   padding:14px;color:inherit;text-decoration:none;border-radius:14px}
 @media (max-width:640px){.welcome-steps a{min-height:64px}}
-/* overlay: top-aligned scroll, sticky exit, guard, pulse */
-.staff-overlay{justify-content:flex-start}
-.staff-exit{position:sticky;bottom:0;margin-top:auto;align-self:center;
-  background:#f2f8fd;box-shadow:0 -4px 18px rgba(20,32,43,.18)}
-.staff-overlay.guarding button{pointer-events:none}
+
+
+.staff-overlay.guarding #staff-exit{pointer-events:none}
 .staff-captured{position:sticky;top:0;background:#eaf6ef;border-radius:12px;padding:8px}
 .staff-captured:empty{padding:0}
 @keyframes bw-pulse{0%,100%{outline:0 solid #ffd400}50%{outline:6px solid #ffd400}}
 .pulse-next{animation:bw-pulse .8s ease 3}
 body.reduce-motion .pulse-next{animation:none;outline:4px solid #ffd400}
 @media (prefers-reduced-motion:reduce){.pulse-next{animation:none;outline:4px solid #ffd400}}
-/* kiosk warning + field errors + privacy bilingual */
+
 .kiosk-warning{position:fixed;inset-inline:12px;bottom:calc(150px + env(safe-area-inset-bottom));
   z-index:60;background:#8a6d00;color:#fff;font-size:1.25rem;font-weight:900;text-align:center;
   padding:16px;border-radius:16px;box-shadow:0 8px 28px rgba(20,32,43,.4)}
@@ -863,35 +860,27 @@ body.reduce-motion .pulse-next{animation:none;outline:4px solid #ffd400}
 .sticky-speak{font-size:1.125rem}
 @media print{.kiosk-warning,.field-error{display:none !important}}
 
-/* Screenshot verification round (v21): multiline grid chips and wrapped
-   quick-nav pills must not render as tall ovals; staff summary stacks
-   before its two columns squeeze at phone widths. */
+
 .emergency-chip,.answer-chip,.scenario-chip{border-radius:18px}
 .quick-nav a{border-radius:20px}
-.staff-exit{bottom:10px}
+
 @media (max-width:560px){
   .staff-summary-list{grid-template-columns:1fr;gap:2px}
   .staff-summary-list dt{margin-top:8px}
 }
 
-/* Adjacent chip groups (allergy picks -> none/unknown, med picks ->
-   none/unknown) are separate grids: grid gap only spaces rows inside a
-   group, so without this the status row touched the picks row (0px). */
+
 .chips+.chips{margin-top:12px}
 body.easy-mode .chips+.chips{margin-top:16px}
 .chips+.field{margin-top:16px}
 
-/* --- Mobile round (v23): sticky chrome was eating the phone screen.
-   Screenshot-measured at 390px: topbar 196px + sticky quick-nav 157px
-   (two rows, anchor offset only 88px so nav targets landed UNDER the
-   nav) + sticky bar 129px = most of the first screen was chrome, and
-   content hid beneath it. Compact all three on phones. --- */
+
 .speech-toast{position:fixed;inset-inline:12px;top:calc(12px + env(safe-area-inset-top));bottom:auto;
   z-index:65;background:#8a2b0e;color:#fff;font-size:1.125rem;font-weight:800;text-align:center;
   padding:14px 16px;border-radius:16px;box-shadow:0 8px 28px rgba(20,32,43,.4)}
 .speech-toast[hidden]{display:none}
 @media (max-width:640px){
-  /* Topbar: two compact rows max */
+  
   .topbar{padding:8px 12px;gap:8px}
   .brand{gap:8px}
   .brand-mark{width:38px;height:38px;font-size:1.3125rem;border-radius:10px}
@@ -899,17 +888,17 @@ body.easy-mode .chips+.chips{margin-top:16px}
   .offline-badge{font-size:0.75rem;padding:5px 9px}
   .settings-menu summary{min-height:48px;padding:8px 14px;font-size:0.9375rem}
   .toggle{min-height:48px;padding:8px 14px;font-size:0.9375rem}
-  /* Quick-nav: ONE horizontally scrollable row, still sticky */
+  
   .quick-nav{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
     gap:8px;padding:8px 10px;top:0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .quick-nav::-webkit-scrollbar{display:none}
   .quick-nav a{flex:0 0 auto;min-height:52px;padding:10px 16px;font-size:1rem;
     white-space:nowrap;border-radius:999px}
   body.easy-mode .quick-nav a,body.one-hand .quick-nav a{min-height:60px;font-size:1.0625rem}
-  /* Anchor targets + focused fields clear both sticky bars */
+  
   :root{--anchor-offset:76px}
   html{scroll-padding-top:76px;scroll-padding-bottom:124px}
-  /* Sticky bar: slimmer, summary truncates to one line */
+  
   .sticky-bar{padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
   .sticky-summary{font-size:0.9375rem;margin-bottom:6px}
   .sticky-actions{gap:8px}
@@ -919,24 +908,22 @@ body.easy-mode .chips+.chips{margin-top:16px}
   body{padding-bottom:118px}
   body.easy-mode,body.one-hand{padding-bottom:140px}
   
-  /* Language row: selects were truncating to "中…"/"Eng" at large text.
-     Narrow the swap button, keep select text readable. */
+  
   .lang-row{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px}
   .lang-row label>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:1rem}
   .lang-row select{font-size:1rem;padding-inline:10px 30px;min-height:56px}
   body.large-text .lang-row select,body.easy-mode .lang-row select{font-size:1.0625rem}
   .swap{min-width:64px;padding-inline:10px;font-size:1rem;min-height:56px;height:56px}
-  /* Welcome steps: one row of three compact chips instead of 3 tall rows */
+  
   .welcome-steps{grid-template-columns:repeat(3,1fr);gap:8px}
   .welcome-steps a{flex-direction:column;gap:4px;min-height:76px;padding:10px 6px;
     text-align:center;font-size:0.9375rem;line-height:1.25}
   .welcome-panel h2{font-size:1.625rem}
   .trust-line{font-size:1.1875rem}
-  /* Settings panel must not run past the sticky bar */
+  
   .settings-panel{max-height:calc(100dvh - 190px);overflow-y:auto}
-  /* Overlay controls wrap instead of squeezing */
-  .staff-controls{gap:8px}
-  .staff-control{min-height:60px;padding:10px 18px;font-size:1.125rem}
+
+
 }
 @media (max-width:360px){
   .quick-nav a{padding:10px 13px;font-size:0.9375rem}
@@ -955,11 +942,7 @@ body.easy-mode .chips+.chips{margin-top:16px}
 @media print{.speech-toast{display:none !important}}
 @media (max-width:430px){.offline-badge{display:none}}
 
-/* --- Long-press round (v24): phones turned a long press anywhere into
-   the system text-selection / copy / share callout, which broke the
-   handover hold-to-exit and fired on ordinary buttons. Kill the callout
-   and selection on app chrome; keep them only where text is typed or
-   meant to be copied. --- */
+
 html,body{
   -webkit-touch-callout:none;
   -webkit-tap-highlight-color:transparent;
@@ -970,14 +953,13 @@ body,button,a,summary,label,.tile,.chip,.lang-button,.staff-overlay,.privacy-ove
 }
 button,a,summary,.tile,.chip{touch-action:manipulation}
 img,svg{-webkit-user-drag:none}
-/* Typed / copyable text stays selectable with the system callout. */
+
 input,textarea,select,[contenteditable="true"],.selectable,
 .card-main,.card-detail,.card-notes,.staff-summary,.qa-log{
   -webkit-user-select:text; user-select:text;
   -webkit-touch-callout:default;
 }
-/* Inside the handover lock nothing is copyable except its inputs:
-   staff holding the phone must not summon selection/share menus. */
+
 .staff-overlay .card-main,.staff-overlay .staff-main,
 .staff-overlay .staff-detail,.staff-overlay .staff-notes,
 .staff-overlay .staff-summary,.staff-overlay .qa-log{
@@ -988,10 +970,9 @@ input,textarea,select,[contenteditable="true"],.selectable,
   -webkit-user-select:text; user-select:text;
   -webkit-touch-callout:default;
 }
-/* Range slider: horizontal drag belongs to the slider, vertical to page. */
+
 input[type="range"]{touch-action:pan-y}
-/* Hold-to-exit: pointer capture + touch-action none so the press cannot
-   scroll the overlay or become a system gesture; fill shows progress. */
+
 .staff-exit{touch-action:none;--hold:0}
 .staff-exit.holding{
   background:linear-gradient(90deg,#ffd400 calc(var(--hold)*100%),#f2f8fd calc(var(--hold)*100%));
@@ -1001,25 +982,21 @@ input[type="range"]{touch-action:pan-y}
 }
 @media print{body{-webkit-user-select:text;user-select:text}}
 
-/* --- Text size levels (v25): html font-size scales every rem --- */
+
 html{font-size:100%}
 .voice-diagnostic{font-size:.9375rem;line-height:1.5;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;color:var(--ink);background:#f2f8fd;overflow-wrap:anywhere;margin:0}
 @media print{html{font-size:100% !important}}
-/* Large text levels: sticky bar wraps to two rows instead of clipping */
+
 body.large-text .sticky-actions{grid-template-columns:1fr 1.15fr 1.6fr}
 body.large-text{padding-bottom:230px}
 body.xlarge-text{padding-bottom:260px}
 
-/* --- Device adaptation (v25) --- */
-/* dvh fallback for old iOS/Android WebViews */
-.staff-overlay{height:100vh;height:100dvh;max-height:100vh;max-height:100dvh}
 .privacy-overlay{height:100vh;height:100dvh}
-/* Low-end / data-saver / low-battery: drop paint-heavy effects */
+
 body.low-power *,body.low-power *::before,body.low-power *::after{
   box-shadow:none !important;animation:none !important;transition:none !important}
 body.low-power{scroll-behavior:auto}
-/* Dark surfaces share their foreground. Explicit sunlight mode takes priority,
-   and screen-only rules leave printed cards on the existing light palette. */
+
 @media screen and (prefers-color-scheme: dark){
   body:not(.sunlight){
     --bg:#0e1620;--panel:#182635;--ink:#eef4fa;--muted:#b9c9d8;--line:#5c7893;
@@ -1049,19 +1026,18 @@ body.low-power{scroll-behavior:auto}
   body:not(.sunlight) .settings-panel .toggle[aria-pressed="true"]{background:#123a5c;border-color:var(--link)}
   body:not(.sunlight) :is(.trust-line,.saved-indicator){color:#7fe3ae}
   body:not(.sunlight) .welcome-steps li{background:#123a5c;color:#fff}
-  /* Emergency chips retain their distinct warning colors and selected state. */
+  
   body:not(.sunlight) button.emergency-chip{background:#43251e;color:#ffcfbd;border-color:#ce8a70}
   body:not(.sunlight) button.emergency-chip.selected{background:#b33c17;color:#fff;border-color:var(--alert)}
   body:not(.sunlight) button.danger{color:var(--alert);border-color:var(--alert)}
   body:not(.sunlight) :is(input:focus,select:focus,textarea:focus,button:focus-visible,
     a:focus-visible,summary:focus-visible,.file-label:focus-within){outline-color:var(--link)}
   body:not(.sunlight) .topbar :focus-visible{outline-color:#fff}
-  /* The handover sheet stays light so its safety warnings, controls, and visual
-     alert animation share the same stable palette. */
+  
   body:not(.sunlight) .staff-overlay{
     --ink:#14202b;--muted:#42566a;--link:#084a82;--line:#d7e3ee;--field-bg:#fff;color:var(--ink)}
 }
-/* Windows forced-colors / high contrast */
+
 @media (forced-colors: active){
   .tile,.chip,button,.panel,.card,.lang-button{border:2px solid CanvasText}
   .tile.selected,.chip.selected,.lang-button.selected{outline:3px solid Highlight}
@@ -1071,6 +1047,14 @@ body.low-power{scroll-behavior:auto}
   .card,.staff-summary,.wallet-card{background:#fff;color:#000;box-shadow:none}
 }
 .speech-language{display:block;font-size:.8125rem;font-weight:700;line-height:1.4}
+#speak{display:grid;grid-template-columns:20px minmax(0,1fr);gap:4px 8px;align-items:center;justify-items:center}
+#speak>svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#speak>span{min-width:0}
+#speak>.speech-language{grid-column:1/-1;max-width:100%;overflow-wrap:normal;word-break:normal}
+@media(max-width:560px){
+  .card-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))}
+  .card-actions>#speak{grid-column:1/-1}
+}
 .sticky-actions{grid-template-columns:1fr 1.15fr 1.6fr}
 .sticky-actions button{min-width:0;overflow-wrap:anywhere;padding:4px;line-height:1.2}
 .sticky-show{align-items:center}
@@ -1083,7 +1067,7 @@ body.low-power{scroll-behavior:auto}
   
 }
 
-/* v34 mobile language entry and explicit pain choices. */
+
 main > .welcome-panel{width:100%;margin:0}
 #quick-interpreter{width:100%;margin-bottom:14px}
 #patient-pain-buttons{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;direction:ltr;margin-bottom:12px}
@@ -1118,6 +1102,44 @@ main > .welcome-panel{width:100%;margin:0}
   body.easy-mode #patient-lang-buttons .lang-button strong{font-size:1.5rem}
 }
 
+/* Ordinary-page speech shares the existing footer and its reserved page space. */
+#sticky-bar.has-speech{background:var(--panel);border-top:1px solid var(--line);box-shadow:none}
+#sticky-bar.has-speech :is(#sticky-summary,#readiness-summary){display:none}
+body.clinic-mode #sticky-bar.has-speech{display:block}
+body.clinic-mode #sticky-bar.has-speech .sticky-actions{display:none}
+#sticky-bar>#speech-player{
+  position:static;inset:auto;z-index:auto;width:100%;max-width:980px;min-width:0;
+  margin:0 auto 8px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;
+  color:var(--ink);pointer-events:auto;max-height:min(38dvh,calc(100dvh - 180px));overflow:auto;
+  font-size:min(1rem,5vmin);line-height:1.35
+}
+#sticky-bar>#speech-player:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 8px;align-items:start}
+body.clinic-mode #sticky-bar>#speech-player{margin-bottom:0;max-height:50dvh}
+#speech-player .speech-context{grid-column:1;grid-row:1;min-width:0;margin:0}
+#speech-player .speech-context>summary{min-height:48px;display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;color:var(--link,var(--blue-dark));overflow-wrap:anywhere}
+#speech-player .speech-context>summary::-webkit-details-marker{display:none}
+#speech-player .speech-context>summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);flex:0 0 auto;margin-inline:4px}
+#speech-player .speech-context[open]>summary::after{transform:rotate(225deg)}
+#speech-player .speech-context strong{display:block;min-height:0;padding:0;font-size:inherit;font-weight:600}
+#speech-player .speech-context-body{max-height:22dvh;overflow:auto;padding:4px 2px 8px;overflow-wrap:anywhere}
+#speech-player .speech-current{max-height:none;overflow:visible;margin:0 0 8px;font-size:1rem}
+#speech-player .speech-current:empty{display:none}
+#speech-player .speech-hearing-hint,#speech-player .speech-troubleshoot p{font-size:1rem}
+#speech-player>.speech-controls{grid-column:2;grid-row:1;flex-wrap:wrap;gap:6px;margin:0;max-width:46vw}
+#speech-player>.speech-controls:empty{display:none}
+#speech-player button{min-height:48px;min-width:48px;padding:8px 10px;font-size:inherit;line-height:1.25;overflow-wrap:anywhere}
+#speech-player .speech-context-body button{border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+#speech-player>.speech-dismiss{position:static;grid-column:3;grid-row:1;width:48px;height:48px;display:flex;align-items:center;justify-content:center;padding:8px;margin:0;background:transparent;color:var(--ink)}
+#speech-player>.speech-dismiss svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+#speech-player>:is(.speech-download-progress,.speech-download-hint,.speech-unspoken){grid-column:1/-1;margin:0}
+#speech-player>.speech-download-progress{height:6px}
+#speech-player .speech-unspoken{font-size:1rem;overflow-wrap:anywhere}
+#speech-player .speech-unspoken>p{font-weight:600;color:var(--alert,#84280e);margin:4px 0}
+#speech-player .speech-unspoken summary{min-height:48px;cursor:pointer}
+#speech-player .speech-unspoken details p{white-space:pre-line}
+#speech-player :is(button,summary):focus-visible{outline:3px solid var(--link,var(--blue-dark));outline-offset:-3px}
+#sticky-speak:disabled{opacity:.65;cursor:wait}
+@media(max-height:480px){#speech-player .speech-context>summary{min-height:48px}}
 @media(max-width:400px){
   #patient-pain-buttons{grid-template-columns:repeat(auto-fit,minmax(46px,1fr));gap:6px}
   #swap-langs span{display:none}
@@ -1128,25 +1150,26 @@ main > .welcome-panel{width:100%;margin:0}
   #body-svg{margin-inline:auto}
 }
 
-.speech-player{position:fixed;z-index:102;inset-inline:12px;bottom:var(--bar-height,146px);border:2px solid var(--blue);border-radius:14px;background:var(--panel);color:var(--ink);padding:12px;max-height:45vh;overflow:auto;box-shadow:0 4px 20px #0005}
+.speech-player{min-width:0}
 .speech-player[hidden]{display:none}
-.speech-current{font-size:1rem;margin:6px 0;max-height:4.5em;overflow:auto;overflow-wrap:anywhere}
 .speech-controls{display:flex;gap:10px}
 .speech-controls button{flex:1;min-height:48px;background:var(--blue);color:#fff;border:0;border-radius:10px;font-size:1rem;font-weight:700}
-.speech-player details p{white-space:pre-wrap;overflow-wrap:anywhere}
-#staff-speech-player{bottom:max(12px,env(safe-area-inset-bottom))}
-.speech-player[data-mode="done"]:not(:has(details)){pointer-events:none;bottom:var(--bar-height,146px);width:fit-content;margin-inline:auto}
-.speech-player[data-mode="done"]:not(:has(details)) .speech-controls{display:none}
+
+
+.staff-controls .speech-language{display:none}
 .voice-download-row{display:grid;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
 .voice-download-row button{font-size:1rem;min-height:48px}
+.voice-download-row progress,.speech-download-progress{width:100%;height:12px;accent-color:var(--blue)}
+.speech-download-hint{font-size:1rem;margin:6px 0;overflow-wrap:anywhere}
+.speech-controls button:disabled{opacity:.65;cursor:wait}
+.voice-download-row progress[hidden],.speech-download-progress[hidden],.speech-download-hint[hidden]{display:none}
 @media print{.speech-player{display:none!important}}
 
 .settings-panel{color:var(--ink);max-height:calc(100vh - 160px);max-height:calc(100dvh - 160px);overflow-y:auto}
-body.sunlight .speech-player{background:#fff;color:#000;border-color:#000}
 body.sunlight .speech-controls button{background:#000;color:#fff}
 @media(prefers-color-scheme:dark){body:not(.sunlight) .settings-panel{color:var(--ink)}}
 
-/* Requests stay distinct from medical answers and require an explicit play tap. */
+
 .communication-aid{width:100%;max-width:920px;margin:18px auto;padding:16px;border:2px solid var(--line);border-radius:14px;text-align:start;background:var(--panel,#fff);color:var(--ink,#132d45)}
 .communication-title{margin:0 0 8px;font-size:1.125rem}
 .communication-title span,.communication-action span,.communication-request span{display:block}
@@ -1165,7 +1188,7 @@ body.sunlight .speech-controls button{background:#000;color:#fff}
 @media(max-width:480px){.communication-actions{grid-template-columns:1fr}.communication-aid{padding:12px}}
 @media print{.communication-aid{display:none !important}}
 
-/* Keep the current consultation together while the patient answers. */
+
 .consultation{scroll-margin-top:16px;border-block-start:2px solid var(--line);margin-block:16px;padding-block:12px}
 .question-privacy{color:#14202b;padding:12px;border:2px solid var(--blue);border-radius:12px;background:#f2f8fd;font-weight:700}
 .question-privacy span,.answer-confirm-hint span,.captured-answer span{display:block;margin-block:4px}
@@ -1181,7 +1204,7 @@ body.sunlight .speech-controls button{background:#000;color:#fff}
 
 #start-over[hidden],#clinic-setup-link[hidden],#kiosk-linked[hidden]{display:none !important}
 
-/* Keep the person visible before any medical details are entered. */
+
 .person-entry{margin-block-start:16px;padding-block-start:12px;border-block-start:1px solid var(--line)}
 .person-entry h3{margin-block:0 10px}
 .role-change-review{padding:14px;margin-block:12px;border:2px solid var(--blue);border-radius:12px;background:var(--panel);color:var(--ink)}
@@ -1199,14 +1222,14 @@ body.sunlight .speech-controls button{background:#000;color:#fff}
 #share-preview-text{margin-block:16px;max-height:45dvh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext;font:inherit;line-height:1.6;padding:12px;border:1px solid var(--line);border-radius:8px;-webkit-user-select:text;user-select:text;touch-action:pan-y;-webkit-touch-callout:default}
 .share-preview-actions{display:flex;flex-wrap:wrap;gap:10px}
 .share-preview-actions button{flex:1 1 200px;min-height:52px;white-space:normal;overflow-wrap:anywhere}
-.staff-privacy-bar{position:sticky;top:0;z-index:2;align-self:stretch;display:flex;justify-content:flex-end;background:#fff;padding-block:4px;flex-shrink:0}
-#staff-privacy{min-height:48px;padding:8px 16px;font-size:1rem;border-radius:12px;white-space:normal;overflow-wrap:anywhere}
-#staff-privacy span{display:block}
-#staff-privacy-clinic:empty{display:none}
+
+
+
+
 .staff-captured{position:static}
 .staff-overlay>*{flex-shrink:0}
 .staff-overlay,.staff-overlay button{overflow-wrap:anywhere}
-.staff-exit{min-width:min(420px,100%);max-width:100%}
+
 @media(max-width:640px){
   .sticky-actions,body.large-text .sticky-actions{grid-template-columns:.85fr 1.3fr 1.5fr;gap:6px}
   #sticky-summary{display:none}
@@ -1227,15 +1250,12 @@ body.sunlight .speech-controls button{background:#000;color:#fff}
 }
 @media print{.share-preview,.role-change-review,.staff-privacy-bar{display:none!important}}
 
-/* Keep settings anchored while allowing a tall wrapped header to scroll
-   away. The shortcut row sticks on its own without hiding under the header. */
+
 @media screen{
   .topbar{position:relative}
   .quick-nav{top:0;justify-content:flex-start}
   .quick-nav a{white-space:nowrap}
-  /* Use the entire header as the containing block. Its height can change
-     after wrapping, language changes and zoom. On short screens the page
-     can scroll the header away to reveal the menu's minimum height. */
+  
   .settings-menu{position:static}
   .settings-panel{
     inset-inline:auto 12px;top:calc(100% + 8px);
@@ -1247,11 +1267,9 @@ body.sunlight .speech-controls button{background:#000;color:#fff}
   .settings-panel button{overflow-wrap:anywhere}
 }
 @media screen and (min-width:901px){.quick-nav{justify-content:center}}
-@media (max-width:640px),(max-height:480px){
-  .staff-exit{font-size:1rem;line-height:1.2;padding:8px 12px;border-radius:16px}
-}
 
-/* Let patients check their selection and show the card from the symptom list. */
+
+
 .patient-flow-heading{scroll-margin-top:calc(var(--anchor-offset,76px) + 16px)}
 @media(max-width:560px){.patient-flow-heading{scroll-margin-top:0}}
 .quick-nav .patient-flow-nav{white-space:nowrap}
@@ -1265,9 +1283,12 @@ body.easy-mode .patient-flow-review .patient-flow-text{font-size:1.5rem}
 body.easy-mode .patient-flow-review button{min-height:72px}
 @media print{.patient-flow-review{display:none}}
 
-/* Let translated labels reflow inside their controls at large font sizes. */
-@media screen and (max-width:640px){
+
+@media screen{
   main,main button,main summary,.emergency-strip,.welcome-steps li,main .tile,main .chip,main .lang-button{overflow-wrap:anywhere}
+  main .pictogram{overflow-wrap:anywhere}
+}
+@media screen and (max-width:640px){
   .card-actions>*,.inline-row>*,.communication-controls>*{min-width:0;max-width:100%}
   .welcome-steps{grid-template-columns:repeat(auto-fit,minmax(min(4.5rem,100%),1fr))}
   .letter-btn{padding-inline:0}
@@ -1277,46 +1298,388 @@ body.easy-mode .patient-flow-review button{min-height:72px}
   #number-backspace{font-size:1.375rem}
 }
 
-/* v44 phone feedback: the hide-screen control was a full-width sticky
-   white bar that covered card text while scrolling, and the exit
-   button was a near-full-width bar. Both become compact pills that
-   stay reachable without covering the card: hide floats in the top
-   corner (only its own small area can overlap, never a whole line),
-   exit is a centred pill with a >=52px tap target. */
-.staff-privacy-bar{position:sticky;top:0;z-index:3;align-self:flex-end;
-  margin-inline-start:auto;width:fit-content;max-width:72vw;
-  background:transparent;padding:0;pointer-events:none}
-#staff-privacy{pointer-events:auto;min-height:44px;padding:6px 14px;
-  font-size:.9375rem;line-height:1.25;border-radius:999px;
-  background:rgba(255,255,255,.92);box-shadow:0 2px 10px rgba(20,32,43,.18);
-  display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}
-#staff-privacy::before{content:"🫣";font-size:1rem}
-#staff-privacy span{display:inline}
-#staff-privacy-clinic{font-size:.8125rem;font-weight:700;opacity:.75}
-#staff-privacy-clinic:not(:empty)::before{content:"· "}
-.staff-exit{min-width:0;width:fit-content;max-width:min(320px,86vw);
-  min-height:52px;padding:10px 26px;font-size:1rem;border-radius:999px;
-  bottom:calc(10px + env(safe-area-inset-bottom))}
-@media (max-width:640px),(max-height:480px){
-  .staff-exit{font-size:1rem;padding:10px 22px;border-radius:999px}
-  #staff-privacy{font-size:.875rem;padding:6px 12px}
-}
-@media print{.staff-privacy-bar{display:none!important}}
 
-/* v44.1: shrink the floating pills further on phones and let the
-   last card content scroll clear of the sticky exit pill. */
-.staff-overlay{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+
+
+
+
+
+
+
+
+
 @media (max-width:640px){
-  #staff-privacy{min-height:40px;padding:4px 10px;font-size:.8125rem;max-width:58vw}
+
   #staff-privacy #staff-privacy-clinic{display:none}
-  .staff-exit{min-height:48px;padding:8px 18px;font-size:.9375rem;max-width:min(260px,78vw)}
+
 }
 
-/* v44.2: exit sits in the controls row instead of floating sticky
-   over card content; background tap and Esc still exit too. */
-.staff-exit{position:static;margin:0;align-self:center}
-.staff-overlay{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
-@media (max-width:640px){
-  .staff-controls{gap:8px}
-  .staff-control{min-height:52px;padding:8px 14px;font-size:1rem}
+
+
+
+
+
+
+
+
+
+.staff-scroll>*{flex-shrink:0}
+.staff-scroll:focus-visible{outline:3px solid var(--blue);outline-offset:-3px;border-radius:8px}
+.sound-guide{margin-block:12px;padding:10px;border:1px solid var(--line);border-radius:12px}
+.voice-notice{margin-block:12px;padding:12px;border:1px solid #b28a23;border-inline-start-width:5px;border-radius:12px;background:#fff7db;color:#14202b;overflow-wrap:anywhere}
+.voice-notice[hidden],.voice-notice progress[hidden]{display:none}
+.voice-notice strong{font-size:1.0625rem}
+.voice-notice p{margin:6px 0;line-height:1.4;font-size:1rem}
+.voice-notice .voice-notice-languages{font-size:.875rem}
+.voice-notice progress{width:100%;height:12px;accent-color:var(--blue)}
+.voice-notice-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.voice-notice-actions button{min-height:48px;min-width:0;white-space:normal;overflow-wrap:anywhere;flex:1 1 140px;padding:8px;font-size:1rem}
+body.clinic-mode .voice-notice{display:none}
+@media print{.voice-notice{display:none!important}}
+.sound-guide summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700}
+.sound-guide p{margin:8px 0;overflow-wrap:anywhere}
+.sound-guide button{margin-block:4px;max-width:100%;white-space:normal;padding:8px 10px;font-size:1rem}
+.sound-guide [hidden]{display:none}
+.sound-guide-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sound-guide-actions>button:first-child{flex:1 1 150px}
+.sound-guide summary::after{content:"⌄";margin-inline-start:auto}
+.sound-help{margin-block:4px}
+body.clinic-mode .sound-guide{display:none}
+.lang-row{grid-template-columns:auto minmax(0,1fr)}
+.lang-row label[hidden]{display:none}
+.person-entry>summary{cursor:pointer;min-height:52px;line-height:1.4}
+#person-current{margin-inline-start:8px}
+.speech-dismiss{border:0;cursor:pointer}
+.speech-retry .speech-controls button+button{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.speech-hearing-hint,.speech-troubleshoot p{margin:6px 0;font-size:1rem}
+.speech-controls{flex-wrap:wrap}
+.speech-controls button{min-width:0;overflow-wrap:anywhere}
+main>.welcome-panel{border:0;box-shadow:none;background:transparent;padding:12px}
+.welcome-panel>h2{font-size:1.125rem;margin-block-end:8px}
+.welcome-panel>.trust-line{font-size:.875rem;margin-block:6px 10px}
+.welcome-panel .welcome-steps li{border:0;background:transparent;padding:0}
+.welcome-panel .welcome-steps a{flex-direction:row;min-height:48px;padding:6px;font-size:1rem;gap:6px}
+.welcome-panel .welcome-steps li span:first-child{font-size:1.25rem}
+.welcome-panel .welcome-actions{margin-block-start:8px}
+@media(max-height:480px){
+  .staff-scroll{gap:10px}
+
+
+
+
+
+
+
+
 }
+
+
+
+
+
+/* Staff presentation: only the reading area scrolls. The controls belong to
+   the visible viewport, including Chrome's changing browser bars. */
+body.staff-presenting{overflow:hidden}
+#staff-overlay{
+  position:fixed;inset-inline:0;z-index:50;--panel:#fff;
+  --ink:#14202b;--muted:#42566a;--line:#d7e3ee;--blue:#0b5fa5;--blue-dark:#084a82;
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:0;
+  top:var(--staff-top,0px);bottom:auto;height:var(--staff-height,100vh);
+  max-height:var(--staff-height,100vh);padding:0;text-align:start;overflow:hidden;
+  background:#fff;color:var(--ink);color-scheme:light
+}
+@supports(height:100dvh){#staff-overlay{height:min(var(--staff-height,100dvh),100dvh);max-height:min(var(--staff-height,100dvh),100dvh)}}
+#staff-overlay[hidden]{display:none}
+#staff-overlay>.staff-toolbar{
+  grid-row:1;display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;width:100%;gap:8px;padding:calc(8px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));
+  border-bottom:1px solid var(--line);background:#f3f7fa;min-width:0
+}
+#staff-overlay .staff-toolbar>button,#staff-overlay .staff-toolbar>.staff-privacy-bar{max-width:none}
+#staff-overlay .staff-toolbar>#staff-exit{margin-inline-end:auto;width:auto;max-width:52%;min-height:44px;
+  padding:8px 10px;border:1px solid #bdcfde;border-radius:10px;background:#fff;
+  font-size:min(.9375rem,4vmin);line-height:1.25;font-weight:700}
+#staff-overlay .staff-toolbar .staff-privacy-bar{flex:0 0 auto}
+#staff-overlay #staff-privacy,#staff-overlay #staff-rotate{display:flex;align-items:center;justify-content:center;gap:5px;
+  min-width:44px;min-height:44px;padding:6px 8px;border:1px solid #bdcfde;border-radius:10px;
+  background:#fff;color:var(--blue-dark);font-size:min(.875rem,3.8vmin);line-height:1.2;cursor:pointer}
+#staff-overlay #staff-privacy::before{content:none}
+#staff-overlay #staff-privacy-clinic{display:none}
+#staff-overlay svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+#staff-overlay>.staff-scroll{grid-row:2;display:flex;flex-direction:column;gap:18px;
+  min-width:0;min-height:0;width:100%;padding:22px max(20px,env(safe-area-inset-right)) 24px max(20px,env(safe-area-inset-left));
+  overflow:auto;overscroll-behavior:contain;scroll-padding-block:16px;text-align:start}
+#staff-overlay .staff-scroll>p:empty{display:none}
+#staff-overlay .staff-scroll>p,#staff-overlay .staff-scroll>.staff-secondary,#staff-overlay .staff-scroll>.handoff-panel{
+  width:100%;max-width:960px;margin-inline:auto;margin-block:0
+}
+#staff-overlay .staff-time{font-size:1rem;font-weight:500;color:var(--muted);line-height:1.4}
+#staff-overlay .staff-time.has-flags{color:#84280e;font-weight:700}
+#staff-overlay .staff-main{font-size:2.5rem;font-weight:800;line-height:1.2;text-wrap:pretty}
+#staff-overlay .staff-detail{font-size:1.5rem;line-height:1.45}
+#staff-overlay .staff-notes{font-size:1.25rem;line-height:1.5;padding:12px 14px;
+  color:#84280e;background:#fff3ec;border:1px solid #ecc6b5;border-radius:10px}
+#staff-overlay .staff-rotate-hint{grid-column:1/-1;min-width:0;font-size:min(.875rem,3.8vmin);line-height:1.35;color:var(--muted);margin:0;overflow-wrap:anywhere}
+#staff-overlay .staff-rotate-hint[hidden]{display:none}
+#staff-overlay .staff-secondary{border-top:1px solid var(--line);padding-top:4px}
+#staff-overlay .staff-secondary>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:12px;
+  list-style:none;font-size:1rem;line-height:1.4;color:var(--blue-dark);font-weight:700}
+#staff-overlay .staff-secondary>summary::-webkit-details-marker{display:none}
+#staff-overlay .staff-secondary>summary::after{content:"+";margin-inline-start:auto;font-size:1.5rem;font-weight:500}
+#staff-overlay .staff-secondary[open]>summary::after{content:"−"}
+#staff-overlay .staff-secondary>summary span>span{display:inline}
+#staff-overlay .staff-secondary>summary span>span+span::before{content:" / ";white-space:pre}
+#staff-overlay .staff-own{max-width:none;padding:10px 0;margin:0;border:0;border-radius:0;background:none;
+  color:var(--ink);font-size:1.25rem;line-height:1.5;font-weight:500;text-align:start}
+#staff-overlay #staff-communication{margin:8px 0 0;padding:0;border:0;border-radius:0}
+#staff-overlay #staff-communication .communication-title{display:none}
+#staff-overlay>.staff-controls{grid-row:3;display:grid;min-width:0;width:100%;max-width:none;margin:0;
+  grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
+  padding:10px max(12px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+  border-top:1px solid #bdcfde;background:#f3f7fa
+}
+#staff-overlay>.staff-controls.handoff-active{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* One footer owns both playback and card actions; no floating status surface. */
+#staff-overlay .staff-controls>#staff-speech-player{
+  position:static;inset:auto;z-index:auto;grid-column:1/-1;width:100%;max-width:none;
+  min-height:0;max-height:none;margin:0;padding:0;border:0;border-radius:0;
+  background:transparent;box-shadow:none;overflow:visible;pointer-events:auto;
+  color:var(--muted);text-align:start;font-size:min(.9375rem,4.5vmin);line-height:1.3
+}
+#staff-overlay .staff-controls>#staff-speech-player:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 8px;align-items:center}
+#staff-speech-player>strong{grid-column:1;grid-row:1;min-width:0;min-height:0;padding:0;font:inherit;font-weight:600;overflow-wrap:anywhere}
+#staff-speech-player>.speech-current,#staff-speech-player>.speech-hearing-hint{display:none}
+#staff-speech-player>.speech-controls{grid-column:2;grid-row:1;display:flex;flex-wrap:nowrap;gap:6px;margin:0}
+#staff-speech-player>.speech-controls:empty{display:none}
+#staff-speech-player .speech-controls button{min-height:44px;min-width:44px;padding:6px 10px;font-size:min(.9375rem,4.2vmin);line-height:1.2}
+#staff-speech-player>.speech-dismiss{position:static;grid-column:3;grid-row:1;width:44px;height:44px;min-height:44px;display:flex;align-items:center;justify-content:center;margin:0;padding:6px;border:0;background:transparent;color:var(--blue-dark)}
+#staff-speech-player>:is(.speech-download-progress,.speech-download-hint){grid-column:1/-1;margin:0}
+#staff-speech-player>.speech-download-progress{height:6px}
+#staff-speech-player>.speech-download-hint{font-size:min(.875rem,4vmin);line-height:1.3}
+#staff-overlay .staff-controls>.staff-control:disabled{opacity:.65;cursor:wait}
+#staff-unspoken{width:100%;max-width:960px;margin-inline:auto;font-size:1rem;line-height:1.5;overflow-wrap:anywhere}
+#staff-unspoken>p{color:#84280e;font-weight:600}
+#staff-unspoken>p>span{display:block}
+#staff-unspoken details{margin-block:8px}
+#staff-unspoken summary{min-height:44px;cursor:pointer;color:var(--blue-dark)}
+#staff-unspoken details p{white-space:pre-line}
+#staff-unspoken .urgent-skipped{padding:12px;border:1px solid #943118;border-radius:10px;background:#fff1e8;color:#631a0a}
+#staff-overlay .staff-controls>.staff-control{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  min-width:0;min-height:66px;max-width:100%;padding:8px 5px;border:1px solid #bdcfde;border-radius:10px;
+  background:#fff;color:var(--blue-dark);font-size:min(.9375rem,4.2vmin);line-height:1.2;font-weight:700}
+#staff-overlay .staff-controls>#staff-speak{background:var(--blue);color:#fff;border-color:var(--blue)}
+#staff-overlay .staff-controls>#staff-ask-entry[hidden]{display:none}
+#staff-overlay .staff-button-label>span{display:block}
+#staff-overlay .staff-button-label>span+span{margin-top:3px;font-size:.85em;font-weight:500}
+#staff-overlay>.staff-controls.handoff-active #staff-ask-entry{display:flex}
+#staff-overlay :is(button,summary):focus-visible{outline:3px solid #084a82;outline-offset:2px}
+#staff-overlay :is(button,summary):active{filter:brightness(.95)}
+@media (min-width:1100px) and (pointer:fine){#staff-overlay #staff-rotate{display:none}}
+@media (min-width:700px) and (min-height:481px){
+  #staff-overlay .staff-main{font-size:3rem}
+  #staff-overlay .staff-controls>.staff-control{flex-direction:row;gap:12px;min-height:60px}
+}
+@media (max-height:480px){
+  #staff-overlay>.staff-toolbar{padding-top:max(4px,env(safe-area-inset-top));padding-bottom:4px}
+  #staff-overlay>.staff-scroll{padding-block:12px;gap:12px}
+  #staff-overlay .staff-main{font-size:2rem}
+  #staff-overlay .staff-detail{font-size:1.25rem}
+  #staff-overlay .staff-controls{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+  #staff-overlay .staff-controls>.staff-control{flex-direction:row;gap:8px;min-height:48px;padding:5px 8px}
+  }
+@media print{#staff-overlay{display:none!important}}
+
+#staff-overlay.handoff-active .staff-scroll>:is(.staff-time,.staff-main,.staff-detail,.staff-notes,.staff-captured,#staff-translation,#staff-support){display:none}
+#staff-overlay.handoff-active.handoff-has-request .staff-scroll>#staff-support{display:block}
+#handoff-panel{margin:0;border:0;padding:0}
+#handoff-question-picker{margin:0}
+#handoff-ask-title{margin:0 0 10px;font-size:1.5rem;line-height:1.3;font-weight:750}
+.handoff-intro{margin:0 0 20px;color:#42566a;font-size:1rem;line-height:1.5;max-width:65ch}
+#handoff-question-picker .handoff-questions{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;justify-content:stretch}
+#handoff-question-picker .handoff-question-btn{width:100%;margin:0;min-height:58px;text-align:start;padding:12px 16px;border:1px solid #bdcfde;background:#fff;border-radius:10px;color:#14202b;font-size:1.125rem;line-height:1.4;overflow-wrap:anywhere}
+#handoff-question-picker .handoff-question-btn:hover{border-color:#0b5fa5;background:#f3f7fa}
+#handoff-question-picker .handoff-question-btn.selected{background:#e8f2fb;border-color:#0b5fa5;outline:none}
+#handoff-more-questions{margin-top:16px!important;color:#084a82!important}
+#handoff-all-questions{margin-top:18px}
+#handoff-question-picker [hidden]{display:none!important}
+#handoff-all-questions h3{grid-column:1/-1;margin:16px 0 0;font-size:1.125rem}
+.handoff-last{margin:0 0 16px;padding:10px 0;min-height:44px;border:0;background:none;color:#084a82;text-decoration:underline;font-size:1rem;cursor:pointer}
+#handoff-context{position:static;min-width:0;background:#fff;padding:10px 0;border-bottom:1px solid #bdcfde;scroll-margin-top:0}
+#handoff-context:focus{outline:none}
+#handoff-title{margin:0 0 6px;color:#42566a;font-size:min(1rem,4vmin);line-height:1.3}
+#handoff-title>span+span{display:block;font-size:.9em;font-weight:500}
+#handoff-question{margin:0;font-size:min(1.7rem,6vmin);line-height:1.3;font-weight:750;overflow-wrap:anywhere;text-align:start}
+#handoff-question>span{display:block}
+#handoff-question>span+span{margin-top:6px;font-size:.68em;font-weight:500;color:#42566a}
+#handoff-recorded{margin:24px 0 0;padding:20px;background:#eaf6ef;color:#154d2e;font-size:min(1.6rem,8vmin);line-height:1.4;border-radius:10px;overflow-wrap:anywhere}
+#handoff-recorded>span{display:block}
+#handoff-recorded>span+span{margin-top:12px;font-size:.75em;font-weight:500}
+#handoff-recorded[hidden]{display:none}
+.handoff-help-request{margin:8px 0 0;min-height:44px;padding:6px 10px;border:1px solid #b8cbdc;border-radius:8px;background:#fff;color:#084a82;font:inherit;font-size:min(1rem,3.8vmin);line-height:1.3;cursor:pointer;text-align:start;overflow-wrap:anywhere}
+.handoff-help-request>span+span{display:block;font-size:.8em}
+.handoff-form{margin:12px 0;min-width:0}
+.handoff-form label{display:block;margin-bottom:12px;font-size:1rem;line-height:1.4}
+.handoff-form label>span{display:block;margin-bottom:5px}
+.handoff-form label>span>span+span,.handoff-form button>span+span,.handoff-clarify button>span+span,.pain-endpoints>span+span{display:block;font-size:.85em;font-weight:400}
+.handoff-form input,.handoff-form select{width:100%;box-sizing:border-box;min-height:48px;font:inherit;font-size:1rem}
+.handoff-form button,.handoff-clarify button{min-height:48px;max-width:100%;padding:10px 12px;border:1px solid #b8cbdc;border-radius:8px;background:#fff;color:#084a82;font:inherit;line-height:1.4;cursor:pointer;overflow-wrap:anywhere}
+.handoff-form p,.handoff-clarify p,.pain-endpoints{font-size:1rem;line-height:1.5;overflow-wrap:anywhere}
+.handoff-form p>span,.handoff-clarify p>span{display:block}
+.handoff-clarify{padding:12px 0}
+#handoff-clarify-request{padding:14px;background:#fff5df;color:#654500;border:1px solid #d5b465;border-radius:8px;font-weight:700}
+.handoff-clarify button{display:block;width:100%;margin:10px 0}
+#staff-overlay.handoff-answering #handoff-panel{display:flex;flex-direction:column}
+#staff-overlay.handoff-answering :is(#handoff-child,#handoff-allergy-other){order:1}
+#staff-overlay.handoff-answering :is(#handoff-answer-grid,#handoff-pain){order:2}
+#staff-overlay [hidden]{display:none!important}
+#staff-overlay.handoff-keyboard :is(#staff-rotate-hint,#handoff-title,#handoff-help-request){display:none}
+#staff-overlay.handoff-keyboard #handoff-question>span+span{display:none}
+#staff-overlay.handoff-keyboard #handoff-context{padding-block:5px}
+#staff-overlay.handoff-keyboard:fullscreen{padding-top:var(--staff-top,0px);padding-bottom:var(--staff-keyboard-inset,0px)}
+#handoff-answer-grid{padding-top:16px;scroll-margin-top:12px}
+.handoff-audio{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.handoff-audio .question-privacy{flex-basis:100%;margin:0 0 6px;font-size:1rem}
+.handoff-audio button{min-width:0;min-height:44px;padding:8px 12px;font-size:1rem;border:1px solid #bdcfde;border-radius:8px;background:#fff;color:#084a82;cursor:pointer;overflow-wrap:anywhere}
+@media(max-height:480px){#handoff-context{padding-block:6px}#handoff-recorded{margin-top:4px;padding:5px}}
+#staff-overlay.handoff-answering{grid-template-rows:auto auto minmax(0,1fr) auto}
+#staff-overlay.handoff-answering>#handoff-context{grid-row:2;position:static;padding:10px 20px}
+#staff-overlay.handoff-answering>.staff-scroll{grid-row:3;scroll-padding-top:12px}
+#staff-overlay.handoff-answering>.staff-controls{grid-row:4}
+#staff-overlay.handoff-active .staff-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+#staff-overlay:is([data-handoff-stage="review"],[data-handoff-stage="clarify"]) .staff-controls,#staff-overlay.handoff-answering .staff-controls:has(#staff-speak:not([hidden])){grid-template-columns:repeat(3,minmax(0,1fr))}
+#staff-overlay[data-handoff-stage="choose"] .staff-controls{grid-template-columns:minmax(0,1fr)}
+#staff-overlay.handoff-active .staff-controls>button[hidden]{display:none}
+#staff-overlay.handoff-active .staff-controls svg{display:none}
+#staff-overlay.handoff-active .staff-controls>#staff-ask-entry{background:#fff;color:#084a82}
+#staff-overlay[data-handoff-stage="choose"] :is(#handoff-audio,#handoff-answer-grid,#handoff-pain){display:none}
+#staff-overlay[data-handoff-stage="answer"] #handoff-question-picker{display:none}
+#staff-overlay[data-handoff-stage="review"] #handoff-context{max-width:800px;width:100%;margin-inline:auto;padding:10px 0 24px;border:0}
+#staff-overlay[data-handoff-stage="review"] #handoff-title{font-size:min(1rem,4vmin);margin-bottom:16px}
+@media(min-width:700px){#handoff-question-picker .handoff-questions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-height:480px){
+  #staff-overlay.handoff-answering>#handoff-context{padding-block:6px}
+  #staff-overlay.handoff-answering #handoff-title>span+span{display:none}
+  #staff-overlay.handoff-answering #handoff-question{font-size:min(1.5rem,5vmin)}
+  #staff-overlay.handoff-answering #handoff-question>span+span{font-size:.8em}
+  .handoff-intro{margin-bottom:12px}
+  #staff-overlay[data-handoff-stage="review"] #handoff-recorded{font-size:min(1.5rem,6vmin);padding:14px}
+}
+#staff-overlay.choosing-person>#handoff-context{display:none}
+#handoff-context[hidden]{display:none}
+.question-help{padding:12px;border:1px solid #d5b465;border-radius:8px;background:#fff5df;color:#654500;white-space:pre-line}
+.question-help>span{display:block}
+#staff-overlay.handoff-answering.handoff-compact{grid-template-rows:auto minmax(0,1fr) auto}
+#staff-overlay.handoff-answering.handoff-compact>.staff-scroll{grid-row:2}
+#staff-overlay.handoff-answering.handoff-compact>.staff-controls{grid-row:3}
+#staff-overlay.handoff-compact .handoff-answer-grid{grid-template-columns:minmax(0,1fr)}
+#staff-overlay.handoff-compact .handoff-answer strong{font-size:min(1.5625rem,7.5vmin)}
+#staff-overlay.handoff-compact .handoff-answer span{font-size:min(1.125rem,5.625vmin)}
+#staff-overlay.handoff-compact .handoff-form label,#staff-overlay.handoff-compact .handoff-form :is(input,select,p,button){font-size:min(1rem,7.5vmin)}
+.visit-status:empty{display:none}
+.visit-status{margin:0;padding:12px;background:#eaf6ef;color:#154d2e;border-radius:10px}
+.visit-choice{padding:16px;border:1px solid #bdcfde;border-radius:12px;background:#fff;color:#14202b;scroll-margin-top:12px}
+.visit-choice[hidden]{display:none}
+.visit-choice h2{margin:0 0 12px;font-size:1.25rem;line-height:1.4}
+.visit-choice p{margin:0 0 16px;line-height:1.5}
+.visit-choice span>span{display:block}
+.visit-choice span>span+span{margin-top:4px;font-size:.9em;font-weight:500}
+.visit-choice-actions{display:grid;gap:12px}
+.visit-choice-actions button{min-width:0;min-height:52px;padding:10px;white-space:normal;overflow-wrap:anywhere}
+#visit-choice-title>span,#visit-choice-hint>span{display:block}
+#staff-overlay.choosing-person .staff-scroll>:not(#visit-choice){display:none}
+#staff-overlay.choosing-person>.staff-controls{display:none}
+#staff-overlay .staff-toolbar{gap:6px}
+#staff-overlay .staff-toolbar>#staff-exit{max-width:none;min-width:0;margin-inline-end:0;justify-self:start}
+#staff-overlay #staff-finish{min-width:44px;min-height:44px;padding:6px 8px;font-size:min(.875rem,3.8vmin);line-height:1.2;
+  border:1px solid #bdcfde;border-radius:10px;background:#fff;color:#084a82;cursor:pointer}
+#staff-overlay .visit-choice{max-width:760px;width:100%;margin-inline:auto;flex:0 0 auto}
+#restart-symptoms-hint{font-size:1rem}
+@media print{.visit-choice,#change-person,#next-patient{display:none!important}}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.quick-nav{justify-content:space-between}
+.quick-nav a{flex:1 1 0;justify-content:center;text-align:center;min-width:0}
+.quick-nav a>span{min-width:0;white-space:normal}
+#welcome-panel{padding:8px 12px;margin:0}
+#welcome-panel .trust-line{margin:0 0 8px;font-size:.875rem}
+#welcome-panel .welcome-actions{margin:0}
+#welcome-panel .welcome-actions button{min-height:44px;padding:6px 10px;font-size:1rem}
+.voice-notice{margin:0;padding:10px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.voice-notice>summary{min-height:44px;cursor:pointer;font-size:1rem;line-height:1.4;font-weight:600}
+.voice-notice[open]>summary{margin-bottom:12px}
+#sticky-bar #sticky-summary{display:block;white-space:normal;max-height:2.7em;overflow:hidden;line-height:1.35;
+  width:100%;font-size:min(1rem,4.2vw);margin:0 auto 3px}
+.readiness-summary{display:block;max-width:952px;width:100%;font-size:min(.8125rem,3.7vw);line-height:1.25;
+  margin:0 auto 6px;color:var(--muted);overflow-wrap:anywhere}
+@media(max-width:640px){
+  .topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;padding:8px 12px}
+  .topbar .brand{min-width:0;gap:8px;flex:auto;container-type:inline-size}
+  .topbar .brand>div{flex:1;min-width:0;container-type:inline-size}
+  .topbar .brand h1{font-size:min(1.125rem,5vw);font-size:min(1.125rem,13.8cqi)}
+  .topbar .brand p{display:none}
+  .topbar .brand-mark{width:1.6em;height:1.6em;font-size:min(1.25rem,6.25vw)}
+  @container (max-width:170px){
+    .topbar .brand-mark{display:none}
+  }
+  .topbar .settings-menu{grid-column:2;grid-row:1;margin:0}
+  .topbar .settings-menu>summary{min-height:44px;padding:6px 10px;font-size:min(1rem,4.5vw)}
+  .topbar>.view-toggle{grid-column:1/-1;justify-self:start;padding:2px;max-width:100%;min-width:0}
+  .topbar>.view-toggle button{padding:5px 12px;min-height:32px;min-width:0;white-space:normal;overflow-wrap:anywhere;font-size:min(.9375rem,4.5vw)}
+  .topbar>.offline-badge{display:none}
+  .quick-nav{padding:4px 8px;gap:4px;overflow-x:visible}
+  .quick-nav a,.quick-nav .patient-flow-nav{padding:6px 4px;font-size:.9375rem;white-space:normal;min-height:44px}
+  #patient-lang-buttons{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  #patient-lang-buttons .lang-button{padding:6px 3px;min-height:56px}
+  #patient-lang-buttons .lang-button strong{font-size:1.0625rem;line-height:1.25}
+  #lang-panel{padding:12px}
+  #lang-panel .lang-row{gap:8px;margin-top:8px}
+  #lang-panel .lang-row label>span{white-space:normal;overflow-wrap:anywhere;min-width:0}
+  #lang-panel .lang-row select{min-height:48px}
+  #person-entry{margin-top:8px;padding-top:4px}
+  .emergency-strip{font-size:1.125rem;line-height:1.25;min-height:48px;padding:6px 10px}
+}
+@media(max-height:480px){
+  #sticky-bar #sticky-summary{white-space:nowrap;max-height:1.4em;text-overflow:ellipsis;font-size:.875rem}
+  #readiness-summary{font-size:.75rem;margin-bottom:3px}
+}
+@media(max-width:640px),(max-height:480px){
+  #sticky-bar .sticky-actions button{font-size:min(1rem,5vmin)}
+  #sticky-bar .sticky-action{font-size:inherit}
+  #sticky-bar .sticky-undo span{font-size:min(.75rem,4vmin)}
+  #sticky-bar .speech-language{font-size:min(.625rem,3.5vmin)}
+}
+@media(max-width:400px){
+  #staff-overlay>.staff-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto}
+  #staff-overlay #staff-privacy{font-size:0;width:44px;padding:5px}
+  #staff-overlay #staff-privacy::before{content:none}
+  #staff-overlay #staff-privacy svg{display:block}
+  #staff-overlay #staff-privacy span{display:none}
+  #staff-overlay #staff-rotate-label{display:none}
+}
+#staff-privacy svg{display:none}
+@media(max-height:480px){
+  #staff-overlay.handoff-active .staff-controls>.staff-control{gap:3px}
+  #staff-overlay.handoff-active .staff-controls>.staff-control>svg{display:none}
+}
+
+/* Resolve the previous card in the page before accepting new patient details.
+   Emergency requests, languages, interpreter, device and audio controls stay available. */
+body.restore-pending .quick-nav,
+body.restore-pending main>:not(#lang-panel,#clinic-panel),
+body.restore-pending #person-entry,
+body.restore-pending #clinic-panel>:not(#next-patient,.staff-actions,[data-i18n-clinic="kioskHint"],#staff-status),
+body.restore-pending .staff-actions>:not(#kiosk-mode,#clinic-setup-link),
+body.restore-pending #sticky-bar:not(.has-speech),
+body.restore-pending #sticky-bar>:not(#speech-player){display:none}
+#restored-banner,#restored-home .visit-choice{overflow-wrap:anywhere}
+#restored-banner h2{font-size:1.2rem}
+#restored-banner p{font-size:1rem;font-weight:500;line-height:1.45}
+#restored-banner .inline-row{margin:0}
+#restored-banner button{flex:1 1 9rem;min-width:0;white-space:normal;overflow-wrap:anywhere}
+#restored-home .visit-choice{width:min(760px,calc(100% - 20px));margin:12px auto 0;scroll-margin-top:var(--anchor-offset)}
+#draft-status:empty{display:none}
+#draft-status{color:var(--ink);font-weight:600}
+body.deaf-mode #staff-overlay:not(.handoff-active) :is(#staff-speak,#staff-speak-slow){display:none}
+#staff-overlay.handoff-active #handoff-audio:has(+ #handoff-answer-grid:not([hidden])){margin:4px 0}
+#handoff-audio:has(~ #handoff-answer-grid:not([hidden])) button{min-height:44px}
+#staff-overlay.question-playing #handoff-audio{display:none}

@@ -143,7 +143,7 @@ async function checkOffline(page) {
   await page.waitForFunction(() => !!navigator.serviceWorker.controller);
   assert.ok(await page.evaluate(async () => !!await caches.match(VOICE_INDEX, { cacheName: CACHE_VERSION })));
   const range = header => page.evaluate(async value => {
-    const res = await fetch("audio/en-v44.mp3", { headers: { Range: value } });
+    const res = await fetch("audio/en-v49.mp3", { headers: { Range: value } });
     return [res.status, (await res.blob()).size];
   }, header);
   assert.deepEqual(await range("bytes=10-35"), [206, 26]);
@@ -160,12 +160,12 @@ async function checkOffline(page) {
   // A host fallback page is not a downloaded voice, even with HTTP 200.
   await page.evaluate(async()=>{
     const c=await caches.open(AUDIO_CACHE);
-    await c.put(new URL("audio/vi-v44.mp3",document.baseURI),new Response("<html>fallback</html>"));
+    await c.put(new URL("audio/vi-v49.mp3",document.baseURI),new Response("<html>fallback</html>"));
     await refreshVoiceReadiness();
   });
   assert.equal(await page.evaluate(()=>audioReady.vi),false);
   await page.evaluate(async()=>{
-    const r=await fetch("audio/vi-v44.mp3",{headers:{Range:"bytes=5-19"}});
+    const r=await fetch("audio/vi-v49.mp3",{headers:{Range:"bytes=5-19"}});
     if(r.status!==206)throw Error("invalid voice did not recover");
     await downloadVoice("es");await refreshVoiceReadiness();
   });
@@ -178,7 +178,7 @@ async function checkOffline(page) {
   assert.equal(await page.evaluate(async()=>{await refreshShellStatus();return shellReady;}),true);
   assert.equal(await page.getAttribute('[data-download-language="es"]',"disabled"),"");
   assert.equal(await page.evaluate(async()=>{
-    const r=await fetch("audio/es-v44.mp3",{headers:{Range:"bytes=0-15"}});return r.status;
+    const r=await fetch("audio/es-v49.mp3",{headers:{Range:"bytes=0-15"}});return r.status;
   }),206);
   assert.deepEqual(await range("bytes=-10"), [206, 10]);
   assert.deepEqual(await range("bytes=10000000-"), [416, 0]);
@@ -253,7 +253,7 @@ async function checkSpeechFallback(page, url) {
   await page.evaluate(async () => {
     await loadAudioManifest();
     window.utterances = [];
-    window.voices = [{ lang: "en-US" }];
+    window.voices = [{ lang: "en-US", localService: true }];
     window.mockSynth = {
       getVoices: () => voices,
       speak: utterance => { utterances.push(utterance); mockSynth.speaking = true; utterance.onstart(); },
@@ -295,18 +295,18 @@ async function checkSpeechFallback(page, url) {
   // Reject an unrelated default instead of silently using Chinese for Spanish.
   await page.evaluate(() => {
     utterances.length = 0;
-    voices = [{ lang: "zh-CN", default: true }];
+    voices = [{ lang: "zh-CN", default: true, localService: true }];
     speak("Prueba personalizada sin grabación", "es");
   });
-  assert.deepEqual(await snapshot(), [[], false]);
+  assert.deepEqual(await snapshot(), [[], true]);
   // Android voice discovery can be delayed until after the first tap.
   await page.evaluate(() => { voices = []; speak("Prueba personalizada", "es"); });
   assert.deepEqual(await snapshot(), [[], true]);
   await page.clock.fastForward(800);
-  assert.deepEqual(await snapshot(), [[], false]);
+  assert.deepEqual(await snapshot(), [[], true]);
   await page.evaluate(() => { voices = []; speak("Prueba personalizada", "es"); });
   await page.clock.fastForward(350);
-  await page.evaluate(() => { voices = [{ lang: "es-ES" }]; });
+  await page.evaluate(() => { voices = [{ lang: "es-ES", localService: true }]; });
   await page.clock.fastForward(450);
   assert.deepEqual(await snapshot(), [["es-ES"], true]);
   await page.evaluate(() => endUtterance());
@@ -322,13 +322,13 @@ async function checkSpeechFallback(page, url) {
   assert.deepEqual(await snapshot(), [["es-ES"], true]);
   assert.equal(await page.evaluate(() => mockSynth.speaking), false);
   // Unknown tags and a different Chinese spoken language are unsafe.
-  await page.evaluate(()=>{utterances.length=0; voices=[{lang:"",name:"English US"}];speak("Extra text", "en");});
-  assert.deepEqual(await snapshot(),[[],false]);
-  await page.evaluate(()=>{voices=[{lang:"yue-HK"}];speak("自定义文字", "zh");});
-  assert.deepEqual(await snapshot(),[[],false]);
+  await page.evaluate(()=>{utterances.length=0; voices=[{lang:"",name:"English US",localService:true}];speak("Extra text", "en");});
+  assert.deepEqual(await snapshot(),[[],true]);
+  await page.evaluate(()=>{voices=[{lang:"yue-HK",localService:true}];speak("自定义文字", "zh");});
+  assert.deepEqual(await snapshot(),[[],true]);
   // Typed patient notes must never be passed to a remote speech engine.
   await page.evaluate(()=>{state.allergyText="private-alpha";voices=[{lang:"en-US",localService:false}];speak(state.allergyText,"en");});
-  assert.deepEqual(await snapshot(),[[],false]);
+  assert.deepEqual(await snapshot(),[[],true]);
   await page.evaluate(()=>{voices=[{lang:"en-US",localService:true}];speak(state.allergyText,"en");});
   assert.deepEqual(await snapshot(),[["en-US"],true]);
   await page.evaluate(()=>endUtterance());
@@ -341,12 +341,12 @@ async function checkSpeechFallback(page, url) {
   await page.clock.fastForward(800);
   assert.equal(await page.evaluate(()=>speechSession.active),true);
   assert.ok(await page.isHidden("#speech-toast"));
-  assert.equal(await page.locator("#speech-player details").count(),0);
+  assert.equal(await page.locator("#speech-player .speech-unspoken details").count(),0);
   await page.evaluate(()=>finishClip(true));
   assert.equal(await page.evaluate(()=>speechSession.active),false);
-  assert.match(await page.textContent("#speech-player details"),/private-alpha/);
-  assert.equal(await page.locator("#speech-player details").evaluate(el=>el.open),false);
-  assert.equal(await page.textContent("#speech-player strong"),await page.evaluate(()=>STR[state.patientLang].voiceSkipped));
+  assert.match(await page.textContent("#speech-player .speech-unspoken details"),/private-alpha/);
+  assert.equal(await page.locator("#speech-player .speech-unspoken details").evaluate(el=>el.open),false);
+  assert.equal(await page.textContent("#speech-player strong"),await page.evaluate(()=>STR[state.patientLang].staffVoiceSkipped));
   assert.ok(await page.isHidden("#speech-toast"));
   // The urgent phrase goes first. Its failure must not suppress the
   // caregiver identity clip. Only the failed emergency can auto-expand.
@@ -356,9 +356,10 @@ async function checkSpeechFallback(page, url) {
     utterances.length=0;
     // Simulate a missing emergency recording even if a future pack adds it.
     window.finishClip = null;
+    window.recordedAfterEmergency = [];
     window.playClip = (sources,clip,rate,token,done)=>{
       if (!window.finishClip) window.finishClip = done;
-      else done(clip === audioManifest.en.clips[normalizeSpeechText(STR.en.whoPhrases.child)]);
+      else { recordedAfterEmergency.push(clip); done(true); }
     };
     renderAll();
     showToStaff();
@@ -377,6 +378,8 @@ async function checkSpeechFallback(page, url) {
     mockSynth.speaking=false;
     utterances[0].onerror({error:"language-unavailable"});
   });
+  assert.ok(await page.evaluate(()=>recordedAfterEmergency.includes(
+    audioManifest.en.clips[normalizeSpeechText(STR.en.whoPhrases.child)])));
   assert.match(await page.evaluate(()=>utterances[1].text),/private-alpha/);
   assert.equal(await page.locator("#staff-speech-player details").count(),0);
   await page.evaluate(()=>{
@@ -387,10 +390,13 @@ async function checkSpeechFallback(page, url) {
   const player = page.locator("#staff-speech-player");
   assert.equal(await page.evaluate(()=>speechSession.active),false);
   assert.equal(await page.evaluate(()=>speechSession.status),expected.warning);
-  assert.equal(await player.locator("strong [lang=zh-CN]").textContent(),expected.warning);
-  assert.equal(await player.locator("strong [lang=en]").textContent(),expected.clinicWarning);
-  const urgent = player.locator("details[open] p");
-  const privateNote = player.locator("details:not([open]) p");
+  assert.equal(await player.locator("strong [lang=zh-CN]").textContent(),await page.evaluate(()=>STR.zh.staffVoiceSkipped));
+  assert.equal(await player.locator("strong [lang=en]").textContent(),await page.evaluate(()=>STR.en.staffVoiceSkipped));
+  const unread = page.locator("#staff-unspoken");
+  assert.equal(await unread.locator("p [lang=zh-CN]").first().textContent(),expected.warning);
+  assert.equal(await unread.locator("p [lang=en]").first().textContent(),expected.clinicWarning);
+  const urgent = unread.locator("details[open] p");
+  const privateNote = unread.locator("details:not([open]) p");
   assert.ok(await urgent.isVisible());
   assert.equal(await urgent.textContent(),expected.urgent);
   assert.equal(await urgent.getAttribute("lang"),"en");
@@ -401,6 +407,8 @@ async function checkSpeechFallback(page, url) {
   // Leave the staff screen to edit the card. Neither the skipped text
   // nor late callbacks from the previous card should survive an edit.
   await page.evaluate(()=>hideStaff());
+  assert.ok(await unread.isHidden());
+  assert.equal(await unread.locator("details").count(),0);
   assert.ok(await page.isHidden("#speech-player"));
   assert.equal(await page.locator(".speech-player details").count(),0);
   await page.evaluate(()=>{state.allergyText="private-beta";renderAll();});
@@ -461,7 +469,7 @@ async function checkMobileAudio(browser, url) {
     };
     // Observe the real media element after the player's seek guard.
     const play = playClip;
-    window.playClip = (sources, clip, rate, token, done) => {
+    window.playClip = (sources, clip, rate, token, done, continuous) => {
       const record = {};
       played.push(record);
       // WebKit may emit a muted `playing` event while the initial seek is
@@ -484,20 +492,21 @@ async function checkMobileAudio(browser, url) {
         // from `seeked`, so also poll the post-handler state below.
         capture();
       };
-      play(sources, clip, rate, token, (ok, src) => {
+      play(sources, clip, rate, token, (ok, src, unavailable, started) => {
         record.ok = ok;
         record.end = spriteAudio.currentTime;
         if (captureTimer) clearInterval(captureTimer);
         spriteAudio.removeEventListener("playing", onPlaying);
-        done(ok, src);
-      });
+        done(ok, src, unavailable, started);
+      }, continuous);
       if (record.ok === undefined) {
         spriteAudio.addEventListener("playing", onPlaying);
         captureTimer = setInterval(capture, 20);
       }
     };
   });
-  await page.selectOption("#patient-lang", "zh");
+  await page.waitForTimeout(700); // The preceding matrix clicked this same language inside the tremor window.
+  await page.locator('#patient-lang-buttons [data-lang='+"zh"+']').click();
   const tap = selector => page.locator(selector).tap();
   const verify = async (selector, lang, kind = "card") => {
     const expected = await page.evaluate(({ lang, kind }) => {
@@ -537,12 +546,12 @@ async function checkMobileAudio(browser, url) {
   await tap("#speak");
   await page.waitForFunction(() => !spriteAudio.muted && !spriteAudio.paused);
   // The live playback controls work while an actual MP3 is playing.
-  await tap("#speech-player .speech-controls button:first-child");
+  await tap("#sticky-speak");
   assert.ok(await page.evaluate(()=>spriteAudio.paused && speechSession.paused));
   const pausedAt=await page.evaluate(()=>spriteAudio.currentTime);
   await page.waitForTimeout(300);
   assert.equal(await page.evaluate(()=>spriteAudio.currentTime),pausedAt);
-  await tap("#speech-player .speech-controls button:first-child");
+  await tap("#sticky-speak");
   await page.waitForFunction(()=>!spriteAudio.paused && !speechSession.paused);
   await tap("#speech-player .speech-controls button:last-child");
   assert.ok(await page.evaluate(()=>spriteAudio.paused && !speechSession.active));
@@ -556,12 +565,15 @@ async function checkMobileAudio(browser, url) {
   await verify("#speak-question", "zh", "question");
   await tap("#view-patient");
   await tap("#builder-more > summary");
+  await tap('#person-entry > summary');
   await tap('[data-focus-key="who-chips-child"]');
+  if(await page.locator('#role-change-review').isVisible())await tap('#role-change-new');
   await tap('[data-focus-key="emergency-grid-cant_breathe"]');
   await page.waitForFunction(() => !document.querySelector("#staff-overlay").classList.contains("guarding"));
   // Previously played Spanish clips must also work without the network.
   await page.context().setOffline(true);
   await verify("#staff-speak", "es", "urgent");
+  if(!await page.locator('#staff-support').evaluate(el=>el.open))await tap('#staff-support>summary');
   await tap('#staff-communication [data-request="interpreter"]');
   await verify("#staff-communication .communication-play", "es", "request");
   await page.context().setOffline(false);
@@ -588,7 +600,7 @@ async function checkDisplay(page) {
   await page.mouse.move(box.x + 12, box.y + 12);
   await page.mouse.down();
   assert.ok(await exit.evaluate(el => el.classList.contains("holding")));
-  await page.mouse.move(1, 1);
+  await page.mouse.move(box.x + box.width + 40, box.y + box.height + 40);
   assert.equal(await exit.evaluate(el => el.classList.contains("holding")), false);
   await page.mouse.up();
   assert.equal(await exit.evaluate(el => el.classList.contains("holding")), false);
@@ -599,7 +611,7 @@ async function checkDisplay(page) {
 }
 
 async function run(engine, url) {
-  const browser = await engines[engine].launch();
+  const browser = await engines[engine].launch(engine === "chromium" ? { args:["--mute-audio"] } : {});
   try {
     const page = await browser.newPage({ locale: "en-US", reducedMotion: "reduce" });
     page.setDefaultTimeout(8000);

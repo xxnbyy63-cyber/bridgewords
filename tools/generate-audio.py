@@ -40,6 +40,7 @@ VOICES = {
     "vi": "vi_VN-vais1000-medium",
 }
 RATE = 22050
+MP3_DELAY = 576  # LAME decoder delay when the Xing/Info header is omitted.
 GAP = b"\x00\x00" * round(RATE * 0.5)
 PAD = b"\x00\x00" * round(RATE * 0.12)
 
@@ -132,7 +133,7 @@ def append_wav(directory, lang, pcm, entries):
         start, size = item["start_samples"], item["samples"]
         key = normalize(item["text"])
         if (start < previous_end or size <= 0 or start + size > info["samples"]
-                or info["clips"].get(key) != timing(start, size)):
+                or info.get("wavClips", info["clips"]).get(key) != timing(start, size)):
             raise ValueError(f"Invalid timing for {key} in {source}")
         if item.get("replace"):
             if key not in entries or not item.get("spokenText"):
@@ -166,7 +167,7 @@ def synthesize_missing(directory, lang, phrases, pcm, entries):
         return sentences
 
     voice.phonemize = checked_phonemize
-    config = SynthesisConfig(sentence_silence=0.18)
+    config = SynthesisConfig(sentence_silence=0.18, length_scale=1.12 if lang == "zh" else 1.0)
     details = []
     pcm.extend(GAP)
     for item in phrases:
@@ -175,6 +176,7 @@ def synthesize_missing(directory, lang, phrases, pcm, entries):
         if key in entries:
             continue
         spoken = item.get("spokenText", text)
+        phonemes = checked_phonemize(spoken)
         samples = memoryview(b"".join(chunk.audio_int16_bytes for chunk in
                                       voice.synthesize(spoken, config))).cast("h")
         lo, hi = 0, len(samples)
@@ -184,11 +186,17 @@ def synthesize_missing(directory, lang, phrases, pcm, entries):
             hi -= 1
         if hi == lo:
             raise ValueError(f"Empty speech for {lang}: {text}")
-        clip = PAD + samples[lo:hi].tobytes() + PAD
+        # Preserve Mandarin onset and quiet neutral-tone endings. A longer
+        # silent lead also allows mobile output hardware to wake before speech.
+        if lang == "zh":
+            clip = b"\x00\x00" * round(RATE * 0.45) + samples.tobytes() + b"\x00\x00" * round(RATE * 0.18)
+        else:
+            clip = PAD + samples[lo:hi].tobytes() + PAD
         start, size = len(pcm) // 2, len(clip) // 2
         entries[key] = timing(start, size)
         details.append({"key": item.get("key", key), "text": text,
-                        "start_samples": start, "samples": size})
+                        "start_samples": start, "samples": size,
+                        "phonemes": phonemes})
         if "spokenText" in item:
             details[-1].update({"spokenText": spoken, "replace": bool(item.get("replace"))})
         pcm.extend(clip + GAP)
@@ -237,10 +245,20 @@ def main():
         subprocess.run([
             "ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", str(RATE), "-ac", "1",
             "-i", "pipe:0", "-codec:a", "libmp3lame", "-b:a", "24k", "-map_metadata", "-1",
-            output,
+            "-write_xing", "0", output,
         ], input=pcm, check=True)
-        manifest[lang] = {"file": output.name, "clips": entries, "core": core,
+        # Index the decoded MP3, not the source PCM. Without a Xing header
+        # the decoder exposes the encoder delay at the front of the file.
+        mp3_entries = {key: [round(times[0] + MP3_DELAY / RATE, 3), times[1]]
+                       for key, times in entries.items()}
+        mp3_core = {key: mp3_entries[key] for key in core}
+        manifest[lang] = {"file": output.name, "clips": mp3_entries, "core": mp3_core,
                           "bytes": output.stat().st_size, "sha256": digest(output)}
+        if args.voices:
+            (args.output / f"{lang}-{args.supplement or args.version}-phonemes.json").write_text(
+                json.dumps({"sampleRate": RATE, "mp3DelaySamples": MP3_DELAY,
+                            "lengthScale": 1.12 if lang == "zh" else 1.0, "details": details},
+                           ensure_ascii=False, indent=2), encoding="utf-8")
         if args.supplement:
             wav_path = output.with_suffix(".wav")
             with wave.open(str(wav_path), "wb") as wav:
@@ -250,6 +268,7 @@ def main():
                 "wav": wav_path.name, "sampleRate": RATE, "samples": len(pcm) // 2,
                 "wavSha256": digest(wav_path), "voice": VOICES[lang],
                 "review": "unreviewed synthetic speech", "details": details,
+                "wavClips": entries,
             })
         print(lang, len(entries), "clips,", len(core), "core,", output.stat().st_size,
               "bytes,", manifest[lang]["sha256"], flush=True)

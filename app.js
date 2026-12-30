@@ -575,8 +575,8 @@ var EXTRA6_STR = {
     langPackHint: "For clinics and helpers: open a language file. It must have every sentence.",
     importLangPack: "Open language file", exportProfile: "Save to a file", importProfile: "Open a saved file" },
   zh: { settings: "设置", swapLangs: "交换", navScenario: "药房和其他帮助",
-    restoredTitle: "继续上一张卡片吗？", restoredHint: "找到一张之前的卡片。只有同一个人时才用它。",
-    continueCard: "用那张卡", startFresh: "重新开始", painNotSet: "未设置",
+    restoredTitle: "继续用上张卡吗？", restoredHint: "请确认是同一位患者再继续。",
+    continueCard: "继续用上张卡", startFresh: "重新开始", painNotSet: "未设置",
     profileHint: "把过敏、药物和疾病存成一个您保管的文件。换手机时打开它。",
     langPackHint: "给诊所和帮忙的人用：打开一个语言文件。里面必须有每一句话。",
     importLangPack: "打开语言文件", exportProfile: "存成文件", importProfile: "打开存好的文件" },
@@ -992,37 +992,37 @@ var EXTRA14_STR = {
   en: { appTitle:"BridgeWords — Be understood at the clinic",
     allergyPlaceholder:"e.g. penicillin", medPlaceholder:"e.g. metformin 500mg",
     emptyHint:"Nothing picked yet — tap a picture, or tap Show for help now",
-    holdHint:"Keep holding to exit…", staffAskEntry:"Let staff ask questions",
+    holdHint:"Hold 1.5s to exit", staffAskEntry:"Let staff ask questions",
     kioskKeep:"Tap anywhere to keep this card", closePanel:"Close",
     speakLabel:"Read" },
   zh: { appTitle:"BridgeWords — 在诊所被听懂",
     allergyPlaceholder:"例如：青霉素", medPlaceholder:"例如：二甲双胍 500mg",
     emptyHint:"还没选 — 点一张图片，或点出示先求助",
-    holdHint:"继续按住即可退出…", staffAskEntry:"让医护提问",
+    holdHint:"按住1.5秒退出", staffAskEntry:"让医护提问",
     kioskKeep:"点任意处保留这张卡", closePanel:"收起",
     speakLabel:"朗读" },
   es: { appTitle:"BridgeWords — Que te entiendan en la clínica",
     allergyPlaceholder:"ej. penicilina", medPlaceholder:"ej. metformina 500mg",
     emptyHint:"Aún no elegiste nada: toca una imagen o toca Mostrar para pedir ayuda",
-    holdHint:"Sigue manteniendo para salir…", staffAskEntry:"Que el personal haga preguntas",
+    holdHint:"Mantén 1,5 s para salir", staffAskEntry:"Que el personal haga preguntas",
     kioskKeep:"Toca en cualquier sitio para guardar esta tarjeta", closePanel:"Cerrar",
     speakLabel:"Leer" },
   ar: { appTitle:"BridgeWords — ليُفهم كلامك في العيادة",
     allergyPlaceholder:"مثال: البنسلين", medPlaceholder:"مثال: ميتفورمين 500mg",
     emptyHint:"لم تختر شيئًا بعد — اضغط صورة، أو اضغط إظهار لطلب المساعدة الآن",
-    holdHint:"استمر في الضغط للخروج…", staffAskEntry:"دع الطاقم يطرح الأسئلة",
+    holdHint:"اضغط ١٫٥ ثانية للخروج", staffAskEntry:"دع الطاقم يطرح الأسئلة",
     kioskKeep:"اضغط في أي مكان للاحتفاظ بهذه البطاقة", closePanel:"إغلاق",
     speakLabel:"اقرأ" },
   fr: { appTitle:"BridgeWords — Être compris à la clinique",
     allergyPlaceholder:"ex. pénicilline", medPlaceholder:"ex. metformine 500mg",
     emptyHint:"Rien de choisi : touchez une image, ou touchez Montrer pour demander de l’aide",
-    holdHint:"Continuez à maintenir pour sortir…", staffAskEntry:"Laisser le personnel poser des questions",
+    holdHint:"Maintenez 1,5 s pour sortir", staffAskEntry:"Laisser le personnel poser des questions",
     kioskKeep:"Touchez n’importe où pour garder cette carte", closePanel:"Fermer",
     speakLabel:"Lire" },
   vi: { appTitle:"BridgeWords — Được hiểu tại phòng khám",
     allergyPlaceholder:"ví dụ: penicillin", medPlaceholder:"ví dụ: metformin 500mg",
     emptyHint:"Chưa chọn gì — chạm một hình, hoặc chạm Đưa xem để xin giúp ngay",
-    holdHint:"Tiếp tục nhấn giữ để thoát…", staffAskEntry:"Để nhân viên hỏi",
+    holdHint:"Giữ 1,5 giây để thoát", staffAskEntry:"Để nhân viên hỏi",
     kioskKeep:"Chạm vào bất cứ đâu để giữ thẻ này", closePanel:"Đóng",
     speakLabel:"Đọc" }
 };
@@ -1094,12 +1094,13 @@ var state = {
   who: null, painQuality: null, conditionPicks: {}, appointment: "", temperature: "",
   showText: "", showKind: "", redFlag: false, interpreterRequest: false, deafMode: false, pictogram: false, spellText: "",
   childAge: "", childWeight: "", bloodType: "", teachBack: {}, oneHand: false,
-  allergyStatus: null, medStatus: null, qaLog: [], recentQuestions: [],
+  allergyStatus: null, medStatus: null, qaLog: [], recentQuestions: [], askedQuestions: [], questionHelp: {},
   capturedAnswer: null, questionSearch: "", kiosk: false,
   consent: null, teachBackAt: "", pregnantAnswer: false,
   allergyText: "", medText: "", capturedQuestion: null, trend: null, sharedCard: false
 };
-var CACHE_VERSION = "bridgewords-v45";
+localize({"previewCard":["Check card","核对卡片","Revisar tarjeta","راجع البطاقة","Vérifier la carte","Kiểm tra thẻ"],"draftPending":["Draft not shown or saved. Reloading loses it.","草稿未出示、未保存，刷新后会丢失。","Borrador sin mostrar ni guardar. Se pierde al recargar.","المسودة غير معروضة أو محفوظة. ستُفقد عند إعادة التحميل.","Brouillon non affiché ni enregistré. Recharger le perdra.","Bản nháp chưa hiện hoặc lưu. Tải lại sẽ mất."],"originalCard":["Show saved card","出示原卡","Mostrar tarjeta guardada","عرض البطاقة المحفوظة","Montrer la carte enregistrée","Hiện thẻ đã lưu"],"newOrPerson":["New card / change person","新建／换人","Nueva tarjeta / cambiar persona","بطاقة جديدة / تغيير الشخص","Nouvelle carte / autre personne","Thẻ mới / đổi người"],"eraseScope":["Tap again to clear personal details and {n} saved cards","再点确认清除个人资料和 {n} 张收藏卡","Toque para borrar datos y {n} tarjetas","اضغط لحذف البيانات و{n} بطاقات محفوظة","Retouchez pour effacer les données et {n} cartes","Bấm lại để xóa thông tin và {n} thẻ"],"typedCard":["Typed card","手写卡","Tarjeta escrita","بطاقة مكتوبة","Carte saisie","Thẻ nhập chữ"],"symptomCard":["Symptoms","症状卡","Síntomas","الأعراض","Symptômes","Triệu chứng"],"savedChoice":["Taps save immediately. Tap again to remove.","点选即记录，再点取消。","Se guarda al tocar. Repita para quitar.","الضغط يحفظ فورًا. اضغط مجددًا للإزالة.","Chaque choix est enregistré. Retouchez pour retirer.","Bấm là lưu. Bấm lại để bỏ."],"reviewChoices":["Review answers","核对答案","Revisar respuestas","راجع الإجابات","Vérifier les réponses","Kiểm tra câu trả lời"],"onlineVoice":["{langs} needs internet","{langs} 需联网","{langs} necesita internet","{langs} يحتاج الإنترنت","{langs} nécessite Internet","{langs} cần mạng"],"offlineLanguages":["{langs} works without internet","{langs} 可离线朗读","{langs} disponible sin conexión","{langs} متاح دون إنترنت","{langs} disponible hors connexion","{langs} dùng ngoại tuyến"],"emergencyShowOnly":["Show people nearby. This does not call emergency services.","向周围的人出示，此按钮不会拨打急救电话。","Muéstrelo a alguien. No llama a emergencias.","اعرضها لمن حولك. هذا الزر لا يتصل بالطوارئ.","Montrez aux personnes proches. Ce bouton ne téléphone pas.","Đưa người gần đó xem. Nút này không gọi cấp cứu."],"appVersion":["Running version","运行版本","Versión en uso","الإصدار الحالي","Version utilisée","Phiên bản đang chạy"],"updatePage":["Update website","更新网站","Actualizar sitio","تحديث الموقع","Mettre à jour le site","Cập nhật trang"]});
+var CACHE_VERSION = "bridgewords-v72";
 var ASSET_SUFFIX = "?v=" + CACHE_VERSION.split("-v")[1];
 var VOICE_INDEX = "audio/manifest.json" + ASSET_SUFFIX;
 var QUESTION_GROUPS = {
@@ -1140,6 +1141,7 @@ function renderCommunicationAid() {
   var context = [state.patientLang,state.clinicLang,state.question].join("/");
   if (lastCommunicationContext !== context) communicationRequest = null;
   lastCommunicationContext = context;
+  if($("staff-overlay"))$("staff-overlay").classList.toggle("handoff-has-request",!!communicationRequest);
   var patientLang = COMMUNICATION_COPY[state.patientLang] ? state.patientLang : "en";
   var clinicLang = COMMUNICATION_COPY[state.clinicLang] ? state.clinicLang : "en";
   var p = COMMUNICATION_COPY[patientLang], c = COMMUNICATION_COPY[clinicLang];
@@ -1157,8 +1159,8 @@ function renderCommunicationAid() {
           communicationRequest = key; renderCommunicationAid(); if (refreshKiosk) refreshKiosk();
           // Keep the translation and its play button clear of the fixed footer.
           var result = root.querySelector(".communication-result");
-          var footer = id === "staff-communication" ? $("staff-exit") : $("sticky-bar");
-          var reserve = (footer.offsetHeight ? window.innerHeight - footer.getBoundingClientRect().top : 0) + 16;
+          var footer = $("sticky-bar");
+          var reserve = id === "staff-communication" ? 16 : (footer.offsetHeight ? window.innerHeight - footer.getBoundingClientRect().top : 0) + 16;
           result.style.scrollMarginBottom = id === "staff-communication" ? reserve + "px" : "8px";
           result.scrollIntoView({behavior:scrollBehavior(),block:result.offsetHeight + reserve > window.innerHeight ? "start" : "nearest"});
         });
@@ -1206,6 +1208,11 @@ function appendBilingual(el, patientText, clinicText, patientLang, clinicLang) {
 function renderConsultation() {
   var p = CONSULT_COPY[state.patientLang] || CONSULT_COPY.en;
   var c = CONSULT_COPY[state.clinicLang] || CONSULT_COPY.en;
+  var help=$("clinic-question-help"),request=state.questionHelp[state.question];
+  if(help){
+    help.hidden=!isCommunicationAnswer(request);
+    if(!help.hidden)appendBilingual(help,STR[state.patientLang].needsClarification+": "+STR[state.patientLang].answers[request],STR[state.clinicLang].needsClarification+": "+STR[state.clinicLang].answers[request]);
+  }
   ["question-privacy", "handoff-question-privacy"].forEach(function (id) {
     var el = $(id); if (!el) return;
     el.hidden = !isSensitiveQuestion(state.question);
@@ -1217,7 +1224,7 @@ function renderConsultation() {
   ["patient-play-question", "handoff-play-question"].forEach(function (id) {
     var b = $(id); if (!b) return;
     b.hidden = (id === "patient-play-question" && !sensitive) || state.deafMode;
-    b.textContent = "🔊 " + p.playQuestion + " · " + LANG_META[state.patientLang].name;
+    b.textContent = (id === "handoff-play-question" ? "" : "🔊 ") + p.playQuestion + " · " + LANG_META[state.patientLang].name;
     setLangDir(b, state.patientLang);
   });
   var capturedQuestion = state.capturedQuestion || state.question;
@@ -1272,7 +1279,7 @@ function shouldIgnoreRepeatTap(lastKey, lastAt, key, now) {
   return !!key && key === lastKey && now - lastAt < 650;
 }
 function pushUndo() {
-  if (state.sharedCard) return;
+  if (state.sharedCard || pendingRestore) return;
   var snap = snapshotState();
   var last = undoStack[undoStack.length - 1];
   if (!last || JSON.stringify(last) !== JSON.stringify(snap)) undoStack.push(snap);
@@ -1333,6 +1340,49 @@ function localize(fields) {
   });
 }
 localize({
+  patientView:["Patient entry","患者填写","Para el paciente","إدخال المريض","Saisie patient","Người bệnh điền"],
+  clinicView:["Staff tools","医护工具","Herramientas del personal","أدوات الطاقم","Outils du personnel","Công cụ nhân viên"],
+  givePhone:["Ask questions","医护提问","Hacer preguntas","طرح أسئلة","Poser des questions","Đặt câu hỏi"],
+  staffAskEntry:["Ask questions","医护提问","Hacer preguntas","طرح أسئلة","Poser des questions","Đặt câu hỏi"],
+  patientAnswer:["Patient: tap your answer","患者：请点您的回答","Paciente: toque su respuesta","المريض: اضغط إجابتك","Patient : touchez votre réponse","Người bệnh: chạm câu trả lời"],
+  answerRecorded:["Recorded: {answer}","已记录：{answer}","Registrado: {answer}","تم التسجيل: {answer}","Noté : {answer}","Đã ghi: {answer}"],
+  chooseNextQuestion:["Choose next question","选择下一题","Elegir otra pregunta","اختر السؤال التالي","Choisir la question suivante","Chọn câu hỏi tiếp"],
+  changeAnswer:["Change answer","改答案","Cambiar respuesta","تغيير الإجابة","Modifier la réponse","Đổi câu trả lời"],
+  backToCard:["Back to card","返回卡片","Volver a la tarjeta","العودة للبطاقة","Revenir à la carte","Về thẻ"],
+  playCurrentQuestion:["Read question","朗读当前问题","Leer la pregunta","قراءة السؤال","Lire la question","Đọc câu hỏi"],
+  slowCurrentQuestion:["Read question slowly","慢速读问题","Leer pregunta despacio","قراءة السؤال ببطء","Lire la question lentement","Đọc câu hỏi chậm"],
+  finishVisit:["Finish / change person","结束／换人","Terminar / cambiar persona","إنهاء / تغيير الشخص","Terminer / changer de personne","Kết thúc / đổi người"],
+  finishShort:["Finish","结束","Terminar","إنهاء","Terminer","Kết thúc"],
+  voiceOptional:["Text works now · Voices without internet (optional)","文字现在可用 · 离线语音（可选）","Texto disponible · Voces sin conexión (opcional)","النص متاح الآن · أصوات دون إنترنت (اختياري)","Texte disponible · Voix hors ligne (facultatif)","Dùng chữ ngay · Giọng ngoại tuyến (tùy chọn)"],
+  genericHelpCard:["Current: general help card","当前：通用求助卡","Actual: tarjeta de ayuda general","الحالية: بطاقة مساعدة عامة","Actuellement : carte d’aide générale","Hiện tại: thẻ nhờ giúp chung"],
+  textAvailable:["Text available","文字可用","Texto disponible","النص متاح","Texte disponible","Dùng được chữ"],
+  textSavedShort:["Text saved on this device","文字已保存在本机","Texto guardado en este aparato","النص محفوظ على هذا الجهاز","Texte enregistré sur cet appareil","Chữ đã lưu trên máy này"],
+  voiceStatusPending:["Voice status is being checked","正在检查语音状态","Comprobando las voces","جارٍ التحقق من الأصوات","Vérification des voix","Đang kiểm tra giọng nói"],
+  restartSymptoms:["Choose symptoms again","重新选症状","Elegir síntomas de nuevo","اختيار الأعراض مجددًا","Rechoisir les symptômes","Chọn lại triệu chứng"],
+  restartSymptomsHint:["For the same person. Allergies, medicines and health conditions stay.","用于同一个人，保留过敏、用药和基础疾病。","Para la misma persona. Se conservan alergias, medicamentos y enfermedades.","للشخص نفسه. تبقى الحساسية والأدوية والأمراض.","Pour la même personne. Allergies, médicaments et maladies sont conservés.","Cho cùng một người. Giữ dị ứng, thuốc và bệnh nền."],
+  visitChoiceTitle:["Who is the next card for?","接下来为谁制作卡片？","¿Para quién es la siguiente tarjeta?","لمن البطاقة التالية؟","Pour qui est la prochaine carte ?","Thẻ tiếp theo dành cho ai?"],
+  samePerson:["Same person — choose symptoms again","同一个人，重新选症状","Misma persona — elegir síntomas de nuevo","الشخص نفسه — اختيار الأعراض مجددًا","Même personne — rechoisir les symptômes","Cùng người — chọn lại triệu chứng"],
+  newPerson:["Another person — clear previous details","换一个人，清除上一人的资料","Otra persona — borrar datos anteriores","شخص آخر — مسح المعلومات السابقة","Autre personne — effacer les informations précédentes","Đổi người — xóa thông tin người trước"],
+  nextPersonReady:["Previous details cleared. Choose the next person’s language.","上一人的资料已清除，请选择新患者的语言。","Datos anteriores borrados. Elija el idioma de la siguiente persona.","تم مسح المعلومات السابقة. اختر لغة الشخص التالي.","Informations précédentes effacées. Choisissez la langue de la personne suivante.","Đã xóa thông tin người trước. Chọn ngôn ngữ người tiếp theo."],
+  cardPlay:["Read aloud","朗读卡片","Leer tarjeta","قراءة البطاقة","Lire la carte","Đọc thẻ"],
+  cardSlow:["Read slowly","慢速朗读","Leer despacio","قراءة ببطء","Lire lentement","Đọc chậm"],
+  cardQuestions:["Ask questions","医护提问","Hacer preguntas","طرح أسئلة","Poser des questions","Đặt câu hỏi"],
+  handoffIntro:["Choose a question. Let the patient answer. Check before tapping for them.","选一个问题，再请患者点选回答；代点时，请先向患者核对。","Elija una pregunta y deje responder al paciente. Si toca por él, confirme primero su respuesta.","اختر سؤالًا ثم دع المريض يجيب. إذا اخترت عنه، فتحقق من إجابته أولًا.","Choisissez une question, puis laissez répondre le patient. Vérifiez sa réponse si vous touchez pour lui.","Chọn một câu hỏi rồi để người bệnh trả lời. Nếu bấm hộ, hãy xác nhận câu trả lời trước."],
+  handoffReview:["Staff: review the answer","医护：核对回答","Personal: revise la respuesta","الطاقم: راجع الإجابة","Personnel : vérifiez la réponse","Nhân viên: kiểm tra câu trả lời"],
+  handoffDone:["Done choosing","选好了","Terminé de elegir","انتهيت من الاختيار","Choix terminé","Đã chọn xong"],
+  handoffOther:["Choose another question","换个问题","Otra pregunta","اختر سؤالًا آخر","Autre question","Đổi câu hỏi"],
+  handoffLast:["Review last answer","查看上一条回答","Ver última respuesta","راجع الإجابة السابقة","Voir la dernière réponse","Xem câu trả lời trước"],
+  questionAsked:["Asked","已问过","Ya preguntada","سُئل","Déjà posée","Đã hỏi"],
+  questionNotAsked:["Not asked","未问过","Sin preguntar","لم يُسأل","Pas encore posée","Chưa hỏi"],
+  questionProgress:["This conversation: {asked} asked · {remaining} not asked","本次沟通：已问 {asked} · 未问 {remaining}","Esta conversación: {asked} preguntadas · {remaining} sin preguntar","هذه المحادثة: سُئل {asked} · لم يُسأل {remaining}","Cet échange : {asked} posées · {remaining} à poser","Lần trao đổi này: đã hỏi {asked} · chưa hỏi {remaining}"],
+  changePersonShort:["Change person","换人","Cambiar persona","شخص آخر","Autre personne","Đổi người"],
+  cardLandscape:["Landscape","横屏","Horizontal","أفقي","Paysage","Ngang"],
+  cardPortrait:["Portrait","竖屏","Vertical","عمودي","Portrait","Dọc"],
+  cardRotating:["Switching…","切换中…","Cambiando…","جارٍ التبديل…","Changement…","Đang đổi…"],
+  cardPortraitHint:["Automatic portrait is unavailable. Hold your phone upright; the card stays open.","无法自动切到竖屏，请竖起手机；卡片会保持打开。","No se puede cambiar automáticamente a vertical. Ponga el teléfono de pie; la tarjeta sigue abierta.","تعذر التبديل تلقائيًا للوضع العمودي. أمسك الهاتف عموديًا؛ ستبقى البطاقة مفتوحة.","Le passage automatique en portrait est indisponible. Redressez le téléphone ; la carte reste ouverte.","Không thể tự chuyển sang dọc. Hãy dựng điện thoại lên; thẻ vẫn mở."],
+  cardRotateHint:["Turn your phone sideways for a wider card. You can also keep reading upright.","横过手机，卡片会更宽；竖屏也能继续阅读。","Gire el teléfono para ampliar la tarjeta. También puede leer en vertical.","أدر الهاتف جانبًا لتوسيع البطاقة. يمكنك أيضًا القراءة بوضع عمودي.","Tournez le téléphone pour élargir la carte. Vous pouvez aussi lire en portrait.","Xoay ngang điện thoại để thẻ rộng hơn. Bạn cũng có thể đọc theo chiều dọc."],
+  cardTranslation:["Check my language","核对我的语言","Ver en mi idioma","مراجعة بلغتي","Vérifier dans ma langue","Kiểm tra ngôn ngữ của tôi"],
+  cardSupport:["Help with understanding","沟通帮助","Ayuda para entendernos","المساعدة على الفهم","Pour mieux se comprendre","Giúp hiểu rõ nhau"],
   familyWords:["Family member’s words","家属原话","Palabras del familiar","كلام أحد أفراد الأسرة","Paroles du proche","Lời người nhà"],
   familyResponse:["Family member’s response","家属表达的意见","Respuesta del familiar","رد أحد أفراد الأسرة","Réponse du proche","Ý kiến của người nhà"],
   familyConsentNo:["Family member says no. Confirm the patient’s decision separately.","家属表示不同意，请另行核实患者本人的决定。","El familiar dice que no. Confirme por separado la decisión del paciente.","يقول أحد أفراد الأسرة لا. يُرجى التحقق من قرار المريض بشكل منفصل.","Le proche dit non. Vérifiez séparément la décision du patient.","Người nhà nói không đồng ý. Xin xác nhận riêng quyết định của người bệnh."],
@@ -1392,6 +1442,27 @@ var SYMPTOM_SENTENCES = {
   fr:{swelling:"J’ai un gonflement.",weakness_numbness:"Je me sens faible ou engourdi.",vision_change:"Je vois moins bien qu’avant.",fainted:"Je me suis évanoui."},
   vi:{vision_change:"Mắt tôi nhìn kém hơn trước.",fainted:"Tôi đã ngất."}
 };
+localize({
+  needsClarification:["Needs clarification","需要解释","Necesita aclaración","يحتاج إلى توضيح","À clarifier","Cần giải thích"],
+  questionAwaiting:["Awaiting answer","待回答","Sin respuesta","بانتظار الإجابة","En attente","Chờ trả lời"],
+  questionAnswered:["Answer recorded","已记录回答","Respuesta registrada","سُجّلت الإجابة","Réponse enregistrée","Đã ghi câu trả lời"],
+  askAgain:["Ask again","重新提问","Volver a preguntar","اسأل مجددًا","Reposer la question","Hỏi lại"],
+  answerAgain:["Answer again","重新回答","Responder de nuevo","أجب مجددًا","Répondre à nouveau","Trả lời lại"],
+  clarifyHint:["Help with this question, then let the patient answer again.","请先帮助理解这个问题，再让患者重新回答。","Aclare esta pregunta y deje que el paciente responda de nuevo.","وضّح هذا السؤال ثم دع المريض يجيب مجددًا.","Clarifiez cette question, puis laissez le patient répondre à nouveau.","Giải thích câu hỏi này rồi để người bệnh trả lời lại."],
+  questionsOptional:["Choose the questions needed for this conversation.","按本次沟通需要选择问题。","Elija las preguntas necesarias para esta conversación.","اختر الأسئلة اللازمة لهذه المحادثة.","Choisissez les questions utiles à cet échange.","Chọn những câu cần hỏi trong lần trao đổi này."],
+  questionFilterAll:["All questions","全部问题","Todas las preguntas","كل الأسئلة","Toutes les questions","Tất cả câu hỏi"],
+  questionFilterLabel:["Filter questions","筛选问题","Filtrar preguntas","تصفية الأسئلة","Filtrer les questions","Lọc câu hỏi"],
+  questionFilterAttention:["Awaiting answer or clarification","待回答或需解释","Pendientes de respuesta o aclaración","بانتظار إجابة أو توضيح","À répondre ou clarifier","Chờ trả lời hoặc giải thích"],
+  filterEmpty:["No questions match this view.","当前分类没有问题。","No hay preguntas en esta vista.","لا توجد أسئلة في هذا العرض.","Aucune question dans cette vue.","Không có câu hỏi trong mục này."],
+  allergyOther:["Other allergy — I will show it","其他过敏，我给您看","Otra alergia, se la muestro","حساسية أخرى، سأريك إياها","Autre allergie, je vous la montre","Dị ứng khác, tôi sẽ đưa xem"],
+  allergyOriginal:["Allergy or medicine name, as written","过敏物或药名原文","Nombre original del alérgeno o medicamento","اسم المادة أو الدواء كما هو مكتوب","Nom original de l’allergène ou du médicament","Tên chất gây dị ứng hoặc thuốc, theo bản gốc"],
+  originalHint:["Type the original name, or show it to staff to record.","输入名称原文，或把药名、药盒给医护看后请其记录。","Escriba el nombre original o muéstreselo al personal para que lo anote.","اكتب الاسم كما هو أو أره للطاقم ليسجله.","Saisissez le nom original ou montrez-le au personnel pour qu’il le note.","Nhập tên gốc hoặc đưa cho nhân viên y tế xem để ghi lại."],
+  saveOriginal:["Save original name","保存名称原文","Guardar nombre original","حفظ الاسم الأصلي","Enregistrer le nom original","Lưu tên gốc"],
+  originalRequired:["Enter the name before saving.","请填写名称后再保存。","Escriba el nombre antes de guardar.","أدخل الاسم قبل الحفظ.","Saisissez le nom avant d’enregistrer.","Nhập tên trước khi lưu."],
+  painEndpoints:["0: no pain · 10: worst pain imaginable","0：不痛 · 10：能想象到的最严重疼痛","0: sin dolor · 10: peor dolor imaginable","0: لا ألم · 10: أسوأ ألم يمكن تصوره","0 : aucune douleur · 10 : pire douleur imaginable","0: không đau · 10: đau nhất có thể tưởng tượng"],
+  childAgeInvalid:["Age: enter a whole number from 0 to {max} {unit}.","年龄：请填写 0 至 {max} 的整数，单位为{unit}。","Edad: introduzca un número entero de 0 a {max} {unit}.","العمر: أدخل عددًا صحيحًا من 0 إلى {max} {unit}.","Âge : saisissez un nombre entier de 0 à {max} {unit}.","Tuổi: nhập số nguyên từ 0 đến {max} {unit}."],
+  childWeightInvalid:["Weight: enter a valid number in {unit}, up to {max}.","体重：请填写有效数字，单位为 {unit}，最大为 {max}。","Peso: introduzca un número válido en {unit}, hasta {max}.","الوزن: أدخل رقمًا صالحًا بوحدة {unit} لا يتجاوز {max}.","Poids : saisissez un nombre valide en {unit}, au maximum {max}.","Cân nặng: nhập số hợp lệ theo {unit}, tối đa {max}."]
+});
 function symptomSentence(lang, key) {
   var s = STR[lang], end = lang === "zh" ? "。" : ".";
   if (SYMPTOM_SENTENCES[lang] && SYMPTOM_SENTENCES[lang][key]) return SYMPTOM_SENTENCES[lang][key];
@@ -1458,14 +1529,22 @@ function renderRoleChange() {
   });
   setLangDir(review, state.patientLang);
 }
+function normalizeDigits(value) {
+  return String(value == null ? "" : value).replace(/[٠-٩۰-۹０-９]/g,function(ch){
+    var code=ch.charCodeAt(0);return String(code-(code>=0xff10?0xff10:code>=0x6f0?0x6f0:0x660));
+  });
+}
+function childAgeValue(value,unit) {
+  var n=normalizeDigits(value).trim();
+  return /^(months|years)$/.test(unit) && /^\d{1,3}$/.test(n) && +n<=(unit==="months"?240:120) ? String(+n)+" "+unit : "";
+}
 function ageParts(value) {
-  var m = /^(\d{1,3})\s*(months?|mos?|个月|月|mes(?:es)?|أشهر|شهر|mois|tháng|years?|yrs?|岁|años?|سنوات|سنة|ans?|tuổi)?$/i.exec(String(value || "").trim());
+  var m = /^(\d{1,3})\s*(months?|mos?|个月|月|mes(?:es)?|أشهر|شهر|mois|tháng|years?|yrs?|岁|años?|سنوات|سنة|ans?|tuổi)?$/i.exec(normalizeDigits(value).trim());
   if (!m) return null;
   return { n: m[1], unit: !m[2] ? "" : /^(months?|mos?|个月|月|mes(?:es)?|أشهر|شهر|mois|tháng)$/i.test(m[2]) ? "months" : "years" };
 }
 function ageInput(prefix) {
-  var n = $(prefix + "age").value.trim(), unit = $(prefix + "age-unit").value;
-  return /^\d{1,3}$/.test(n) && +n <= (unit === "months" ? 240 : 120) ? String(+n) + " " + unit : "";
+  return childAgeValue($(prefix + "age").value,$(prefix + "age-unit").value);
 }
 function childText(lang, age, weight) {
   var s = STR[lang], a = ageParts(age);
@@ -1502,6 +1581,7 @@ function notesText(lang, notesOverride) {
   if (allergyFree) allergyParts.push(allergyFree);
   var medParts = selectedLabels(s.medOptions, medPicks, lang);
   if (medFree) medParts.push(medFree);
+  if(questionAnswerSelected("meds","choice:other_med"))medParts.push(s.choices.other_med);
   var conditionPicks = notesOverride && notesOverride.conditionPicks ? notesOverride.conditionPicks : state.conditionPicks;
   var conditionParts = selectedLabels(s.conditions, conditionPicks, lang);
   var notes = [];
@@ -1657,7 +1737,7 @@ function buildMessage(lang, notesOverride) {
   if (needKeys.length)
     details.push(fill(proxy ? s.sumNeeds + " · {needs}" : s.needSentence, { needs: listJoin(needKeys.map(function (k) { return s.needs[k]; }), lang) }));
   if (!(state.answer === "yes" || state.answer === "no") && state.showKind !== "teachback")
-    details.push(s.help);
+    if(state.patientLang!==state.clinicLang)details.push(s.help);
   var nt = notesText(lang, notesOverride);
   var noteLines = nt.notes ? nt.notes.split("\n") : [];
   return { main: main, detail: details.join(" "), notes: nt.notes, hasWarning: nt.hasWarning,
@@ -1742,6 +1822,8 @@ function snapshotState() {
     showText: state.showText, showKind: state.showKind, redFlag: state.redFlag,
     interpreterRequest: state.interpreterRequest,
     question: state.question, questionSearch: state.questionSearch, spellText: state.spellText,
+    askedQuestions: askedQuestionKeys(state.askedQuestions, state.qaLog),
+    questionHelp: validQuestionHelp(state.questionHelp),
     childAge: state.childAge, childWeight: state.childWeight, bloodType: state.bloodType,
     teachBack: Object.keys(state.teachBack).filter(function (k) { return state.teachBack[k]; }),
     allergyStatus: state.allergyStatus, medStatus: state.medStatus,
@@ -1895,9 +1977,12 @@ function questionAnswerSelected(questionKey, answerKey) {
     return state.qaLog.some(function (e) { return e.q === questionKey && e.a === answerKey; });
   return latestQuestionAnswer(questionKey) === answerKey;
 }
+function isCommunicationAnswer(key) {
+  return ["dont_understand","write_down","need_help","need_interpreter"].indexOf(key)>=0;
+}
 function isMultiAnswer(questionKey, answerKey) {
-  return (questionKey === "allergy" && answerKey.indexOf("allergy:") === 0) ||
-    (questionKey === "meds" && answerKey.indexOf("med:") === 0) ||
+  return (questionKey === "allergy" && (answerKey.indexOf("allergy:") === 0 || answerKey === "other_allergy")) ||
+    (questionKey === "meds" && (answerKey.indexOf("med:") === 0 || answerKey === "choice:other_med")) ||
     (questionKey === "diabetes_bp" && answerKey.indexOf("condition:") === 0) ||
     (["metal_q","fall_risk","cough_rash_travel"].indexOf(questionKey) >= 0 &&
       answerKey.indexOf("choice:") === 0 && answerKey !== "choice:neither");
@@ -1908,6 +1993,7 @@ function currentQuestionAnswers(questionKey) {
     return answer ? [answer] : [];
   }
   var options = answerOptionsFor(questionKey);
+  if(questionKey === "allergy" && state.qaLog.some(function(e){return e.q===questionKey && e.a==="other_allergy";}))options.push("other_allergy");
   ["dont_understand", "write_down"].forEach(function (key) { if (options.indexOf(key) < 0) options.push(key); });
   return options.filter(function (key) { return questionAnswerSelected(questionKey, key); });
 }
@@ -1976,16 +2062,17 @@ function staffSummary(lang, notesOverride, now) {
   if (allergyFree && !state.sharedCard) allergyParts.push(allergyFree);
   var medParts = state.sharedCard ? [] : selectedLabels(s.medOptions, medPicks, lang);
   if (medFree && !state.sharedCard) medParts.push(medFree);
+  if(!state.sharedCard && questionAnswerSelected("meds","choice:other_med"))medParts.push(s.choices.other_med);
   var condParts = state.sharedCard ? [] : selectedLabels(s.conditions, condPicks, lang);
   var copy = clinicalCopy(lang);
-  var allergyAsked = hasQuestionRecord("allergy");
+  var allergyAsked = questionWasAsked("allergy");
   var allergyUnsure = state.allergyStatus === "unknown" || latestQuestionAnswer("allergy") === "unknown" ||
     latestQuestionAnswer("allergy") === "not_sure";
   rows.push({ label: s.sumAllergies, warn: allergyParts.length > 0 || state.allergyStatus !== "none",
     value: allergyParts.length ? listJoin(allergyParts, lang)
       : state.allergyStatus === "none" || latestQuestionAnswer("allergy") === "none" ? s.allergyNone
       : allergyUnsure ? copy.allergyUnknown : allergyAsked ? copy.conditionsUnclear : copy.allergyNotAsked });
-  var medsAsked = hasQuestionRecord("meds");
+  var medsAsked = questionWasAsked("meds");
   var medsUnsure = state.medStatus === "unknown" || latestQuestionAnswer("meds") === "unknown" ||
     latestQuestionAnswer("meds") === "not_sure";
   rows.push({ label: s.sumMeds, warn: state.medStatus !== "none" && !medParts.length,
@@ -1999,7 +2086,7 @@ function staffSummary(lang, notesOverride, now) {
     ? listJoin(chronicAnswers.map(function (key) { return s.conditions[key]; }), lang)
     : chronicAnswer === "choice:neither" ? copy.conditionsNeither
     : chronicAnswer === "not_sure" ? copy.conditionsUnknown
-    : hasQuestionRecord("diabetes_bp") ? copy.conditionsUnclear : copy.conditionsNotAsked,
+    : questionWasAsked("diabetes_bp") ? copy.conditionsUnclear : copy.conditionsNotAsked,
     warn: false });
   if (state.bloodType) rows.push({ label: s.sumBlood, value: state.bloodType, warn: false });
   var needKeys = Object.keys(state.needs).filter(function (k) { return state.needs[k] && s.needs[k]; });
@@ -2075,6 +2162,7 @@ function answerOptionsFor(questionKey) {
 function answerLabel(lang, value, questionKey) {
   var s = STR[lang];
   var v = String(value || "");
+  if(v === "other_allergy")return s.sumAllergies + ": " + (state.allergyText || s.allergyOther);
   if (/^pain:\d+$/.test(v)) return s.sumPain + " " + v.slice(5) + "/10";
   var cm = /^child:([^|]{1,24})\|(\d+(?:\.\d)?)$/.exec(v);
   if (cm) return childText(lang, cm[1], cm[2]);
@@ -2096,6 +2184,7 @@ function applyAnswerSideEffects(questionKey, value) {
     else if (m[1] === "duration" && questionKey === "when") state.duration = m[2];
     else if (m[1] === "allergy") { state.allergyPicks[m[2]] = true; state.allergyStatus = null; }
     else if (m[1] === "med") { state.medPicks[m[2]] = true; state.medStatus = null; }
+    else if (questionKey === "meds" && value === "choice:other_med") state.medStatus = null;
     else if (m[1] === "choice" && m[2] === "neither" && questionKey === "diabetes_bp") {
       delete state.conditionPicks.diabetes;
       delete state.conditionPicks.hypertension;
@@ -2168,8 +2257,20 @@ function alreadySelected(q, a) {
   return q === "cough_rash_travel" && symptomKeys().indexOf(key) >= 0;
 }
 function recordAnswer(questionKey, answerKey, now, toggle) {
+  // A request to communicate differently does not retract a clinical answer.
+  if(isCommunicationAnswer(answerKey) && (questionKey==="pain_score" || validChoiceKey(questionKey,STR.en.questions))){
+    state.questionHelp[questionKey]=answerKey;markQuestionAsked(questionKey);
+    if(typeof document!=="undefined" && speechSession.source==="question")stopSpeech();
+    if(state.capturedQuestion===questionKey){
+      var known=currentQuestionAnswers(questionKey);state.capturedAnswer=known.length?known[known.length-1]:null;
+    }
+    return state.qaLog;
+  }
   var isPain = questionKey === "pain_score";
   if (!validQaEntry({ q: questionKey, a: answerKey })) return state.qaLog;
+  if(state.questionHelp[questionKey]!=="other_allergy" || answerKey==="other_allergy" || answerKey==="none" || answerKey==="unknown")delete state.questionHelp[questionKey];
+  markQuestionAsked(questionKey);
+  if (typeof speechSession !== "undefined" && speechSession.source === "question") stopSpeech();
   if ((questionKey === "allergy" || questionKey === "meds") && answerKey === "not_sure") answerKey = "unknown";
   var multiQuestion = MULTI_ANSWER_QUESTIONS.indexOf(questionKey) >= 0;
   var multiAnswer = isMultiAnswer(questionKey, answerKey);
@@ -2212,7 +2313,7 @@ function recordAnswer(questionKey, answerKey, now, toggle) {
     if (!old.preexisting) revertAnswerSideEffects(questionKey, old.a);
     state.qaLog.splice(existing, 1);
   }
-  if (isPain) state.pain = Number(answerKey.slice(5));
+  if (isPain) state.pain = /^pain:/.test(answerKey) ? Number(answerKey.slice(5)) : null;
   if (questionKey === "meds" && (answerKey === "none" || answerKey === "unknown"))
     forgetAnswers(["blood_thinners"]);
   if (questionKey === "blood_thinners" && answerKey === "yes" && state.medStatus) {
@@ -2242,6 +2343,80 @@ function recordAnswer(questionKey, answerKey, now, toggle) {
   // One record per answer. Multiple choices can exceed the question count.
   return state.qaLog;
 }
+function askedQuestionKeys(keys, log) {
+  var seen = Object.create(null);
+  return (Array.isArray(keys) ? keys : []).concat((Array.isArray(log) ? log : []).map(function(e){return e && e.q;}))
+    .filter(function(key){
+      if (!(key === "pain_score" || validChoiceKey(key, STR.en.questions)) || seen[key]) return false;
+      seen[key] = true; return true;
+    });
+}
+function validQuestionHelp(value) {
+  var out={};
+  if(!value || typeof value!=="object" || Array.isArray(value))return out;
+  Object.keys(value).forEach(function(key){
+    if((key==="pain_score" || validChoiceKey(key,STR.en.questions)) &&
+      ["dont_understand","write_down","need_help","need_interpreter","other_allergy"].indexOf(value[key])>=0 &&
+      (value[key]!=="other_allergy" || key==="allergy"))out[key]=value[key];
+  });
+  return out;
+}
+function questionState(key) {
+  if(state.questionHelp[key] || ["dont_understand","write_down","need_help","need_interpreter"].indexOf(latestQuestionAnswer(key))>=0)return "clarify";
+  if(hasQuestionRecord(key) && currentQuestionAnswers(key).length)return "answered";
+  return questionWasAsked(key)?"waiting":"unasked";
+}
+var questionFilter="all";
+function questionMatchesFilter(key) {
+  var status=questionState(key);
+  return questionFilter==="all" || status===questionFilter || questionFilter==="attention" && (status==="waiting" || status==="clarify");
+}
+function questionStatusText(key,lang) {
+  var status=questionState(key),s=STR[lang];
+  return status==="unasked" ? s.questionNotAsked : s.questionAsked+" · "+s[status==="answered"?"questionAnswered":status==="clarify"?"needsClarification":"questionAwaiting"];
+}
+function questionWasAsked(key) {
+  return askedQuestionKeys(state.askedQuestions, state.qaLog).indexOf(key) >= 0;
+}
+function markQuestionAsked(key) {
+  state.askedQuestions = askedQuestionKeys((state.askedQuestions || []).concat(key), state.qaLog);
+}
+var questionBadgeId = 0;
+function appendQuestionStatus(button, key, lang) {
+  var asked = questionWasAsked(key), badge = document.createElement("span");
+  badge.id = "question-status-" + (++questionBadgeId);
+  badge.className = "question-status";
+  badge.textContent = questionStatusText(key,lang);
+  button.dataset.questionState = questionState(key);
+  button.dataset.questionStatus = asked ? "asked" : "unasked";
+  button.dataset.questionLanguage = lang;
+  button.setAttribute("aria-label",button.textContent);
+  button.setAttribute("aria-describedby",badge.id);
+  button.appendChild(badge);
+}
+function renderQuestionProgress() {
+  document.querySelectorAll("[data-question-key]").forEach(function(button){
+    var badge=button.querySelector(".question-status"); if(!badge)return;
+    var asked=questionWasAsked(button.dataset.questionKey),lang=button.dataset.questionLanguage;
+    button.dataset.questionStatus=asked?"asked":"unasked";
+    button.dataset.questionState=questionState(button.dataset.questionKey);
+    var label=questionStatusText(button.dataset.questionKey,lang);
+    if(badge.textContent!==label)badge.textContent=label;
+  });
+  var total = Object.keys(STR.en.questions).length + 1;
+  var asked = askedQuestionKeys(state.askedQuestions,state.qaLog).length;
+  var text = fill(STR[state.clinicLang].questionProgress || STR.en.questionProgress,{asked:asked,remaining:total-asked});
+  ["clinic-question-progress","handoff-question-progress"].forEach(function(id){
+    var el=$(id); if(!el)return;
+    if(el.textContent!==text)el.textContent=text;
+    setLangDir(el,state.clinicLang);
+  });
+  ["clinic-question-filter","handoff-question-filter"].forEach(function(id){
+    var el=$(id);if(!el)return;
+    ["questionFilterAll","questionNotAsked","questionFilterAttention","questionAnswered"].forEach(function(key,i){el.options[i].textContent=STR[state.clinicLang][key];});
+    el.value=questionFilter;el.setAttribute("aria-label",STR[state.clinicLang].questionFilterLabel);setLangDir(el,state.clinicLang);
+  });
+}
 function nextSuggestedQuestion() {
   var asked = {};
   state.qaLog.forEach(function (e) { asked[e.q] = true; });
@@ -2249,7 +2424,7 @@ function nextSuggestedQuestion() {
     QUESTION_GROUPS.triage, QUESTION_GROUPS.history,
     QUESTION_GROUPS.safety, QUESTION_GROUPS.logistics);
   for (var i = 0; i < order.length; i++)
-    if (!asked[order[i]] && order[i] !== state.question) return order[i];
+    if (!asked[order[i]] && !questionWasAsked(order[i]) && order[i] !== state.question) return order[i];
   return null;
 }
 function swapLanguages() {
@@ -2271,6 +2446,9 @@ function chartText(lang, notesOverride, now) {
         (e.t ? " · " + e.t : ""));
     });
   }
+  Object.keys(state.questionHelp).forEach(function(q){
+    if(isCommunicationAnswer(state.questionHelp[q]))lines.push(s.needsClarification+": "+questionText(lang,q)+" → "+answerLabel(lang,state.questionHelp[q],q));
+  });
   lines.push(s.staffTrust);
   return lines.join("\n");
 }
@@ -2284,7 +2462,16 @@ function filterQuestions(query) {
            k.indexOf(q) >= 0;
   });
 }
+var typedDraft = null;
+function clearTypedDraft(value) {
+  typedDraft = null;
+  if(typeof document!=="undefined"){
+    var input=$("typed-input");
+    if(input){input.value=value || "";input.removeAttribute("aria-invalid");}
+  }
+}
 function resetCardSelections() {
+  clearTypedDraft();
   pendingRoleChange = null;
   communicationRequest = null;
   state.symptom = null; state.otherSymptoms = []; state.area = null; state.bodySide = null; state.bodyView = "front"; state.pain = null; state.needs = {};
@@ -2298,7 +2485,7 @@ function resetCardSelections() {
   state.interpreterRequest = false; state.spellText = ""; state.question = "where";
   state.childAge = ""; state.childWeight = ""; state.bloodType = "";
   state.teachBack = {}; state.teachBackAt = ""; state.consent = null;
-  state.pregnantAnswer = false; state.qaLog = []; state.capturedAnswer = null;
+  state.pregnantAnswer = false; state.qaLog = []; state.askedQuestions = []; state.questionHelp = {}; questionFilter="all"; handoffEditPresentation=""; state.capturedAnswer = null;
   state.capturedQuestion = null; state.trend = null;
   state.questionSearch = ""; state.recentQuestions = []; state.sharedCard = false;
 }
@@ -2372,7 +2559,7 @@ function wipePatientData(opts) {
     if (!opts.keepPrefs) document.body.classList.remove("deaf-mode", "pictogram-mode");
     ["allergies", "medications", "typed-input", "import-profile", "langpack-input",
      "appointment-input", "temperature-input", "child-age", "child-weight",
-     "capture-child-age", "capture-child-weight", "question-search"].forEach(function (id) {
+     "capture-child-age", "capture-child-weight", "handoff-child-age", "handoff-child-weight", "handoff-allergy-original", "question-search"].forEach(function (id) {
       var el = $(id); if (el) el.value = "";
     });
     var bt = $("blood-type"); if (bt) bt.value = "";
@@ -2434,9 +2621,10 @@ function validQaEntry(e) {
   if (!e || typeof e !== "object" || Array.isArray(e)) return null;
   var q = e.q, a = e.a;
   if (typeof a !== "string" || a.length > 60) return null;
-  var ok = q === "pain_score" ? /^pain:([0-9]|10)$/.test(a)
+  var ok = q === "pain_score" ? /^pain:([0-9]|10)$/.test(a) || a === "not_sure"
     : validChoiceKey(q, STR.en.questions) && (answerOptionsFor(q).indexOf(a) >= 0 ||
       ["dont_understand", "write_down", "not_sure"].indexOf(a) >= 0 ||
+      (q === "allergy" && a === "other_allergy") ||
       (q === "child_weight_q" && /^child:[^|]{1,24}\|\d+(?:\.\d)?$/.test(a) &&
         !!validChildWeight(a.split("|")[1])));
   if (!ok) return null;
@@ -2504,6 +2692,8 @@ function validSnapshot(snap) {
     allergyText: str(snap.allergyText, 120),
     medText: str(snap.medText, 120),
     qaLog: qaLog,
+    questionHelp: validQuestionHelp(snap.questionHelp),
+    askedQuestions: askedQuestionKeys(snap.askedQuestions, qaLog),
     capturedAnswer: captured ? captured.a : null,
     capturedQuestion: captured ? captured.q : null,
     trend: ["better", "same", "worse", "not_sure"].indexOf(snap.trend) >= 0 ? snap.trend : null
@@ -2518,10 +2708,10 @@ function hasCardSelections(snap) {
     v.interpreterRequest || v.spellText || v.allergyPicks.length || v.medPicks.length ||
     v.conditionPicks.length || v.childAge || v.childWeight || v.bloodType ||
     v.teachBack.length || v.consent || v.allergyStatus || v.medStatus ||
-    v.allergyText || v.medText || v.qaLog.length || v.capturedAnswer || v.trend ||
+    v.allergyText || v.medText || v.qaLog.length || v.askedQuestions.length || Object.keys(v.questionHelp).length || v.capturedAnswer || v.trend ||
     v.showKind === "handover" || v.showKind === "teachback");
 }
-function applySnapshot(snap) {
+function applySnapshot(snap, keepTypedDraft) {
   var v = validSnapshot(snap);
   if (!v) return false;
   pendingRoleChange = null;
@@ -2554,13 +2744,14 @@ function applySnapshot(snap) {
   state.consent = v.consent; state.teachBackAt = v.teachBackAt;
   state.pregnantAnswer = v.pregnantAnswer;
   state.allergyText = v.allergyText; state.medText = v.medText;
-  state.qaLog = v.qaLog; state.capturedAnswer = v.capturedAnswer;
+  state.qaLog = v.qaLog; state.askedQuestions = v.askedQuestions; state.questionHelp = v.questionHelp; state.capturedAnswer = v.capturedAnswer;
   state.capturedQuestion = v.capturedQuestion; state.trend = v.trend;
   var recordedTrend = latestQuestionAnswer("getting_worse");
   if (recordedTrend) state.trend = ["better", "same", "worse", "not_sure"].indexOf(recordedTrend) >= 0 ? recordedTrend : null;
   if (state.trend && (state.answer === "better" || state.answer === "worse"))
     state.answer = state.trend === "better" || state.trend === "worse" ? state.trend : null;
   state.sharedCard = false;
+  if(!keepTypedDraft || typedDraft===null)clearTypedDraft(state.showKind==="typed"?state.showText:"");
   return true;
 }
 function addFavorite(list, snap, max) {
@@ -2590,7 +2781,7 @@ function saveRecent() {
   if (state.sharedCard) return false;
   var snap = snapshotState();
   if (awaitingPatientCard && !hasCardSelections(snap)) return false;
-  if (pendingRestore) dismissRestore();
+  if (pendingRestore) return false;
   var ok = storage.set("bridgewords.recent", JSON.stringify(snap));
   if (ok) awaitingPatientCard = false;
   if (ok && oldNoteKeys.length) {
@@ -2599,9 +2790,10 @@ function saveRecent() {
   }
   var el = typeof document !== "undefined" ? $("saved-indicator") : null;
   if (el) {
-    el.textContent = ok ? STR[state.patientLang].savedOnPhone : STR[state.patientLang].savedFailed;
+    el.textContent = !hasCardSelections(snap) ? "" : ok ? STR[state.patientLang].savedOnPhone : STR[state.patientLang].savedFailed;
     el.setAttribute("data-save-ok", ok ? "1" : "0");
   }
+  renderTaskSummary();
   return ok;
 }
 // Notes now live in the recent snapshot, including typed edits.
@@ -2783,9 +2975,10 @@ function placeholderSet(str) {
   return (String(str).match(/\{(\w+)\}/g) || []).sort().join(",");
 }
 // Older community packs remain usable when optional interface copy is added.
-var OPTIONAL_LANGUAGE_FIELDS = ["familyWords", "familyResponse", "familyConsentNo", "familyConsentYes", "familyConsentAsk",
+var OPTIONAL_LANGUAGE_FIELDS = ["staffVoiceSkipped", "childAgeInvalid", "childWeightInvalid", "familyWords", "familyResponse", "familyConsentNo", "familyConsentYes", "familyConsentAsk",
   "sharePreviewTitle", "sharePreviewCancel", "shareTooLong", "shareFailed", "shareClosed",
-  "roleChangeTitle", "roleChangeHint", "roleChangeNew", "roleChangeKeep", "roleChangeCancel", "clearTemperature", "clearAppointment"];
+  "roleChangeTitle", "roleChangeHint", "roleChangeNew", "roleChangeKeep", "roleChangeCancel", "clearTemperature", "clearAppointment",
+  "soundGuideTitle", "soundGuideHint", "soundGuideHeard", "soundGuideLater", "soundGuideNoSound", "soundGuideFix", "soundGuideBrowser", "soundGuideUrgent", "voicePreparing", "voiceNotStarted", "retrySpeech", "speechText", "voiceStillSilent", "voiceHeardQuestion", "voiceVolumeHint", "voiceUnheard", "voiceCheckNetwork"];
 function validateLanguagePack(pack) {
   var errors = [];
   if (!pack || typeof pack !== "object" || Array.isArray(pack)) return { ok: false, errors: ["not an object"] };
@@ -2905,6 +3098,31 @@ function renderPatientFlow() {
   text.textContent = buildMessage(lang).main;
   $("symptom-show").onclick = function () { showToStaff(); };
 }
+function renderTaskSummary() {
+  if (typeof document === "undefined") return;
+  var summary=$("sticky-summary"), readiness=$("readiness-summary");
+  document.body.classList.toggle("restore-pending",!!pendingRestore);
+  $("restored-banner").hidden=!pendingRestore || $("visit-choice").parentNode===$("restored-home");
+  var dirty=typedDraft!==null && typedDraft!==(state.showKind==="typed"?state.showText:"");
+  $("draft-status").textContent=dirty?STR[state.patientLang].draftPending:"";
+  $("sticky-show").querySelector("span").textContent=STR[state.patientLang][dirty?"originalCard":"showCardNow"];
+  if(!summary || !readiness)return;
+  var p=STR[state.patientLang], any=hasCardSelections(snapshotState()), message=buildMessage(state.patientLang).main;
+  summary.textContent=any?message:p.genericHelpCard;
+  summary.title=summary.textContent;setLangDir(summary,state.patientLang);
+  var saved=$("saved-indicator"), text=any && saved && saved.getAttribute("data-save-ok")==="1" && !state.kiosk && !state.sharedCard?p.textSavedShort:p.textAvailable;
+  var langs=selectedVoiceLanguages(), missing=langs.filter(function(lang){return !audioReady[lang];});
+  var voice=window.__BW_CORE_AUDIO__?p.voiceCore:p.voiceStatusPending;
+  if(!window.__BW_CORE_AUDIO__ && navigator.serviceWorker && navigator.serviceWorker.controller &&
+      langs.every(function(lang){return voiceReadinessKnown[lang];})){
+    var ready=langs.filter(function(lang){return audioReady[lang];});
+    function languageNames(list){return list.map(function(lang){return LANG_META[lang].name;}).join(" / ");}
+    voice=[ready.length && fill(p.offlineLanguages,{langs:languageNames(ready)}),
+      missing.length && fill(p.onlineVoice,{langs:languageNames(missing)})].filter(Boolean).join(" · ");
+  }
+  readiness.textContent=(dirty?p.draftPending:text)+" · "+voice;setLangDir(readiness,state.patientLang);
+  if(any && $("visit-status"))$("visit-status").textContent="";
+}
 function renderTiles() {
   var p = STR[state.patientLang];
   var grid = $("symptom-grid");
@@ -2991,17 +3209,20 @@ function renderTiles() {
   var qGrid = $("clinic-questions");
   if (qGrid) {
     qGrid.innerHTML = "";
-    var visibleQ = filterQuestions(state.questionSearch);
+    var visibleQ = filterQuestions(state.questionSearch).filter(questionMatchesFilter);
     function questionTile(key) {
       var b = document.createElement("button");
       b.type = "button";
       b.className = "tile question-tile" + (state.question === key ? " selected" : "");
       b.setAttribute("data-focus-key", "question-" + key);
+      b.dataset.questionKey = key;
       b.setAttribute("aria-pressed", state.question === key ? "true" : "false");
       b.textContent = STR[state.clinicLang].questions[key];
+      appendQuestionStatus(b,key,state.clinicLang);
       setLangDir(b, state.clinicLang);
       b.addEventListener("click", function () {
         state.question = key;
+        markQuestionAsked(key);
         state.capturedAnswer = null;
         state.capturedQuestion = null;
         state.recentQuestions = [key].concat(state.recentQuestions.filter(function (k) { return k !== key; })).slice(0, 3);
@@ -3017,12 +3238,12 @@ function renderTiles() {
     var topWrap = $("top-questions");
     if (topWrap) {
       topWrap.innerHTML = "";
-      TOP_QUESTIONS.forEach(function (key) { topWrap.appendChild(questionTile(key)); });
+      TOP_QUESTIONS.filter(questionMatchesFilter).forEach(function (key) { topWrap.appendChild(questionTile(key)); });
     }
     var recentWrap = $("recent-questions");
     if (recentWrap) {
       recentWrap.innerHTML = "";
-      state.recentQuestions.filter(function (k) { return STR.en.questions[k]; })
+      state.recentQuestions.filter(function (k) { return STR.en.questions[k] && questionMatchesFilter(k); })
         .forEach(function (key) { recentWrap.appendChild(questionTile(key)); });
       var recentBox = $("recent-box");
       if (recentBox) recentBox.hidden = !recentWrap.children.length;
@@ -3060,7 +3281,7 @@ function renderTiles() {
       b.setAttribute("aria-pressed", state.emergency === key ? "true" : "false");
       b.textContent = EMERGENCY_ICONS[key] + " " + emergencyPhrase(state.patientLang, key, state.who);
       b.addEventListener("click", function () {
-        state.emergency = state.emergency === key ? null : key;
+        state.emergency = key;
         if (state.emergency) { state.answer = null; state.scenario = null; state.number = ""; state.showText = ""; state.showKind = ""; state.interpreterRequest = false; }
         renderAll();
         if (state.emergency) showToStaff();
@@ -3376,6 +3597,7 @@ function updateOfflineBadge() {
 
 function favoriteLabel(snap) {
   var p = STR[state.patientLang];
+  if(snap.showText)return p.typedCard;
   if (snap.emergency) return emergencyPhrase(state.patientLang, snap.emergency, snap.who);
   if (snap.scenario) return p.scenarioPhrases[snap.scenario];
   if (snap.answer) return p.answers[snap.answer];
@@ -3388,7 +3610,7 @@ function syncInputsFromState() {
     var el = $(id);
     if (el && document.activeElement !== el) el.value = value == null ? "" : value;
   }
-  if (state.showKind === "typed") setVal("typed-input", state.showText);
+  if (typedDraft!==null || state.showKind === "typed") setVal("typed-input", typedDraft!==null?typedDraft:state.showText);
   setVal("appointment-input", state.appointment || "");
   var age = ageParts(state.childAge);
   setVal("child-age", age ? age.n : "");
@@ -3398,6 +3620,7 @@ function syncInputsFromState() {
     setVal("capture-child-age", age ? age.n : "");
     setVal("capture-child-age-unit", age && age.unit || "years");
     $("capture-child-age").removeAttribute("aria-invalid");
+    $("capture-child-age").removeAttribute("aria-describedby");
   }
   if (document.activeElement !== $("capture-child-weight")) syncCaptureWeight();
   setVal("allergies", state.allergyText || "");
@@ -3447,7 +3670,8 @@ function renderFavorites() {
     var use = document.createElement("button");
     use.type = "button";
     use.className = "chip favorite-use";
-    use.textContent = "⭐ " + favoriteLabel(snap) + " · " +
+    use.setAttribute("data-focus-key","favorite-"+idx);
+    use.textContent = "⭐ " + favoriteLabel(snap) + " #"+(idx+1)+" · " +
       ((LANG_META[snap.patientLang] || {}).name || snap.patientLang) + " → " +
       ((LANG_META[snap.clinicLang] || {}).name || snap.clinicLang);
     use.addEventListener("click", function () {
@@ -3502,6 +3726,7 @@ function renderLanguageButtons() {
       b.lastChild.textContent = LANG_GREETINGS[code] || "";
       b.addEventListener("click", function () {
         state.patientLang = code;
+        clearLanguagePrompt();
         if (typeof pendingRestore !== "undefined" && pendingRestore)
           pendingRestore.patientLang = code;
         storage.set("bridgewords.patientLang", code);
@@ -3520,13 +3745,19 @@ function renderLanguageButtons() {
 function renderHandoffAnswers() {
   var wrap = $("handoff-answer-grid");
   if (!wrap) return;
+  wrap.hidden=handoffStage!=="answer";
+  $("handoff-audio").hidden=handoffStage!=="answer" && handoffStage!=="clarify";
   wrap.innerHTML = "";
   var handoffOptions = answerOptionsFor(state.question).slice();
   ["dont_understand", "write_down", "not_sure"].forEach(function (key) {
     if (key === "not_sure" && handoffOptions.indexOf("unknown") >= 0) return;
     if (handoffOptions.indexOf(key) < 0) handoffOptions.push(key);
   });
+  handoffOptions=handoffOptions.filter(function(key){return key!=="dont_understand" && key!=="write_down";});
+  if(state.question === "pain_score")handoffOptions=["not_sure"];
+  handoffOptions.sort(function(a,b){return Number(b==="unknown" || b==="not_sure")-Number(a==="unknown" || a==="not_sure");});
   addMultiAnswerHint(wrap, state.question, state.patientLang, state.clinicLang);
+  var hint=wrap.querySelector("p");if(hint)appendBilingual(hint,STR[state.patientLang].savedChoice,STR[state.clinicLang].savedChoice);
   handoffOptions.forEach(function (key) {
     var b = document.createElement("button");
     b.type = "button";
@@ -3542,24 +3773,25 @@ function renderHandoffAnswers() {
       : answerLabel(state.clinicLang, key, state.question);
     setLangDir(b.lastChild, state.clinicLang);
     b.addEventListener("click", function () {
+      if(["dont_understand","write_down","need_help","need_interpreter"].indexOf(key)>=0){requestHandoffHelp(key);return;}
       state.capturedAnswer = key;
       state.capturedQuestion = state.question;
       recordAnswer(state.question, key, null, true);
+      handoffEditingAnswer = false;
+      handoffStage = MULTI_ANSWER_QUESTIONS.indexOf(state.question) >= 0 ? "answer" : "review";
       renderAll();
       fillStaffOverlay();
       openFoldsForSelections();
+      if(handoffStage === "review"){$("staff-scroll").scrollTop=0;$("handoff-context").focus({preventScroll:true});}
     });
     wrap.appendChild(b);
   });
   var painWrap = $("handoff-pain");
-  if (painWrap) painWrap.hidden = !(state.question === "where" || state.question === "pain_score" ||
-    state.capturedQuestion === "pain_score");
+  if (painWrap) painWrap.hidden = state.question !== "pain_score" || handoffStage!=="answer";
   if (painWrap && !painWrap.hidden) {
     painWrap.innerHTML = "";
-    var painTitle = document.createElement("h2");
-    painTitle.textContent = STR[state.clinicLang].painAsk;
-    setLangDir(painTitle, state.clinicLang);
-    painWrap.appendChild(painTitle);
+    var endpoints=document.createElement("p");endpoints.className="pain-endpoints";
+    appendBilingual(endpoints,STR[state.patientLang].painEndpoints,STR[state.clinicLang].painEndpoints);painWrap.appendChild(endpoints);
     var row = document.createElement("div");
     row.className = "capture-pain";
     for (var n = 0; n <= 10; n++) (function (n) {
@@ -3573,52 +3805,80 @@ function renderHandoffAnswers() {
         state.capturedAnswer = "pain:" + n;
         state.capturedQuestion = "pain_score";
         recordAnswer("pain_score", "pain:" + n);
+        handoffEditingAnswer = false;
+        handoffStage = "review";
         renderAll();
         fillStaffOverlay();
+        $("staff-scroll").scrollTop=0;$("handoff-context").focus({preventScroll:true});
       });
       row.appendChild(pb);
     })(n);
     painWrap.appendChild(row);
   }
   var title = $("handoff-title");
-  if (title) { title.textContent = STR[state.clinicLang].handoffTitle; setLangDir(title, state.clinicLang); }
+  var review = handoffStage === "review", clarify=handoffStage === "clarify", primary = review || clarify ? state.clinicLang : state.patientLang;
+  var secondary = review || clarify ? state.patientLang : state.clinicLang;
+  if (title) {
+    var titleKey=clarify && state.questionHelp[state.question]==="other_allergy"?"allergyOriginal":clarify?"needsClarification":review?"handoffReview":"patientAnswer";
+    appendBilingual(title, STR[primary][titleKey], STR[secondary][titleKey]);
+    setLangDir(title,primary);
+  }
   var hq = $("handoff-question");
   if (hq) {
-    hq.textContent = STR[state.patientLang].questions[state.question] +
-      (state.clinicLang === state.patientLang ? ""
-        : " · \u2066" + STR[state.clinicLang].questions[state.question] + "\u2069");
-    setLangDir(hq, state.patientLang);
+    appendBilingual(hq,questionText(primary,state.question),questionText(secondary,state.question));
+    setLangDir(hq,primary);setLangDir(hq.firstElementChild,primary);
+    if(hq.children[1])setLangDir(hq.children[1],secondary);
   }
+  var recorded = $("handoff-recorded");
+  if (recorded) {
+    var hasAnswer = state.capturedQuestion === state.question && !!state.capturedAnswer;
+    recorded.hidden = !hasAnswer || !review;
+    if (hasAnswer) appendBilingual(recorded,
+      currentQuestionAnswerText(primary,state.question),currentQuestionAnswerText(secondary,state.question));
+    recorded.setAttribute("aria-label",STR[primary].answerRecorded.replace("{answer}",currentQuestionAnswerText(primary,state.question)));
+    setLangDir(recorded,primary);if(recorded.firstElementChild)setLangDir(recorded.firstElementChild,primary);
+    if(recorded.children[1])setLangDir(recorded.children[1],secondary);
+    if(!hasAnswer)recorded.textContent = "";
+  }
+  $("handoff-help-request").hidden=handoffStage!=="answer";
+  appendBilingual($("handoff-help-request"),STR[state.patientLang].answers.dont_understand,STR[state.clinicLang].answers.dont_understand);
+  $("handoff-ask-again").hidden=!review;
+  $("handoff-ask-again").textContent=STR[state.clinicLang].askAgain;setLangDir($("handoff-ask-again"),state.clinicLang);
+  renderHandoffForms();
   function questionButton(key, cls) {
     var qb = document.createElement("button");
     qb.type = "button";
-    qb.className = cls + (state.question === key ? " selected" : "");
-    qb.setAttribute("aria-pressed", state.question === key ? "true" : "false");
-    qb.textContent = STR[state.clinicLang].questions[key];
+    qb.dataset.questionKey = key;
+    qb.className = cls + (state.question === key && state.capturedAnswer ? " selected" : "");
+    qb.setAttribute("aria-pressed", state.question === key && state.capturedAnswer ? "true" : "false");
+    qb.textContent = questionText(state.clinicLang,key);
+    appendQuestionStatus(qb,key,state.clinicLang);
     setLangDir(qb, state.clinicLang);
     qb.addEventListener("click", function () {
-      state.question = key;
-      state.capturedAnswer = null;
-      state.capturedQuestion = null;
-      var allQ = $("handoff-all-questions");
-      if (allQ) allQ.hidden = true;
-      var moreB = $("handoff-more-questions");
-      if (moreB) moreB.setAttribute("aria-expanded", "false");
-      renderAll();
-      fillStaffOverlay();
-      var ansGrid = $("handoff-answer-grid");
-      if (ansGrid) ansGrid.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
-      if (typeof askClinicQuestion === "function" && !state.deafMode) askClinicQuestion();
+      openHandoffQuestion(key);
     });
     return qb;
   }
   var hqWrap = $("handoff-questions");
   if (hqWrap) {
     hqWrap.innerHTML = "";
-    TOP_QUESTIONS.forEach(function (key) { hqWrap.appendChild(questionButton(key, "handoff-question-btn")); });
+    TOP_QUESTIONS.filter(questionMatchesFilter).forEach(function (key) { hqWrap.appendChild(questionButton(key, "handoff-question-btn")); });
+    if(questionMatchesFilter("pain_score"))hqWrap.appendChild(questionButton("pain_score","handoff-question-btn"));
     var askTitle = $("handoff-ask-title");
     if (askTitle) { askTitle.textContent = STR[state.clinicLang].handoffAsk; setLangDir(askTitle, state.clinicLang); }
   }
+  $("handoff-question-picker").hidden = handoffStage !== "choose";
+  $("handoff-intro").textContent = STR[state.clinicLang].handoffIntro;
+  setLangDir($("handoff-intro"),state.clinicLang);
+  $("handoff-optional").textContent=STR[state.clinicLang].questionsOptional;setLangDir($("handoff-optional"),state.clinicLang);
+  $("handoff-filter-empty").hidden=Object.keys(STR.en.questions).concat("pain_score").some(questionMatchesFilter);
+  $("handoff-filter-empty").textContent=STR[state.clinicLang].filterEmpty;
+  var last = $("handoff-review-last");
+  last.hidden = !lastRecordedQuestion();
+  last.textContent = STR[state.clinicLang].handoffLast;setLangDir(last,state.clinicLang);
+  $("handoff-slow-question").textContent = STR[state.patientLang].slowCurrentQuestion;
+  setLangDir($("handoff-audio"),state.patientLang);
+  $("handoff-slow-question").hidden = state.deafMode;
   var moreBtn = $("handoff-more-questions");
   if (moreBtn) {
     var expanded = moreBtn.getAttribute("aria-expanded") === "true";
@@ -3628,13 +3888,18 @@ function renderHandoffAnswers() {
   var allWrap = $("handoff-all-questions");
   if (allWrap && !allWrap.hidden) {
     allWrap.innerHTML = "";
-    Object.keys(STR.en.questions).forEach(function (key) {
-      allWrap.appendChild(questionButton(key, "handoff-question-btn"));
+    Object.keys(QUESTION_GROUPS).forEach(function (group) {
+      var groupKeys=QUESTION_GROUPS[group].filter(function(key){return TOP_QUESTIONS.indexOf(key)<0 && questionMatchesFilter(key);});
+      if(!groupKeys.length)return;
+      var heading=document.createElement("h3");heading.textContent=STR[state.clinicLang].questionGroups[group];
+      setLangDir(heading,state.clinicLang);allWrap.appendChild(heading);
+      groupKeys.forEach(function(key){allWrap.appendChild(questionButton(key,"handoff-question-btn"));});
     });
   }
 }
 
 function renderClinic() {
+  renderQuestionProgress();
   var c = STR[state.clinicLang];
   var sumWrap = $("staff-summary");
   if (sumWrap) {
@@ -3696,7 +3961,7 @@ function renderClinic() {
     specific.forEach(function (key) {
       var b = document.createElement("button");
       b.type = "button";
-      var capSelected = questionAnswerSelected(state.question, key);
+      var capSelected = isCommunicationAnswer(key) ? state.questionHelp[state.question]===key : questionAnswerSelected(state.question, key);
       b.className = "chip answer-chip" + (capSelected ? " selected" : "");
       b.setAttribute("aria-pressed", capSelected ? "true" : "false");
       b.setAttribute("data-focus-key", "capture-" + key);
@@ -3774,9 +4039,14 @@ function renderClinic() {
       li.appendChild(edit);
       qaWrap.appendChild(li);
     });
+    var helpKeys=Object.keys(state.questionHelp).filter(function(q){return isCommunicationAnswer(state.questionHelp[q]);});
+    helpKeys.forEach(function(q){
+      var li=document.createElement("li");li.className="question-help";
+      li.textContent=c.needsClarification+": "+questionText(state.clinicLang,q)+" → "+answerLabel(state.clinicLang,state.questionHelp[q],q);qaWrap.appendChild(li);
+    });
     setLangDir(qaWrap, state.clinicLang);
     var qaBox = $("qa-box");
-    if (qaBox) qaBox.hidden = !state.qaLog.length;
+    if (qaBox) qaBox.hidden = !state.qaLog.length && !helpKeys.length;
   }
   var kioskBtn = $("kiosk-mode");
   if (kioskBtn) kioskBtn.setAttribute("aria-pressed", state.kiosk ? "true" : "false");
@@ -3810,20 +4080,38 @@ function pulseShowButton() {
   btn.classList.add("pulse-next");
   setTimeout(function () { btn.classList.remove("pulse-next"); }, 2400);
 }
-function captureWeightKg() {
-  var n = Number($("capture-child-weight").value);
-  if ($("capture-child-unit").value !== "lb") return validChildWeight(n);
+function captureWeightKg(prefix) {
+  prefix=prefix || "capture-child-";
+  var n = Number($(prefix+"weight").value);
+  if ($(prefix+"unit").value !== "lb") return validChildWeight(n);
   // 150 kg displays as 330.7 lb, slightly above 150 kg before rounding.
   return n <= 330.7 ? validChildWeight(Math.min(150, n * 0.45359237)) : "";
 }
-function syncCaptureWeight() {
-  var weight = $("capture-child-weight");
-  if ($("capture-child-unit").value !== "lb" || !state.childWeight)
+function syncCaptureWeight(prefix) {
+  prefix=prefix || "capture-child-";
+  var weight = $(prefix+"weight");
+  if ($(prefix+"unit").value !== "lb" || !state.childWeight)
     weight.value = state.childWeight;
-  else if (captureWeightKg() !== state.childWeight)
+  else if (captureWeightKg(prefix) !== state.childWeight)
     weight.value = Math.round(Number(state.childWeight) / 0.45359237 * 10) / 10;
   weight.dataset.saved = weight.value;
   weight.removeAttribute("aria-invalid");
+  weight.removeAttribute("aria-describedby");
+}
+function childValidationMessage(prefix,age,weight,lang) {
+  var s=STR[lang],unit=$(prefix+"age-unit").value,weightUnit=$(prefix+"unit").value,parts=[];
+  if(!age)parts.push(fill(s.childAgeInvalid,{max:unit==="months"?240:120,unit:s[unit==="months"?"ageMonths":"ageYears"]}));
+  if(!weight)parts.push(fill(s.childWeightInvalid,{max:weightUnit==="lb"?330.7:150,unit:weightUnit}));
+  return parts.join("\n");
+}
+function showChildValidation(prefix,age,weight,errorId) {
+  var error=$(errorId);
+  [["age",age],["weight",weight]].forEach(function(entry){
+    var input=$(prefix+entry[0]);input.setAttribute("aria-invalid",entry[1]?"false":"true");
+    if(entry[1])input.removeAttribute("aria-describedby");else input.setAttribute("aria-describedby",errorId);
+  });
+  error.hidden=!!(age&&weight);
+  if(!error.hidden)appendBilingual(error,childValidationMessage(prefix,age,weight,state.patientLang),childValidationMessage(prefix,age,weight,state.clinicLang));
 }
 function updateWeightLabel() {
   var unit = $("capture-child-unit").value;
@@ -3856,8 +4144,7 @@ function renderCard() {
   $("patient-detail").textContent = patient.detail;
   $("patient-notes").textContent = patient.notes;
   var stickySummary = $("sticky-summary");
-  if (stickySummary) stickySummary.textContent = hasCardSelections(snapshotState())
-    ? patient.main : STR[state.patientLang].emptyHint;
+  renderTaskSummary();
   setLangDir(document.querySelector(".clinic-side"), state.clinicLang);
   setLangDir(document.querySelector(".patient-side"), state.patientLang);
   var sameLang = state.clinicLang === state.patientLang;
@@ -3885,10 +4172,21 @@ function renderCard() {
   }
 }
 
-var lastChromeLang = null;
+var lastChromeLang = null, lastCardRole;
 function renderChrome() {
   var p = STR[state.patientLang];
+  if ($("start-again-label")) {
+    var restartKey=state.kiosk?"nextPatient":"restartSymptoms";
+    if ($("start-again").getAttribute("data-armed")!=="1")$("start-again-label").textContent=p[restartKey];
+    $("start-again-label").setAttribute("data-i18n",restartKey);
+    $("restart-symptoms-hint").textContent=state.kiosk?p.kioskHint:p.restartSymptomsHint;
+  }
+  renderVisitChoice();
   var c = STR[state.clinicLang];
+  renderSoundGuide();
+  $("person-current").textContent=p.whoLabels[state.who || "me"];
+  if(lastCardRole!==state.who)$("person-entry").open=!!forAnother();
+  lastCardRole=state.who;
   if (lastChromeLang !== null && lastChromeLang !== state.patientLang) {
     ["copy-status", "journey-status", "profile-status", "langpack-status"].forEach(function (id) {
       var el = $(id); if (el) el.textContent = "";
@@ -3915,6 +4213,7 @@ function renderChrome() {
     if (c[key]) { el.placeholder = c[key]; el.setAttribute("aria-label", c[key]); setLangDir(el, state.clinicLang); }
   });
   document.querySelectorAll('[data-armed="1"]').forEach(function (btn) {
+    if(btn.id==="visit-new")return;
     var label = btn.querySelector("span") || btn;
     var armedLang = btn.getAttribute("data-armed-lang");
     label.textContent = (armedLang && STR[armedLang] ? STR[armedLang] : p).confirmErase;
@@ -3936,6 +4235,9 @@ function renderChrome() {
     if (b.getAttribute("data-char") === "⌫") b.setAttribute("aria-label", p.backspace);
     if (b.getAttribute("data-char") === " ") b.setAttribute("aria-label", p.spaceKey);
   });
+  $("restored-clear").textContent=p.newOrPerson;
+  $("emergency-show-hint").textContent=p.emergencyShowOnly;
+  $("running-version").textContent=p.appVersion+" · "+CACHE_VERSION.replace("bridgewords-","");
   var nav = document.querySelector(".quick-nav"); if (nav) nav.setAttribute("aria-label", p.quickNav);
   var swap = $("swap-langs"); if (swap) swap.setAttribute("aria-label", p.swapLangs + ": " + p.iSpeak + " ⇄ " + p.clinicSpeaks);
   var typed = $("typed-input"); if (typed) { typed.placeholder = p.typeShowPlaceholder; typed.setAttribute("aria-label", p.typeShowTitle); }
@@ -3964,7 +4266,7 @@ function renderChrome() {
     document.querySelectorAll("#speak span, #speak-slow span, #speak-question span").forEach(function (el) { el.textContent = p.showTextInstead; });
   }
   ["speak", "speak-slow", "sticky-speak", "staff-speak", "staff-speak-slow", "speak-question"].forEach(function (id) {
-    var button = $(id), lang = id === "speak-question" ? state.patientLang : state.clinicLang;
+    var button = $(id), lang = id === "speak-question" || handoffMode && /^staff-/.test(id) ? state.patientLang : state.clinicLang;
     var label = button.querySelector(".speech-language") || document.createElement("small");
     label.className = "speech-language";
     label.textContent = LANG_META[lang].name;
@@ -4043,6 +4345,7 @@ function renderChrome() {
     }
   });
   if (typeof syncShowButtons === "function") syncShowButtons();
+  renderPageSpeechPlayer();
   $("pain-face").textContent = state.pain == null ? "—" : state.pain === 0 ? "🙂" : state.pain <= 3 ? "😐" : state.pain <= 6 ? "😣" : state.pain <= 8 ? "😖" : "😱";
 }
 
@@ -4066,7 +4369,7 @@ function renderAll() {
     if (openGroups[d.getAttribute("data-group")]) d.open = true;
   });
   document.documentElement.dir = LANG_META[state.patientLang].dir;
-  if (pendingRestore && hasCardSelections(snapshotState())) dismissRestore();
+  // Pending restoration remains available until an explicit choice.
   // wipePatientData already removed the old card before notifying other tabs.
   if (suppressRecentOnce) suppressRecentOnce = false;
   else if (!pendingRestore) saveRecent();
@@ -4128,9 +4431,325 @@ function renderImpact() {
   langsEl.textContent = Object.keys(impact.langs).length;
 }
 
-var wakeLock = null;
-var askClinicQuestion = null;
-var lastFocus = null;
+var wakeLock = null, wakeLockGeneration = 0;
+function releaseStaffWakeLock() {
+  wakeLockGeneration++;
+  if (wakeLock) { wakeLock.release().catch(function () {}); wakeLock = null; }
+}
+function requestStaffWakeLock() {
+  if (!navigator.wakeLock || !navigator.wakeLock.request) return;
+  var generation = ++wakeLockGeneration;
+  navigator.wakeLock.request("screen").then(function (lock) {
+    if (generation !== wakeLockGeneration || $("staff-overlay").hidden || !$("privacy-overlay").hidden || document.hidden) {
+      lock.release().catch(function () {});
+      return;
+    }
+    if (wakeLock && wakeLock !== lock) wakeLock.release().catch(function () {});
+    wakeLock = lock;
+  }).catch(function () {});
+}
+var askClinicQuestion = null, handoffEditingAnswer = false, handoffStage = "choose";
+function clearLanguagePrompt(){
+  var status=$("visit-status");
+  if(status.dataset.chooseLanguage){status.textContent="";delete status.dataset.chooseLanguage;}
+}
+var restartSamePerson = null, clearVisitPatient = null, visitChoiceFocus = null, visitEraseTimer = null;
+function renderVisitChoice() {
+  var panel = $("visit-choice"); if (!panel || panel.hidden) return;
+  [["visit-choice-title","visitChoiceTitle"],["visit-choice-hint","restartSymptomsHint"],
+    ["visit-same-label","samePerson"],["visit-new-label","newPerson"],["visit-cancel-label","roleChangeCancel"]].forEach(function(pair){
+    if (pair[0] === "visit-new-label" && $("visit-new").getAttribute("data-armed") === "1") return;
+    appendBilingual($(pair[0]),STR[state.patientLang][pair[1]],STR[state.clinicLang][pair[1]]);
+  });
+  $("visit-same").hidden = state.kiosk;
+  $("visit-choice-hint").hidden = state.kiosk;
+}
+function closeVisitChoice(restoreFocus) {
+  var panel = $("visit-choice"); if (!panel) return;
+  clearTimeout(visitEraseTimer);
+  $("visit-new").removeAttribute("data-armed"); $("visit-new").classList.remove("armed");
+  panel.hidden = true;
+  var fromRestore=panel.parentNode===$("restored-home");
+  $("visit-choice-home").appendChild(panel);
+  if(fromRestore && pendingRestore){
+    $("restored-banner").hidden=false;
+    if(restoreFocus!==false)$("restored-banner").scrollIntoView({block:"nearest"});
+  }
+  $("staff-overlay").classList.remove("choosing-person");
+  if (restoreFocus !== false && visitChoiceFocus && visitChoiceFocus.isConnected) visitChoiceFocus.focus({preventScroll:true});
+}
+function openVisitChoice(trigger) {
+  stopSpeech(); showSpeechStatus("");
+  visitChoiceFocus = trigger && trigger.currentTarget ? trigger.currentTarget : document.activeElement;
+  var panel = $("visit-choice"), inStaff = !$("staff-overlay").hidden;
+  if (inStaff) { $("staff-scroll").prepend(panel); $("staff-overlay").classList.add("choosing-person"); }
+  else if(pendingRestore){
+    visitChoiceFocus=$("restored-clear");
+    $("restored-banner").hidden=true;
+    $("restored-home").appendChild(panel);
+  }
+  panel.hidden = false; renderVisitChoice();
+  panel.scrollIntoView({behavior:scrollBehavior(),block:"start"});
+  $("visit-choice-title").focus({preventScroll:true});
+}
+function handoffAnswerRecorded() {
+  return state.capturedQuestion === state.question && !!state.capturedAnswer && handoffStage === "review";
+}
+function questionText(lang,key){return key === "pain_score" ? STR[lang].painAsk : STR[lang].questions[key];}
+var handoffChildInit=false,handoffEditPresentation="";
+function beginHandoffEdit(target) {
+  if(!handoffMode || !target.closest || !target.closest("#handoff-child,#handoff-allergy-fields") || !/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))return;
+  if(document.fullscreenElement && document.exitFullscreen){
+    handoffEditPresentation=window.innerWidth>window.innerHeight?"landscape":"portrait";
+    document.exitFullscreen().then(function(){syncStaffViewport();if(handoffMode && target.isConnected && target.getClientRects().length){target.focus({preventScroll:true});target.scrollIntoView({block:"center"});}}).catch(function(){});
+  }
+}
+function finishHandoffForm() {
+  renderAll();setHandoffStage("review");
+  if(handoffEditPresentation){var target=handoffEditPresentation;handoffEditPresentation="";requestStaffPresentation(target);}
+}
+function lastRecordedQuestion() {
+  for(var i=state.qaLog.length-1;i>=0;i--)if(currentQuestionAnswers(state.qaLog[i].q).length)return state.qaLog[i].q;
+  return null;
+}
+function openHandoffQuestion(key,reask) {
+  stopSpeech();state.question=key;markQuestionAsked(key);
+  var answers=currentQuestionAnswers(key);
+  state.capturedQuestion=answers.length && !reask?key:null;
+  state.capturedAnswer=answers.length && !reask?answers[answers.length-1]:null;
+  handoffStage=reask?"answer":questionState(key)==="clarify"?"clarify":hasQuestionRecord(key)&&answers.length?"review":"answer";
+  handoffEditingAnswer=handoffStage==="answer";handoffChildInit=key==="child_weight_q";
+  $("handoff-all-questions").hidden=true;$("handoff-more-questions").setAttribute("aria-expanded","false");
+  renderAll();fillStaffOverlay();$("staff-scroll").scrollTop=0;$("handoff-context").focus({preventScroll:true});
+  if(handoffStage==="answer" && !state.deafMode && typeof askClinicQuestion==="function")askClinicQuestion();
+}
+function requestHandoffHelp(kind) {
+  stopSpeech();
+  if(isCommunicationAnswer(kind))recordAnswer(state.question,kind);
+  else {markQuestionAsked(state.question);state.questionHelp[state.question]=kind;}
+  renderAll();setHandoffStage("clarify");
+  if(kind==="other_allergy"){$("handoff-allergy-original").scrollIntoView({block:"center"});$("handoff-allergy-original").focus({preventScroll:true});}
+}
+function handoffText(id,key) {
+  var el=$(id);appendBilingual(el,STR[state.patientLang][key],STR[state.clinicLang][key]);setLangDir(el,state.patientLang);
+}
+function renderHandoffForms() {
+  var answer=handoffStage==="answer",clarify=handoffStage==="clarify",s=STR[state.patientLang];
+  var help=state.questionHelp[state.question] || latestQuestionAnswer(state.question) || "dont_understand";
+  $("handoff-clarify").hidden=!clarify || help==="other_allergy";
+  if(clarify && help==="other_allergy")$("handoff-audio").hidden=true;
+  var request=help==="other_allergy"?s.allergyOther:s.answers[help] || s.answers.dont_understand;
+  var clinicRequest=help==="other_allergy"?STR[state.clinicLang].allergyOther:STR[state.clinicLang].answers[help] || STR[state.clinicLang].answers.dont_understand;
+  appendBilingual($("handoff-clarify-request"),request,clinicRequest);setLangDir($("handoff-clarify-request"),state.patientLang);
+  handoffText("handoff-clarify-hint","clarifyHint");
+  appendBilingual($("handoff-help-write"),s.answers.write_down,STR[state.clinicLang].answers.write_down);
+  appendBilingual($("handoff-help-interpreter"),s.answers.need_interpreter,STR[state.clinicLang].answers.need_interpreter);
+  $("handoff-child").hidden=!answer || state.question!=="child_weight_q";
+  [["age-label","childAge"],["age-unit-label","ageUnit"],["unit-label","ariaWeightUnit"]].forEach(function(pair){handoffText("handoff-child-"+pair[0],pair[1]);});
+  var unit=$("handoff-child-unit").value;
+  appendBilingual($("handoff-child-weight-label"),s.childWeight.replace(/kg|كغ/,unit),STR[state.clinicLang].childWeight.replace(/kg|كغ/,unit));
+  $("handoff-child-weight").max=unit==="lb"?"330.7":"150";
+  $("handoff-child-age-unit").options[0].textContent=s.ageYears;$("handoff-child-age-unit").options[1].textContent=s.ageMonths;
+  handoffText("handoff-child-save","childSave");
+  $("handoff-child-save").hidden=answer && state.question==="child_weight_q";
+  if(handoffChildInit){
+    var age=ageParts(state.childAge);$("handoff-child-age").value=age?age.n:"";$("handoff-child-age-unit").value=age&&age.unit || "years";
+    $("handoff-child-age").removeAttribute("aria-invalid");$("handoff-child-age").removeAttribute("aria-describedby");
+    syncCaptureWeight("handoff-child-");$("handoff-child-error").hidden=true;handoffChildInit=false;
+  }
+  $("handoff-allergy-other").hidden=state.question!=="allergy" || !answer && !clarify;
+  $("handoff-allergy-fields").hidden=help!=="other_allergy";
+  $("handoff-other-allergy").hidden=help==="other_allergy";
+  $("handoff-allergy-save").hidden=help==="other_allergy" && (answer || clarify);
+  handoffText("handoff-other-allergy","allergyOther");handoffText("handoff-allergy-label","allergyOriginal");
+  handoffText("handoff-allergy-hint","originalHint");handoffText("handoff-allergy-save","saveOriginal");
+  $("handoff-allergy-original").setAttribute("dir","auto");
+}
+function setHandoffStage(stage) {
+  stopSpeech(); handoffStage = stage; handoffEditingAnswer = stage === "answer";
+  fillStaffOverlay(); $("staff-scroll").scrollTop = 0;
+  (stage === "choose" ? $("handoff-ask-title") : $("handoff-context")).focus({preventScroll:true});
+}
+function chooseHandoffQuestion() {
+  setHandoffStage("choose");
+}
+var lastFocus = null,staffHistoryOwned=false,staffHistoryClosing=false;
+var staffPresentationGeneration = 0, staffOrientationRequested = false, staffRotationHint = "";
+var staffRotationTarget = "", staffRotationTimer = null, staffRotationChecking = false, staffPortraitFallback = false;
+function staffDirectionMatches(target) {
+  return target === "portrait" ? innerHeight > innerWidth : innerWidth > innerHeight;
+}
+function finishStaffRotation(generation, hint) {
+  if (generation !== staffPresentationGeneration) return;
+  staffPresentationGeneration++;
+  clearTimeout(staffRotationTimer); staffRotationTimer = null;
+  staffRotationTarget = ""; staffRotationChecking = false; staffRotationHint = hint || "";
+  syncStaffViewport();
+}
+function recoverStaffRotation(generation, target) {
+  if (generation !== staffPresentationGeneration || $("staff-overlay").hidden) return;
+  clearTimeout(staffRotationTimer); staffRotationTimer = null;
+  if (staffDirectionMatches(target)) { finishStaffRotation(generation); return; }
+  if (target !== "portrait") { finishStaffRotation(generation,"cardRotateHint"); return; }
+  // Release the old landscape lock. Some phones refuse a second orientation
+  // lock; leaving native fullscreen restores their natural portrait viewport.
+  if (screen.orientation && screen.orientation.unlock) {
+    try { screen.orientation.unlock(); } catch (e) {}
+  }
+  staffOrientationRequested = false;
+  staffPortraitFallback = true;
+  var exit;
+  try { exit = document.fullscreenElement && document.exitFullscreen ? document.exitFullscreen() : null; }
+  catch (e) { exit = Promise.reject(e); }
+  staffRotationTimer = setTimeout(function () { finishStaffRotation(generation,"cardPortraitHint"); },1000);
+  Promise.resolve(exit).catch(function () { if (generation === staffPresentationGeneration) staffPortraitFallback = false; }).then(function () {
+    finishStaffRotation(generation,staffDirectionMatches("portrait") ? "" : "cardPortraitHint");
+  });
+}
+function layoutHandoffContext(height) {
+  var overlay=$("staff-overlay"),context=$("handoff-context"),panel=$("handoff-panel"),scroll=$("staff-scroll");
+  var view=window.visualViewport;
+  height=height || (view && view.scale===1 && !document.fullscreenElement?view.height:innerHeight);
+  // A short viewport cannot reserve a question, player and footer separately.
+  // Keep the toolbar/footer fixed and let the complete question scroll with answers.
+  var compact=height<=480;overlay.classList.toggle("handoff-compact",compact);
+  if(handoffMode && handoffStage==="answer" && !compact){
+    if(context.parentNode!==overlay)overlay.insertBefore(context,scroll);
+  }else if(handoffMode && handoffStage==="review"){
+    if(context.parentNode!==scroll)scroll.prepend(context);
+  }else if(context.parentNode!==panel)panel.insertBefore(context,$("handoff-audio"));
+}
+function syncStaffViewport() {
+  var overlay = $("staff-overlay");
+  if (!overlay || overlay.hidden) return;
+  var viewport = window.visualViewport;
+  // Browser chrome changes the visible height without changing 100vh on
+  // some Android versions. Preserve normal browser pinch zoom behavior.
+  var editing=overlay.contains(document.activeElement) && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+  var keyboard=viewport && viewport.scale===1 && editing && viewport.height < window.innerHeight-80;
+  var useVisual = viewport && viewport.scale === 1 && (!document.fullscreenElement || keyboard);
+  overlay.classList.toggle("handoff-keyboard",!!keyboard);
+  // The UA can force a fullscreen element's height. Reserve keyboard space
+  // inside that element as well as sizing normal-browser presentations.
+  overlay.style.setProperty("--staff-keyboard-inset",keyboard?Math.max(0,window.innerHeight-viewport.height-viewport.offsetTop)+"px":"0px");
+  overlay.style.setProperty("--staff-height", (useVisual ? viewport.height : window.innerHeight) + "px");
+  overlay.style.setProperty("--staff-top", (useVisual ? viewport.offsetTop : 0) + "px");
+  layoutHandoffContext(useVisual?viewport.height:window.innerHeight);
+  var landscape = window.innerWidth > window.innerHeight;
+  if (staffRotationChecking && staffRotationTarget && staffDirectionMatches(staffRotationTarget)) {
+    finishStaffRotation(staffPresentationGeneration); return;
+  }
+  if (staffRotationHint === "cardPortraitHint" && !landscape || staffRotationHint === "cardRotateHint" && landscape)
+    staffRotationHint = "";
+  var rotate = $("staff-rotate"), hint = $("staff-rotate-hint");
+  if (rotate) {
+    var label = STR[state.patientLang][staffRotationTarget ? "cardRotating" : landscape ? "cardPortrait" : "cardLandscape"];
+    $("staff-rotate-label").textContent = label;
+    rotate.setAttribute("aria-label",label);
+    rotate.setAttribute("aria-busy",staffRotationTarget ? "true" : "false");
+    rotate.disabled = !!staffRotationTarget;
+    setLangDir(rotate, state.patientLang);
+  }
+  if (hint) {
+    hint.textContent = STR[state.patientLang][staffRotationTarget ? "cardRotating" : staffRotationHint || "cardRotateHint"];
+    setLangDir(hint, state.patientLang);
+    hint.hidden = !staffRotationHint && !staffRotationTarget;
+  }
+}
+function releaseStaffOrientation() {
+  handoffEditPresentation="";
+  staffPresentationGeneration++;
+  clearTimeout(staffRotationTimer); staffRotationTimer = null;
+  staffRotationTarget = ""; staffRotationChecking = false; staffPortraitFallback = false;
+  if (staffOrientationRequested && screen.orientation && screen.orientation.unlock) {
+    try { screen.orientation.unlock(); } catch (e) {}
+  }
+  staffOrientationRequested = false;
+}
+function requestStaffPresentation(target) {
+  var overlay = $("staff-overlay"), generation = ++staffPresentationGeneration;
+  clearTimeout(staffRotationTimer);
+  target = target || "landscape";
+  staffRotationTarget = target; staffRotationHint = ""; staffRotationChecking = false; staffPortraitFallback = false;
+  staffRotationTimer = setTimeout(function () { recoverStaffRotation(generation,target); },2000);
+  syncStaffViewport();
+  var mobile = window.matchMedia("(pointer:coarse)").matches || Math.min(innerWidth,innerHeight) <= 600;
+  var fullscreen;
+  try {
+    fullscreen = !document.fullscreenElement && overlay.requestFullscreen
+      ? overlay.requestFullscreen({ navigationUI:"hide" }) : Promise.resolve();
+  } catch (e) { fullscreen = Promise.reject(e); }
+  // Fullscreen and screen rotation are separate APIs. A rejection must leave
+  // the same usable card and controls, rather than rotating content with CSS.
+  Promise.resolve(fullscreen).catch(function () {}).then(function () {
+    if (generation !== staffPresentationGeneration || overlay.hidden) return;
+    if (!mobile) { finishStaffRotation(generation); return; }
+    if (!screen.orientation || !screen.orientation.lock) {
+      recoverStaffRotation(generation,target); return;
+    }
+    staffOrientationRequested = true;
+    var lock;
+    try { lock = screen.orientation.lock(target); }
+    catch (e) { lock = Promise.reject(e); }
+    return Promise.resolve(lock).then(function () {
+      if (generation === staffPresentationGeneration) { staffRotationChecking = true; syncStaffViewport(); }
+    }, function () {
+      recoverStaffRotation(generation,target);
+    }).then(function () {
+      if (overlay.hidden) {
+        try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
+        return;
+      }
+      if (generation === staffPresentationGeneration) syncStaffViewport();
+    });
+  });
+}
+function renderStaffActions() {
+  var presented=!$("staff-overlay").hidden && !handoffMode;
+  var audioActive=presented && speechSession.active;
+  var audioRetry=presented && !audioActive && (speechSession.retry || speechSession.skipped.length);
+  var waiting=audioRetry && audioDownloading[speechSession.lang];
+  var childForm=handoffMode && handoffStage==="answer" && state.question==="child_weight_q";
+  var allergyForm=handoffMode && (handoffStage==="answer" || handoffStage==="clarify") && state.question==="allergy" && state.questionHelp.allergy==="other_allergy";
+  var actions = handoffMode ? handoffStage === "clarify" ? ["answerAgain","handoffOther","backToCard"] : handoffStage === "review"
+    ? ["chooseNextQuestion","changeAnswer","backToCard"]
+    : ["handoffDone","handoffOther","backToCard"]
+    : ["cardPlay","cardSlow","cardQuestions"];
+  if(handoffMode && handoffStage==="answer" && MULTI_ANSWER_QUESTIONS.indexOf(state.question)>=0)actions[0]="reviewChoices";
+  if(childForm)actions[0]="childSave";
+  if(allergyForm){actions[0]="saveOriginal";if(handoffStage==="clarify")actions[1]="changeAnswer";}
+  if(audioActive){actions[0]=speechSession.paused?"voiceResume":"voicePause";actions[1]="voiceStop";}
+  else if(audioRetry)actions[0]=waiting?"voiceDownloading":"retrySpeech";
+  var firstLang = handoffMode && handoffStage !== "answer" ? state.clinicLang : state.patientLang;
+  var secondLang = firstLang === state.patientLang ? state.clinicLang : state.patientLang;
+  $("staff-finish").textContent=STR[firstLang][handoffMode?"changePersonShort":"finishShort"];
+  setLangDir($("staff-finish"),firstLang);
+  [["staff-play-label",actions[0]],["staff-slow-label",actions[1]],["staff-questions-label",actions[2]],
+    ["staff-translation-label","cardTranslation"],["staff-support-label","cardSupport"]].forEach(function (entry) {
+    var el = $(entry[0]);
+    if (el) {
+      appendBilingual(el,STR[firstLang][entry[1]],STR[secondLang][entry[1]]);
+      setLangDir(el.firstElementChild,firstLang); if(el.children[1])setLangDir(el.children[1],secondLang);
+      if (el.children.length > 1) el.firstElementChild.appendChild(document.createTextNode(" "));
+    }
+  });
+  ["staff-speak","staff-speak-slow","staff-ask-entry"].forEach(function (id, i) {
+    var button = $(id);
+    if (!button) return;
+    var multi = MULTI_ANSWER_QUESTIONS.indexOf(state.question) >= 0;
+    button.hidden = (!!pendingRestore && i===2) || handoffMode && (handoffStage === "choose" && i < 2 || handoffStage === "answer" && i === 0 && !multi && !childForm);
+    button.disabled = handoffMode && handoffStage === "answer" && i === 0 && !childForm && !allergyForm && !currentQuestionAnswers(state.question).length || i<2 && !!waiting;
+    var audioAction=audioActive?(i===0?(speechSession.paused?"resume":"pause"):i===1?"stop":""):audioRetry&&i===0?"retry":"";
+    if(audioAction)button.dataset.speechAction=audioAction;else delete button.dataset.speechAction;
+    button.setAttribute("aria-label",STR[state.patientLang][actions[i]] + " · " +
+      STR[state.clinicLang][actions[i]] + (handoffMode && !handoffAnswerRecorded() && i < 2
+        ? " · " + LANG_META[state.patientLang].name : ""));
+  });
+  var mainIcon=$("staff-speak").querySelector("svg"),slowIcon=$("staff-speak-slow").querySelector("svg");
+  mainIcon.innerHTML=audioActive?(speechSession.paused?'<path d="m9 5 11 7-11 7Z"/>':'<path d="M8 5v14M16 5v14"/>'):audioRetry?'<path d="M20 7v5h-5M19 12a7 7 0 1 0-2 5"/>':'<path d="M4 9h4l5-4v14l-5-4H4zM17 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>';
+  slowIcon.innerHTML=audioActive?'<rect x="6" y="6" width="12" height="12" rx="1"/>':'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l-3 2"/>';
+  if ($("staff-support") && communicationRequest) $("staff-support").open = true;
+}
 function fillStaffOverlay() {
   var clinic = buildMessage(state.clinicLang);
   renderStaffPrivacy();
@@ -4165,6 +4784,7 @@ function fillStaffOverlay() {
       (patientMsg.detail ? " " + patientMsg.detail : "");
     setLangDir(own, state.patientLang);
   }
+  if ($("staff-translation")) $("staff-translation").hidden = state.patientLang === state.clinicLang;
   setLangDir(overlay, state.clinicLang);
   var timeEl = $("staff-time");
   if (timeEl) {
@@ -4172,22 +4792,32 @@ function fillStaffOverlay() {
     var tStr = "";
     try { tStr = nowT.toLocaleTimeString(LANG_META[state.clinicLang].speech, { hour: "2-digit", minute: "2-digit" }); }
     catch (e) { tStr = nowT.toISOString().slice(11, 16); }
+    var flags = safetyFlags(state.clinicLang);
+    timeEl.classList.toggle("has-flags", flags.length > 0);
     timeEl.textContent = STR[state.clinicLang].cardTime.replace("{time}", tStr) +
-      safetyFlags(state.clinicLang).map(function (f) { return " · " + f; }).join("");
+      flags.map(function (f) { return " · " + f; }).join("");
   }
   var panel = $("handoff-panel");
-  if (panel) panel.hidden = !handoffMode;
+  if (panel) panel.hidden = !handoffMode || handoffStage === "review";
   var exit = $("staff-exit");
   if (exit) exit.textContent = handoffMode
-    ? STR[state.patientLang].holdToExit + (state.clinicLang === state.patientLang ? "" : " · " + STR[state.clinicLang].holdToExit)
-    : STR[state.patientLang].exitStaff + (state.clinicLang === state.patientLang ? "" : " · " + STR[state.clinicLang].exitStaff);
-  var askEntry = $("staff-ask-entry");
-  if (askEntry) askEntry.hidden = handoffMode;
+    ? STR[state.patientLang].holdToExit + (state.clinicLang === state.patientLang || innerWidth <= 640 ? "" : " · " + STR[state.clinicLang].holdToExit)
+    : STR[state.patientLang].exitStaff + (state.clinicLang === state.patientLang || innerWidth <= 640 ? "" : " · " + STR[state.clinicLang].exitStaff);
+  overlay.classList.toggle("handoff-active",handoffMode);
+  overlay.classList.toggle("handoff-answering",handoffMode && handoffStage === "answer");
+  if(handoffMode)overlay.setAttribute("data-handoff-stage",handoffStage);else overlay.removeAttribute("data-handoff-stage");
+  var questionContext=$("handoff-context");
+  questionContext.hidden=!handoffMode || handoffStage === "choose";
+  layoutHandoffContext();
+  var staffControls = document.querySelector(".staff-controls");
+  if (staffControls) staffControls.classList.toggle("handoff-active", handoffMode);
   renderHandoffAnswers();
   renderCommunicationAid();
+  renderStaffActions();
 }
 var privacyReturnFocus = null;
 function renderStaffPrivacy() {
+  $("staff-privacy").setAttribute("aria-label",STR[state.patientLang].privacyShield+" / "+STR[state.clinicLang].privacyShield);
   var clinic = $("staff-privacy-clinic");
   if (clinic) {
     clinic.textContent = state.patientLang === state.clinicLang ? "" : STR[state.clinicLang].privacyShield;
@@ -4219,6 +4849,7 @@ function showPrivacy() {
   if (!overlay) return;
   if (!overlay.hidden) { refreshPrivacy(); return; }
   stopSpeech();
+  releaseStaffWakeLock();
   // Native fullscreen only paints descendants of the fullscreen element.
   if (!$("staff-overlay").hidden) $("staff-overlay").appendChild(overlay);
   privacyReturnFocus = document.activeElement;
@@ -4250,13 +4881,14 @@ function hidePrivacy() {
     if (overlay.parentNode === $("staff-overlay")) document.body.appendChild(overlay);
   }
   syncModalIsolation();
-  if (wasShown && !$("staff-overlay").hidden) armBlurTimer();
+  if (wasShown && !$("staff-overlay").hidden) { armBlurTimer(); requestStaffWakeLock(); }
   if (privacyReturnFocus && privacyReturnFocus.focus) privacyReturnFocus.focus({ preventScroll: true });
   privacyReturnFocus = null;
 }
 function armBlurTimer() {
   if (window.__bwBlurTimer) clearTimeout(window.__bwBlurTimer);
   window.__bwBlurTimer = setTimeout(function () {
+    if (speechSession.active && !speechSession.paused) { armBlurTimer(); return; }
     if (!$("staff-overlay").hidden) showPrivacy();
   }, 45000);
 }
@@ -4270,25 +4902,34 @@ function trapTab(e, container) {
   else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   else if (focusable.indexOf(document.activeElement) < 0) { e.preventDefault(); first.focus(); }
 }
+function pushStaffHistory(){
+  try { history.pushState({ bwOverlay:true }, ""); staffHistoryOwned=true; } catch (e) {}
+}
 function showToStaff(handoff) {
+  if(pendingRestore && !state.interpreterRequest && !state.emergency){$("restored-continue").focus();return;}
   var wasHidden = $("staff-overlay").hidden;
   handoffMode = handoff === true;
+  if(handoffMode)handoffStage = "choose";
   if (refreshKiosk) refreshKiosk();
-  if (wasHidden && window.history && history.pushState) {
-    try { history.pushState({ bwOverlay: true }, ""); } catch (e) {}
-  }
+  if (wasHidden && window.history && history.pushState) pushStaffHistory();
   staffOpenedAt = Date.now();
   lastFocus = document.activeElement;
   var overlay = $("staff-overlay");
   fillStaffOverlay();
   overlay.hidden = false;
+  if (wasHidden) {
+    $("staff-translation").open = false;
+    $("staff-support").open = !!communicationRequest;
+    staffRotationHint = "";
+    handoffEditingAnswer = false;
+  }
+  document.body.classList.add("staff-presenting");
+  syncStaffViewport();
   renderSpeechPlayer();
   overlay.classList.toggle("visual-alert", !!state.deafMode);
   recordCardShown();
-  if (overlay.requestFullscreen) overlay.requestFullscreen().catch(function () {});
-  if (navigator.wakeLock && navigator.wakeLock.request) {
-    navigator.wakeLock.request("screen").then(function (lock) { wakeLock = lock; }).catch(function () {});
-  }
+  if (wasHidden) requestStaffPresentation();
+  requestStaffWakeLock();
   overlay.classList.add("guarding");
   setTimeout(function () { overlay.classList.remove("guarding"); }, 900);
   var exitBtn = $("staff-exit");
@@ -4298,12 +4939,14 @@ function showToStaff(handoff) {
     exitBtn.classList.remove("guarding");
     exitBtn.removeAttribute("aria-disabled");
   }, 900);
-  overlay.scrollTop = 0;
+  overlay.scrollTop = $("staff-scroll").scrollTop = 0;
   exitBtn.focus({ preventScroll: true });
   syncModalIsolation();
   armBlurTimer();
 }
 function hideStaff(skipTimer) {
+  if(staffHistoryOwned && history.state && history.state.bwOverlay){staffHistoryOwned=false;staffHistoryClosing=true;history.back();}
+  closeVisitChoice(false);
   stopSpeech(); showSpeechStatus(""); clearCommunicationRequest();
   handoffMode = false;
   if (refreshKiosk && skipTimer !== true) refreshKiosk();
@@ -4316,6 +4959,11 @@ function hideStaff(skipTimer) {
   }
   if (window.__bwBlurTimer) clearTimeout(window.__bwBlurTimer);
   $("staff-overlay").hidden = true;
+  $("staff-overlay").classList.remove("handoff-active","handoff-answering");
+  $("staff-overlay").removeAttribute("data-handoff-stage");
+  document.body.classList.remove("staff-presenting");
+  releaseStaffOrientation();
+  window.__bwBlurTimer = null;
   syncModalIsolation();
   renderSpeechPlayer();
   var returnFocus = lastFocus;
@@ -4328,7 +4976,7 @@ function hideStaff(skipTimer) {
         (active === document.body || active === document.documentElement || $("staff-overlay").contains(active)))
       returnFocus.focus({ preventScroll: true });
   }).catch(function () {});
-  if (wakeLock) { wakeLock.release().catch(function () {}); wakeLock = null; }
+  releaseStaffWakeLock();
   if (!shield.hidden) $("privacy-reveal").focus({ preventScroll: true });
   else if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
 }
@@ -4446,16 +5094,39 @@ var cancelAudioManifestLoad = null;
 var speakToken = 0, spriteAudio = null;
 var speechSession = { active:false, paused:false, text:"", status:"", skipped:[] };
 var audioReady = {}, audioDownloading = {}, audioDownloadErrors = {};
+var audioDownloadProgress = {}, voiceDownloadPromises = {}, voicePersistenceRequested = false;
+var voiceDownloadControllers = {};
+var voicePersistenceGranted = false;
 var audioReadinessRevision = {};
-var AUDIO_CACHE = "bridgewords-audio-v44";
+var voiceReadinessKnown = {}, voiceNoticeDismissed = false;
+var AUDIO_CACHE = "bridgewords-audio-v49";
+var VOICE_PRIMER = "data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==";
+// Mobile browsers may drop media permission after an asynchronous manifest
+// load. Start a short, muted in-memory sound during the tap on the same
+// element that will play the selected recording. It contains no user data.
+function primeSpriteAudio() {
+  if (typeof Audio === "undefined") return;
+  var a = spriteAudio || (spriteAudio = new Audio());
+  a.muted = a.loop = true;
+  if (a.src !== VOICE_PRIMER) a.src = VOICE_PRIMER;
+  try { a.play().catch(function () {}); } catch (e) {}
+}
 localize({
   previewPatientVoice:["Preview my language","试听我的语言","Probar mi idioma","تجربة لغتي","Écouter ma langue","Nghe thử tiếng của tôi"],
   previewClinicVoice:["Preview staff language","试听医护语言","Probar idioma del personal","تجربة لغة الطاقم","Écouter la langue du personnel","Nghe thử tiếng nhân viên"],
   downloadVoiceHint:["Save voices before losing internet. Typed notes use this device’s voice only.","离线前请下载所需语言。手写补充只使用设备本地语音。","Descargue cada idioma para usarlo sin conexión. Las notas escritas solo usan voz local.","نزّل اللغات قبل العمل دون إنترنت. تستخدم الملاحظات المكتوبة صوتًا محليًا فقط.","Téléchargez les langues avant de passer hors ligne. Les notes saisies utilisent une voix locale.","Tải ngôn ngữ trước khi ngoại tuyến. Ghi chú nhập chỉ dùng giọng nói trên máy."],
   voiceDownload:["Download","下载","Descargar","تنزيل","Télécharger","Tải xuống"],
+  voiceNoticeTitle:["Save voices before you need them","建议先下载语音","Descargue las voces antes de necesitarlas","نزّل الأصوات قبل الحاجة إليها","Téléchargez les voix à l’avance","Nên tải giọng nói trước"],
+  voiceNoticeHint:["Read aloud without internet. You can use text now.","下载后可离线朗读，也可直接使用文字卡片。","Para escuchar sin conexión. Puede seguir usando el texto.","للاستماع دون إنترنت. يمكنك استخدام النص الآن.","Pour écouter hors ligne. Le texte reste utilisable.","Đọc ngoại tuyến. Bạn vẫn có thể dùng thẻ chữ ngay."],
+  voiceNoticeAction:["Download selected voices","下载所选语音","Descargar voces elegidas","تنزيل الأصوات المختارة","Télécharger les voix choisies","Tải giọng đã chọn"],
+  voiceNoticeDismiss:["Hide reminder","收起提示","Ocultar aviso","إخفاء التذكير","Masquer ce rappel","Ẩn nhắc nhở"],
   voiceReady:["Ready without internet","离线语音已就绪","Audio sin conexión listo","الصوت جاهز دون إنترنت","Audio hors ligne prêt","Đã sẵn sàng ngoại tuyến"],
   voiceNotReady:["Voice not downloaded","尚未下载语音","Audio sin descargar","الصوت غير منزّل","Audio non téléchargé","Chưa tải giọng nói"],
   voiceDownloading:["Downloading…","下载中…","Descargando…","جارٍ التنزيل…","Téléchargement…","Đang tải…"],
+  voiceChecking:["Checking download…","正在校验…","Verificando…","جارٍ التحقق…","Vérification…","Đang kiểm tra…"],
+  voiceWaitDownload:["Please wait, then tap Play.","下载完成后，再点播放。","Espere y pulse reproducir.","انتظر ثم اضغط تشغيل.","Patientez, puis lancez la lecture.","Chờ tải xong rồi chạm phát."],
+  voiceStoredHint:["Saved in this browser for reuse after refresh. Clearing site data removes voices.","语音保存在此浏览器，刷新可复用；清理网站数据后需重新下载。","Guardado en este navegador tras actualizar. Borrar los datos elimina las voces.","يُحفظ الصوت في هذا المتصفح بعد التحديث. مسح بيانات الموقع يحذفه.","Conservé dans ce navigateur après actualisation. Effacer les données supprime les voix.","Lưu trong trình duyệt để dùng sau khi tải lại. Xóa dữ liệu web sẽ xóa giọng."],
+  voicePersistentHint:["Browser storage protection enabled.","已启用浏览器持久存储。","Protección de almacenamiento activada.","تم تفعيل التخزين الدائم.","Stockage persistant activé.","Đã bật lưu trữ lâu dài."],
   voiceDownloadFailed:["Download failed. Retry.","下载失败，请重试。","Error al descargar. Reintente.","تعذر التنزيل. أعد المحاولة.","Échec du téléchargement. Réessayez.","Tải thất bại. Thử lại."],
   voiceCore:["Core phrases only","仅包含基础短句","Solo frases básicas","عبارات أساسية فقط","Phrases de base uniquement","Chỉ có câu cơ bản"],
   voicePlaying:["Playing","正在朗读","Reproduciendo","جارٍ التشغيل","Lecture en cours","Đang phát"],
@@ -4472,29 +5143,236 @@ localize({
   webOnline:["Online","已联网","En línea","متصل","En ligne","Có mạng"],
   webOffline:["No internet","当前离线","Sin conexión","دون إنترنت","Hors ligne","Ngoại tuyến"]
 });
+localize({
+  soundGuideTitle:["Optional sound check","声音使用提示（可跳过）","Prueba de sonido opcional","تجربة الصوت اختيارية","Essai du son facultatif","Thử âm thanh nếu muốn"],
+  soundGuideHint:["Try a sample. The first play may take a few seconds.","点一下试听。第一次可能需要等几秒。","Pruebe una frase. La primera vez puede tardar unos segundos.","جرّب عبارة. قد يستغرق التشغيل الأول بضع ثوانٍ.","Essayez une phrase. La première lecture peut prendre quelques secondes.","Nghe thử một câu. Lần đầu có thể mất vài giây."],
+  soundGuideHeard:["I heard it","听到了","Lo oí","سمعت الصوت","J’ai entendu","Tôi đã nghe thấy"],
+  soundGuideLater:["Later","稍后再试","Más tarde","لاحقًا","Plus tard","Để sau"],
+  soundGuideNoSound:["No sound?","没声音怎么办？","¿Sin sonido?","لا يوجد صوت؟","Pas de son ?","Không có tiếng?"],
+  soundGuideFix:["Raise media volume. Check internet. Tap again. Still silent? Show the card.","调高媒体音量，检查网络，再点一次试听。仍没声音时，请直接出示文字卡片。","Suba el volumen multimedia. Revise internet. Toque otra vez. ¿Sigue sin sonido? Muestre la tarjeta.","ارفع صوت الوسائط. تحقق من الإنترنت واضغط مجددًا. إذا لم تسمع، أرِ البطاقة.","Montez le volume multimédia. Vérifiez internet. Réessayez. Toujours sans son ? Montrez la carte.","Tăng âm lượng phương tiện. Kiểm tra mạng rồi thử lại. Vẫn im lặng? Đưa thẻ chữ."],
+  soundGuideBrowser:["Inside another app? Open this page in your phone’s browser.","在微信等应用内打开时，可改用手机浏览器打开此页再试。","¿Está en otra aplicación? Abra esta página en el navegador del teléfono.","داخل تطبيق آخر؟ افتح الصفحة في متصفح الهاتف.","Dans une autre application ? Ouvrez cette page dans le navigateur du téléphone.","Đang mở trong ứng dụng khác? Hãy mở trang bằng trình duyệt điện thoại."],
+  soundGuideUrgent:["In a hurry? Show your card. Sound is optional.","情况紧急？直接出示文字卡片，无需先试听。","¿Es urgente? Muestre la tarjeta. El sonido es opcional.","حالة عاجلة؟ أرِ البطاقة مباشرة. تجربة الصوت اختيارية.","C’est urgent ? Montrez la carte. Le son est facultatif.","Đang khẩn cấp? Đưa thẻ chữ ngay. Không cần thử âm thanh."],
+  voicePreparing:["Preparing audio…","正在准备语音…","Preparando audio…","جارٍ تجهيز الصوت…","Préparation du son…","Đang chuẩn bị âm thanh…"]
+});
+localize({
+  voiceNotStarted:["Tap once more to play","请再点一次播放","Toque otra vez para escuchar","اضغط مرة أخرى للتشغيل","Touchez encore pour écouter","Chạm lần nữa để phát"],
+  voiceStillSilent:["Still no sound","仍未出声","Sigue sin sonido","لا يزال بلا صوت","Toujours sans son","Vẫn chưa có tiếng"],
+  voiceHeardQuestion:["Did you hear it?","听到声音了吗？","¿Lo oyó?","هل سمعت الصوت؟","Avez-vous entendu ?","Bạn đã nghe thấy chưa?"],
+  voiceVolumeHint:["No sound? Turn up media volume.","没听到？请调高媒体音量。","¿No lo oye? Suba el volumen multimedia.","لا تسمع؟ ارفع صوت الوسائط.","Pas de son ? Montez le volume multimédia.","Không nghe thấy? Tăng âm lượng phương tiện."],
+  voiceUnheard:["I cannot hear it","没听到","No lo oigo","لا أسمع","Je n’entends pas","Tôi không nghe thấy"],
+  voiceCheckNetwork:["Check your internet connection.","请检查网络连接。","Revise la conexión a internet.","تحقق من الاتصال بالإنترنت.","Vérifiez la connexion internet.","Kiểm tra kết nối mạng."],
+  voicePlaying:["Playing","正在播放","Reproduciendo","جارٍ التشغيل","Lecture en cours","Đang phát"],
+  staffVoiceSkipped:["Some words were not read","部分内容未朗读","Parte del texto no se leyó","بعض الكلام لم يُقرأ","Une partie n’a pas été lue","Một phần chưa được đọc"],
+  retrySpeech:["Try again","再试一次","Reintentar","حاول مجددًا","Réessayer","Thử lại"],
+  speechText:["Show text","出示文字","Mostrar texto","إظهار النص","Montrer le texte","Đưa thẻ chữ"],
+  welcomeTitle:["How to use","三步使用","Cómo usar","طريقة الاستخدام","Comment utiliser","Cách dùng"],
+  stepLang:["Choose language","选语言","Elija idioma","اختر اللغة","Choisir la langue","Chọn ngôn ngữ"],
+  stepTap:["Choose symptoms","选症状","Elija síntomas","اختر الأعراض","Choisir les symptômes","Chọn triệu chứng"],
+  stepShow:["Show staff","给医护看","Muestre al personal","أرِ الطاقم","Montrer au personnel","Cho nhân viên xem"],
+  showStaff:["Show staff","给医护看","Mostrar al personal","أرِ الطاقم","Montrer au personnel","Cho nhân viên xem"],
+  showCardNow:["Show staff","给医护看","Mostrar al personal","أرِ الطاقم","Montrer au personnel","Cho nhân viên xem"],
+  soundGuideTitle:["Sound help","声音帮助","Ayuda con el sonido","المساعدة بالصوت","Aide pour le son","Trợ giúp âm thanh"],
+  soundGuideHint:["Try a sample. Wait a few seconds.","点一下试听，稍等几秒。","Pruebe una frase. Espere unos segundos.","جرّب عبارة وانتظر بضع ثوانٍ.","Essayez une phrase. Attendez quelques secondes.","Nghe thử và đợi vài giây."],
+  soundGuideLater:["Close help","收起帮助","Cerrar ayuda","إغلاق المساعدة","Fermer l’aide","Đóng trợ giúp"],
+  soundGuideFix:["Turn up media volume, then try again.","调高媒体音量，再试一次。","Suba el volumen multimedia y reintente.","ارفع صوت الوسائط وحاول مجددًا.","Montez le volume multimédia et réessayez.","Tăng âm lượng phương tiện rồi thử lại."],
+  soundGuideUrgent:["Urgent? Show text now.","情况紧急？直接出示文字。","¿Es urgente? Muestre el texto.","حالة عاجلة؟ أرِ النص الآن.","Urgent ? Montrez le texte.","Khẩn cấp? Đưa thẻ chữ ngay."]
+});
+var soundGuideLanguage="";
+function renderSoundGuide() {
+  var guide=$("sound-guide"), s=STR[state.patientLang];
+  guide.hidden=state.deafMode;
+  if(state.emergency || state.sharedCard || state.kiosk)guide.open=false;
+  if(soundGuideLanguage!==state.clinicLang){
+    soundGuideLanguage=state.clinicLang;
+    $("sound-guide-heard").hidden=true;
+    $("sound-guide-sample").hidden=true;
+  }
+  $("sound-guide-play").textContent="🔊 "+s.previewClinicVoice+" · "+LANG_META[state.clinicLang].name;
+  $("sound-guide-sample").textContent=STR[state.clinicLang].help;
+  setLangDir($("sound-guide-sample"),state.clinicLang);
+}
+function closeSoundGuide() {
+  if(speechSession.source==="sound-check")stopSpeech();
+  $("sound-guide").open=false;
+  $("sound-guide-heard").hidden=true;
+  $("sound-guide-sample").hidden=true;
+  if(!state.kiosk)storage.set("bridgewords.soundGuide","1");
+  document.querySelector("#sound-guide > summary").focus({preventScroll:true});
+}
+var heardLanguages={};
+function reportUnheard() {
+  var retry=speechSession.replay, attempt=speechSession.attempt, lang=speechSession.lang;
+  if(!retry)return;
+  if(!attempt){retry();return;}
+  var card=speechSession.card, source=speechSession.source, segments=speechSession.segments, returnFocus=speechSession.returnFocus;
+  stopSpeech();
+  Object.assign(speechSession,{lang:lang,card:card,source:source,segments:segments,returnFocus:returnFocus,attempt:attempt,replay:retry,retry:retry,
+    troubleshoot:true,status:STR[state.patientLang].voiceStillSilent});
+  renderSpeechPlayer();
+}
+function confirmHeard() {
+  heardLanguages[speechSession.lang]=true;
+  if(speechSession.active){renderSpeechPlayer();return;}
+  dismissSpeechPlayer();
+}
+function dismissSpeechPlayer() {
+  var target=speechSession.returnFocus;
+  var fallback=$($("staff-overlay").hidden ? "sticky-speak" : "staff-speak");
+  stopSpeech();showSpeechStatus("");
+  if(!target || target===document.body || target===document.documentElement || !target.isConnected || target.disabled ||
+      target.closest("[hidden],[inert]") || !target.getClientRects().length)target=fallback;
+  if(target && !target.closest("[hidden],[inert]"))target.focus({preventScroll:true});
+}
+function speechStarted() {
+  speechSession.ready=true;speechSession.hadAudio=true;renderSpeechPlayer();
+}
+function voiceTransferText(lang) {
+  var p=audioDownloadProgress[lang],s=STR[state.patientLang];
+  if(!p)return s.voiceDownloading;
+  return (p.phase==="checking"?s.voiceChecking:s.voiceDownloading)+
+    (p.total>0?" "+Math.min(p.phase==="checking"?100:99,Math.floor(p.received/p.total*100))+"%":"");
+}
+function updateSpeechTransfer(el) {
+  var waiting=!!(audioDownloading[speechSession.lang] && !speechSession.hadAudio &&
+    (speechSession.retry || speechSession.active && !speechSession.ready));
+  var progress=el.querySelector(".speech-download-progress"),hint=el.querySelector(".speech-download-hint");
+  progress.hidden=hint.hidden=!waiting;
+  el.setAttribute("aria-busy",waiting?"true":"false");
+  var retry=el.querySelector('[data-speech-action="retry"]');
+  if(retry){retry.disabled=waiting;retry.textContent=waiting?STR[state.patientLang].voiceDownloading:STR[state.patientLang].retrySpeech;}
+  if(!waiting)return;
+  var p=audioDownloadProgress[speechSession.lang];
+  if(p && p.total>0){progress.max=p.total;progress.value=Math.min(p.received,p.total);}else progress.removeAttribute("value");
+  hint.textContent=STR[state.patientLang].voiceWaitDownload;
+  if(speechSession.retry)el.querySelector("strong").textContent=voiceTransferText(speechSession.lang);
+}
+function renderPageSpeechPlayer() {
+  if(typeof document==="undefined")return;
+  var el=$("speech-player"),bar=$("sticky-bar"),read=$("sticky-speak");
+  if(!el || !bar || !read)return;
+  var s=STR[state.patientLang],inStaff=!$("staff-overlay").hidden;
+  var clinic=!!pendingRestore || document.body.classList.contains("clinic-mode");
+  var test=speechSession.source==="sound-check";
+  var hearing=!!(test && speechSession.replay && !heardLanguages[speechSession.lang] && speechSession.hadAudio && !speechSession.retry && !speechSession.skipped.length);
+  var visible=!inStaff && !!(speechSession.active || speechSession.retry || speechSession.skipped.length || hearing);
+  var active=visible && speechSession.active,retry=visible && !active && speechSession.retry;
+  var lang=visible?speechSession.lang:state.clinicLang;
+  [[read,active,retry,"speakLabel"],[$("speak"),active&&speechSession.card,retry&&speechSession.card,"speakAloud"]].forEach(function(entry){
+    var button=entry[0],playing=entry[1],failed=entry[2],waiting=!!(failed&&audioDownloading[speechSession.lang]);
+    var action=state.deafMode?"showTextInstead":playing?(speechSession.paused?"voiceResume":"voicePause"):failed?(waiting?"voiceDownloading":"retrySpeech"):entry[3];
+    var voice=playing||failed||button===read&&visible?lang:state.clinicLang;
+    button.querySelector("span").textContent=s[action];
+    var language=button.querySelector(".speech-language");
+    if(language){language.textContent=LANG_META[voice].name;setLangDir(language,voice);}
+    button.setAttribute("aria-label",s[action]+" · "+LANG_META[voice].name);button.disabled=waiting;
+    if(button.id==="speak"){
+      button.querySelector("svg").toggleAttribute("hidden",state.deafMode);
+      button.querySelector("path").setAttribute("d",playing?(speechSession.paused?"m9 5 11 7-11 7Z":"M8 5v14M16 5v14"):failed?"M20 7v5h-5M19 12a7 7 0 1 0-2 5":"M4 9h4l5-4v14l-5-4H4zM17 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14");
+    }
+  });
+  if(!clinic && (active || retry))read.dataset.speechAction=active?(speechSession.paused?"resume":"pause"):"retry";else delete read.dataset.speechAction;
+  bar.classList.toggle("has-speech",visible);
+  var wasFocused=el.contains(document.activeElement);
+  el.hidden=!visible;
+  if(!visible){
+    el.textContent="";el.dataset.mode="";
+    if(wasFocused){var target=speechSession.returnFocus;if(!target || !target.isConnected || !target.getClientRects().length || target.closest("[hidden],[inert]"))target=clinic?$("speak-question"):read;if(target && !target.disabled)target.focus({preventScroll:true});}
+    return;
+  }
+  var subject=test?s.voiceTest:speechSession.source==="question"?s.playCurrentQuestion:speechSession.card?s.cardPlay:"";
+  var heading=active?(speechSession.paused?s.voicePaused:speechSession.ready?s.voicePlaying:s.voicePreparing)+
+    (subject?" · "+subject:"")+" · "+LANG_META[lang].name+(speechSession.total?" · "+speechSession.index+" / "+speechSession.total:""):
+    hearing?s.voiceHeardQuestion:speechSession.skipped.length && !retry?s.staffVoiceSkipped:speechSession.status;
+  var mode=(active?(speechSession.paused?"paused":"active"):"done")+":"+clinic+":"+test;
+  if(active && el.dataset.mode===mode){
+    el.querySelector("strong").textContent=heading;
+    el.querySelector(".speech-current").textContent=speechSession.text;
+    updateSpeechTransfer(el);return;
+  }
+  var wasOpen=el.querySelector(".speech-context") && el.querySelector(".speech-context").open;
+  el.textContent="";el.dataset.mode=mode;
+  el.classList.toggle("speech-retry",!!retry);el.classList.toggle("speech-check",!!(hearing&&!active));
+  setLangDir(el,state.patientLang);
+  var context=document.createElement("details");context.className="speech-context";context.open=!!wasOpen;
+  var summary=document.createElement("summary"),title=document.createElement("strong");title.textContent=heading;summary.appendChild(title);context.appendChild(summary);
+  var body=document.createElement("div");body.className="speech-context-body";
+  var text=document.createElement("p");text.className="speech-current";text.textContent=speechSession.text;setLangDir(text,lang);body.appendChild(text);
+  var hint=document.createElement("p");hint.className="speech-hearing-hint";hint.textContent=s.voiceVolumeHint;body.appendChild(hint);
+  var token=speakToken;
+  function button(host,label,fn,action){var b=document.createElement("button");b.type="button";b.textContent=label;if(action)b.dataset.speechAction=action;b.addEventListener("click",fn);host.appendChild(b);return b;}
+  function unheard(){if(token===speakToken)reportUnheard();}
+  if(active && speechSession.replay && !retry)button(body,s.voiceUnheard,unheard,"unheard");
+  if(speechSession.troubleshoot){var help=document.createElement("div");help.className="speech-troubleshoot";var advice=document.createElement("p");advice.textContent=s.soundGuideFix+" "+s.soundGuideBrowser;help.appendChild(advice);body.appendChild(help);}
+  context.appendChild(body);el.appendChild(context);
+  var controls=document.createElement("div");controls.className="speech-controls";
+  if(active){
+    if(clinic)button(controls,speechSession.paused?s.voiceResume:s.voicePause,toggleSpeechPause,"pause");
+    button(controls,s.voiceStop,dismissSpeechPlayer,"stop");
+  }else if(hearing){
+    button(controls,s.soundGuideHeard,function(){if(token===speakToken)confirmHeard();},"heard");
+    button(controls,s.voiceUnheard,unheard,"unheard");
+  }else if(retry && clinic){
+    var replay=retry;
+    button(controls,s.retrySpeech,function(){if(speechSession.retry===replay && !audioDownloading[lang])replay();},"retry");
+    if(speechSession.troubleshoot && speechSession.card)button(controls,s.speechText,function(){if(token===speakToken){stopSpeech();showToStaff();}},"text");
+  }
+  el.appendChild(controls);
+  if(!active){var close=button(el,s.voiceClose,dismissSpeechPlayer);close.className="speech-dismiss";close.setAttribute("aria-label",s.voiceClose);close.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';}
+  var progress=document.createElement("progress");progress.className="speech-download-progress";progress.hidden=true;progress.setAttribute("aria-label",s.voiceDownloading);el.appendChild(progress);
+  var transferHint=document.createElement("p");transferHint.className="speech-download-hint";transferHint.hidden=true;el.appendChild(transferHint);
+  if(speechSession.skipped.length && (!retry || speechSession.skipped.some(function(item){return item.urgent;}))){
+    var unread=document.createElement("div");unread.className="speech-unspoken";
+    var notice=document.createElement("p");notice.textContent=s.voiceSkipped;unread.appendChild(notice);
+    [true,false].forEach(function(urgent){var lines=speechSession.skipped.filter(function(item){return item.urgent===urgent;});if(!lines.length)return;
+      var detail=document.createElement("details"),label=document.createElement("summary"),list=document.createElement("p");setLangDir(detail,lang);label.textContent=LANG_META[lang].name+" ("+lines.length+")";list.textContent=lines.map(function(item){return item.text;}).join("\n");
+      if(urgent){detail.open=true;detail.className="urgent-skipped";}detail.appendChild(label);detail.appendChild(list);unread.appendChild(detail);
+    });el.appendChild(unread);
+  }
+  updateSpeechTransfer(el);
+}
+function readPageCard() {
+  var current=speechSession.card || this===$("sticky-speak");
+  if(current && speechSession.active){toggleSpeechPause();return;}
+  if(current && speechSession.retry){if(!audioDownloading[speechSession.lang])speechSession.retry();return;}
+  var msg=buildMessage(state.clinicLang);speakSegments(msg.speakParts,state.clinicLang);
+}
 function renderSpeechPlayer() {
+  $("staff-overlay").classList.toggle("question-playing",speechSession.active && speechSession.source==="question");
   if (typeof document === "undefined") return;
+  renderPageSpeechPlayer();
   var s = STR[state.patientLang];
-  ["speech-player","staff-speech-player"].forEach(function(id){
+  ["staff-speech-player"].forEach(function(id){
     var el=$(id); if(!el)return;
     var overlay=$("staff-overlay"), inStaff=overlay && !overlay.hidden;
-    el.hidden=!(speechSession.active || speechSession.status) || ((id === "staff-speech-player") !== !!inStaff);
+    var merged=inStaff && !handoffMode;
+    var unread=$("staff-unspoken");
+    if(unread && (!inStaff || !speechSession.skipped.length)){unread.hidden=true;unread.textContent="";}
+    el.hidden=!(speechSession.active || speechSession.retry || speechSession.skipped.length) || !inStaff;
+    var playerHeading=speechSession.active?(speechSession.paused?s.voicePaused:speechSession.ready?s.voicePlaying:s.voicePreparing)+" · "+LANG_META[speechSession.lang].name+(speechSession.total?" · "+speechSession.index+" / "+speechSession.total:""):speechSession.status;
     if (!el.hidden && speechSession.active && el.dataset.mode === (speechSession.paused?"paused":"active")) {
+      el.querySelector("strong").textContent=playerHeading;
       el.querySelector(".speech-current").textContent=speechSession.text;
+      updateSpeechTransfer(el);
       return;
     }
     el.dataset.mode=el.hidden?"":speechSession.active?(speechSession.paused?"paused":"active"):"done";
+    el.classList.toggle("speech-retry",!!speechSession.retry);
     el.innerHTML=""; if(el.hidden)return;
+    if(unread){unread.textContent="";unread.hidden=true;}
     setLangDir(el, state.patientLang);
     var title=document.createElement("strong");
-    title.textContent=speechSession.active ? (speechSession.paused?s.voicePaused:s.voicePlaying) : speechSession.status;
+    title.textContent=playerHeading;
     el.appendChild(title);
+    var transferProgress=document.createElement("progress");transferProgress.className="speech-download-progress";
+    transferProgress.setAttribute("aria-label",s.voiceDownloading);transferProgress.hidden=true;el.appendChild(transferProgress);
+    var transferHint=document.createElement("p");transferHint.className="speech-download-hint";transferHint.hidden=true;el.appendChild(transferHint);
     var text=document.createElement("p");text.className="speech-current";
     setLangDir(text, speechSession.lang);
-    text.textContent=speechSession.text;el.appendChild(text);
-    if(speechSession.skipped.length){
-      if (inStaff || document.body.classList.contains("clinic-mode"))
-        appendBilingual(title, s.voiceSkipped, STR[state.clinicLang].voiceSkipped);
+    text.textContent=speechSession.text;if(!speechSession.retry)el.appendChild(text);
+    if(speechSession.skipped.length && (!speechSession.retry || speechSession.skipped.some(function(item){return item.urgent;}))){
+      appendBilingual(title,s.staffVoiceSkipped,STR[state.clinicLang].staffVoiceSkipped);
+      var skippedHost=unread;
+      skippedHost.hidden=false;var notice=document.createElement("p");appendBilingual(notice,s.voiceSkipped,STR[state.clinicLang].voiceSkipped);skippedHost.appendChild(notice);
       // Only the actual emergency phrase is safe to expand automatically.
       // A single request can also contain unspoken personal notes.
       [true, false].forEach(function (urgent) {
@@ -4506,15 +5384,32 @@ function renderSpeechPlayer() {
         summary.textContent=LANG_META[speechSession.lang].name + " (" + lines.length + ")";
         list.textContent=lines.map(function(item){return item.text;}).join("\n");
         if (urgent) {detail.open=true;detail.className="urgent-skipped";}
-        detail.appendChild(summary);detail.appendChild(list);el.appendChild(detail);
+        detail.appendChild(summary);detail.appendChild(list);skippedHost.appendChild(detail);
       });
     }
     var controls=document.createElement("div");controls.className="speech-controls";
-    function button(label,fn){var b=document.createElement("button");b.type="button";b.textContent=label;b.addEventListener("click",fn);controls.appendChild(b);}
-    if(speechSession.active)button(speechSession.paused?s.voiceResume:s.voicePause,toggleSpeechPause);
-    button(speechSession.active?s.voiceStop:s.voiceClose,function(){stopSpeech();showSpeechStatus("");});
+    function button(label,fn,action){var b=document.createElement("button");b.type="button";b.textContent=label;if(action)b.dataset.speechAction=action;b.addEventListener("click",fn);controls.appendChild(b);}
+    var retry=speechSession.retry;
+    if(retry){
+      if(speechSession.troubleshoot){
+        var help=document.createElement("div");help.className="speech-troubleshoot";
+        var volume=document.createElement("p");volume.textContent=s.soundGuideFix;help.appendChild(volume);
+        unread.hidden=false;unread.appendChild(help);
+      }
+      if(!merged)button(s.retrySpeech,function(){if(speechSession.retry===retry && !audioDownloading[speechSession.lang])retry();},"retry");
+    }else if(!merged){
+    if(speechSession.active)button(speechSession.paused?s.voiceResume:s.voicePause,toggleSpeechPause,"pause");
+    button(speechSession.active?s.voiceStop:s.voiceClose,dismissSpeechPlayer,"stop");
+    }
+    if(retry || speechSession.skipped.length){
+      var close=document.createElement("button");close.type="button";close.className="speech-dismiss";close.textContent="×";close.setAttribute("aria-label",s.voiceClose);
+      close.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
+      close.addEventListener("click",dismissSpeechPlayer);el.appendChild(close);
+    }
     el.appendChild(controls);
+    updateSpeechTransfer(el);
   });
+  renderStaffActions();
 }
 function toggleSpeechPause(){
   if(!speechSession.active)return;
@@ -4528,7 +5423,7 @@ function toggleSpeechPause(){
     }}
   }catch(e){stopSpeech();}
   renderSpeechPlayer();
-  if(player && player.querySelector("button"))player.querySelector("button").focus();
+  if(player){var control=player.querySelector('.speech-controls [data-speech-action="pause"],.speech-controls button');if(control)control.focus({preventScroll:true});}
 }
 function sensitiveSpeech(text){
   var clean=normalizeSpeechText(text);
@@ -4538,26 +5433,106 @@ function sensitiveSpeech(text){
 }
 function renderVoiceDownloads(){
   var wrap=$("voice-downloads");if(!wrap)return;
-  var s=STR[state.patientLang];wrap.innerHTML="";
+  var s=STR[state.patientLang];
   $("voice-preview-patient").textContent=s.previewPatientVoice+" · "+LANG_META[state.patientLang].name;
   $("voice-preview-clinic").textContent=s.previewClinicVoice+" · "+LANG_META[state.clinicLang].name;
   Object.keys(LANG_META).forEach(function(lang){
-    var row=document.createElement("div");row.className="voice-download-row";
-    var label=document.createElement("span");
-    var offlineVoiceReady = !!window.__BW_CORE_AUDIO__ || (!!navigator.serviceWorker && !!navigator.serviceWorker.controller);
-    label.textContent=LANG_META[lang].name+" · "+(window.__BW_CORE_AUDIO__?s.voiceCore:offlineVoiceReady && audioReady[lang]?s.voiceReady:audioDownloading[lang]?s.voiceDownloading:audioDownloadErrors[lang]?s.voiceDownloadFailed:s.voiceNotReady);
-    row.appendChild(label);
-    if(!window.__BW_CORE_AUDIO__){
-      var button=document.createElement("button");button.type="button";button.className="ghost";
-      button.textContent=s.voiceDownload+" · "+LANG_META[lang].name;
-      button.disabled=!!audioReady[lang] || !!audioDownloading[lang] || !("caches" in window) || location.protocol === "file:" || !offlineVoiceReady;
-      button.setAttribute("data-download-language",lang);button.addEventListener("click",function(){downloadVoice(lang);});row.appendChild(button);
+    var row=wrap.querySelector('[data-voice-language="'+lang+'"]');
+    if(!row){
+      row=document.createElement("div");row.className="voice-download-row";row.dataset.voiceLanguage=lang;
+      var text=document.createElement("span");text.setAttribute("role","status");row.appendChild(text);
+      var meter=document.createElement("progress");meter.hidden=true;row.appendChild(meter);
+      if(!window.__BW_CORE_AUDIO__){
+        var button=document.createElement("button");button.type="button";button.className="ghost";
+        button.setAttribute("data-download-language",lang);button.addEventListener("click",function(){downloadVoice(lang);});row.appendChild(button);
+      }
+      wrap.appendChild(row);
     }
-    wrap.appendChild(row);
+    var label=row.querySelector("span"),progress=row.querySelector("progress");
+    var offlineVoiceReady = !!window.__BW_CORE_AUDIO__ || (!!navigator.serviceWorker && !!navigator.serviceWorker.controller);
+    label.textContent=LANG_META[lang].name+" · "+(window.__BW_CORE_AUDIO__?s.voiceCore:audioDownloading[lang]?voiceTransferText(lang):offlineVoiceReady && audioReady[lang]?s.voiceReady:audioDownloadErrors[lang]?s.voiceDownloadFailed:s.voiceNotReady);
+    progress.hidden=!audioDownloading[lang];progress.setAttribute("aria-label",LANG_META[lang].name+" · "+s.voiceDownloading);
+    row.setAttribute("aria-busy",audioDownloading[lang]?"true":"false");
+    var p=audioDownloadProgress[lang];
+    if(p && p.total>0){progress.max=p.total;progress.value=Math.min(p.received,p.total);}else progress.removeAttribute("value");
+    if(!window.__BW_CORE_AUDIO__){
+      var button=row.querySelector("button");
+      button.textContent=(audioDownloading[lang]?s.voiceDownloading:audioReady[lang]?s.voiceReady:s.voiceDownload)+" · "+LANG_META[lang].name;
+      button.disabled=!!audioReady[lang] || !!audioDownloading[lang] || !("caches" in window) || location.protocol === "file:" || !offlineVoiceReady;
+    }
   });
+  var hint=$("voice-storage-hint");
+  if(hint){hint.hidden=!!window.__BW_CORE_AUDIO__;hint.textContent=s.voiceStoredHint+(voicePersistenceGranted?" "+s.voicePersistentHint:"");}
+  renderVoiceNotice();
+  renderTaskSummary();
+}
+function selectedVoiceLanguages(){return [state.patientLang,state.clinicLang].filter(function(lang,i,list){return list.indexOf(lang)===i;});}
+function renderVoiceNotice(){
+  var notice=$("voice-notice");if(!notice)return;
+  var langs=selectedVoiceLanguages(),missing=langs.filter(function(lang){return !audioReady[lang];});
+  var busy=missing.some(function(lang){return !!audioDownloading[lang];});
+  var hide=voiceNoticeDismissed || window.__BW_CORE_AUDIO__ || state.deafMode || state.kiosk || state.sharedCard || state.emergency ||
+    document.body.classList.contains("clinic-mode") || !navigator.serviceWorker || !navigator.serviceWorker.controller || !("caches" in window) ||
+    !missing.length || !busy && (navigator.onLine===false || !langs.every(function(lang){return voiceReadinessKnown[lang];}));
+  if(hide && notice.contains(document.activeElement))$("lang-heading").focus({preventScroll:true});
+  notice.hidden=!!hide;if(hide)return;
+  var s=STR[state.patientLang],total=0,received=0;
+  langs.forEach(function(lang){
+    var info=audioManifest && audioManifest[lang],p=audioDownloadProgress[lang];
+    if(info){total+=info.bytes;received+=audioReady[lang]?info.bytes:p?Math.min(p.received,info.bytes):0;}
+  });
+  $("voice-notice-summary").textContent=busy?s.voiceDownloading:s.voiceOptional;
+  if(busy)notice.open=true;
+  $("voice-notice-title").textContent=busy?s.voiceDownloading:s.voiceNoticeTitle;
+  $("voice-notice-hint").textContent=s.voiceNoticeHint;
+  $("voice-notice-languages").textContent=(busy?langs:missing).map(function(lang){return LANG_META[lang].name;}).join(" · ")+
+    (busy && total?" · "+Math.min(99,Math.floor(received/total*100))+"%":"");
+  var progress=$("voice-notice-progress");progress.hidden=!busy;progress.setAttribute("aria-label",s.voiceDownloading);
+  if(total){progress.max=total;progress.value=received;}else progress.removeAttribute("value");
+  var download=$("voice-notice-download");download.disabled=busy;download.textContent=busy?s.voiceDownloading:s.voiceNoticeAction;
+  $("voice-notice-dismiss").textContent=s.voiceNoticeDismiss;
+  notice.setAttribute("aria-busy",busy?"true":"false");
+}
+function requestVoicePersistence() {
+  if(voicePersistenceRequested || !navigator.storage || !navigator.storage.persist)return;
+  voicePersistenceRequested=true;
+  try{Promise.resolve(navigator.storage.persist()).then(function(ok){voicePersistenceGranted=!!ok;renderVoiceDownloads();}).catch(function(){});}catch(e){}
+}
+function receiveVoiceTransfer(e) {
+  var data=e.data;
+  if(!data || e.source!==navigator.serviceWorker.controller || !audioManifest)return;
+  if(data.type==="BW_AUDIO_SNAPSHOT" && Array.isArray(data.states) && Number.isFinite(data.revision)){
+    var active={};
+    data.states.forEach(function(item){active[item.file]=true;receiveVoiceTransfer({source:e.source,data:item});});
+    Object.keys(audioDownloading).forEach(function(lang){
+      var old=audioDownloadProgress[lang];
+      if(!audioDownloading[lang] || !old || old.revision>data.revision || active[old.file])return;
+      if(voiceDownloadControllers[lang])voiceDownloadControllers[lang].abort();
+      audioDownloading[lang]=false;audioDownloadErrors[lang]=!audioReady[lang];
+      audioDownloadProgress[lang]=Object.assign({},old,{phase:audioReady[lang]?"ready":"error",revision:data.revision});
+      refreshVoiceReadiness(lang);
+    });
+    renderVoiceDownloads();renderSpeechPlayer();return;
+  }
+  if(data.type!=="BW_AUDIO_PROGRESS")return;
+  var lang=Object.keys(audioManifest).filter(function(key){return audioManifest[key].file===data.file;})[0];
+  if(!lang || ["downloading","checking","ready","error"].indexOf(data.phase)<0 ||
+      data.total!==audioManifest[lang].bytes || !Number.isFinite(data.received) || data.received<0 || data.received>data.total || !Number.isFinite(data.revision))return;
+  if(audioDownloadProgress[lang] && data.revision<=audioDownloadProgress[lang].revision)return;
+  audioDownloadProgress[lang]=data;
+  audioDownloading[lang]=data.phase==="downloading" || data.phase==="checking";
+  audioDownloadErrors[lang]=data.phase==="error";
+  if(data.phase==="ready"){nextVoiceReadinessRevision(lang);audioReady[lang]=true;voiceReadinessKnown[lang]=true;}
+  renderVoiceDownloads();renderSpeechPlayer();updateOfflineBadge();
+}
+function requestVoiceTransferStatus() {
+  if(navigator.serviceWorker && navigator.serviceWorker.controller){
+    loadAudioManifest().then(function(){if(navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({type:"BW_AUDIO_STATUS"});});
+  }
 }
 function validVoiceResponse(response, info){
   if(!response || response.status !== 200)return Promise.resolve(false);
+  if(response.headers.get("X-BridgeWords-SHA256") === info.sha256)return Promise.resolve(true);
   return response.clone().arrayBuffer().then(function(data){
     if(data.byteLength !== info.bytes || !window.crypto || !crypto.subtle)return false;
     return crypto.subtle.digest("SHA-256",data).then(function(hash){
@@ -4587,24 +5562,30 @@ function refreshVoiceReadiness(onlyLang){
   }
   return loadAudioManifest().then(function(m){if(!m)return;return Promise.all((onlyLang?[onlyLang]:Object.keys(m)).map(function(lang){
     return caches.open(AUDIO_CACHE).then(function(c){return c.match(new URL("audio/"+m[lang].file,document.baseURI).href);})
-      .then(function(hit){return hit?hit.blob().then(function(b){return b.size===m[lang].bytes;}):false;}).then(function(ok){
-        if(audioReadinessRevision[lang]===revisions[lang])audioReady[lang]=ok;
+      .then(function(hit){return validVoiceResponse(hit,m[lang]);}).then(function(ok){
+        if(audioReadinessRevision[lang]===revisions[lang]){audioReady[lang]=ok;voiceReadinessKnown[lang]=true;}
       });
   }));}).then(function(){renderVoiceDownloads();updateOfflineBadge();}).catch(function(){});
 }
 function downloadVoice(lang){
-  if(audioDownloading[lang])return;
+  if(voiceDownloadPromises[lang])return voiceDownloadPromises[lang];
+  if(audioDownloading[lang])return Promise.resolve();
   if (!window.__BW_CORE_AUDIO__ && (!navigator.serviceWorker || !navigator.serviceWorker.controller)) {
     audioDownloadErrors[lang] = true;
     renderVoiceDownloads();
     return Promise.resolve();
   }
+  requestVoicePersistence();
+  var controller=typeof AbortController!=="undefined"?new AbortController():null;
+  voiceDownloadControllers[lang]=controller;
   nextVoiceReadinessRevision(lang);
+  delete audioDownloadProgress[lang];
   audioDownloading[lang]=true;audioDownloadErrors[lang]=false;renderVoiceDownloads();
-  return loadAudioManifest().then(function(m){
+  var pending=loadAudioManifest().then(function(m){
     if(!m || !m[lang])throw Error("manifest");
     var url=new URL("audio/"+m[lang].file,document.baseURI).href;
-    return fetch(url).then(function(r){
+    // The controlling worker serves a verified stored file before using the network.
+    return fetch(url,controller?{signal:controller.signal}:{}).then(function(r){
       return validVoiceResponse(r,m[lang]).then(function(ok){
         if(!ok)throw Error("audio");
         return caches.open(AUDIO_CACHE).then(function(c){return c.put(url,r);});
@@ -4613,10 +5594,48 @@ function downloadVoice(lang){
   }).then(function(){
     // A completed download supersedes cache checks started before or during it.
     nextVoiceReadinessRevision(lang);audioReady[lang]=true;
-  },function(){audioDownloadErrors[lang]=true;}).then(function(){audioDownloading[lang]=false;renderVoiceDownloads();updateOfflineBadge();});
+  },function(){audioDownloadErrors[lang]=true;}).then(function(){audioDownloading[lang]=false;delete voiceDownloadPromises[lang];delete voiceDownloadControllers[lang];renderVoiceDownloads();renderSpeechPlayer();updateOfflineBadge();});
+  voiceDownloadPromises[lang]=pending;
+  return pending;
+}
+function releaseVoiceCopy() {
+  if (speechSession.cancelCopy) speechSession.cancelCopy();
+  if (speechSession.copyUrl) {
+    URL.revokeObjectURL(speechSession.copyUrl);
+    speechSession.copyUrl = null;
+  }
+}
+// A failed Android media seek can keep failing at the same byte range.
+// Use the verified whole file (served offline by sw.js when available).
+function retryVoiceCopy(src, token, resume) {
+  var info = audioManifest && audioManifest[speechSession.lang];
+  if (!info || src !== "audio/" + info.file || typeof fetch !== "function" ||
+      typeof URL.createObjectURL !== "function") return resume(src);
+  var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+  var pending = true;
+  function complete(blob) {
+    if (!pending) return;
+    pending = false;
+    clearTimeout(timer);
+    if (token !== speakToken) return;
+    speechSession.cancelCopy = null;
+    if (blob && blob.size === info.bytes) {
+      try { speechSession.copyUrl = URL.createObjectURL(blob); } catch (e) {}
+    }
+    resume(speechSession.copyUrl || src);
+  }
+  speechSession.cancelCopy = function () {
+    if (ctrl) ctrl.abort();
+    complete(null);
+  };
+  var timer = setTimeout(speechSession.cancelCopy, 8000);
+  fetch(src, ctrl ? {signal:ctrl.signal} : {}).then(function (r) {
+    return validVoiceResponse(r, info).then(function (ok) { return ok ? r.blob() : null; });
+  }).then(complete, function () { complete(null); });
 }
 function stopSpeech() {
   speakToken++;
+  releaseVoiceCopy();
   if (speechSession.loadingManifest && cancelAudioManifestLoad) cancelAudioManifestLoad();
   speechSession={active:false,paused:false,text:"",status:"",skipped:[]};
   renderSpeechPlayer();
@@ -4681,14 +5700,7 @@ function buildSpeechQueue(parts, clips, lang) {
     }
     return out.length ? out : null;
   };
-  // A sentence with no whole clip may still decompose:
-  //  - list sentences ("I need: a doctor, a nurse.") into the
-  //    single-item sentences that do have clips;
-  //  - a list with a free-text item ("Allergies: 花生") into the
-  //    spoken prefix clip + the uncovered item (device voice only
-  //    if one exists for the language; see speak());
-  //  - number/temperature sentences and bare numbers into
-  //    prefix + digit clips.
+  // Compose lists and measurements from known clips, leaving free text to local voices.
   var decompose = function (part) {
     var clean = part.replace(/⚠/g, "").trim();
     if (str && (clean === str.allergyUnknown || clean === str.medsUnknown)) {
@@ -4770,12 +5782,7 @@ function buildSpeechQueue(parts, clips, lang) {
           return clip ? { clip: clip, text: text } : null;
         });
         var prefixClip = lookup(prefix.replace(/[:：·\s]+$/, ""));
-        // Multi-item lists read the category once, then each item
-        // ("Allergies: penicillin, peanuts"), instead of repeating
-        // the full single-item sentence per item, which sounded
-        // stilted and disconnected on the phone. Item-only clips are
-        // recorded for every fixed list value; free-text items keep
-        // the single-item fallback below.
+        // Read the category once when every list item has a recording.
         if (items.length > 1 && prefixClip) {
           var itemClips = items.map(function (item) {
             var clip = lookup(item);
@@ -4836,13 +5843,13 @@ function loadAudioManifest() {
   // abort is unavailable or cannot interrupt a service worker response.
   audioManifestPromise = new Promise(function (resolve) {
     var settled = false;
-    function finish(m) {
+    function finish(manifest) {
       if (settled) return;
       settled = true;
       clearTimeout(timer);
       cancelAudioManifestLoad = audioManifestPromise = null;
-      audioManifest = m;
-      resolve(m);
+      audioManifest = manifest;
+      resolve(manifest);
     }
     cancelAudioManifestLoad = function () {
       finish(null);
@@ -4851,7 +5858,7 @@ function loadAudioManifest() {
     var timer = setTimeout(cancelAudioManifestLoad, 6000);
     Promise.resolve().then(function () {
       if (settled) return null;
-      return fetch(VOICE_INDEX, ctrl ? { signal: ctrl.signal } : {});
+      return fetch(VOICE_INDEX, ctrl ? { signal:ctrl.signal } : {});
     })
       .then(function (r) { return r && r.ok ? r.json() : null; })
       .then(finish, function () { finish(null); });
@@ -4860,75 +5867,77 @@ function loadAudioManifest() {
 }
 function playClip(srcs, clip, rate, token, done, continuous) {
   var a = spriteAudio || (spriteAudio = new Audio());
-  // Recorded clips carry ~0.12s of guard silence at both ends.
-  // Playing it all back made every sentence sound detached, so trim
-  // most of it; the remaining guard still absorbs seek error.
-  var trim = Math.min(0.06, clip[1] * 0.12);
-  var clipStart = clip[0] + trim;
-  var clipEnd = clip[0] + clip[1] - trim;
+  // Keep both guards: the leading silence allows mobile output to wake
+  // before the first syllable, and the tail protects quiet final syllables.
+  var clipStart = clip[0];
+  var clipEnd = clip[0] + clip[1];
   a.muted = true; // seek below; never pause between queued clips
-  var settled = false;
+  var settled = false, started = false;
   var finish = function (ok, src, unavailable) {
     if (settled) return;
     settled = true;
     if (token === speakToken) {
       a.oncanplay = a.onseeked = a.onplaying = a.onloadedmetadata = a.onended = a.onerror = null;
-      // Continuous queue: leave the element playing into the guard
-      // silence; the next clip mutes and seeks in the same tick, so
-      // there is no pause/play gap between sentences.
-      if (!(ok && continuous)) { a.muted = true; a.pause(); }
-      done(ok, src, unavailable);
+      // A queued clip may be skipped. Mute at every boundary, even when
+      // keeping the element running for the next seek.
+      a.muted = true;
+      if (!(ok && continuous)) a.pause();
+      done(ok, src, unavailable, started);
     }
   };
-  var activeSource = -1;
-  var attempt = function (i) {
+  var activeAttempt = 0;
+  var attempt = function (i, retry) {
     if (token !== speakToken || settled) return;
-    if (i <= activeSource) return;
-    activeSource = i;
+    var attemptId = ++activeAttempt;
+    function current() { return token === speakToken && !settled && attemptId === activeAttempt; }
     if (i >= srcs.length) { finish(false, null, true); return; }
-    var timer = null, started = false, watchdog = null;
+    var timer = null, watchdog = null;
     var clearTimers = function () {
       if (timer) clearTimeout(timer);
       if (watchdog) clearTimeout(watchdog);
       clearTimeout(startPoll);
     };
-    a.onended = function () { clearTimers(); finish(started && a.currentTime >= clipEnd - 0.15, srcs[i]); };
-    a.onerror = function () {
+    a.onended = function () { if (!current()) return; clearTimers(); finish(started && a.currentTime >= clipEnd - 0.03, srcs[i]); };
+    function mediaFailure() {
+      if (!current()) return;
       clearTimers();
+      // Android can lose a Range request between two phrases. Retry the
+      // same muted seek once, without repeating any audible patient text.
+      if (a.error && a.error.code === 2) {
+        if (!started && !retry) {
+          activeAttempt++;
+          a.oncanplay = a.onseeked = a.onplaying = a.onloadedmetadata = a.onended = a.onerror = null;
+          a.pause();
+          return retryVoiceCopy(srcs[i], token, function (src) {
+            srcs = srcs.slice();
+            srcs[i] = src;
+            attempt(i, true);
+          });
+        }
+        return finish(false);
+      }
       if (!started) attempt(i + 1); else finish(false);
-    };
-    // The stop timer starts on the real "playing" event, not on the
-    // play() call: on a slow connection the sprite buffers for
-    // seconds, and a timer started at seek time paused the clip
-    // before any sound came out.
-    var seekRetries = 0, generation = 0, priming = false, playing = false, seekIssued, startPoll;
+    }
+    a.onerror = mediaFailure;
+    // Start timing on actual playback so buffering never consumes the clip.
+    var seekRetries = 0, generation = 0, priming = false, seekIssued, startPoll;
     var end = clipEnd, lastTime = 0, lastProgress = 0;
     function checkEnd() {
-      if (token !== speakToken || settled || activeSource !== i) return;
+      if (!current()) return;
       var now = Date.now();
       if(speechSession.paused){lastProgress=now;timer=setTimeout(checkEnd,200);return;}
       if (a.currentTime > lastTime) { lastTime = a.currentTime; lastProgress = now; }
       if (a.currentTime >= end || now - lastProgress > 8000) {
-        if (!(continuous && a.currentTime >= end)) { a.muted = true; a.pause(); }
         finish(a.currentTime >= end, srcs[i]);
       } else timer = setTimeout(checkEnd, Math.max(20, Math.min(200, (end - a.currentTime) / a.playbackRate * 1000)));
     }
     function verifyPlaying() {
-      if (settled || activeSource !== i || token !== speakToken) return;
+      if (!current()) return;
       if(speechSession.paused){a.pause();return;}
-      playing = true;
       // Some engines fire playing before the pending seek has completed.
       // currentTime can still change back to zero until seeked.
       if (priming || a.seeking) return;
-      // Seek-reset guard: if playback starts far before the clip,
-      // the seek was dropped (e.g. an old service worker answered a
-      // Range request with a plain 200) and a wrong phrase would
-      // play instead of the tapped one. Playback stays MUTED until
-      // the position is verified inside the clip, so a dropped seek
-      // is never audible; then reload + seek again (by then the
-      // sprite is cached and the range slice works).
-      // The first playing event must be near the requested start. Later
-      // playing events can be resumes or rebuffering within the same clip.
+      // Stay muted until the seek lands at the requested phrase. Allow resumes within it.
       if (!Number.isFinite(a.currentTime) || a.currentTime < clipStart - 0.15 ||
           a.currentTime > (started ? end : clipStart + Math.min(0.12, clip[1] / 4))) {
         a.muted = true;
@@ -4955,6 +5964,7 @@ function playClip(srcs, clip, rate, token, done, continuous) {
         lastProgress = Date.now();
         a.volume = 1;
         a.muted = false;
+        speechStarted();
         checkEnd();
       }
     }
@@ -4965,13 +5975,13 @@ function playClip(srcs, clip, rate, token, done, continuous) {
       var id = ++generation;
       var p = a.play();
       if (p && p.then) p.then(function () {
-        if (seekIssued && !a.seeking && !a.paused) verifyPlaying();
+        if (id === generation && seekIssued && !a.seeking && !a.paused) verifyPlaying();
       }).catch(function () {
-        if (!settled && id === generation && !started && !speechSession.paused && activeSource === i && token === speakToken) { clearTimers(); attempt(i + 1); }
+        if (id === generation && !started && !speechSession.paused) mediaFailure();
       });
     }
     function seek() {
-      if (settled || activeSource !== i || token !== speakToken) return;
+      if (!current()) return;
       priming = false;
       seekIssued = true;
       a.oncanplay = a.onloadedmetadata = null;
@@ -4979,19 +5989,21 @@ function playClip(srcs, clip, rate, token, done, continuous) {
       try { a.currentTime = clipStart; } catch (e) { /* verify on playing */ }
       start();
       var pollTries = 0, pollStart = function () {
-        if (started || settled || activeSource !== i || token !== speakToken) return;
+        if (started || !current()) return;
         if (!a.paused && !a.seeking) verifyPlaying();
         else if (++pollTries < 40) startPoll = setTimeout(pollStart, 50);
       };
       startPoll = setTimeout(pollStart, 50);
     }
     function prepare(reload) {
-      playing = false;
       seekIssued = false;
       a.onseeked = function () { if (seekIssued && !a.paused) verifyPlaying(); };
       // Keep the tap gesture by starting muted immediately. On a fresh
       // source, WebKit can discard a seek issued before canplay.
-      if (reload || a.src !== new URL(srcs[i], document.baseURI).href) a.src = srcs[i];
+      if (reload || a.src !== new URL(srcs[i], document.baseURI).href) {
+        a.loop = false;
+        a.src = srcs[i];
+      }
       if (a.readyState < 3) {
         priming = true;
         a.oncanplay = seek;
@@ -5003,10 +6015,10 @@ function playClip(srcs, clip, rate, token, done, continuous) {
     }
     // Reuse the loaded sprite: resetting src for every sentence
     // re-downloads/re-seeks and can lose the tap gesture on mobile.
-    prepare(false);
+    prepare(!!retry || !!a.error);
     // Watchdog: never hang the queue if the network stalls.
     function checkStart() {
-      if (started || token !== speakToken || activeSource !== i || settled) return;
+      if (started || !current()) return;
       if (speechSession.paused) { watchdog = setTimeout(checkStart, 15000); return; }
       clearTimers(); a.pause(); attempt(i + 1);
     }
@@ -5017,12 +6029,31 @@ function playClip(srcs, clip, rate, token, done, continuous) {
 function speak(text, lang, rate) {
   return speakSegments([text], lang, rate, "prompt");
 }
-function speakSegments(segments, lang, rate, source) {
+function speakSegments(segments, lang, rate, source, attempt) {
   if (state.deafMode) { if (!handoffMode) showToStaff(); return false; }
+  segments=(segments || []).slice();
+  // Repeated taps while preparing the same card must not cancel its first attempt.
+  if(speechSession.active && !speechSession.ready && !speechSession.hadAudio && speechSession.lang===lang &&
+      JSON.stringify(speechSession.segments)===JSON.stringify(segments)){renderSpeechPlayer();return true;}
+  if(speechSession.retry && audioDownloading[lang] && speechSession.lang===lang &&
+      JSON.stringify(speechSession.segments)===JSON.stringify(segments)){renderSpeechPlayer();return false;}
+  if(attempt===undefined && speechSession.retry && speechSession.lang===lang &&
+      JSON.stringify(speechSession.segments)===JSON.stringify(segments))attempt=(speechSession.attempt || 0)+1;
+  var returnFocus=speechSession.returnFocus;
+  if(typeof document!=="undefined" && document.activeElement && document.activeElement.closest &&
+      !document.activeElement.closest(".speech-player"))returnFocus=document.activeElement;
   stopSpeech();
+  speechSession.returnFocus=returnFocus;
+  if (!audioManifest && !window.__BW_CORE_AUDIO__ && location.protocol !== "file:")
+    primeSpriteAudio();
   showSpeechStatus("");
   speechSession.lang=lang;
-  speechSession.card=source !== "prompt";
+  speechSession.source=source;
+  speechSession.attempt=attempt || 0;
+  speechSession.segments=segments;
+  var nextAttempt=speechSession.attempt+1;
+  speechSession.replay=function(){speakSegments(segments,lang,rate,source,nextAttempt);};
+  speechSession.card=source !== "prompt" && source !== "question" && source !== "sound-check";
   speechSession.active=true;renderSpeechPlayer();
   var token = speakToken;
   var run = function () {
@@ -5055,27 +6086,33 @@ function speakSegments(segments, lang, rate, source) {
     function next(i) {
       if (token !== speakToken) return;
       if (i >= queue.length) {
+        if (spriteAudio) spriteAudio.pause();
+        releaseVoiceCopy();
         speechSession.active=false;speechSession.paused=false;speechSession.text="";
+        if (window.__bwBlurTimer) armBlurTimer();
         speechSession.skipped=skipped;
         // A queue can contain both successful clips and unsupported
         // device-voice text. Keep the final state explicit so a partial
         // playback is never announced as complete.
         speechSession.status=skipped.length ? STR[state.patientLang].voiceSkipped : STR[state.patientLang].voiceDone;
-        if(!failedAny)setTimeout(function(){if(token===speakToken){speechSession.status="";renderSpeechPlayer();}},1800);
-        renderSpeechPlayer();if (audioManifest) refreshVoiceReadiness(lang);
-        if (!playedAny && failedAny) {
-          var name = STR[state.patientLang].langNames[lang] || LANG_META[lang].name;
-          showSpeechStatus(name + " · " + STR[state.patientLang].speechUnavailable);
+        if(!playedAny && failedAny && !speechSession.hadAudio){
+          speechSession.troubleshoot=speechSession.attempt>0;
+          speechSession.status=STR[state.patientLang][speechSession.troubleshoot?"voiceStillSilent":"voiceNotStarted"];
+          speechSession.retry=speechSession.replay;
         }
+        if(!failedAny && heardLanguages[lang])setTimeout(function(){if(token===speakToken){speechSession.status="";renderSpeechPlayer();}},1800);
+        renderSpeechPlayer();if (audioManifest) refreshVoiceReadiness(lang);
         return;
       }
       if(speechSession.paused){setTimeout(function(){next(i);},150);return;}
       var item = queue[i];
+      speechSession.ready=false;
+      speechSession.index=i+1;speechSession.total=queue.length;
       speechSession.text=LANG_META[lang].name+" · "+item.text;renderSpeechPlayer();
       function advance(ok) {
         if (token !== speakToken) return;
         if (item.familyPrefix) familyAttributionReady = ok;
-        if (ok) playedAny = true;
+        if (ok) { playedAny = true; speechSession.hadAudio = true; }
         else {failedAny = true;skipped.push({text:item.text, urgent:item.urgent});}
         next(i + 1);
       }
@@ -5084,16 +6121,20 @@ function speakSegments(segments, lang, rate, source) {
       if (item.familyScenario && !familyAttributionReady) { advance(false); return; }
       function device() {
         if (token !== speakToken) return;
+        if (spriteAudio) spriteAudio.pause();
         if (speechSession.deviceStalled) advance(false);
         else speakDevice(item.text, lang, rate, advance, item.localOnly);
       }
       speechSession.mode = item.clip && sources && sources.length ? "clip" : "device";
       var nextItem = queue[i + 1];
-      if (item.clip && sources.length) playClip(sources, item.clip, rate, token, function (ok, src, unavailable) {
+      if (item.clip && sources.length) playClip(sources, item.clip, rate, token, function (ok, src, unavailable, started) {
         if (token !== speakToken) return;
         if (ok) {
           if (src) sources = [src];
           advance(true);
+        } else if (started) {
+          // Report the interruption instead of repeating a partly heard phrase via TTS.
+          advance(false);
         } else {
           // Only a failure of every source should disable the pack. A
           // misplaced seek or stalled clip says nothing about the next one.
@@ -5151,7 +6192,7 @@ function speakDevice(text, lang, rate, done, localOnly) {
     current.volume = 1;
     current.voice = voice;
     function valid() { return !finished && token === speakToken && current === utter; }
-    current.onstart = function () { if (valid()) { started = true; if(speechSession.paused)synth.pause(); } };
+    current.onstart = function () { if (valid()) { started = true; speechStarted(); if(speechSession.paused)synth.pause(); } };
     current.onend = function () { if (valid()) complete(true); };
     current.onerror = function (ev) {
       if (!valid()) return;
@@ -5284,8 +6325,14 @@ function init() {
   $("pain").value = state.pain == null ? 0 : state.pain;
   var restoredBanner = $("restored-banner");
   if (restoredBanner) restoredBanner.hidden = !pendingRestore;
+  if(pendingRestore)window.addEventListener("pageshow",function(){
+    requestAnimationFrame(function(){
+      if(pendingRestore && !restoredBanner.hidden)window.scrollTo({top:0,behavior:"instant"});
+    });
+  },{once:true});
 
   $("patient-lang").addEventListener("change", function (e) {
+    clearLanguagePrompt();
     state.patientLang = e.target.value;
     if (pendingRestore) pendingRestore.patientLang = state.patientLang;
     storage.set("bridgewords.patientLang", state.patientLang);
@@ -5298,6 +6345,7 @@ function init() {
     renderAll();
   });
   $("swap-langs").addEventListener("click", function () {
+    clearLanguagePrompt();
     swapLanguages();
     if (pendingRestore) {
       pendingRestore.patientLang = state.patientLang;
@@ -5405,50 +6453,55 @@ function init() {
     });
   });
 
-  $("speak").addEventListener("click", function () {
-    var msg = buildMessage(state.clinicLang);
-    speakSegments(msg.speakParts, state.clinicLang);
-  });
+  $("speak").addEventListener("click", readPageCard);
   askClinicQuestion = function (manual) {
     stopSpeech();
     clearCommunicationRequest();
+    markQuestionAsked(state.question);
+    renderAll();
     if (isSensitiveQuestion(state.question) && !manual && !state.deafMode) return;
     if (state.deafMode) {
-      stopSpeech();
-      staffOpenedAt = Date.now();
-      $("staff-time").textContent = "";
-      armBlurTimer();
-      lastFocus = document.activeElement;
-      var overlay = $("staff-overlay");
-      $("staff-main").textContent = STR[state.patientLang].questions[state.question];
-      $("staff-detail").textContent = STR[state.clinicLang].questions[state.question];
-      $("staff-notes").textContent = STR[state.patientLang].staffTapAnswer;
-      setLangDir($("staff-notes"), state.patientLang);
-      if ($("staff-captured")) $("staff-captured").textContent = "";
-      if ($("handoff-panel")) $("handoff-panel").hidden = true;
-      setLangDir($("staff-main"), state.patientLang);
-      setLangDir($("staff-detail"), state.clinicLang);
-      var ownQ = $("staff-own");
-      if (ownQ) { ownQ.textContent = STR[state.clinicLang].inYourLang + ": " + STR[state.clinicLang].questions[state.question]; setLangDir(ownQ, state.clinicLang); }
-      overlay.setAttribute("dir", LANG_META[state.patientLang].dir);
-      overlay.hidden = false;
-      renderStaffPrivacy();
-      overlay.classList.add("visual-alert");
-      var exitQ = $("staff-exit");
-      exitQ.textContent = STR[state.patientLang].exitStaff +
-        (state.clinicLang === state.patientLang ? "" : " · " + STR[state.clinicLang].exitStaff);
-      var askEntryQ = $("staff-ask-entry"); if (askEntryQ) askEntryQ.hidden = true;
-      overlay.scrollTop = 0;
-      exitQ.focus({ preventScroll: true });
-      syncModalIsolation();
-      return;
+      showToStaff(true);openHandoffQuestion(state.question);return;
     }
-    speak(STR[state.patientLang].questions[state.question], state.patientLang);
+    speakSegments([questionText(state.patientLang,state.question)], state.patientLang, undefined, "question");
   };
   $("speak-question").addEventListener("click", function () { askClinicQuestion(true); });
   ["patient-play-question", "handoff-play-question"].forEach(function (id) {
     $(id).addEventListener("click", function () { askClinicQuestion(true); });
   });
+  $("handoff-slow-question").addEventListener("click",function(){speakSegments([questionText(state.patientLang,state.question)],state.patientLang,0.65,"question");});
+  $("handoff-review-last").addEventListener("click",function(){var key=lastRecordedQuestion();if(key)openHandoffQuestion(key);});
+  $("handoff-ask-again").addEventListener("click",function(){openHandoffQuestion(state.question,true);});
+  $("handoff-help-request").addEventListener("click",function(){requestHandoffHelp("dont_understand");});
+  $("handoff-help-write").addEventListener("click",function(){requestHandoffHelp("write_down");});
+  $("handoff-help-interpreter").addEventListener("click",function(){requestHandoffHelp("need_interpreter");});
+  $("handoff-other-allergy").addEventListener("click",function(){
+    $("handoff-allergy-original").value=state.allergyText;$("handoff-allergy-error").hidden=true;requestHandoffHelp("other_allergy");
+  });
+  function saveHandoffAllergy(){
+    var field=$("handoff-allergy-original"),text=field.value.trim();
+    if(!text){field.setAttribute("aria-invalid","true");handoffText("handoff-allergy-error","originalRequired");$("handoff-allergy-error").hidden=false;field.focus();return;}
+    pushUndo();state.allergyText=text.slice(0,120);state.allergyStatus=null;
+    state.capturedQuestion="allergy";state.capturedAnswer="other_allergy";recordAnswer("allergy","other_allergy");
+    field.removeAttribute("aria-invalid");$("handoff-allergy-error").hidden=true;finishHandoffForm();
+  }
+  $("handoff-allergy-save").addEventListener("click",saveHandoffAllergy);
+  ["clinic-question-filter","handoff-question-filter"].forEach(function(id){$(id).addEventListener("change",function(){
+    questionFilter=this.value;renderAll();if(!$("staff-overlay").hidden)fillStaffOverlay();
+  });});
+  $("handoff-child-weight").addEventListener("input",function(){delete this.dataset.saved;});
+  $("handoff-child-unit").addEventListener("change",function(){
+    var field=$("handoff-child-weight");if(state.childWeight && field.value===field.dataset.saved)syncCaptureWeight("handoff-child-");renderHandoffForms();
+  });
+  function saveHandoffChild(){
+    var age=ageInput("handoff-child-"),weight=captureWeightKg("handoff-child-");
+    showChildValidation("handoff-child-",age,weight,"handoff-child-error");
+    if(!age || !weight){$(age?"handoff-child-weight":"handoff-child-age").focus();return;}
+    pushUndo();state.capturedQuestion="child_weight_q";state.capturedAnswer="child:"+age+"|"+weight;
+    recordAnswer("child_weight_q",state.capturedAnswer);$("handoff-child-error").hidden=true;finishHandoffForm();
+  }
+  $("handoff-child-save").addEventListener("click",saveHandoffChild);
+  document.addEventListener("focusin",function(e){beginHandoffEdit(e.target);});
   $("choose-question").addEventListener("click", function () {
     $("question-search").scrollIntoView({behavior:scrollBehavior(),block:"start"});
     $("question-search").focus({preventScroll:true});
@@ -5459,12 +6512,15 @@ function init() {
   $("view-clinic").addEventListener("click", function () { setView(true); });
 
   if (!window.__BW_CORE_AUDIO__ && "serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+    navigator.serviceWorker.addEventListener("message",receiveVoiceTransfer);
+    requestVoiceTransferStatus();
     var hadController = !!navigator.serviceWorker.controller;
-    navigator.serviceWorker.register("sw.js").then(function (reg) {
+    navigator.serviceWorker.register("sw.js", { updateViaCache:"none" }).then(function (reg) {
       if (reg.update) reg.update().catch(function () {});
     }).catch(function () { /* offline is best-effort */ });
     var swReloaded = false;
     navigator.serviceWorker.addEventListener("controllerchange", function () {
+      requestVoiceTransferStatus();
       refreshShellStatus();
       refreshVoiceReadiness();
       if (!hadController || swReloaded) return; // first install: no reload needed
@@ -5510,20 +6566,15 @@ function init() {
     var weight = captureWeightKg();
     if (age.indexOf("|") >= 0) age = "";
     if (!age || !weight) {
-      var cap = $("captured-answer");
-      if (cap) {
-        var invalid = STR[state.clinicLang].childInvalid;
-        cap.hidden = false;
-        appendBilingual(cap, STR[state.patientLang].childInvalid, invalid);
-      }
+      showChildValidation("capture-child-",age,weight,"captured-answer");
       var hint = $("answer-confirm-hint"); if (hint) hint.hidden = true;
-      $("capture-child-age").setAttribute("aria-invalid", age ? "false" : "true");
-      $("capture-child-weight").setAttribute("aria-invalid", weight ? "false" : "true");
       (!age ? $("capture-child-age") : $("capture-child-weight")).focus();
       return;
     }
     $("capture-child-age").removeAttribute("aria-invalid");
     $("capture-child-weight").removeAttribute("aria-invalid");
+    $("capture-child-age").removeAttribute("aria-describedby");
+    $("capture-child-weight").removeAttribute("aria-describedby");
     pushUndo();
     state.capturedAnswer = "child:" + age + "|" + weight;
     state.capturedQuestion = "child_weight_q";
@@ -5631,7 +6682,7 @@ function init() {
   });
   $("staff-exit").addEventListener("blur", clearHold);
   ["pointerdown", "keydown", "scroll"].forEach(function (type) {
-    $("staff-overlay").addEventListener(type, function () {
+    $(type === "scroll" ? "staff-scroll" : "staff-overlay").addEventListener(type, function () {
       if (!$("staff-overlay").hidden) armBlurTimer();
     }, { passive: true });
   });
@@ -5650,7 +6701,7 @@ function init() {
     if (!handoffMode) { hideStaff(); return; }
     var exitEl = $("staff-exit");
     exitEl.textContent = STR[state.patientLang].holdHint +
-      (state.clinicLang === state.patientLang ? "" : " · " + STR[state.clinicLang].holdHint);
+      (state.clinicLang === state.patientLang || innerWidth <= 640 ? "" : " · " + STR[state.clinicLang].holdHint);
     exitEl.style.setProperty("--hold", "1");
     exitEl.classList.add("holding");
     setTimeout(function () {
@@ -5659,15 +6710,23 @@ function init() {
       if (handoffMode && !$("staff-overlay").hidden) fillStaffOverlay();
     }, 1600);
   });
-  $("staff-overlay").addEventListener("click", function (e) {
-    if (!handoffMode && e.target === e.currentTarget && Date.now() - staffOpenedAt >= 900) hideStaff();
-  });
   document.addEventListener("fullscreenchange", function () {
-    if (!handoffMode && !document.fullscreenElement && !$("staff-overlay").hidden) hideStaff();
+    syncStaffViewport();
+    if (!handoffMode && !staffPortraitFallback && !document.fullscreenElement && !$("staff-overlay").hidden) hideStaff();
+  });
+  window.addEventListener("resize", syncStaffViewport);
+  window.addEventListener("orientationchange", syncStaffViewport);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", syncStaffViewport);
+    window.visualViewport.addEventListener("scroll", syncStaffViewport);
+  }
+  $("staff-rotate").addEventListener("click", function () {
+    requestStaffPresentation(innerWidth > innerHeight ? "portrait" : "landscape");
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && !$("privacy-overlay").hidden) { e.preventDefault(); hidePrivacy(); return; }
     if (e.key === "Escape" && !$("share-preview").hidden) { e.preventDefault(); closeSharePreview(); return; }
+    if (e.key === "Escape" && !$("visit-choice").hidden) { e.preventDefault(); closeVisitChoice(); return; }
     if (e.key === "Escape" && !$("staff-overlay").hidden && !handoffMode) hideStaff();
     if (e.key === "Tab") {
       if (!$("privacy-overlay").hidden) trapTab(e, $("privacy-overlay"));
@@ -5677,9 +6736,10 @@ function init() {
   });
   document.addEventListener("visibilitychange", function () {
     handleSpeechVisibility();
+    if(document.visibilityState==="visible"){requestVoiceTransferStatus();refreshVoiceReadiness();}
     if (document.visibilityState === "visible" && !$("staff-overlay").hidden &&
         navigator.wakeLock && navigator.wakeLock.request) {
-      navigator.wakeLock.request("screen").then(function (lock) { wakeLock = lock; }).catch(function () {});
+      requestStaffWakeLock();
     }
   });
   /* Text size: 3 levels scaling the html font-size. Every font-size
@@ -5744,7 +6804,7 @@ function init() {
   if (undoBtn) undoBtn.addEventListener("click", function () {
     var snap = undoStack.pop();
     if (!snap) return;
-    applySnapshot(snap);
+    applySnapshot(snap, true);
     $("patient-lang").value = state.patientLang;
     $("clinic-lang").value = state.clinicLang;
     $("pain").value = state.pain == null ? 0 : state.pain;
@@ -5753,7 +6813,7 @@ function init() {
     openFoldsForSelections();
   });
   var startAgainBtn = $("start-again");
-  if (startAgainBtn) startAgainBtn.addEventListener("click", function () {
+  restartSamePerson = function () {
     if (state.kiosk) { armErase(startAgainBtn, clearForNextPatient); return; }
     pushUndo();
     if (pendingRestore) dismissRestore();
@@ -5768,22 +6828,58 @@ function init() {
     state.interpreterRequest = false; state.spellText = "";
     state.childAge = ""; state.childWeight = ""; state.bloodType = "";
     state.teachBack = {}; state.teachBackAt = ""; state.consent = null;
-    state.qaLog = []; state.capturedAnswer = null; state.capturedQuestion = null;
+    state.qaLog = []; state.askedQuestions = []; state.questionHelp = {}; questionFilter="all"; handoffEditPresentation=""; state.capturedAnswer = null; state.capturedQuestion = null;
     state.trend = null; state.sharedCard = false; state.pregnantAnswer = false;
     state.questionSearch = "";
-    var typedEl = $("typed-input"); if (typedEl) typedEl.value = "";
+    clearTypedDraft();
     $("pain").value = 0;
     syncInputsFromState();
     renderAll();
     window.scrollTo({ top: 0, behavior: scrollBehavior() });
+  };
+  if (startAgainBtn) startAgainBtn.addEventListener("click",restartSamePerson);
+  ["change-person","staff-finish"].forEach(function(id){$(id).addEventListener("click",openVisitChoice);});
+  $("visit-cancel").addEventListener("click",function(){closeVisitChoice();});
+  $("visit-same").addEventListener("click",function(){
+    if(state.kiosk)return;
+    closeVisitChoice(false); if(!$("staff-overlay").hidden)hideStaff();
+    if(pendingRestore){var prior=pendingRestore;dismissRestore();applySnapshot(prior);}
+    restartSamePerson();
+    if(document.body.classList.contains("clinic-mode"))setView(false);
+    $("builder").scrollIntoView({behavior:scrollBehavior(),block:"start"});
+    $("symptom-heading").focus({preventScroll:true});
+  });
+  $("visit-new").addEventListener("click",function(){
+    if(!syncPatientSession())return;
+    var button=$("visit-new");
+    if(button.getAttribute("data-armed")==="1"){
+      closeVisitChoice(false); if(clearVisitPatient)clearVisitPatient(); return;
+    }
+    button.setAttribute("data-armed","1");button.classList.add("armed");
+    var count=loadFavorites().length;
+    appendBilingual($("visit-new-label"),fill(STR[state.patientLang].eraseScope,{n:count}),fill(STR[state.clinicLang].eraseScope,{n:count}));
+    clearTimeout(visitEraseTimer);visitEraseTimer=setTimeout(function(){
+      button.removeAttribute("data-armed");button.classList.remove("armed");renderVisitChoice();
+    },6000);
   });
   var giveBtn = $("give-phone");
   if (giveBtn) giveBtn.addEventListener("click", function () { showToStaff(true); });
   var clinicGiveBtn = $("clinic-give-phone");
   if (clinicGiveBtn) clinicGiveBtn.addEventListener("click", function () { showToStaff(true); });
   var askEntryBtn = $("staff-ask-entry");
-  if (askEntryBtn) askEntryBtn.addEventListener("click", function () {
-    handoffMode = true;
+  function returnToStaffCard(){
+    stopSpeech(); handoffMode = false; handoffEditingAnswer = false;
+    fillStaffOverlay(); $("staff-scroll").scrollTop = 0;
+    askEntryBtn.focus({preventScroll:true});
+  }
+  if (askEntryBtn) askEntryBtn.addEventListener("click", function (event) {
+    if (handoffMode) {
+      returnToStaffCard();
+      return;
+    }
+    stopSpeech(); handoffMode = true;
+    handoffEditingAnswer = false;
+    handoffStage = "choose";
     armKioskTimer();
     staffOpenedAt = Date.now();
     var allQ = $("handoff-all-questions");
@@ -5802,27 +6898,50 @@ function init() {
     if (stripEl) { stripEl.setAttribute("aria-expanded", "false"); stripEl.focus({ preventScroll: true }); }
   });
   window.addEventListener("popstate", function () {
-    if (!$("privacy-overlay").hidden) { hidePrivacy(); return; }
-    if (!$("share-preview").hidden) { closeSharePreview(); return; }
-    if (!$("staff-overlay").hidden) {
-      if (handoffMode) {
-        var exitEl = $("staff-exit");
-        if (exitEl) exitEl.textContent = STR[state.patientLang].holdHint;
-      } else hideStaff();
+    if(staffHistoryClosing){staffHistoryClosing=false;return;}
+    var wasOwned=staffHistoryOwned;
+    staffHistoryOwned=false;
+    if (!$("privacy-overlay").hidden) hidePrivacy();
+    else if (!$("share-preview").hidden) closeSharePreview();
+    else if (!$("visit-choice").hidden) closeVisitChoice();
+    else if (!$("staff-overlay").hidden) {
+      if (!handoffMode) hideStaff();
+      else if (handoffStage!=="choose") chooseHandoffQuestion();
+      else returnToStaffCard();
     }
+    // Replace the consumed entry only while a parent layer is still open.
+    if(wasOwned && !$("staff-overlay").hidden)pushStaffHistory();
   });
   var stickySpeak = $("sticky-speak");
-  if (stickySpeak) stickySpeak.addEventListener("click", function () {
-    var msg = buildMessage(state.clinicLang);
-    speakSegments(msg.speakParts, state.clinicLang);
-  });
+  if (stickySpeak) stickySpeak.addEventListener("click", readPageCard);
   var staffSpeak = $("staff-speak");
   if (staffSpeak) staffSpeak.addEventListener("click", function () {
+    if (handoffMode) {
+      if(state.question==="child_weight_q" && handoffStage==="answer")saveHandoffChild();
+      else if(state.question==="allergy" && state.questionHelp.allergy==="other_allergy")saveHandoffAllergy();
+      else if (handoffStage === "clarify") {handoffChildInit=state.question==="child_weight_q";setHandoffStage("answer");}
+      else if (handoffStage === "review") chooseHandoffQuestion();
+      else if (handoffStage === "answer" && currentQuestionAnswers(state.question).length) {
+        var chosen=currentQuestionAnswers(state.question);
+        chosen.forEach(function(key){recordAnswer(state.question,key);});
+        state.capturedQuestion=state.question;state.capturedAnswer=chosen[chosen.length-1];
+        renderAll();setHandoffStage(questionState(state.question)==="clarify"?"clarify":"review");
+      }
+      return;
+    }
+    if(speechSession.active){toggleSpeechPause();return;}
+    var replay=speechSession.retry || (speechSession.skipped.length?speechSession.replay:null);
+    if(replay){if(!audioDownloading[speechSession.lang])replay();return;}
     var msg = buildMessage(state.clinicLang);
     speakSegments(msg.speakParts, state.clinicLang);
   });
   var staffSlow = $("staff-speak-slow");
   if (staffSlow) staffSlow.addEventListener("click", function () {
+    if (handoffMode) {
+      setHandoffStage(handoffStage === "review" || handoffStage === "clarify" && state.question==="allergy" && state.questionHelp.allergy==="other_allergy" ? "answer" : "choose");
+      return;
+    }
+    if(speechSession.active){dismissSpeechPlayer();return;}
     var msg = buildMessage(state.clinicLang);
     speakSegments(msg.speakParts, state.clinicLang, 0.65);
   });
@@ -5838,6 +6957,8 @@ function init() {
       e.preventDefault(); e.stopPropagation(); return;
     }
     lastTapKey = key; lastTapAt = now;
+    // Reopening the same request changes the presentation only.
+    if(t.matches('.emergency-chip[aria-pressed="true"]'))return;
     if (state.sharedCard && !t.closest("#capture-answers, #handoff-panel, #capture-pain, .lang-button")) {
       resetCardSelections();
       $("typed-input").value = "";
@@ -5851,8 +6972,19 @@ function init() {
   });
   $("voice-preview-patient").addEventListener("click",function(){speak(STR[state.patientLang].help,state.patientLang);});
   $("voice-preview-clinic").addEventListener("click",function(){speak(STR[state.clinicLang].help,state.clinicLang);});
+  $("sound-guide-play").addEventListener("click",function(){
+    $("sound-guide-heard").hidden=false;
+    $("sound-guide-sample").hidden=false;
+    speakSegments([STR[state.clinicLang].help],state.clinicLang,undefined,"sound-check");
+  });
+  $("sound-guide-heard").addEventListener("click",function(){heardLanguages[state.clinicLang]=true;closeSoundGuide();});
+  $("sound-guide-later").addEventListener("click",closeSoundGuide);
   refreshShellStatus();
   refreshVoiceReadiness();
+  $("voice-notice-download").addEventListener("click",function(){
+    selectedVoiceLanguages().filter(function(lang){return !audioReady[lang];}).forEach(downloadVoice);
+  });
+  $("voice-notice-dismiss").addEventListener("click",function(){voiceNoticeDismissed=true;renderVoiceNotice();});
   $("settings-menu").addEventListener("toggle",function(){
     if(this.open){refreshShellStatus();refreshVoiceReadiness();}
   });
@@ -5926,7 +7058,9 @@ function init() {
   });
   window.addEventListener("afterprint", function () { document.body.classList.remove("print-wallet"); });
   window.addEventListener("online", updateOfflineBadge);
+  ["pageshow","online"].forEach(function(type){window.addEventListener(type,function(){requestVoiceTransferStatus();refreshVoiceReadiness();});});
   window.addEventListener("offline", updateOfflineBadge);
+  window.addEventListener("offline", renderVoiceNotice);
   [["sunlight-mode", "sunlight", "bridgewords.sunlight"],
    ["reduce-motion", "reduce-motion", "bridgewords.reduceMotion"]].forEach(function (cfg) {
     var btn = $(cfg[0]);
@@ -5944,6 +7078,8 @@ function init() {
   });
   var strip = $("emergency-strip");
   if (strip) strip.addEventListener("click", function () {
+    if(speechSession.source==="sound-check")stopSpeech();
+    $("sound-guide").open=false;
     var panel = $("emergency-inline");
     if (!panel) return;
     panel.hidden = !panel.hidden;
@@ -5968,13 +7104,13 @@ function init() {
     renderAll();
     openFoldsForSelections();
     pulseShowButton();
+    var target=document.body.classList.contains("clinic-mode")?$("staff-summary-heading"):$("card-heading");
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:"center"});
   });
   var restoredClear = $("restored-clear");
   if (restoredClear) restoredClear.addEventListener("click", function () {
-    armErase(restoredClear, function () {
-      wipePatientData({ keepClinicLang: true, keepPatientLang: true, keepPrefs: true });
-      renderAll();
-    });
+    openVisitChoice();
   });
   var apptShow = $("appointment-show");
   if (apptShow) apptShow.addEventListener("click", function () {
@@ -6137,7 +7273,7 @@ function init() {
       return;
     }
     $("typed-input").removeAttribute("aria-invalid");
-    clearOverrides(); state.showText = v; state.showKind = "typed";
+    clearOverrides(); state.showText = v; state.showKind = "typed";clearTypedDraft(v);
     renderAll(); showToStaff();
   });
   var redFlagBtn = $("red-flag");
@@ -6169,6 +7305,7 @@ function init() {
   $("quick-interpreter").addEventListener("click", function(){ $("interpreter-card").click(); });
   var interpCard = $("interpreter-card");
   if (interpCard) interpCard.addEventListener("click", function () {
+    if(!state.interpreterRequest)pushUndo();
     clearOverrides(); state.interpreterRequest = true;
     renderAll(); showToStaff();
   });
@@ -6234,9 +7371,7 @@ function init() {
       var profile = validateProfile(safeParse(text, null));
       var status = $("profile-status");
       if (!profile) { if (status) status.textContent = STR[state.patientLang].profileInvalid; return; }
-      var summary = [profile.allergies, profile.medications, profile.interpreterPhone, profile.address]
-        .filter(Boolean).join(" · ").slice(0, 200);
-      if (!window.confirm(STR[state.patientLang].importConfirm + (summary ? "\n" + summary : ""))) return;
+      if (!window.confirm(STR[state.patientLang].importConfirm)) return;
       // Only a valid replacement starts a new patient session. Discard old
       // drafts and notify sibling tabs before writing the imported profile.
       if (!$("staff-overlay").hidden) hideStaff(true);
@@ -6491,15 +7626,19 @@ function init() {
     $("kiosk-warning").hidden = true;
   };
   function clearForNextPatient() {
+    closeVisitChoice(false);
     clearKioskTimers();
     if (!$("staff-overlay").hidden) hideStaff(true);
     hidePrivacy();
     resetForNextPatient();
     renderAll();
+    $("visit-status").textContent=STR[state.patientLang].nextPersonReady;
+    $("visit-status").dataset.chooseLanguage="1";
     var language = $("patient-lang-buttons").querySelector('[aria-pressed="true"]');
     if (language) language.focus({ preventScroll:true });
     window.scrollTo({ top: 0, behavior: scrollBehavior() });
   }
+  clearVisitPatient = clearForNextPatient;
   var nextBtn = $("next-patient");
   if (nextBtn) nextBtn.addEventListener("click", function () {
     armErase(nextBtn, clearForNextPatient, state.clinicLang);
@@ -6618,6 +7757,7 @@ function init() {
       EMERGENCY_NUMBERS[Number(savedCountry)])
     countryEl.value = savedCountry;
 
+  $("running-version").textContent=STR[state.patientLang].appVersion+" · "+CACHE_VERSION.replace("bridgewords-","");
   var settingsMenu = $("settings-menu");
   if (settingsMenu) {
     document.addEventListener("click", function (e) {
@@ -6631,17 +7771,11 @@ function init() {
       }
     });
   }
-  var navEmergency = document.querySelector('.quick-nav a[href="#builder"]');
-  if (navEmergency) navEmergency.addEventListener("click", function (e) {
-    e.preventDefault();
-    var stripEl = $("emergency-strip"), panelEl = $("emergency-inline");
-    if (stripEl && panelEl && panelEl.hidden) stripEl.click();
-    else if (stripEl) stripEl.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
-  });
   [["typed-input", "typed-show"], ["address-input", "address-show"]].forEach(function (cfg) {
     var input = $(cfg[0]);
     if (!input) return;
     input.addEventListener("input", function () {
+      if(cfg[0]==="typed-input"){typedDraft=input.value;renderTaskSummary();}
       input.removeAttribute("aria-invalid");
       syncShowButtons();
     });
@@ -6741,13 +7875,41 @@ function setView(clinic) {
   $("view-patient").setAttribute("aria-pressed", clinic ? "false" : "true");
   $("view-clinic").setAttribute("aria-pressed", clinic ? "true" : "false");
   renderAll();
-  var target = clinic ? $("staff-summary-heading") : $("builder");
+  var target = pendingRestore ? ($("restored-banner").hidden ? $("visit-choice") : $("restored-banner")) :
+    clinic ? $("staff-summary-heading") : $("builder");
   if (target) target.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
 }
 
 // Check the HTML before any initialization can read or write a patient's card.
 // A query parameter in a script URL is not an immutable asset on every host.
 var startupFailureShown = false;
+// A stale worker can answer every navigation query with the same old HTML.
+// Update it before initialization: init() is deliberately blocked on mismatch.
+// This only updates app files; saved cards, settings and audio stay intact.
+function updateStartupWorker() {
+  if (window.__BW_CORE_AUDIO__ || !("serviceWorker" in navigator) ||
+      !navigator.serviceWorker.controller || navigator.onLine === false)
+    return Promise.resolve();
+  return new Promise(function (resolve) {
+    var done = false;
+    var timer = setTimeout(finish, 8000);
+    function finish() {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      navigator.serviceWorker.removeEventListener("controllerchange", finish);
+      resolve();
+    }
+    navigator.serviceWorker.addEventListener("controllerchange", finish);
+    try {
+      navigator.serviceWorker.register("sw.js", { updateViaCache:"none" }).then(function (reg) {
+        return (reg.update ? reg.update().catch(function () {}) : Promise.resolve()).then(function () {
+          if (!reg.installing && !reg.waiting && reg.active === navigator.serviceWorker.controller) finish();
+        });
+      }).catch(finish);
+    } catch (e) { finish(); }
+  });
+}
 function showStartupFailure(mismatch) {
   if (startupFailureShown) return;
   startupFailureShown = true;
@@ -6766,16 +7928,17 @@ function showStartupFailure(mismatch) {
   var main = document.createElement("main");
   main.id = "startup-failure";
   main.setAttribute("role", "alert");
-  Object.assign(main.style, { minHeight:"100vh", boxSizing:"border-box", padding:"32px 24px",
+  Object.assign(main.style, { display:"block", minHeight:"100vh", boxSizing:"border-box", padding:"24px 20px",
     maxWidth:"720px", margin:"0 auto", background:"#ffffff", color:"#172b3a", fontSize:"1.125rem", lineHeight:"1.6" });
   var heading = document.createElement("h1");
   heading.lang = "zh-Hans";
   heading.textContent = mismatch ? "页面版本未同步" : "页面未能完成加载";
+  Object.assign(heading.style, { fontSize:"1.5rem", lineHeight:"1.3", margin:"0 0 20px" });
   heading.tabIndex = -1;
   main.appendChild(heading);
   function message(text, lang) {
     var p = document.createElement("p");
-    p.lang = lang; p.textContent = text; main.appendChild(p);
+    p.lang = lang; p.textContent = text; p.style.margin = "0 0 16px"; main.appendChild(p);
   }
   var sharedFailure = !mismatch && state.kiosk;
   message(mismatch ? "请连接网络后重新加载页面。已保存的卡片和设置不会被清除。"
@@ -6815,7 +7978,7 @@ function compatibleStartupShell() {
         (url.searchParams.get("bw-update") !== version || url.searchParams.has("bw-retry"))) {
       url.searchParams.set("bw-update", version);
       url.searchParams.delete("bw-retry");
-      location.replace(url.href);
+      updateStartupWorker().then(function () { location.replace(url.href); });
       return false;
     }
   } catch (e) { /* native retry remains available */ }
@@ -6857,9 +8020,11 @@ if (typeof module !== "undefined" && module.exports) {
     filterQuestions: filterQuestions, resetForNextPatient: resetForNextPatient, safetyFlags: safetyFlags,
     QUESTION_ANSWERS: QUESTION_ANSWERS, answerOptionsFor: answerOptionsFor,
     answerLabel: answerLabel, nextSuggestedQuestion: nextSuggestedQuestion,
+    markQuestionAsked: markQuestionAsked, questionWasAsked: questionWasAsked, questionState: questionState,
     swapLanguages: swapLanguages, tempBoth: tempBoth, summaryText: summaryText,
     complaintText: complaintText, notesText: notesText, wipePatientData: wipePatientData,
     resetCardSelections: resetCardSelections, clinicSetupUrl: clinicSetupUrl, CACHE_VERSION: CACHE_VERSION,
+    normalizeDigits: normalizeDigits, childAgeValue: childAgeValue,
     SPEECH_FRAGMENTS: SPEECH_FRAGMENTS, SYMPTOM_SENTENCES: SYMPTOM_SENTENCES, symptomSentence: symptomSentence, templatePrefix: templatePrefix, speakSegments: speakSegments
   };
 }
